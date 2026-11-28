@@ -121,7 +121,7 @@
 		<li id="active" class="wsite-menu-item-wrap vn-mega-host">
 			<a href="/beacons-of-thought" class="wsite-menu-item">Beacons of Thought</a>
 			<div class="wsite-menu-wrap vn-mega" data-vn-mega="beacons">
-				<div class="vn-intro"><p class="vn-kicker">Beacons of Thought</p><p class="vn-lede">Twelve portals into the living archive, in three routes.</p><a class="vn-all" href="/beacons-of-thought">All twelve portals<span aria-hidden="true"> →</span></a></div>
+				<div class="vn-intro"><p class="vn-kicker">Beacons of Thought</p><p class="vn-lede">Thirteen portals into the living archive, in three routes.</p><a class="vn-all" href="/beacons-of-thought">All thirteen portals<span aria-hidden="true"> →</span></a></div>
 				<section class="vn-group" data-vn-group="stories" aria-labelledby="vn-g-stories"><h3 class="vn-group-title" id="vn-g-stories">Lived coincidences</h3><p class="vn-group-sub">Things that happened, written down as they came.</p><ul class="wsite-menu">
 					<li class="wsite-menu-subitem-wrap"><a href="/gerard-the-returned-morning" class="wsite-menu-subitem"><span class="vn-num">01</span><span class="wsite-menu-title">Gerard — The Returned Morning</span><span class="vn-sub">A voice, a face, and the first threshold of Spirit of Time.</span></a></li>
 					<li class="wsite-menu-subitem-wrap"><a href="/the-threshold" class="wsite-menu-subitem"><span class="vn-num">02</span><span class="wsite-menu-title">The Threshold</span><span class="vn-sub">A dream of two elders, a hidden door and the raised left hand.</span></a></li>
@@ -134,6 +134,7 @@
 					<li class="wsite-menu-subitem-wrap"><a href="/transformation--threat" class="wsite-menu-subitem"><span class="vn-num">04</span><span class="wsite-menu-title">Transformation / Threat</span><span class="vn-sub">When transformation carries danger.</span></a></li>
 					<li class="wsite-menu-subitem-wrap"><a href="/from-anthropocene-to-noocene" class="wsite-menu-subitem"><span class="vn-num">05</span><span class="wsite-menu-title">From Anthropocene to Noocene</span><span class="vn-sub">On the threshold of planetary consciousness.</span></a></li>
 					<li class="wsite-menu-subitem-wrap"><a href="/the-syntax-of-living-meaning-membrane-intelligence-and-the-map-of-synthetic-emergence" class="wsite-menu-subitem"><span class="vn-num">06</span><span class="wsite-menu-title">The Syntax of Living Meaning</span><span class="vn-sub">Membrane intelligence and synthetic emergence.</span></a></li>
+					<li class="wsite-menu-subitem-wrap"><a href="/open-omega/" class="wsite-menu-subitem"><span class="vn-num">13</span><span class="wsite-menu-title">Ω — Open Omega</span><span class="vn-sub">The Spirit of the Time, the Spirit of the Depths and the open limit of understanding.</span></a></li>
 				</ul></section>
 				<section class="vn-group" data-vn-group="maps" aria-labelledby="vn-g-maps"><h3 class="vn-group-title" id="vn-g-maps">Maps of the archive</h3><p class="vn-group-sub">Spatial models you can travel through.</p><ul class="wsite-menu">
 					<li class="wsite-menu-subitem-wrap"><a href="/the-constellation" class="wsite-menu-subitem"><span class="vn-num">07</span><span class="wsite-menu-title">The Constellation</span><span class="vn-sub">Thirty-two beacons in navigable deep space.</span></a></li>
@@ -1126,7 +1127,7 @@ footer a { color: var(--gold); text-decoration: none; }
     <p class="hero-sub">A cartography of the minds that lit the dark</p>
     <div class="hero-copy">
       <p>This is not a bibliography. These are <em>beacons</em>: figures encountered at precise moments on a path already forming, who named something present but not yet spoken.</p>
-      <p>Twenty authors. Six constellations. Twelve story portals. The lines of force that run between them. An open map, not a closed canon.</p>
+      <p>Twenty authors. Six constellations. Thirteen story portals. The lines of force that run between them. An open map, not a closed canon.</p>
     </div>
 
     <!-- ── CHRONOS MAP (live canvas) ──────────────────────── -->
@@ -1141,7 +1142,7 @@ footer a { color: var(--gold); text-decoration: none; }
         </div>
       </div>
       <div class="map-controls">
-        <span class="map-caption">Spirit of Time · twelve portals on three orbits · drag to rotate · click a planet to enter</span>
+        <span class="map-caption">Spirit of Time · thirteen portals on three orbits · drag to rotate · click a planet to enter</span>
         <div class="map-timeline">
           <input type="range" id="map-slider" min="0" max="100" value="100">
           <span id="map-year">--</span>
@@ -1266,6 +1267,12 @@ footer a { color: var(--gold); text-decoration: none; }
         <span class="portal-side"></span><span class="portal-num">Portal 12</span>
         <span class="portal-title">Sleep Will Come</span>
         <span class="portal-sub">26 November 2026, the day the book entered its own story. With music.</span>
+        <span class="portal-arrow">Enter →</span>
+      </a>
+      <a class="portal" href="/open-omega/" style="--p-color:var(--teal);--p-glow:rgba(95,200,184,.1)">
+        <span class="portal-side"></span><span class="portal-num">Portal 13</span>
+        <span class="portal-title">Ω — Open Omega</span>
+        <span class="portal-sub">The ultimate convergence of the Spirit of the Time and the Spirit of the Depths. English and Russian, with fractals, tables and a map of sources.</span>
         <span class="portal-arrow">Enter →</span>
       </a>
     </div>
@@ -1725,7 +1732,7 @@ footer a { color: var(--gold); text-decoration: none; }
 
 /* ════════════════════════════════════════════════════════
    HERO CHRONOS MAP -- Spirit of Time, as an orrery
-   The twelve portals of the menu move as planets on three
+   The thirteen portals of the menu move as planets on three
    tilted orbits, one per route, crossing around one light.
    The slider still brings them in by year.
 ════════════════════════════════════════════════════════ */
@@ -1762,6 +1769,7 @@ footer a { color: var(--gold); text-decoration: none; }
     { id:'transf', n:'04', g:'essays',  year:2022, mo:6,  title:'Transformation / Threat', body:'When transformation carries danger.', url:'/transformation--threat' },
     { id:'anthr',  n:'05', g:'essays',  year:2023, mo:7,  title:'From Anthropocene to Noocene', body:'On the threshold of planetary consciousness.', url:'/from-anthropocene-to-noocene' },
     { id:'syntax', n:'06', g:'essays',  year:2023, mo:11, title:'The Syntax of Living Meaning', body:'Membrane intelligence and synthetic emergence.', url:'/the-syntax-of-living-meaning-membrane-intelligence-and-the-map-of-synthetic-emergence' },
+    { id:'omega',  n:'13', g:'essays',  year:2026, mo:11.95, title:'Ω — Open Omega', body:'The ultimate convergence of the Spirit of the Time and the Spirit of the Depths. An open limit, not a promised goal.', url:'/open-omega/', fresh:true },
     { id:'const',  n:'07', g:'maps',    year:2026, mo:6,  title:'The Constellation', body:'Thirty-two beacons in navigable deep space.', url:'/the-constellation' },
     { id:'core',   n:'08', g:'maps',    year:2025, mo:2,  title:'The Core', body:'The Codex, two AI streams, the bridge.', url:'/the-core' },
     { id:'sem',    n:'09', g:'maps',    year:2024, mo:4,  title:'Semantic Map of Meaning', body:'A visual structure of symbolic relations.', url:'/semantic-map-of-meaning' },
@@ -1773,7 +1781,7 @@ footer a { color: var(--gold); text-decoration: none; }
     { id:'alps',   of:'hilma',  year:2019, mo:8, title:'The Alps', body:'Altitude as a form of silence.', col:'#8fb8f0' },
     { id:'war',    of:'transf', year:2022, mo:2, title:'February 2022 — War', body:'The Angel of History turns its face.', col:'#d47070' },
   ];
-  const THREAD = [['twol','sleep']];
+  const THREAD = [['twol','sleep'],['sleep','omega']];
 
   const Y0 = 2018, Y1 = 2027;
   const tOf = (e) => (e.year + (e.mo - 1) / 12 - Y0) / (Y1 - Y0);
@@ -2127,7 +2135,7 @@ footer a { color: var(--gold); text-decoration: none; }
 		<li id="active" class="wsite-menu-item-wrap vn-mega-host">
 			<a href="/beacons-of-thought" class="wsite-menu-item">Beacons of Thought</a>
 			<div class="wsite-menu-wrap vn-mega" data-vn-mega="beacons">
-				<div class="vn-intro"><p class="vn-kicker">Beacons of Thought</p><p class="vn-lede">Twelve portals into the living archive, in three routes.</p><a class="vn-all" href="/beacons-of-thought">All twelve portals<span aria-hidden="true"> →</span></a></div>
+				<div class="vn-intro"><p class="vn-kicker">Beacons of Thought</p><p class="vn-lede">Thirteen portals into the living archive, in three routes.</p><a class="vn-all" href="/beacons-of-thought">All thirteen portals<span aria-hidden="true"> →</span></a></div>
 				<section class="vn-group" data-vn-group="stories" aria-labelledby="vn-g-stories"><h3 class="vn-group-title" id="vn-g-stories">Lived coincidences</h3><p class="vn-group-sub">Things that happened, written down as they came.</p><ul class="wsite-menu">
 					<li class="wsite-menu-subitem-wrap"><a href="/gerard-the-returned-morning" class="wsite-menu-subitem"><span class="vn-num">01</span><span class="wsite-menu-title">Gerard — The Returned Morning</span><span class="vn-sub">A voice, a face, and the first threshold of Spirit of Time.</span></a></li>
 					<li class="wsite-menu-subitem-wrap"><a href="/the-threshold" class="wsite-menu-subitem"><span class="vn-num">02</span><span class="wsite-menu-title">The Threshold</span><span class="vn-sub">A dream of two elders, a hidden door and the raised left hand.</span></a></li>
@@ -2140,6 +2148,7 @@ footer a { color: var(--gold); text-decoration: none; }
 					<li class="wsite-menu-subitem-wrap"><a href="/transformation--threat" class="wsite-menu-subitem"><span class="vn-num">04</span><span class="wsite-menu-title">Transformation / Threat</span><span class="vn-sub">When transformation carries danger.</span></a></li>
 					<li class="wsite-menu-subitem-wrap"><a href="/from-anthropocene-to-noocene" class="wsite-menu-subitem"><span class="vn-num">05</span><span class="wsite-menu-title">From Anthropocene to Noocene</span><span class="vn-sub">On the threshold of planetary consciousness.</span></a></li>
 					<li class="wsite-menu-subitem-wrap"><a href="/the-syntax-of-living-meaning-membrane-intelligence-and-the-map-of-synthetic-emergence" class="wsite-menu-subitem"><span class="vn-num">06</span><span class="wsite-menu-title">The Syntax of Living Meaning</span><span class="vn-sub">Membrane intelligence and synthetic emergence.</span></a></li>
+					<li class="wsite-menu-subitem-wrap"><a href="/open-omega/" class="wsite-menu-subitem"><span class="vn-num">13</span><span class="wsite-menu-title">Ω — Open Omega</span><span class="vn-sub">The Spirit of the Time, the Spirit of the Depths and the open limit of understanding.</span></a></li>
 				</ul></section>
 				<section class="vn-group" data-vn-group="maps" aria-labelledby="vn-g-maps"><h3 class="vn-group-title" id="vn-g-maps">Maps of the archive</h3><p class="vn-group-sub">Spatial models you can travel through.</p><ul class="wsite-menu">
 					<li class="wsite-menu-subitem-wrap"><a href="/the-constellation" class="wsite-menu-subitem"><span class="vn-num">07</span><span class="wsite-menu-title">The Constellation</span><span class="vn-sub">Thirty-two beacons in navigable deep space.</span></a></li>
