@@ -501,6 +501,43 @@
 
     <div class="content-wrap">
       <div id="wsite-content" class="wsite-elements wsite-not-footer">
+<style>
+.vfilm{position:relative;max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) clamp(0px,3vw,32px) 10px;font-family:'Cormorant Garamond',Georgia,serif;color:#e2d4bc}
+.vfilm-k{font-family:'Cinzel',Georgia,serif;font-size:11px;letter-spacing:.38em;text-transform:uppercase;color:#c9a84c;text-align:center;margin:0 0 14px;padding:0 16px}
+.vfilm-frame{position:relative;aspect-ratio:16/9;width:min(100%,calc((100vh - 250px) * 16 / 9));min-width:min(100%,560px);margin:0 auto;background:#000;border:1px solid rgba(201,168,76,.28);box-shadow:0 40px 120px -30px rgba(0,0,0,.95),0 0 90px -20px rgba(201,168,76,.18);overflow:hidden}
+.vfilm-frame::before,.vfilm-frame::after{content:"";position:absolute;width:26px;height:26px;border:1px solid #c9a84c;z-index:3;pointer-events:none;opacity:.7;transition:opacity .6s}
+.vfilm-frame::before{top:10px;left:10px;border-right:0;border-bottom:0}.vfilm-frame::after{bottom:10px;right:10px;border-left:0;border-top:0}
+.vfilm.playing .vfilm-frame::before,.vfilm.playing .vfilm-frame::after{opacity:0}
+.vfilm video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:block}
+.vfilm-cover{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;border:0;padding:0;cursor:pointer;color:#e2d4bc;background:linear-gradient(180deg,rgba(8,7,10,.1),rgba(8,7,10,.55)),url("/media/video/one-field-poster.jpg") center/cover no-repeat;transition:opacity .6s}
+.vfilm-cover .ring{width:clamp(76px,9vw,112px);height:clamp(76px,9vw,112px);border-radius:50%;border:1px solid rgba(201,168,76,.8);display:grid;place-items:center;background:rgba(8,7,10,.35);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);transition:transform .4s,background .4s;position:relative}
+.vfilm-cover .ring::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:1px solid rgba(201,168,76,.25);animation:vfilmPulse 2.8s ease-out infinite}
+.vfilm-cover .ring svg{width:34%;height:34%;margin-left:8%;fill:#c9a84c}
+.vfilm-cover:hover .ring,.vfilm-cover:focus-visible .ring{transform:scale(1.06);background:rgba(201,168,76,.16)}
+.vfilm-cover .lbl{font-family:'Cinzel',Georgia,serif;font-size:11px;letter-spacing:.38em;text-transform:uppercase;color:#c9a84c;text-shadow:0 1px 10px #000}
+.vfilm.playing .vfilm-cover{opacity:0;pointer-events:none}
+@keyframes vfilmPulse{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.vfilm-cap{max-width:min(100%,calc((100vh - 250px) * 16 / 9));min-width:min(100%,560px);margin-left:auto;margin-right:auto;box-sizing:border-box;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;padding:0 6px;font-family:'Cinzel',Georgia,serif;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#9d8a5c}
+.vfilm-cap em{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;text-transform:none;letter-spacing:.02em;font-size:17px;color:#b7a98f}
+@media (max-width:640px){.vfilm-frame{border-left:0;border-right:0}.vfilm-cap{padding:0 16px}}
+@media (prefers-reduced-motion:reduce){.vfilm-cover .ring::after{animation:none}}
+</style>
+<figure class="vfilm" id="vfilm">
+  <p class="vfilm-k">Film · Synchronicity &amp; Serendipity</p>
+  <div class="vfilm-frame">
+    <video id="vfilm-video" preload="metadata" playsinline poster="/media/video/one-field-poster.jpg"><source src="/media/video/one-field.mp4?v=1" type="video/mp4"></video>
+    <button type="button" class="vfilm-cover" id="vfilm-play" aria-label="Play the film One Field, 5 minutes 35 seconds">
+      <span class="ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
+      <span class="lbl">One Field · 5:35</span>
+    </button>
+  </div>
+  <figcaption class="vfilm-cap"><span>One Field</span><em>Thirty-six chains. One field.</em></figcaption>
+</figure>
+<script>
+(function(){var f=document.getElementById('vfilm'),v=document.getElementById('vfilm-video'),b=document.getElementById('vfilm-play');if(!f||!v||!b)return;
+b.addEventListener('click',function(){f.classList.add('playing');v.setAttribute('controls','');var p=v.play();if(p&&p.catch)p.catch(function(){});});
+v.addEventListener('ended',function(){f.classList.remove('playing');v.removeAttribute('controls');v.currentTime=0;});})();
+</script>
 	<div class="wsite-section-wrap">
 	<div class="wsite-section wsite-body-section wsite-background-51"  >
 		<div class="wsite-section-content">
