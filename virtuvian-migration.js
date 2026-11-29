@@ -151,9 +151,11 @@
   sheet.id = "vn-sheet";
   sheet.setAttribute("aria-label", "Site menu");
   const searchSvg = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m11 11 3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  const homeSvg = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5M4 6.5V13h3v-3.2h2V13h3V6.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg>';
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
   sheet.innerHTML =
-    '<div class="vn-top"><div class="vn-brand"><b>Virtuvian</b><span>Aivar Drukalski · Ealoiontoir</span></div>' +
+    '<div class="vn-top"><a class="vn-brand" href="/"><b>Virtuvian</b><span>Aivar Drukalski · Ealoiontoir</span></a>' +
+    '<a class="vn-homechip" href="/"' + (here === "/" ? ' aria-current="page"' : "") + '>' + homeSvg + '<span>Home</span></a>' +
     '<button type="button" class="vn-iconbtn" data-vn-close aria-label="Close menu">✕</button></div>' +
     '<div class="vn-search"><label>' + searchSvg + '<input type="search" enterkeyhint="go" autocomplete="off" placeholder="Search all pages" aria-label="Search all pages"><kbd>' + (isMac ? "⌘K" : "Ctrl K") + '</kbd></label></div>' +
     '<nav class="vn-crumb" aria-label="Where you are in the menu"></nav>' +
@@ -204,7 +206,10 @@
     if (active === rootPanel) rootPanel.dataset.pos = "here";
   }
   function renderCrumb() {
-    const parts = ['<button type="button" data-vn-go="-1"' + (level === -1 && !searching ? ' aria-current="location"' : "") + ">Menu</button>"];
+    const inside = level >= 0 || searching;
+    const parts = [inside
+      ? '<button type="button" class="vn-back" data-vn-go="-1" aria-label="Back to all sections">‹ All sections</button>'
+      : '<button type="button" data-vn-go="-1" aria-current="location">Menu</button>'];
     if (searching) parts.push("<i>›</i><button type=\"button\" aria-current=\"location\">Search</button>");
     else if (level >= 0) parts.push("<i>›</i><button type=\"button\" aria-current=\"location\">" + esc(tree.find((n) => n.i === level).title) + "</button>");
     crumb.innerHTML = parts.join("");
@@ -286,6 +291,40 @@
   });
   place(rootPanel);
   renderCrumb();
+
+  /* ---------- wayfinding on the page itself ---------- */
+  const homePill = d.createElement("a");
+  homePill.id = "vn-homepill"; homePill.href = "/"; homePill.setAttribute("aria-label", "Home");
+  homePill.innerHTML = homeSvg;
+  if (here !== "/") d.body.appendChild(homePill);
+
+  const sec = tree.find((n) => n.count && canon(n.href) !== "/" && n.contains(here));
+  if (sec && here !== "/") {
+    const flat = []; sec.groups.forEach((g) => g.items.forEach((it) => { if (!it.child || true) flat.push(it); }));
+    const k = flat.findIndex((it) => canon(it.href) === here);
+    const me = flat[k];
+    const isIndex = canon(sec.href) === here;
+    const where = d.createElement("nav");
+    where.className = "vn-where"; where.setAttribute("aria-label", "You are here");
+    where.innerHTML = '<a href="/">' + homeSvg + '<span>Home</span></a><i>›</i>' +
+      (isIndex ? '<b aria-current="page">' + esc(sec.title) + '</b>'
+               : '<a href="' + esc(sec.href) + '">' + esc(sec.title) + '</a>' + (me ? '<i>›</i><b aria-current="page">' + (me.num ? esc(me.num) + " · " : "") + esc(me.title) + '</b>' : ""));
+    const head = d.querySelector(".cento-header");
+    if (head) head.after(where);
+
+    if (me) {
+      const prev = flat[k - 1], next = flat[k + 1];
+      const lab = (it) => (it.num ? '<span class="vn-pnum">' + esc(it.num) + "</span>" : "") + esc(it.title);
+      const pager = d.createElement("nav");
+      pager.className = "vn-pager"; pager.setAttribute("aria-label", sec.title + ": previous and next");
+      pager.innerHTML =
+        (prev ? '<a class="vn-prev" href="' + esc(prev.href) + '"><small>← Previous</small><span>' + lab(prev) + "</span></a>" : "<span></span>") +
+        '<div class="vn-mid"><a href="' + esc(sec.href) + '">All of ' + esc(sec.title) + '</a><a href="/">' + homeSvg + "Home</a></div>" +
+        (next ? '<a class="vn-next" href="' + esc(next.href) + '"><small>Next →</small><span>' + lab(next) + "</span></a>" : "<span></span>");
+      const body = d.querySelector("main") || d.querySelector("#wsite-content");
+      if (body) body.appendChild(pager);
+    }
+  }
 })();
 
 /* ---------- Living header (desktop) ----------
