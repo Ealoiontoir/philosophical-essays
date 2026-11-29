@@ -35,7 +35,7 @@
     "/the-alchemy-of-chanc": "aqua", "/jungian-space": "aqua", "/underwater-paradox": "aqua", "/the-hidden-archetype": "aqua", "/house-for-sale": "aqua",
     "/the-room": "letter", "/god-in-the-paint": "letter", "/8-may-noise-factory": "dunia", "/the-accumulated-debt-of-geography": "dunia",
     "/victory-as-aliby": "dunia", "/heir-by-direct-line": "letter", "/the-human-material-of-evil": "letter", "/the-structure-of-evil-as-system": "letter",
-    "/contact": "there",
+    "/contact": "there", "/open-omega": "manv", "/ealoiontoir-home": "sleep",
   };
   const here = location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
   const pageKey = PAGE[here] || "sleep";
