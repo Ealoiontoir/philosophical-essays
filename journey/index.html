@@ -32,6 +32,20 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-si
 .lede{color:var(--mute);max-width:68ch;font-size:18px}
 .nav{position:sticky;top:0;z-index:1000;background:rgba(13,23,20,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;gap:6px 18px;align-items:center;overflow-x:auto;padding-top:10px;padding-bottom:10px;white-space:nowrap}
+.menubtn{flex:none;min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid var(--brass);background:rgba(201,164,92,.12);color:var(--brass2);font:600 14px "Instrument Sans",sans-serif;position:sticky;left:0;z-index:2;box-shadow:0 0 0 6px var(--bg)}
+.menubtn:hover{background:var(--brass);color:#14100a}
+.sitemenu{position:fixed;inset:0;z-index:3000;background:rgba(7,13,11,.97);overflow-y:auto;padding:clamp(18px,4vw,48px) max(5vw,16px)}
+.sitemenu[hidden]{display:none}
+.sm-in{max-width:980px;margin:0 auto}
+.sm-k{font-family:Cinzel,serif;font-size:13px;letter-spacing:.16em;color:var(--brass)}
+.sitemenu ul{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:640px){.sitemenu ul{grid-template-columns:minmax(0,1fr)}}
+.sitemenu li a{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;color:var(--ink);font-family:"Cormorant Garamond",serif;font-size:24px;line-height:1.15;background:#101b17}
+.sitemenu li a span{display:block;font:13.5px "Instrument Sans",sans-serif;color:var(--mute);margin-top:2px}
+.sitemenu li a:hover,.sitemenu li a[aria-current]{border-color:var(--brass)}
+.sitemenu li a[aria-current]{background:#1d2b23}
+.sm-secs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sm-secs a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;color:var(--ink);font:14px "Instrument Sans",sans-serif}
 .nav b{font-family:Cinzel,serif;font-weight:500;color:var(--brass);letter-spacing:.06em;margin-right:8px;font-size:15px}
 .nav a{color:var(--mute);text-decoration:none;font-size:14px;flex:none}.nav a:hover{color:var(--ink)}
 header.top{padding:44px 0 18px}
@@ -134,8 +148,13 @@ footer{padding:36px 0 60px;color:var(--mute);font-size:15px;border-top:1px solid
 </style>
 </head>
 <body>
-<nav class="nav" aria-label="Sections"><div class="wrap"><a href="https://virtuvian.eu/" style="text-decoration:none"><b>VIRTUVIAN · JOURNEY</b></a><a href="https://virtuvian.eu/synchronicity.html">Synchronicity</a><a href="#instrument">Instrument</a><a href="#question">The question</a><a href="#guide">Field guide</a><a href="#mechanism">How it works</a><a href="#modes">Six modes</a><a href="#classes">Classifications</a><a href="#calibration">Calibration</a><a href="#chronos">Chronos diary</a><a href="#origins">Origins</a><a href="#limits">Limits</a></div></nav>
+<nav class="nav" aria-label="Sections"><div class="wrap"><button type="button" class="menubtn" id="menubtn" aria-expanded="false" aria-controls="sitemenu"><span aria-hidden="true">☰</span> Menu</button><a href="https://virtuvian.eu/" style="text-decoration:none"><b>VIRTUVIAN · JOURNEY</b></a><a href="https://virtuvian.eu/synchronicity.html">← Synchronicity</a><a href="#instrument">Instrument</a><a href="#question">The question</a><a href="#guide">Field guide</a><a href="#mechanism">How it works</a><a href="#modes">Six modes</a><a href="#classes">Classifications</a><a href="#calibration">Calibration</a><a href="#chronos">Chronos diary</a><a href="#origins">Origins</a><a href="#limits">Limits</a></div></nav>
 
+<div class="sitemenu" id="sitemenu" hidden role="dialog" aria-modal="true" aria-label="Site menu"><div class="sm-in">
+ <div class="row" style="justify-content:space-between;align-items:center"><span class="sm-k">The rooms of virtuvian.eu</span><button type="button" id="menuclose" class="menubtn">Close ✕</button></div>
+ <ul><li><a href="https://virtuvian.eu/">Home<span>the front door</span></a></li><li><a href="https://virtuvian.eu/beacons-of-thought">Beacons of Thought<span>the minds that arrived later</span></a></li><li><a href="https://virtuvian.eu/synchronicity.html">Synchronicity<span>the field of coincidences</span></a></li><li><a href="https://virtuvian.eu/journey/" aria-current="page">Journey<span>the game with chance · you are here</span></a></li><li><a href="https://virtuvian.eu/spirit-of-time.html">Spirit of Time<span>the inner life of creation</span></a></li><li><a href="https://virtuvian.eu/gallery.html">Gallery<span>the paintings</span></a></li><li><a href="https://virtuvian.eu/aii.html">AI &amp; I<span>the conversation with machines</span></a></li><li><a href="https://virtuvian.eu/furniture.html">The Work of Things<span>objects and their right to continue</span></a></li><li><a href="https://virtuvian.eu/the-room.html">The Room<span>history, power, witness</span></a></li><li><a href="https://virtuvian.eu/two-letters-virtuvian/">Two Letters<span>how the name came</span></a></li><li><a href="https://virtuvian.eu/open-omega/">Open Omega<span>today's essay</span></a></li><li><a href="https://virtuvian.eu/sleep-will-come/">Sleep Will Come<span>quiet letters from the past</span></a></li><li><a href="https://virtuvian.eu/contact.html">Contact<span>write to me</span></a></li></ul>
+ <span class="sm-k" style="margin-top:22px;display:block">On this page</span><div class="sm-secs"><a href="#instrument">Instrument</a><a href="#question">The question</a><a href="#guide">Field guide</a><a href="#mechanism">How it works</a><a href="#modes">Six modes</a><a href="#classes">Classifications</a><a href="#calibration">Calibration</a><a href="#chronos">Chronos diary</a><a href="#origins">Origins</a><a href="#limits">Limits</a></div>
+</div></div>
 <main>
 <section class="hero" id="hero" aria-label="Introduction">
  <canvas id="gl" aria-hidden="true"></canvas>
@@ -369,6 +388,12 @@ const toast=t=>{const e=$("toast");e.textContent=t;e.style.display="block";clear
 const PROTO="VJ-1",A=6371.0088,N=768,RINGS=4,SECT=12,CELLS=48,EXP=N/CELLS;
 const QUICK={hash:"52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971",pk:"83cf0f2896adee7eb8b5f01fcad3912212c437e0073e911fb90022d3e760183c8c4b450b6a0a6c3ac6a5776a2d1064510d1fec758c921cc22b0e17e63aaf4bcb5ed66304de9cf809bd274ca73bab4af5a6e9c76a4bc09e76eae8991ef5ece45a",period:3,genesis:1692803367,hosts:["https://api.drand.sh","https://api2.drand.sh","https://drand.cloudflare.com"]};
 
+/* ---------- site menu ---------- */
+{const sm=$("sitemenu"),mb=$("menubtn");const openM=()=>{sm.hidden=false;mb.setAttribute("aria-expanded","true");document.body.style.overflow="hidden";$("menuclose").focus()};
+ const closeM=()=>{sm.hidden=true;mb.setAttribute("aria-expanded","false");document.body.style.overflow="";mb.focus()};
+ mb.addEventListener("click",openM);$("menuclose").addEventListener("click",closeM);
+ sm.addEventListener("click",e=>{if(e.target===sm||e.target.closest(".sm-secs a"))closeM()});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!sm.hidden)closeM()})}
 /* ---------- data ---------- */
 const MODES=[
  {k:"terra",n:"I",t:"Terra Incognita",short:"One point, nothing chosen",d:"A single coordinate drawn with equal chance anywhere in the circle. No scan, no selection: the purest encounter with the unknown.",eq:"Randonaut equivalent: a blind spot, quantum or pseudo."},
