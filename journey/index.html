@@ -124,6 +124,8 @@ th{font:600 13px "Instrument Sans",sans-serif;color:var(--brass2)}
 footer{padding:36px 0 60px;color:var(--mute);font-size:15px;border-top:1px solid var(--line)}
 .leaflet-container{background:#0a1210;font-family:"Instrument Sans",sans-serif}
 .leaflet-control-attribution{background:rgba(13,23,20,.8)!important;color:#9a978a!important}.leaflet-control-attribution a{color:#c9b78a!important}
+.mapsw{display:flex;gap:4px;background:rgba(13,23,20,.88);border:1px solid var(--line);border-radius:12px;padding:4px}.mapsw button{min-height:36px;padding:6px 11px;font-size:13px;border-radius:8px;border:0;background:transparent;color:var(--mute)}.mapsw button[aria-pressed=true]{background:var(--brass);color:#14100a;font-weight:600}
+@media(max-width:600px){.mapsw button{padding:6px 8px;font-size:12px}}
 .leaflet-bar a{background:#16241f!important;color:var(--ink)!important;border-color:var(--line)!important}
 .dest-ic{width:26px;height:26px;border-radius:50%;border:2px solid #14100a;background:var(--brass2);box-shadow:0 0 0 6px rgba(226,197,136,.25),0 0 24px rgba(226,197,136,.6)}
 .org-ic{width:14px;height:14px;border-radius:50%;background:var(--ink);border:3px solid var(--bg)}
@@ -348,7 +350,7 @@ footer{padding:36px 0 60px;color:var(--mute);font-size:15px;border-top:1px solid
   <li>The drand beacon is verified in your browser against the published key of the quicknet network. A local run can be replayed, but it is not independently certified.</li>
   <li>Nothing stops anyone from drawing many times and keeping the best. The diary records every run, so a researcher can see them all.</li>
   <li>One person's journeys are a case study, not evidence about people in general.</li>
-  <li>Map tiles come from CARTO and OpenStreetMap; showing the map tells their servers the area you are looking at. Your diary and intention never leave this browser.</li></ul></div>
+  <li>Map tiles come from Esri and OpenStreetMap; showing the map tells their servers the area you are looking at. Your diary and intention never leave this browser.</li></ul></div>
 </div></section>
 </main>
 <footer><div class="wrap">Virtuvian Odyssey · Journey, protocol VJ-1 · Spirit of Time · <a href="https://virtuvian.eu/">virtuvian.eu</a> · <a href="https://virtuvian.eu/synchronicity">Synchronicity &amp; Serendipity</a></div></footer>
@@ -439,7 +441,16 @@ function nullMax(next,B){const out=[];const cnt=new Int32Array(CELLS);for(let w=
 /* ---------- map ---------- */
 let origin=[53.3498,-6.2603];
 const map=L.map("map",{preferCanvas:true,zoomControl:true,worldCopyJump:true}).setView(origin,14);
-L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",{maxZoom:19,subdomains:"abcd",attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+const ESRI="https://server.arcgisonline.com/ArcGIS/rest/services/",EA='Tiles &copy; <a href="https://www.esri.com/">Esri</a> and its data partners',OA='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+const T=(u,o)=>L.tileLayer(u,Object.assign({maxZoom:19,maxNativeZoom:18},o));
+const BASES={
+ dark:{t:"Dark",l:[T(ESRI+"Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",{maxNativeZoom:16,attribution:EA}),T(ESRI+"Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",{maxNativeZoom:16})]},
+ streets:{t:"Streets",l:[T("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxNativeZoom:19,attribution:OA})]},
+ satellite:{t:"Satellite",l:[T(ESRI+"World_Imagery/MapServer/tile/{z}/{y}/{x}",{attribution:EA})]},
+ hybrid:{t:"Hybrid",l:[T(ESRI+"World_Imagery/MapServer/tile/{z}/{y}/{x}",{attribution:EA}),T(ESRI+"Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}",{opacity:.85}),T(ESRI+"Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}")]}};
+let baseK=null;function setBase(k){if(baseK)BASES[baseK].l.forEach(x=>map.removeLayer(x));baseK=k;BASES[k].l.forEach((x,i)=>{x.addTo(map);x.setZIndex(i+1)});document.querySelectorAll(".mapsw button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));try{localStorage.setItem("vj-base",k)}catch(e){}}
+const Sw=L.Control.extend({options:{position:"topright"},onAdd(){const d=L.DomUtil.create("div","mapsw");d.setAttribute("role","group");d.setAttribute("aria-label","Map style");d.innerHTML=Object.entries(BASES).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="false">${v.t}</button>`).join("");L.DomEvent.disableClickPropagation(d);d.addEventListener("click",e=>{const b=e.target.closest("button");if(b)setBase(b.dataset.k)});return d}});
+map.addControl(new Sw());let sb="dark";try{sb=localStorage.getItem("vj-base")||"dark"}catch(e){}setBase(BASES[sb]?sb:"dark");
 const gArea=L.layerGroup().addTo(map),gCells=L.layerGroup().addTo(map),gPts=L.layerGroup().addTo(map),gDest=L.layerGroup().addTo(map);
 const orgIc=L.divIcon({className:"",html:'<div class="org-ic"></div>',iconSize:[14,14],iconAnchor:[7,7]});
 const destIc=L.divIcon({className:"",html:'<div class="dest-ic"></div>',iconSize:[26,26],iconAnchor:[13,13]});
