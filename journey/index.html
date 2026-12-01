@@ -33,8 +33,8 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-si
 .nav{position:sticky;top:0;z-index:1000;background:rgba(13,23,20,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;gap:6px 18px;align-items:center;overflow-x:auto;padding-top:10px;padding-bottom:10px;white-space:nowrap}
 .nav b{font-family:Cinzel,serif;font-weight:500;color:var(--brass);letter-spacing:.06em;margin-right:8px;font-size:15px}
-.nav a{color:var(--mute);text-decoration:none;font-size:14px}.nav a:hover{color:var(--ink)}
-header.top{padding:34px 0 18px}
+.nav a{color:var(--mute);text-decoration:none;font-size:14px;flex:none}.nav a:hover{color:var(--ink)}
+header.top{padding:44px 0 18px}
 header.top .sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:24px;color:var(--brass2);margin:0}
 .inst{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:start}
 @media(max-width:900px){.inst{grid-template-columns:minmax(0,1fr)}}
@@ -86,7 +86,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:900px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.grid3{grid-template-columns:minmax(0,1fr)}}
 .mode h3{display:flex;gap:10px;align-items:baseline}.mode h3 span{font-family:Cinzel,serif;font-size:15px;color:var(--brass)}
-.mode p{margin:.3em 0;font-size:16px}.mode .eq{font:13px/1.4 "Instrument Sans",sans-serif;color:var(--mute)}
+.mode p{margin:.3em 0;font-size:16px}.mode ul{margin:.4em 0 0;padding-left:1.1em;font-size:16px}.mode li{margin:.25em 0}.mode .eq{font:13px/1.4 "Instrument Sans",sans-serif;color:var(--mute)}
 table{width:100%;border-collapse:collapse;font-size:16px}
 th,td{text-align:left;vertical-align:top;padding:10px 10px 10px 0;border-bottom:1px solid var(--line)}
 th{font:600 13px "Instrument Sans",sans-serif;color:var(--brass2)}
@@ -108,6 +108,19 @@ th{font:600 13px "Instrument Sans",sans-serif;color:var(--brass2)}
 .chk{display:flex;flex-wrap:wrap;gap:6px}
 .chk label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13.5px;cursor:pointer}
 .chk input{accent-color:var(--brass)}
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,#14261f 0%,#0a1411 55%,#070d0b 100%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(70px,10vh,110px) max(5vw,18px) clamp(26px,5vh,48px);pointer-events:none}
+.hero .kick{font-family:Cinzel,serif;font-size:13px;letter-spacing:.18em;color:var(--brass);margin:0}
+.hero h1{font-size:clamp(40px,6.4vw,88px);line-height:.98;margin:.25em 0 .15em;max-width:11ch;text-shadow:0 2px 30px rgba(0,0,0,.6)}
+.hero .sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(20px,2.4vw,28px);color:var(--brass2);margin:0}
+.phase{max-width:520px;font-size:clamp(16px,1.6vw,19px);color:var(--ink);background:rgba(10,20,17,.62);border:1px solid var(--line);border-left:2px solid var(--brass);border-radius:10px;padding:12px 16px;backdrop-filter:blur(4px)}
+.phase b{display:block;font:500 13px "Instrument Sans",sans-serif;letter-spacing:.06em;color:var(--brass2);margin-bottom:3px}
+.hero .cta{pointer-events:auto;display:inline-block;margin-top:12px;font:600 15px "Instrument Sans",sans-serif;color:#14100a;background:var(--brass);border-radius:999px;padding:12px 20px;text-decoration:none}
+.hero .cta:hover{background:var(--brass2);color:#14100a}
+.scrollcue{font:13px "Instrument Sans",sans-serif;color:var(--mute);margin:10px 0 0}
+.reveal{opacity:0;transform:translateY(18px)}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
 footer{padding:36px 0 60px;color:var(--mute);font-size:15px;border-top:1px solid var(--line)}
 .leaflet-container{background:#0a1210;font-family:"Instrument Sans",sans-serif}
 .leaflet-control-attribution{background:rgba(13,23,20,.8)!important;color:#9a978a!important}.leaflet-control-attribution a{color:#c9b78a!important}
@@ -119,13 +132,22 @@ footer{padding:36px 0 60px;color:var(--mute);font-size:15px;border-top:1px solid
 </style>
 </head>
 <body>
-<nav class="nav" aria-label="Sections"><div class="wrap"><b>VIRTUVIAN · JOURNEY</b><a href="#instrument">Instrument</a><a href="#mechanism">How it works</a><a href="#modes">Six modes</a><a href="#classes">Classifications</a><a href="#calibration">Calibration</a><a href="#chronos">Chronos diary</a><a href="#origins">Origins</a><a href="#limits">Limits</a></div></nav>
+<nav class="nav" aria-label="Sections"><div class="wrap"><a href="https://virtuvian.eu/" style="text-decoration:none"><b>VIRTUVIAN · JOURNEY</b></a><a href="https://virtuvian.eu/synchronicity.html">Synchronicity</a><a href="#instrument">Instrument</a><a href="#question">The question</a><a href="#guide">Field guide</a><a href="#mechanism">How it works</a><a href="#modes">Six modes</a><a href="#classes">Classifications</a><a href="#calibration">Calibration</a><a href="#chronos">Chronos diary</a><a href="#origins">Origins</a><a href="#limits">Limits</a></div></nav>
 
 <main>
+<section class="hero" id="hero" aria-label="Introduction">
+ <canvas id="gl" aria-hidden="true"></canvas>
+ <div class="hero-in">
+  <div><p class="kick">VIRTUVIAN · SPIRIT OF TIME</p>
+   <h1 id="ht">Virtuvian Odyssey · Journey</h1>
+   <p class="sub">The geography of chance. The biography of meaning.</p></div>
+  <div><div class="phase" id="phase" aria-live="polite"><b>I · Entropia</b>768 points of pure chance, drawn just now by your device.</div>
+   <a class="cta" href="#instrument">Begin a journey</a><p class="scrollcue">Scroll to watch the instrument work</p></div>
+ </div>
+</section>
 <section id="instrument" class="wrap">
  <header class="top">
-  <h1>Virtuvian Odyssey · Journey</h1>
-  <p class="sub">The geography of chance. The biography of meaning.</p>
+  <h2>The instrument</h2>
   <p class="lede">Randomness chooses the place. You go, look, and write down what happened, including nothing. Then you come back to it in a week, a month, a year, and watch whether its meaning changes. A laboratory of sequence and meaning, not an oracle.</p>
  </header>
 
@@ -158,6 +180,9 @@ footer{padding:36px 0 60px;color:var(--mute);font-size:15px;border-top:1px solid
    <div class="step"><label for="intent">V · Intentio <span class="sans" style="color:var(--mute);font-size:12px">(optional, stays on this device)</span></label>
     <textarea id="intent" placeholder="A question, a state, an image you carry today"></textarea>
     <p class="hint">Only a salted fingerprint of it enters the record. The words never touch the numbers: chance must stay independent of what you hope for.</p>
+    <label for="criteria" style="display:block;font-size:13px;color:var(--brass2);margin:12px 0 6px">What would count as a match? <span class="sans" style="color:var(--mute);font-size:12px">(written before the point exists)</span></label>
+    <textarea id="criteria" placeholder="For example: the word 'return' written anywhere; a red door; someone I have not seen for years"></textarea>
+    <p class="hint">Deciding this in advance is what separates a finding from a story told afterwards. It is sealed into the same fingerprint.</p>
    </div>
    <div class="step"><button type="submit" class="primary" id="go">Commit and draw</button>
     <div class="log" id="log" aria-live="polite"></div></div>
@@ -172,7 +197,66 @@ footer{padding:36px 0 60px;color:var(--mute);font-size:15px;border-top:1px solid
  </div>
 </section>
 
-<section id="mechanism" class="band alt"><div class="wrap">
+
+<section id="question" class="band"><div class="wrap">
+ <h2>The adventure, the question, the hypotheses</h2>
+ <p class="lede">The adventure is simple: let chance choose a place you would never have chosen, go there with open attention, and keep an honest record. The question behind it is not whether the universe sends messages. It is how a meaningful coincidence comes about: in the world, in attention, or in time.</p>
+ <div class="card" style="margin-top:18px"><p class="big" style="margin:0">When chance chooses the place, what happens to attention there, and what happens to the meaning afterwards?</p></div>
+ <table class="stack" style="margin-top:22px"><thead><tr><th>Hypothesis</th><th>Where it comes from</th><th>How the instrument tests it</th><th>What would count against it</th></tr></thead><tbody>
+  <tr><td data-l="Hypothesis"><b>1 · The routine.</b> Our days run in grooves; a random destination breaks them and brings encounters we would not otherwise have.</td><td data-l="Where from">The Fatum Project's idea of a stasis field and of escaping predictable paths; Guy Debord's dérive.</td><td data-l="How tested">Each entry records whether the place was new to you and what was met there. Over a year, random journeys can be compared with ordinary walks of the same length.</td><td data-l="Against it">Random journeys bringing no more new places, people or surprises than your usual routes.</td></tr>
+  <tr><td data-l="Hypothesis"><b>2 · Intention and the numbers.</b> Randonaut lore holds that a focused intention shapes where the random points cluster.</td><td data-l="Where from">The app's mind–matter claim. It is a claim, not an established finding.</td><td data-l="How tested">Intention is sealed but kept out of the seed. The anomaly statistics of runs with and without intention can be compared against the null worlds of the calibration.</td><td data-l="Against it">Runs with intention showing the same distribution of anomalies as runs without it, which is what ordinary physics expects.</td></tr>
+  <tr><td data-l="Hypothesis"><b>3 · Attention.</b> Carrying a question makes you notice what answers it. The coincidence is made by the mind's search for patterns, which is rational, not foolish.</td><td data-l="Where from">Johansen and Osman: coincidences arise from the same mechanisms that let us learn causes.</td><td data-l="How tested">Criteria are written before the point exists. Matches are judged against them, and ordinary explanations are written before any reading.</td><td data-l="Against it">Matches turning up just as often on journeys without criteria, judged afterwards by someone who did not know the intention.</td></tr>
+  <tr><td data-l="Hypothesis"><b>4 · Siquilistics.</b> The meaning of an encounter is not fixed on the day. A later event can give it a meaning it did not have, while the fact stays the same.</td><td data-l="Where from">The Spirit of Time archive: cases whose meaning arrived years later.</td><td data-l="How tested">Revisits at 7, 30, 180 and 365 days are added beside the original and never overwrite it, so a change of meaning can be dated.</td><td data-l="Against it">Readings that stay the same over the year, or change only by being rewritten to fit.</td></tr>
+ </tbody></table>
+ <p class="hint">The instrument does not assume any of these is true. It is built so that each could fail.</p>
+</div></section>
+
+<section id="guide" class="band alt"><div class="wrap">
+ <h2>Field guide</h2>
+ <p class="lede">The journey begins the moment the point appears, not when you arrive. Everything from then on belongs to the record.</p>
+ <div class="grid3" style="margin-top:18px">
+  <div class="card mode reveal"><h3><span>I</span>Before the reveal</h3><ul>
+   <li>Choose a radius you can really walk or cycle, and a time of day with light.</li>
+   <li>Write the intention, or leave it empty on purpose: empty journeys are the control group.</li>
+   <li>Write what would count as a match, as concretely as you can.</li>
+   <li>Decide in advance how long you will stay at the point. Fifteen minutes is a good default.</li></ul></div>
+  <div class="card mode reveal"><h3><span>II</span>When the point appears</h3><ul>
+   <li>Open it on the satellite map. Water, a motorway, a railway, private land or a building site is a reason to skip, and a skip is recorded, not hidden.</li>
+   <li>Tell someone where you are going. Charge the phone.</li>
+   <li>Do not draw again because you dislike the place. The diary keeps every run, and a researcher reading it can see them all.</li></ul></div>
+  <div class="card mode reveal"><h3><span>III</span>On the way</h3><ul>
+   <li>The route counts. Note anything that stops you, with the time.</li>
+   <li>Do not hunt for signs; walk as a witness, not a detective.</li>
+   <li>Photograph before you interpret. A photo with a timestamp is worth more than a memory.</li></ul></div>
+  <div class="card mode reveal"><h3><span>IV</span>At the point</h3><ul>
+   <li>Stay within about fifty metres for the time you chose.</li>
+   <li>Look in layers: the ground (objects, litter, plants), eye level (words, numbers, names, colours), above (buildings, trees, sky), sound, people, animals, smell.</li>
+   <li>Note absences too: what you expected and did not find.</li>
+   <li>Notice your body: cold, calm, unease, the urge to leave or stay. Write it as a feeling, not as a sign.</li>
+   <li>Take nothing that belongs to someone, enter nowhere you are not allowed.</li></ul></div>
+  <div class="card mode reveal"><h3><span>V</span>Afterwards, the same day</h3><ul>
+   <li>Write the facts first, plainly, before any reading.</li>
+   <li>Then the ordinary explanations: how common is this object in a city, was it on a route you often take, did you half expect it?</li>
+   <li>Then the reading, marked as reading, and whether your criteria were met.</li>
+   <li>Rate how coincidental it feels. A zero is a full result.</li></ul></div>
+  <div class="card mode reveal"><h3><span>VI</span>Chronos</h3><ul>
+   <li>Return to the entry after 7, 30, 180 and 365 days and write what has changed.</li>
+   <li>If a later event connects to the journey, record it with its own date. This is how late meaning becomes visible.</li>
+   <li>A finding that holds up can enter the Synchronicity &amp; Serendipity archive as a new chain.</li></ul></div>
+ </div>
+ <div class="cols2" style="margin-top:26px">
+  <div><h3>What people meet</h3>
+   <p>Most journeys bring nothing unusual, and that is the most important data. When something does happen, randonauts tend to report a handful of kinds: a word or a number on a sign that echoes the intention; an object that seems placed for them; an animal that appears and stays; a stranger who starts a conversation; a place that recalls a memory; and sometimes an absence where something was expected. Unsettling finds are also reported. Treat any of these as an observation to write down, never as an instruction.</p></div>
+  <div><h3>Traps of the mind</h3>
+   <ul>
+    <li><b>The target drawn afterwards.</b> Deciding what counts as a match once you see what is there. The criteria field exists for this.</li>
+    <li><b>Many chances.</b> A city offers thousands of words and objects; with enough looking, one will fit. Ask how many things you looked at.</li>
+    <li><b>Remembering hits, forgetting misses.</b> Record the empty journeys too.</li>
+    <li><b>The story improving with retelling.</b> Revisits are added beside the original, which stays as written.</li>
+    <li><b>The machine as oracle.</b> No AI chooses the point, and any AI reading of the diary comes after the facts, labelled as such.</li></ul></div>
+ </div>
+</div></section>
+<section id="mechanism" class="band"><div class="wrap">
  <h2>How it works</h2>
  <p class="lede">Every step from your intention to the point on the map, in order. Click a stage to open its working. Nothing here learns from you, and no language model sits anywhere in the chain of chance.</p>
  <div class="pipe" style="margin-top:20px">
@@ -181,13 +265,13 @@ footer{padding:36px 0 60px;color:var(--mute);font-size:15px;border-top:1px solid
  </div>
 </div></section>
 
-<section id="modes" class="band"><div class="wrap">
+<section id="modes" class="band alt"><div class="wrap">
  <h2>Six modes of the journey</h2>
  <p class="lede">The first four take their shape from the randonaut vocabulary. The last two are our own: a journey in three acts, and a blind journey in which you learn how the point was chosen only after you have written down what you saw.</p>
  <div class="grid3" id="modecards" style="margin-top:18px"></div>
 </div></section>
 
-<section id="classes" class="band alt"><div class="wrap">
+<section id="classes" class="band"><div class="wrap">
  <h2>Classifications and definitions</h2>
  <div class="cols2" style="margin-top:14px">
   <div><h3>Points: their words and ours</h3>
@@ -205,7 +289,7 @@ footer{padding:36px 0 60px;color:var(--mute);font-size:15px;border-top:1px solid
  <div class="grid3" id="ctypes" style="margin-top:10px"></div>
 </div></section>
 
-<section id="calibration" class="band"><div class="wrap">
+<section id="calibration" class="band alt"><div class="wrap">
  <h2>Calibration: what pure chance looks like</h2>
  <p class="lede">Scan 48 cells and one of them will always look crowded and one empty. That is arithmetic, not a sign. Run a thousand worlds of pure chance and see how often a single cell crosses the usual line of significance before and after the correction this instrument applies.</p>
  <div class="cols2" style="margin-top:14px">
@@ -215,7 +299,7 @@ footer{padding:36px 0 60px;color:var(--mute);font-size:15px;border-top:1px solid
  </div>
 </div></section>
 
-<section id="chronos" class="band alt"><div class="wrap">
+<section id="chronos" class="band"><div class="wrap">
  <h2>Chronos: the diary</h2>
  <p class="lede">Write what was there before you write what it meant. A journey where nothing happened is a full result. Each entry asks to be revisited after 7, 30, 180 and 365 days, and a revisit is added beside the original, never over it.</p>
  <div class="cols2" style="margin-top:14px">
@@ -223,12 +307,16 @@ footer{padding:36px 0 60px;color:var(--mute);font-size:15px;border-top:1px solid
    <span class="lab">Journey</span><p id="obsrun" class="hint" style="margin-top:0">Draw a point first; it will appear here.</p>
    <span class="lab">Status</span>
    <div class="chk" id="status"><label><input type="radio" name="st" value="visited" checked> Visited</label><label><input type="radio" name="st" value="skipped"> Skipped</label><label><input type="radio" name="st" value="unsafe"> Unsafe, not visited</label><label><input type="radio" name="st" value="failed"> Could not reach</label></div>
+   <span class="lab" style="margin-top:12px">The place</span>
+   <div class="chk"><label><input type="radio" name="nw" value="new" checked> New to me</label><label><input type="radio" name="nw" value="known"> Known before</label></div>
    <label class="lab" for="fact" style="margin-top:12px">Observatio · what was there, plainly</label><textarea id="fact" placeholder="Objects, words, people, sounds, the weather, or that nothing stood out"></textarea>
    <label class="lab" for="ordinary" style="margin-top:12px">Ordinary explanations you can see</label><textarea id="ordinary" placeholder="Before any reading: what would explain it without coincidence?"></textarea>
    <span class="lab" style="margin-top:12px">Found</span>
    <div class="chk" id="found"></div>
    <span class="lab" style="margin-top:12px">Type, if any</span>
    <div class="chk" id="ctype"></div>
+   <span class="lab" style="margin-top:12px">Your criteria, written before the point: <span id="crit" class="sans" style="color:var(--ink)">none written</span></span>
+   <div class="chk" id="met"><label><input type="radio" name="met" value="not set" checked> No criteria</label><label><input type="radio" name="met" value="met"> Met</label><label><input type="radio" name="met" value="partly"> Partly</label><label><input type="radio" name="met" value="not met"> Not met</label></div>
    <label class="lab" for="reading" style="margin-top:12px">Hermeneutica · your reading, marked as reading</label><textarea id="reading"></textarea>
    <label class="lab" for="match" style="margin-top:12px">How coincidental does it feel? <span id="matchtxt">0</span> of 6</label><input type="range" id="match" min="0" max="6" value="0">
    <div class="row" style="margin-top:14px"><button type="submit" class="primary" id="savebtn" disabled>Save to the diary</button></div>
@@ -240,7 +328,7 @@ footer{padding:36px 0 60px;color:var(--mute);font-size:15px;border-top:1px solid
  </div>
 </div></section>
 
-<section id="origins" class="band"><div class="wrap cols2">
+<section id="origins" class="band alt"><div class="wrap cols2">
  <div><h2>Origins</h2>
   <p>In January 2019 a Telegram bot called the Fatum Project began sending people to coordinates produced by a random number generator; its idea was that random walks could break the routines that keep a life in place. The circus performer Joshua Lengfelder found it, built his own bot from its code and started the r/randonauts community. In February 2020, as the pandemic began, Randonautica launched as an app and spread across TikTok and YouTube. Its points came from the quantum random number generator of the Australian National University, which measures fluctuations of the vacuum.</p>
   <p>This instrument began on 1 December 2026, when the coincidence researcher Magda Osman, answering a letter, pointed towards randonautics. The same day her surname gave back a forgotten name: <a href="https://virtuvian.eu/synchronicity">The name that came back</a>. A research letter led to a method, and the method became this tool.</p></div>
@@ -249,7 +337,7 @@ footer{padding:36px 0 60px;color:var(--mute);font-size:15px;border-top:1px solid
   <p class="hint">Sources: <a href="https://en.wikipedia.org/wiki/Randonautica">Randonautica</a> · <a href="https://drand.love/">drand</a> · <a href="https://quantumnumbers.anu.edu.au/">ANU Quantum Numbers</a> · <a href="https://orca.cardiff.ac.uk/id/eprint/130229/">Johansen and Osman 2020, Coincidence judgment in causal reasoning</a></p></div>
 </div></section>
 
-<section id="limits" class="band alt"><div class="wrap">
+<section id="limits" class="band"><div class="wrap">
  <h2>Limits and safety</h2>
  <div class="cols2"><ul>
   <li>The point is drawn over all ground in the circle. It may fall on water, a road, a railway or private land. Look before you go; skipping is recorded, never hidden.</li>
@@ -267,6 +355,9 @@ footer{padding:36px 0 60px;color:var(--mute);font-size:15px;border-top:1px solid
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
 <script src="vendor/virtuvian-bls.js"></script>
 <script>
 {
@@ -371,9 +462,9 @@ const devCol=c=>{const z=(c-EXP)/Math.sqrt(EXP*(1-P));const a=Math.min(1,Math.ab
 /* ---------- console ---------- */
 $("modes").innerHTML=MODES.map((m,i)=>`<label><input type="radio" name="mode" value="${m.k}" ${i===0?"checked":""}><span><b>${m.n} · ${m.t}</b><br><small style="color:var(--mute)">${m.short}</small></span></label>`).join("");
 $("srcs").innerHTML=SRCS.map((s,i)=>`<label ${s.on?"":'style="opacity:.55;cursor:not-allowed"'}><input type="radio" name="src" value="${s.k}" ${i===0?"checked":""} ${s.on?"":"disabled"}><span><b>${s.t}</b><small>${s.d}</small></span></label>`).join("");
-$("modecards").innerHTML=MODES.map(m=>`<div class="card mode"><h3><span>${m.n}</span>${m.t}</h3><p>${m.d}</p><p class="eq">${m.eq}</p></div>`).join("");
+$("modecards").innerHTML=MODES.map(m=>`<div class="card mode reveal"><h3><span>${m.n}</span>${m.t}</h3><p>${m.d}</p><p class="eq">${m.eq}</p></div>`).join("");
 $("ptypes").innerHTML=PTYPES.map(r=>`<tr><td data-l="Randonaut term">${r[0]}</td><td data-l="Here">${r[1]}</td><td data-l="What it is">${r[2]}</td></tr>`).join("");
-$("ctypes").innerHTML=CTYPES.map(c=>`<div class="card mode"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join("");
+$("ctypes").innerHTML=CTYPES.map(c=>`<div class="card mode reveal"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join("");
 $("found").innerHTML=FOUND.map(f=>`<label><input type="checkbox" value="${f}"> ${f}</label>`).join("");
 $("ctype").innerHTML=CTYPES.map(c=>`<label><input type="checkbox" value="${c[0]}"> ${c[0]}</label>`).join("");
 $("match").addEventListener("input",e=>$("matchtxt").textContent=e.target.value);
@@ -404,7 +495,7 @@ async function draw(){
  try{
  const mode=document.querySelector('input[name=mode]:checked').value,src=document.querySelector('input[name=src]:checked').value,Rkm=radiusM()/1000;
  const created=new Date().toISOString();
- const salt=rand(16),itext=$("intent").value.trim();const ihash=itext?hex(await sha(cat(salt,enc.encode(itext)))):"";
+ const salt=rand(16),itext=$("intent").value.trim(),ctext=$("criteria").value.trim();const ihash=(itext||ctext)?hex(await sha(cat(salt,enc.encode(itext+"\n--criteria--\n"+ctext)))):"";
  const local=rand(32),localHash=hex(await sha(local));
  let round=null;if(src!=="local")round=roundAt(Date.now()/1000)+2;
  const params={v:PROTO,created,origin:[+origin[0].toFixed(6),+origin[1].toFixed(6)],radius_m:radiusM(),mode,src,round,local_hash:src==="beacon"?"":localHash,intention_hash:ihash,chain:src==="local"?"":QUICK.hash};
@@ -421,7 +512,7 @@ async function draw(){
  const seed=await hkdf(ikm,"virtuvian-journey/"+PROTO,enc.encode(commit));const key=await hmacKey(seed);
  log("Seed derived. Drawing "+N+" points…");
  let method=mode;if(mode==="blind"){const s=new Stream(key,"blind");method=["terra","attractor","void","power"][await s.below(4)]}
- const out={params,commit,seed:hex(seed),local:src==="beacon"?"":hex(local),beacon,salt:hex(salt),mode,method,dests:[],sel:null,cloud:null};
+ const out={params,commit,seed:hex(seed),local:src==="beacon"?"":hex(local),beacon,salt:hex(salt),intent:itext,criteria:ctext,mode,method,dests:[],sel:null,cloud:null};
  if(method==="odyssey"){for(let j=1;j<=3;j++)out.dests.push(await terra(key,"odyssey-"+j,Rkm))}
  else if(method==="terra"){out.dests.push(await terra(key,"dest",Rkm))}
  else{const sc=await scan(key);out.cloud=sc;out.sel=await selectScan(key,method,sc.cnt);out.dests.push(await inCell(key,"dest",out.sel.cell,Rkm));
@@ -436,7 +527,7 @@ function render(Rkm){const r=run,blind=r.mode==="blind"&&!r.revealed;r.Rkm=Rkm;g
  if(r.cloud&&!blind){r.cloud.cnt.forEach((c,i)=>{L.polygon(cellPoly(Math.floor(i/SECT),i%SECT,Rkm),{color:i===r.sel.cell?"#e2c588":"#2f443b",weight:i===r.sel.cell?2.4:.6,fillColor:devCol(c),fillOpacity:1}).addTo(gCells)});
   const pts=r.cloud.pts;let i=0;const step=()=>{const end=Math.min(pts.length,i+64);for(;i<end;i++){const ll=capPoint(origin[0],origin[1],Rkm,pts[i][0],pts[i][1]);L.circleMarker(ll,{radius:1.6,stroke:false,fillColor:"#ece4d0",fillOpacity:.75}).addTo(gPts)}if(i<pts.length)requestAnimationFrame(step)};step();
   drawPolar(r.cloud.cnt,r.sel.cell)}else{$("polar").innerHTML="";$("polarhint").textContent=blind?"Hidden in a blind journey until you record what you saw.":"This mode draws single points, so there is no scan to show."}
- showDest();$("result").classList.add("on");$("savebtn").disabled=false;$("obsrun").textContent=label()}
+ showDest();$("result").classList.add("on");$("savebtn").disabled=false;$("obsrun").textContent=label();$("crit").textContent=r.criteria||"none written";document.querySelector('input[name=met][value="'+(r.criteria?"met":"not set")+'"]').checked=!r.criteria}
 function label(){const r=run,m=MODES.find(x=>x.k===r.mode);return `${m.t}${r.mode==="odyssey"?" · encounter "+(odyIdx+1)+" of 3":""} · ${r.params.src} · ${r.dests[odyIdx][0].toFixed(5)}, ${r.dests[odyIdx][1].toFixed(5)} · ${r.commit.slice(0,10)}`}
 function showDest(){const r=run,d=r.dests[odyIdx];gDest.clearLayers();L.marker(d,{icon:destIc,title:"Destination"}).addTo(gDest);
  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -518,9 +609,9 @@ const DUE=[7,30,180,365];
 async function list(){const es=(await all()).sort((a,b)=>b.recorded_at.localeCompare(a.recorded_at));if(!es.length){$("entries").innerHTML='<p class="hint">No entries yet.</p>';return}
  const now=Date.now();$("entries").innerHTML=es.map(e=>{const age=(now-Date.parse(e.recorded_at))/864e5;const next=DUE.find(d=>!(e.followups||[]).some(f=>f.offset===d));
   const due=next?(age>=next?`Revisit due: ${next} days`:`Next revisit in ${Math.ceil(next-age)} days`):"All four revisits done";
-  return `<div class="entry"><div class="h"><span>${esc(e.recorded_at.slice(0,16).replace("T"," "))} · ${esc(e.mode_label)} · ${esc(e.status)}</span><span class="mono">${esc(e.commit.slice(0,10))}</span></div>
+  return `<div class="entry"><div class="h"><span>${esc(e.recorded_at.slice(0,16).replace("T"," "))} · ${esc(e.mode_label)} · ${esc(e.status)}${e.place?" · place "+esc(e.place):""}</span><span class="mono">${esc(e.commit.slice(0,10))}</span></div>
   <p>${esc(e.fact)||'<span class="hint">No note.</span>'}</p>${e.ordinary?`<p class="hint">Ordinary: ${esc(e.ordinary)}</p>`:""}${e.reading?`<p><i>${esc(e.reading)}</i></p>`:""}
-  <div>${(e.found||[]).concat(e.types||[]).map(t=>`<span class="chip">${esc(t)}</span>`).join("")}<span class="chip">rating ${esc(e.match)}/6</span></div>
+  ${e.criteria?`<p class="hint">Criteria: ${esc(e.criteria)} · ${esc(e.criteria_met)}</p>`:""}<div>${(e.found||[]).concat(e.types||[]).map(t=>`<span class="chip">${esc(t)}</span>`).join("")}<span class="chip">rating ${esc(e.match)}/6</span></div>
   ${(e.followups||[]).map(f=>`<p class="hint">+${esc(f.offset)} days, ${esc(f.at.slice(0,10))}: ${esc(f.note)}</p>`).join("")}
   <div class="row"><span class="due">${due}</span>${next?`<button type="button" data-fu="${esc(e.id)}" data-off="${next}">Add the ${next}-day revisit</button>`:""}</div></div>`}).join("")}
 $("entries").addEventListener("click",async ev=>{const b=ev.target.closest("[data-fu]");if(!b)return;const f=document.createElement("div");f.className="entry";
@@ -528,8 +619,8 @@ $("entries").addEventListener("click",async ev=>{const b=ev.target.closest("[dat
  $("fusave").onclick=async()=>{const es=await all();const e=es.find(x=>x.id===b.dataset.fu);(e.followups=e.followups||[]).push({offset:+b.dataset.off,at:new Date().toISOString(),note:$("funote").value.trim()});await put(e);list();toast("Revisit added")}});
 $("obsform").addEventListener("submit",async ev=>{ev.preventDefault();if(!run)return;
  const e={id:run.commit+"-"+odyIdx,commit:run.commit,recorded_at:new Date().toISOString(),mode_label:MODES.find(x=>x.k===run.mode).t+(run.mode==="odyssey"?" "+(odyIdx+1)+"/3":""),
-  status:document.querySelector('input[name=st]:checked').value,fact:$("fact").value.trim(),ordinary:$("ordinary").value.trim(),reading:$("reading").value.trim(),
-  found:[...$("found").querySelectorAll("input:checked")].map(x=>x.value),types:[...$("ctype").querySelectorAll("input:checked")].map(x=>x.value),match:+$("match").value,
+  status:document.querySelector('input[name=st]:checked').value,place:document.querySelector('input[name=nw]:checked').value,fact:$("fact").value.trim(),ordinary:$("ordinary").value.trim(),reading:$("reading").value.trim(),
+  found:[...$("found").querySelectorAll("input:checked")].map(x=>x.value),intention:run.intent,criteria:run.criteria,criteria_met:document.querySelector('input[name=met]:checked').value,types:[...$("ctype").querySelectorAll("input:checked")].map(x=>x.value),match:+$("match").value,
   point:run.dests[odyIdx],run:record(),followups:[]};
  if(run.mode==="blind"){run.revealed=true;e.run=record();e.method_revealed=MODES.find(x=>x.k===run.method).t}
  await put(e);["fact","ordinary","reading"].forEach(i=>$(i).value="");$("obsform").querySelectorAll("input[type=checkbox]").forEach(x=>x.checked=false);$("match").value=0;$("matchtxt").textContent="0";
@@ -542,6 +633,100 @@ $("imp").addEventListener("change",async ev=>{const f=ev.target.files[0];if(!f)r
 
 drawArea();setTimeout(()=>map.fitBounds(L.latLng(origin).toBounds(radiusM()*2.2)),50);
 }
+</script>
+<script type="module">
+/* Hero: an armillary instrument and a real miniature scan, in Three.js. An illustration of the method; the map below is the instrument. */
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const phaseEl=document.getElementById("phase"),hero=document.getElementById("hero");
+let THREE=null;
+try{THREE=await import(window.__THREE_URL||"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js")}catch(e){THREE=null}
+const st={mix:reduce?1:0,hi:reduce?1:0,beam:reduce?1:0,cam:reduce?1:0};
+const NP=768,R=2.2,RINGS=4,SECT=12;
+/* a real scan with the device's cryptographic generator */
+const rnd=new Uint32Array(NP*2+8);crypto.getRandomValues(rnd);const U=i=>(rnd[i]+0.5)/4294967296;
+const cnt=new Array(48).fill(0),cellOf=[],disc=[];
+for(let i=0;i<NP;i++){const u=U(2*i),v=U(2*i+1),c=Math.floor(u*RINGS)*SECT+Math.floor(v*SECT);cnt[c]++;cellOf.push(c);const r=R*Math.sqrt(u),th=2*Math.PI*v;disc.push([r*Math.sin(th),0,-r*Math.cos(th)])}
+const mx=Math.max(...cnt),sel=cnt.indexOf(mx),sr=Math.floor(sel/SECT),ss=sel%SECT;
+const du=(sr+U(NP*2))/RINGS,dv=(ss+U(NP*2+1))/SECT,dr=R*Math.sqrt(du),dth=2*Math.PI*dv,dest=[dr*Math.sin(dth),0,-dr*Math.cos(dth)];
+const PH=[
+ ["I · Entropia","768 points of pure chance, drawn just now by your device."],
+ ["II · Geometria","They fall on the circle with equal chance per square metre: four rings of equal area, twelve sectors, 48 cells, 16 points expected in each."],
+ ["III · Scan",`Ring ${sr+1}, sector ${ss+1} holds ${mx} points. Every scan has a fullest cell; the instrument tests whether this one is more than that.`],
+ ["IV · Destination","A fresh point is drawn inside the cell. No landmark is chosen. From here the journey is yours to record."]];
+let curPh=-1;const setPhase=k=>{if(k===curPh)return;curPh=k;phaseEl.innerHTML=`<b>${PH[k][0]}</b>${PH[k][1]}`};
+
+if(THREE){
+const cv=document.getElementById("gl");
+const ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:false,powerPreference:"high-performance"});
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.setClearColor(0x080f0d,1);
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x080f0d,0.05);
+const cam=new THREE.PerspectiveCamera(42,1,0.1,100);
+const brass=new THREE.Color("#c9a45c");
+/* armillary rings */
+const arm=new THREE.Group();scene.add(arm);
+const ringMat=o=>new THREE.MeshBasicMaterial({color:brass,transparent:true,opacity:o,depthWrite:false});
+const rings=[[3.05,0.014,.55],[2.85,0.01,.35],[3.25,0.008,.28]].map(([r,t,o])=>{const m=new THREE.Mesh(new THREE.TorusGeometry(r,t,8,220),ringMat(o));arm.add(m);return m});
+rings[1].rotation.x=Math.PI/2;rings[2].rotation.y=Math.PI/2.6;rings[2].rotation.x=0.4;
+{const g=[];for(let i=0;i<120;i++){const a=i/120*Math.PI*2,l=i%10===0?0.16:0.07;g.push(Math.cos(a)*3.05,Math.sin(a)*3.05,0,Math.cos(a)*(3.05-l),Math.sin(a)*(3.05-l),0)}
+ const tg=new THREE.BufferGeometry();tg.setAttribute("position",new THREE.Float32BufferAttribute(g,3));rings[0].add(new THREE.LineSegments(tg,new THREE.LineBasicMaterial({color:brass,transparent:true,opacity:.5})))}
+/* the disc of 48 cells */
+const gl=[];for(let k=1;k<=RINGS;k++){const r=R*Math.sqrt(k/RINGS);for(let i=0;i<128;i++){const a0=i/128*Math.PI*2,a1=(i+1)/128*Math.PI*2;gl.push(r*Math.sin(a0),0,-r*Math.cos(a0),r*Math.sin(a1),0,-r*Math.cos(a1))}}
+for(let q=0;q<SECT;q++){const a=q/SECT*Math.PI*2;gl.push(0,0,0,R*Math.sin(a),0,-R*Math.cos(a))}
+const gg=new THREE.BufferGeometry();gg.setAttribute("position",new THREE.Float32BufferAttribute(gl,3));
+const gridMat=new THREE.LineBasicMaterial({color:brass,transparent:true,opacity:0});scene.add(new THREE.LineSegments(gg,gridMat));
+/* the selected cell, built in the same coordinates as the points */
+const r0=R*Math.sqrt(sr/RINGS),r1=R*Math.sqrt((sr+1)/RINGS),a0=ss/SECT*Math.PI*2,a1=(ss+1)/SECT*Math.PI*2,cv3=[],seg=16;
+for(let i=0;i<seg;i++){const b0=a0+(a1-a0)*i/seg,b1=a0+(a1-a0)*(i+1)/seg;const P=(r,a)=>[r*Math.sin(a),0.004,-r*Math.cos(a)];
+ cv3.push(...P(r0,b0),...P(r1,b0),...P(r1,b1),...P(r0,b0),...P(r1,b1),...P(r0,b1))}
+const cg=new THREE.BufferGeometry();cg.setAttribute("position",new THREE.Float32BufferAttribute(cv3,3));
+const cellMat=new THREE.MeshBasicMaterial({color:new THREE.Color("#e2c588"),transparent:true,opacity:0,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false});
+scene.add(new THREE.Mesh(cg,cellMat));
+/* beam at the destination */
+const beamMat=new THREE.MeshBasicMaterial({color:new THREE.Color("#f3dca2"),transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});
+const beam=new THREE.Mesh(new THREE.CylinderGeometry(0.006,0.028,3.2,16,1,true),beamMat);beam.position.set(dest[0],1.6,dest[2]);scene.add(beam);
+const haloMat=new THREE.MeshBasicMaterial({color:new THREE.Color("#f3dca2"),transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+const halo=new THREE.Mesh(new THREE.RingGeometry(0.045,0.07,48),haloMat);halo.rotation.x=-Math.PI/2;halo.position.set(dest[0],0.01,dest[2]);scene.add(halo);
+/* the 768 points */
+const pos=new Float32Array(NP*3),start=new Float32Array(NP*3),tgt=new Float32Array(NP*3),aSel=new Float32Array(NP),aSeed=new Float32Array(NP);
+for(let i=0;i<NP;i++){const u=U(2*i),v=U(2*i+1);const rr=1.2+1.6*Math.cbrt(U((i*7)%(NP*2))),ph=Math.acos(2*u-1),th=2*Math.PI*v;
+ start.set([rr*Math.sin(ph)*Math.cos(th),rr*Math.cos(ph)*0.75,rr*Math.sin(ph)*Math.sin(th)],i*3);tgt.set(disc[i],i*3);aSel[i]=cellOf[i]===sel?1:0;aSeed[i]=U((i*13)%(NP*2))}
+const pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.BufferAttribute(pos,3));pg.setAttribute("aStart",new THREE.BufferAttribute(start,3));pg.setAttribute("aTgt",new THREE.BufferAttribute(tgt,3));pg.setAttribute("aSel",new THREE.BufferAttribute(aSel,1));pg.setAttribute("aSeed",new THREE.BufferAttribute(aSeed,1));
+const pm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uMix:{value:0},uTime:{value:0},uHi:{value:0},uPR:{value:ren.getPixelRatio()}},
+ vertexShader:`attribute vec3 aStart;attribute vec3 aTgt;attribute float aSel;attribute float aSeed;uniform float uMix,uTime,uHi,uPR;varying float vSel;varying float vA;
+ void main(){float t=clamp(uMix*1.25-aSeed*0.25,0.,1.);t=t*t*(3.-2.*t);
+  float a=uTime*(0.12+aSeed*0.18);mat2 Rm=mat2(cos(a),-sin(a),sin(a),cos(a));vec3 s=aStart;s.xz=Rm*s.xz;s.y+=sin(uTime*.7+aSeed*12.)*.08;
+  vec3 p=mix(s,aTgt,t);vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;
+  gl_PointSize=(3.6+aSel*uHi*3.2)*uPR*(6./-mv.z);vSel=aSel*uHi;vA=0.75+0.25*t;}`,
+ fragmentShader:`varying float vSel;varying float vA;void main(){vec2 c=gl_PointCoord-.5;float d=length(c);float g=smoothstep(.5,0.,d);
+  vec3 col=mix(vec3(.93,.89,.82),vec3(1.,.83,.45),vSel);gl_FragColor=vec4(col,g*vA*(0.7+vSel*0.5));}`});
+scene.add(new THREE.Points(pg,pm));
+/* a dust of stars */
+{const n=2600,a=new Float32Array(n*3);for(let i=0;i<n;i++){const r=9+Math.random()*30,ph=Math.acos(2*Math.random()-1),th=Math.random()*Math.PI*2;a.set([r*Math.sin(ph)*Math.cos(th),r*Math.cos(ph),r*Math.sin(ph)*Math.sin(th)],i*3)}
+ const dg=new THREE.BufferGeometry();dg.setAttribute("position",new THREE.BufferAttribute(a,3));scene.add(new THREE.Points(dg,new THREE.PointsMaterial({color:0xb9b29a,size:0.035,transparent:true,opacity:.55,depthWrite:false})))}
+const resize=()=>{const w=cv.clientWidth||innerWidth,h=cv.clientHeight||innerHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<700?60:42;if(w>900)cam.setViewOffset(w,h,-w*0.2,0,w,h);else cam.clearViewOffset();cam.updateProjectionMatrix()};new ResizeObserver(resize).observe(cv);resize();
+const camA=new THREE.Vector3(0,1.6,7.4),camB=new THREE.Vector3(0.6,4.8,3.4),look=new THREE.Vector3();
+let visible=true;new IntersectionObserver(e=>{visible=e[0].isIntersecting}).observe(hero);
+const clock=new THREE.Clock();
+function frame(){requestAnimationFrame(frame);if(!visible)return;const t=reduce?0:clock.getElapsedTime();
+ pm.uniforms.uTime.value=t;pm.uniforms.uMix.value=st.mix;pm.uniforms.uHi.value=st.hi;
+ gridMat.opacity=0.5*Math.min(1,st.mix*1.3);cellMat.opacity=0.36*st.hi;beamMat.opacity=0.85*st.beam;haloMat.opacity=st.beam*(0.6+0.4*Math.sin(t*3));halo.scale.setScalar(1+0.8*((t*0.8)%1)*st.beam);
+ arm.rotation.y=t*0.05;rings[0].rotation.x=0.3+Math.sin(t*.1)*.1;rings[2].rotation.z=t*.07;arm.scale.setScalar(1+0.3*st.cam);
+ cam.position.lerpVectors(camA,camB,st.cam);look.set(dest[0]*st.beam*0.35,0,dest[2]*st.beam*0.35);cam.lookAt(look);
+ ren.render(scene,cam)}
+frame();
+}
+/* scroll choreography with GSAP */
+const G=window.gsap;
+if(G&&window.ScrollTrigger&&!reduce){G.registerPlugin(ScrollTrigger);
+ if(window.SplitText){G.registerPlugin(SplitText);document.fonts.ready.then(()=>{const sp=new SplitText("#ht",{type:"chars,words"});G.from(sp.chars,{yPercent:110,opacity:0,stagger:0.025,duration:1.1,ease:"expo.out",delay:.2})})}
+ G.timeline({scrollTrigger:{trigger:hero,start:"top top",end:"+=230%",scrub:1,pin:true,anticipatePin:1,onUpdate:s=>{const p=s.progress;setPhase(p<.22?0:p<.5?1:p<.75?2:3)}}})
+  .to(st,{mix:1,duration:.45,ease:"none"}).to(st,{cam:1,duration:.5,ease:"power1.inOut"},.15).to(st,{hi:1,duration:.2},.5).to(st,{beam:1,duration:.25},.72).to({},{duration:.08});
+ G.utils.toArray(".reveal").forEach(el=>G.to(el,{opacity:1,y:0,duration:.9,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 90%"}}));
+ G.utils.toArray("section.band h2").forEach(el=>G.from(el,{opacity:0,y:24,duration:1,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%"}}));
+ const pipe=document.getElementById("pipe");ScrollTrigger.create({trigger:pipe,start:"top 75%",once:true,onEnter:()=>{pipe.querySelectorAll(".edge").forEach((p,i)=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;G.to(p,{strokeDashoffset:0,duration:1.1,delay:i*0.07,ease:"power2.out",onComplete:()=>{p.style.strokeDasharray=""}})})}});
+}else{document.querySelectorAll(".reveal").forEach(el=>{el.style.opacity=1;el.style.transform="none"});
+ if(!reduce){let k=0;setInterval(()=>{k=(k+1)%4;setPhase(k);st.mix=k>=1?1:0;st.cam=k>=1?1:0;st.hi=k>=2?1:0;st.beam=k>=3?1:0},3800)}else setPhase(3)}
+
 </script>
 </body>
 </html>
