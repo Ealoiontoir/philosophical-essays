@@ -148,12 +148,12 @@ footer{padding:36px 0 60px;color:var(--mute);font-size:15px;border-top:1px solid
 </style>
 </head>
 <body>
-<nav class="nav" aria-label="Sections"><div class="wrap"><button type="button" class="menubtn" id="menubtn" aria-expanded="false" aria-controls="sitemenu"><span aria-hidden="true">☰</span> Menu</button><a href="https://virtuvian.eu/" style="text-decoration:none"><b>VIRTUVIAN · JOURNEY</b></a><a href="https://virtuvian.eu/synchronicity.html">← Synchronicity</a><a href="#instrument">Instrument</a><a href="#question">The question</a><a href="#guide">Field guide</a><a href="#mechanism">How it works</a><a href="#modes">Six modes</a><a href="#classes">Classifications</a><a href="#calibration">Calibration</a><a href="#chronos">Chronos diary</a><a href="#origins">Origins</a><a href="#limits">Limits</a></div></nav>
+<nav class="nav" aria-label="Sections"><div class="wrap"><button type="button" class="menubtn" id="menubtn" aria-expanded="false" aria-controls="sitemenu"><span aria-hidden="true">☰</span> Menu</button><a href="https://virtuvian.eu/" style="text-decoration:none"><b>VIRTUVIAN · JOURNEY</b></a><a href="https://virtuvian.eu/synchronicity.html">← Synchronicity</a><a href="#instrument">Instrument</a><a href="#question">The question</a><a href="#guide">Field guide</a><a href="#mechanism">How it works</a><a href="#modes">Seven modes</a><a href="#classes">Classifications</a><a href="#calibration">Calibration</a><a href="#chronos">Chronos diary</a><a href="#origins">Origins</a><a href="#limits">Limits</a></div></nav>
 
 <div class="sitemenu" id="sitemenu" hidden role="dialog" aria-modal="true" aria-label="Site menu"><div class="sm-in">
  <div class="row" style="justify-content:space-between;align-items:center"><span class="sm-k">The rooms of virtuvian.eu</span><button type="button" id="menuclose" class="menubtn">Close ✕</button></div>
  <ul><li><a href="https://virtuvian.eu/">Home<span>the front door</span></a></li><li><a href="https://virtuvian.eu/beacons-of-thought">Beacons of Thought<span>the minds that arrived later</span></a></li><li><a href="https://virtuvian.eu/synchronicity.html">Synchronicity<span>the field of coincidences</span></a></li><li><a href="https://virtuvian.eu/journey/" aria-current="page">Journey<span>the game with chance · you are here</span></a></li><li><a href="https://virtuvian.eu/spirit-of-time.html">Spirit of Time<span>the inner life of creation</span></a></li><li><a href="https://virtuvian.eu/gallery.html">Gallery<span>the paintings</span></a></li><li><a href="https://virtuvian.eu/aii.html">AI &amp; I<span>the conversation with machines</span></a></li><li><a href="https://virtuvian.eu/furniture.html">The Work of Things<span>objects and their right to continue</span></a></li><li><a href="https://virtuvian.eu/the-room.html">The Room<span>history, power, witness</span></a></li><li><a href="https://virtuvian.eu/two-letters-virtuvian/">Two Letters<span>how the name came</span></a></li><li><a href="https://virtuvian.eu/open-omega/">Open Omega<span>today's essay</span></a></li><li><a href="https://virtuvian.eu/sleep-will-come/">Sleep Will Come<span>quiet letters from the past</span></a></li><li><a href="https://virtuvian.eu/contact.html">Contact<span>write to me</span></a></li></ul>
- <span class="sm-k" style="margin-top:22px;display:block">On this page</span><div class="sm-secs"><a href="#instrument">Instrument</a><a href="#question">The question</a><a href="#guide">Field guide</a><a href="#mechanism">How it works</a><a href="#modes">Six modes</a><a href="#classes">Classifications</a><a href="#calibration">Calibration</a><a href="#chronos">Chronos diary</a><a href="#origins">Origins</a><a href="#limits">Limits</a></div>
+ <span class="sm-k" style="margin-top:22px;display:block">On this page</span><div class="sm-secs"><a href="#instrument">Instrument</a><a href="#question">The question</a><a href="#guide">Field guide</a><a href="#mechanism">How it works</a><a href="#modes">Seven modes</a><a href="#classes">Classifications</a><a href="#calibration">Calibration</a><a href="#chronos">Chronos diary</a><a href="#origins">Origins</a><a href="#limits">Limits</a></div>
 </div></div>
 <main>
 <section class="hero" id="hero" aria-label="Introduction">
@@ -195,6 +195,9 @@ footer{padding:36px 0 60px;color:var(--mute);font-size:15px;border-top:1px solid
    <div class="step"><span class="lab">III · Mode</span>
     <div class="modes" id="modes" role="radiogroup" aria-label="Mode"></div>
    </div>
+   <div class="step" id="aleabox" hidden><label for="opts" class="lab">The options, one per line</label>
+    <textarea id="opts" placeholder="Walk to the river&#10;Call an old friend&#10;Open the third book on the shelf at page 77&#10;Take the first bus that comes"></textarea>
+    <p class="hint">Between two and twelve. They are sealed before chance acts, and each has the same odds.</p></div>
    <div class="step"><span class="lab">IV · Source of chance</span>
     <div class="srcs" id="srcs" role="radiogroup" aria-label="Source of randomness"></div>
    </div>
@@ -224,12 +227,13 @@ footer{padding:36px 0 60px;color:var(--mute);font-size:15px;border-top:1px solid
  <p class="lede">The adventure is simple: let chance choose a place you would never have chosen, go there with open attention, and keep an honest record. The question behind it is not whether the universe sends messages. It is how a meaningful coincidence comes about: in the world, in attention, or in time.</p>
  <div class="card" style="margin-top:18px"><p class="big" style="margin:0">When chance chooses the place, what happens to attention there, and what happens to the meaning afterwards?</p></div>
  <table class="stack" style="margin-top:22px"><thead><tr><th>Hypothesis</th><th>Where it comes from</th><th>How the instrument tests it</th><th>What would count against it</th></tr></thead><tbody>
-  <tr><td data-l="Hypothesis"><b>1 · The routine.</b> Our days run in grooves; a random destination breaks them and brings encounters we would not otherwise have.</td><td data-l="Where from">The Fatum Project's idea of a stasis field and of escaping predictable paths; Guy Debord's dérive.</td><td data-l="How tested">Each entry records whether the place was new to you and what was met there. Over a year, random journeys can be compared with ordinary walks of the same length.</td><td data-l="Against it">Random journeys bringing no more new places, people or surprises than your usual routes.</td></tr>
+  <tr><td data-l="Hypothesis"><b>1 · The routine.</b> Our days run in grooves; a random destination breaks them and brings encounters we would not otherwise have.</td><td data-l="Where from">The Fatum Project's idea of a stasis field and of escaping predictable paths; Guy Debord's dérive; Cyan Banister's dice.</td><td data-l="How tested">Each entry records whether the place was new to you and what was met there. Over a year, random journeys can be compared with ordinary walks of the same length.</td><td data-l="Against it">Random journeys bringing no more new places, people or surprises than your usual routes.</td></tr>
   <tr><td data-l="Hypothesis"><b>2 · Intention and the numbers.</b> Randonaut lore holds that a focused intention shapes where the random points cluster.</td><td data-l="Where from">The app's mind–matter claim. It is a claim, not an established finding.</td><td data-l="How tested">Intention is sealed but kept out of the seed. The anomaly statistics of runs with and without intention can be compared against the null worlds of the calibration.</td><td data-l="Against it">Runs with intention showing the same distribution of anomalies as runs without it, which is what ordinary physics expects.</td></tr>
   <tr><td data-l="Hypothesis"><b>3 · Attention.</b> Carrying a question makes you notice what answers it. The coincidence is made by the mind's search for patterns, which is rational, not foolish.</td><td data-l="Where from">Johansen and Osman: coincidences arise from the same mechanisms that let us learn causes.</td><td data-l="How tested">Criteria are written before the point exists. Matches are judged against them, and ordinary explanations are written before any reading.</td><td data-l="Against it">Matches turning up just as often on journeys without criteria, judged afterwards by someone who did not know the intention.</td></tr>
   <tr><td data-l="Hypothesis"><b>4 · Siquilistics.</b> The meaning of an encounter is not fixed on the day. A later event can give it a meaning it did not have, while the fact stays the same.</td><td data-l="Where from">The Spirit of Time archive: cases whose meaning arrived years later.</td><td data-l="How tested">Revisits at 7, 30, 180 and 365 days are added beside the original and never overwrite it, so a change of meaning can be dated.</td><td data-l="Against it">Readings that stay the same over the year, or change only by being rewritten to fit.</td></tr>
  </tbody></table>
  <p class="hint">The instrument does not assume any of these is true. It is built so that each could fail.</p>
+ <div class="card" style="margin-top:20px"><h3>And determinism?</h3><p>Even the throw of a die may belong to a chain of causes. So what are we calling chance? Here the word has a working meaning: a choice made independently of the chooser, of habit, preference and hope, and fixed before it can be bent. It does not claim that the world is uncaused. Whether the beacon's numbers come from quantum events or from processes too tangled to predict, they are equally out of reach of the traveller's wishes, and that independence is all the experiment needs.</p></div>
 </div></section>
 
 <section id="guide" class="band alt"><div class="wrap">
@@ -287,8 +291,8 @@ footer{padding:36px 0 60px;color:var(--mute);font-size:15px;border-top:1px solid
 </div></section>
 
 <section id="modes" class="band alt"><div class="wrap">
- <h2>Six modes of the journey</h2>
- <p class="lede">The first four take their shape from the randonaut vocabulary. The last two are our own: a journey in three acts, and a blind journey in which you learn how the point was chosen only after you have written down what you saw.</p>
+ <h2>Seven modes of the journey</h2>
+ <p class="lede">The first four take their shape from the randonaut vocabulary. The next two are our own: a journey in three acts, and a blind journey in which you learn how the point was chosen only after you have written down what you saw. The seventh, Alea, lets chance choose between options instead of places.</p>
  <div class="grid3" id="modecards" style="margin-top:18px"></div>
 </div></section>
 
@@ -352,6 +356,7 @@ footer{padding:36px 0 60px;color:var(--mute);font-size:15px;border-top:1px solid
 <section id="origins" class="band alt"><div class="wrap cols2">
  <div><h2>Origins</h2>
   <p>In January 2019 a Telegram bot called the Fatum Project began sending people to coordinates produced by a random number generator; its idea was that random walks could break the routines that keep a life in place. The circus performer Joshua Lengfelder found it, built his own bot from its code and started the r/randonauts community. In February 2020, as the pandemic began, Randonautica launched as an app and spread across TikTok and YouTube. Its points came from the quantum random number generator of the Australian National University, which measures fluctuations of the vacuum.</p>
+  <p>Kindred practices came before it. The investor Cyan Banister uses dice for some decisions, not to predict the future but to step outside the circle of her own habits; in August 2026 her dice set off a letter about determinism and the question this page keeps asking: what exactly do we call chance? The Fatum Project itself later ran an experiment called Destiny, which randomised choices instead of routes. Mode VII, Alea, is that practice made verifiable.</p>
   <p>This instrument began on 1 December 2026, when the coincidence researcher Magda Osman, answering a letter, pointed towards randonautics. The same day her surname gave back a forgotten name: <a href="https://virtuvian.eu/synchronicity">The name that came back</a>. A research letter led to a method, and the method became this tool.</p></div>
  <div><h2>What we changed</h2>
   <p>Randonautica's attractor and void calculation, libAttract, is proprietary, and the app speaks of intention shaping the points. Here every step is open, chance is kept apart from intention, the anomaly is tested against the 48 comparisons it was chosen from, and the public drand beacon lets anyone verify the randomness after the fact. The diary is built for a year, in line with the longitudinal diary study Johansen and Osman have described, extended from five weeks to twelve months.</p>
@@ -401,7 +406,8 @@ const MODES=[
  {k:"void",n:"III",t:"Void",short:"The emptiest cell",d:"The same scan, choosing the sparsest cell: a statistical silence. The point inside it is drawn independently, not picked as a landmark.",eq:"Randonaut equivalent: void."},
  {k:"power",n:"IV",t:"Power",short:"The strongest deviation",d:"Whichever is more extreme, the fullest or the emptiest cell, judged by exact binomial tails and corrected for 96 one-sided tests.",eq:"Randonaut equivalent: power anomaly."},
  {k:"odyssey",n:"V",t:"Odyssey",short:"Three encounters in sequence",d:"Three independent points around the same origin, computed at once and sealed. The next opens only after you record the previous one or skip it.",eq:"Our own mode."},
- {k:"blind",n:"VI",t:"Blind Journey",short:"Method revealed afterwards",d:"Chance itself allocates one of the first four methods. You see only the point; how it was chosen is revealed after you write what you saw.",eq:"Our own mode."}];
+ {k:"blind",n:"VI",t:"Blind Journey",short:"Method revealed afterwards",d:"Chance itself allocates one of the first four methods. You see only the point; how it was chosen is revealed after you write what you saw.",eq:"Our own mode."},
+ {k:"alea",n:"VII",t:"Alea · the dice",short:"Chance chooses between your options",d:"Write two to twelve options, a street, a book, a person to call, a question to ask. They are sealed first, then chance chooses one with equal odds. A choice taken out of the circle of habit, not a place.",eq:"Kin to Cyan Banister's dice and to the Fatum Project's Destiny experiment."}];
 const SRCS=[
  {k:"local",t:"Local",d:"32 bytes from your device's cryptographic generator (Web Crypto). Fast; replayable from the seed, not certified by anyone else.",on:true},
  {k:"beacon",t:"Public beacon · drand",d:"A future round of the drand quicknet network, committed to before it exists, its signature verified here. Anyone can recompute the point.",on:true},
@@ -421,7 +427,8 @@ const PTYPES=[
  ["Power / anomaly","Power","The more extreme of the two."],
  ["Intention-driven anomaly","Not used","The app claims intention shapes the numbers. Here intention is recorded but kept away from the numbers, so the claim can be tested rather than assumed."],
  ["—","Odyssey","Three sealed points, opened one after another."],
- ["—","Blind Journey","The method is hidden until the observation is written."]];
+ ["—","Blind Journey","The method is hidden until the observation is written."],
+ ["Destiny experiment (Fatum)","Alea","Chance chooses between options you wrote, rather than a place on the map."]];
 
 /* ---------- crypto helpers ---------- */
 const enc=new TextEncoder();
@@ -504,6 +511,7 @@ $("ctypes").innerHTML=CTYPES.map(c=>`<div class="card mode reveal"><h3>${c[0]}</
 $("found").innerHTML=FOUND.map(f=>`<label><input type="checkbox" value="${f}"> ${f}</label>`).join("");
 $("ctype").innerHTML=CTYPES.map(c=>`<label><input type="checkbox" value="${c[0]}"> ${c[0]}</label>`).join("");
 $("match").addEventListener("input",e=>$("matchtxt").textContent=e.target.value);
+$("modes").addEventListener("change",()=>{const a=document.querySelector('input[name=mode]:checked').value==="alea";$("aleabox").hidden=!a;$("radius").closest(".step").style.opacity=a?.45:1});
 
 const log=(t,cls)=>{$("log").innerHTML+=`<div class="${cls||""}">${esc(t)}</div>`};
 let busy=false,run=null,odyIdx=0;
@@ -531,10 +539,12 @@ async function draw(){
  try{
  const mode=document.querySelector('input[name=mode]:checked').value,src=document.querySelector('input[name=src]:checked').value,Rkm=radiusM()/1000;
  const created=new Date().toISOString();
+ const opts=mode==="alea"?$("opts").value.split("\n").map(x=>x.trim()).filter(Boolean):[];
+ if(mode==="alea"&&(opts.length<2||opts.length>12))throw new Error("write between two and twelve options, one per line");
  const salt=rand(16),itext=$("intent").value.trim(),ctext=$("criteria").value.trim();const ihash=(itext||ctext)?hex(await sha(cat(salt,enc.encode(itext+"\n--criteria--\n"+ctext)))):"";
  const local=rand(32),localHash=hex(await sha(local));
  let round=null;if(src!=="local")round=roundAt(Date.now()/1000)+2;
- const params={v:PROTO,created,origin:[+origin[0].toFixed(6),+origin[1].toFixed(6)],radius_m:radiusM(),mode,src,round,local_hash:src==="beacon"?"":localHash,intention_hash:ihash,chain:src==="local"?"":QUICK.hash};
+ const params={v:PROTO,created,origin:[+origin[0].toFixed(6),+origin[1].toFixed(6)],radius_m:radiusM(),mode,src,round,local_hash:src==="beacon"?"":localHash,intention_hash:ihash,options_hash:opts.length?hex(await sha(cat(salt,enc.encode(opts.join("\n"))))):"",options_count:opts.length,chain:src==="local"?"":QUICK.hash};
  const commit=hex(await sha(canon(params)));
  log("Commitment sealed: "+commit.slice(0,16)+"…");
  let beacon=null,ikm;
@@ -546,25 +556,34 @@ async function draw(){
   log("Round "+round+" verified against the network's public key.","okk");beacon=b;}
  if(src==="local")ikm=local;else if(src==="beacon")ikm=unhex(beacon.randomness);else{const bb=unhex(beacon.randomness);ikm=local.map((x,i)=>x^bb[i])}
  const seed=await hkdf(ikm,"virtuvian-journey/"+PROTO,enc.encode(commit));const key=await hmacKey(seed);
- log("Seed derived. Drawing "+N+" points…");
+ log(mode==="alea"?"Seed derived. Rolling the dice…":"Seed derived. Drawing "+N+" points…");
  let method=mode;if(mode==="blind"){const s=new Stream(key,"blind");method=["terra","attractor","void","power"][await s.below(4)]}
  const out={params,commit,seed:hex(seed),local:src==="beacon"?"":hex(local),beacon,salt:hex(salt),intent:itext,criteria:ctext,mode,method,dests:[],sel:null,cloud:null};
- if(method==="odyssey"){for(let j=1;j<=3;j++)out.dests.push(await terra(key,"odyssey-"+j,Rkm))}
+ if(method==="alea"){const s=new Stream(key,"alea");out.alea={options:opts,idx:await s.below(opts.length)}}
+ else if(method==="odyssey"){for(let j=1;j<=3;j++)out.dests.push(await terra(key,"odyssey-"+j,Rkm))}
  else if(method==="terra"){out.dests.push(await terra(key,"dest",Rkm))}
  else{const sc=await scan(key);out.cloud=sc;out.sel=await selectScan(key,method,sc.cnt);out.dests.push(await inCell(key,"dest",out.sel.cell,Rkm));
   const ns=new Uint8Array(await crypto.subtle.sign("HMAC",key,enc.encode("null-worlds")));const nm=nullMax(xo(ns),999);
   const obs=out.sel.kind==="attractor"?out.sel.k:out.sel.k;const ge=out.sel.kind==="attractor"?nm.filter(x=>x[0]>=obs).length:nm.filter(x=>x[1]<=obs).length;out.sel.pmc=(1+ge)/1000}
- run=out;odyIdx=0;render(Rkm);log("Done. The point is on the map.","okk");
+ run=out;odyIdx=0;render(Rkm);log(method==="alea"?"Done. Chance has chosen.":"Done. The point is on the map.","okk");
  }catch(e){log("Run failed: "+e.message+". Nothing was replaced; start a new run if you wish.","err")}
  busy=false;$("go").disabled=false}
 $("console").addEventListener("submit",e=>{e.preventDefault();draw()});
 
-function render(Rkm){const r=run,blind=r.mode==="blind"&&!r.revealed;r.Rkm=Rkm;gCells.clearLayers();gPts.clearLayers();
+function renderAlea(){const r=run,a=r.alea;$("polar").innerHTML="";$("polarhint").textContent="The dice need no map.";
+ $("rcard").innerHTML=`<p class="sans" style="margin:0;color:var(--brass2);font-size:13px">VII · Alea · one of ${a.options.length}, each with odds 1 in ${a.options.length}</p><p class="big">${esc(a.options[a.idx])}</p>
+  <ol class="sans" style="color:var(--mute);font-size:14px">${a.options.map((o,i)=>`<li${i===a.idx?' style="color:var(--ink);font-weight:600"':""}>${esc(o)}</li>`).join("")}</ol>
+  <p class="verdict">The options were sealed before chance acted. What you do with the choice, and what follows, belongs to the diary.</p>
+  <dl class="kv" style="margin-top:10px"><dt>Source</dt><dd>${esc(r.params.src)}${r.beacon?" · round "+r.params.round:""}</dd><dt>Commitment</dt><dd class="mono">${r.commit.slice(0,24)}…</dd><dt>Seed</dt><dd class="mono">${r.seed.slice(0,24)}…</dd></dl>
+  <div class="row" style="margin-top:12px"><button type="button" id="rep">Replay and verify</button><button type="button" id="cpr">Copy run record</button><a class="sans" href="#chronos">Record what follows</a></div>`;
+ $("rep").onclick=replay;$("cpr").onclick=()=>copy(JSON.stringify(record(),null,1));
+ $("result").classList.add("on");$("savebtn").disabled=false;$("obsrun").textContent=label();$("crit").textContent=r.criteria||"none written";document.querySelector('input[name=met][value="'+(r.criteria?"met":"not set")+'"]').checked=!r.criteria}
+function render(Rkm){const r=run,blind=r.mode==="blind"&&!r.revealed;r.Rkm=Rkm;gCells.clearLayers();gPts.clearLayers();if(r.mode==="alea"){gDest.clearLayers();return renderAlea()}
  if(r.cloud&&!blind){r.cloud.cnt.forEach((c,i)=>{L.polygon(cellPoly(Math.floor(i/SECT),i%SECT,Rkm),{color:i===r.sel.cell?"#e2c588":"#2f443b",weight:i===r.sel.cell?2.4:.6,fillColor:devCol(c),fillOpacity:1}).addTo(gCells)});
   const pts=r.cloud.pts;let i=0;const step=()=>{const end=Math.min(pts.length,i+64);for(;i<end;i++){const ll=capPoint(origin[0],origin[1],Rkm,pts[i][0],pts[i][1]);L.circleMarker(ll,{radius:1.6,stroke:false,fillColor:"#ece4d0",fillOpacity:.75}).addTo(gPts)}if(i<pts.length)requestAnimationFrame(step)};step();
   drawPolar(r.cloud.cnt,r.sel.cell)}else{$("polar").innerHTML="";$("polarhint").textContent=blind?"Hidden in a blind journey until you record what you saw.":"This mode draws single points, so there is no scan to show."}
  showDest();$("result").classList.add("on");$("savebtn").disabled=false;$("obsrun").textContent=label();$("crit").textContent=r.criteria||"none written";document.querySelector('input[name=met][value="'+(r.criteria?"met":"not set")+'"]').checked=!r.criteria}
-function label(){const r=run,m=MODES.find(x=>x.k===r.mode);return `${m.t}${r.mode==="odyssey"?" · encounter "+(odyIdx+1)+" of 3":""} · ${r.params.src} · ${r.dests[odyIdx][0].toFixed(5)}, ${r.dests[odyIdx][1].toFixed(5)} · ${r.commit.slice(0,10)}`}
+function label(){const r=run,m=MODES.find(x=>x.k===r.mode);if(r.mode==="alea")return `${m.t} · chose: ${r.alea.options[r.alea.idx]} · ${r.commit.slice(0,10)}`;return `${m.t}${r.mode==="odyssey"?" · encounter "+(odyIdx+1)+" of 3":""} · ${r.params.src} · ${r.dests[odyIdx][0].toFixed(5)}, ${r.dests[odyIdx][1].toFixed(5)} · ${r.commit.slice(0,10)}`}
 function showDest(){const r=run,d=r.dests[odyIdx];gDest.clearLayers();L.marker(d,{icon:destIc,title:"Destination"}).addTo(gDest);
  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
  setTimeout(()=>{reduce?map.setView(d,17):map.flyTo(d,17,{duration:2.6})},r.cloud?900:200);
@@ -581,7 +600,7 @@ function showDest(){const r=run,d=r.dests[odyIdx];gDest.clearLayers();L.marker(d
   <dl class="kv" style="margin-top:10px"><dt>Source</dt><dd>${esc(r.params.src)}${r.beacon?" · round "+r.params.round:""}</dd><dt>Commitment</dt><dd class="mono">${r.commit.slice(0,24)}…</dd><dt>Seed</dt><dd class="mono">${r.seed.slice(0,24)}…</dd></dl>
   <div class="row" style="margin-top:12px"><button type="button" id="rep">Replay and verify</button><button type="button" id="cpr">Copy run record</button><a class="sans" href="#chronos">Record what you see</a></div>`;
  $("rep").onclick=replay;$("cpr").onclick=()=>copy(JSON.stringify(record(),null,1))}
-function record(){const r=run;return{protocol:PROTO,params:r.params,commitment:r.commit,seed:r.seed,local_seed:r.local,intention_salt:r.salt,beacon:r.beacon,mode:r.mode,method:(r.mode!=="blind"||r.revealed)?r.method:"concealed",destinations:r.dests,selection:r.sel?{cell:r.sel.cell,count:r.sel.k,p:r.sel.p,p_corrected:r.sel.pfw,p_monte_carlo:r.sel.pmc}:null}}
+function record(){const r=run;return{protocol:PROTO,params:r.params,commitment:r.commit,seed:r.seed,local_seed:r.local,intention_salt:r.salt,beacon:r.beacon,mode:r.mode,method:(r.mode!=="blind"||r.revealed)?r.method:"concealed",destinations:r.dests,selection:r.sel?{cell:r.sel.cell,count:r.sel.k,p:r.sel.p,p_corrected:r.sel.pfw,p_monte_carlo:r.sel.pmc}:null,alea:r.alea||null}}
 async function replay(){const r=run;const params=r.params;const c=hex(await sha(canon(params)));let ikm;
  if(params.src==="local")ikm=unhex(r.local);else if(params.src==="beacon")ikm=unhex(r.beacon.randomness);else{const bb=unhex(r.beacon.randomness);ikm=unhex(r.local).map((x,i)=>x^bb[i])}
  if(params.src!=="beacon"&&hex(await sha(unhex(r.local)))!==params.local_hash){toast("Local seed does not match its commitment");return}
