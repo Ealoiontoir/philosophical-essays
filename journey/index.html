@@ -51,8 +51,9 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-si
 header.top{padding:44px 0 18px}
 header.top .sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:24px;color:var(--brass2);margin:0}
 .inst{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:start}
-@media(max-width:900px){.inst{grid-template-columns:minmax(0,1fr)}}
-.mapbox{position:sticky;top:60px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0a1210;height:min(72vh,640px);min-height:420px}
+@media(max-width:900px){.inst{grid-template-columns:minmax(0,1fr)}.mapbox{height:58vh;min-height:340px}.maptag{font-size:12px;padding:6px 10px;max-width:calc(100% - 24px)}}
+@media(min-width:901px){.mapbox{position:sticky;top:60px}}
+.mapbox{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0a1210;height:min(72vh,640px);min-height:420px}
 #map{position:absolute;inset:0}
 .maptag{position:absolute;left:12px;bottom:26px;z-index:500;background:rgba(13,23,20,.86);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:13px/1.4 "Instrument Sans",sans-serif;color:var(--mute);max-width:70%}
 .maptag b{color:var(--ink)}
@@ -174,7 +175,7 @@ footer{padding:36px 0 60px;color:var(--mute);font-size:15px;border-top:1px solid
 
  <div class="inst">
   <div class="mapbox"><div id="map" role="application" aria-label="Map of the search area and generated points"></div>
-   <div class="maptag" id="maptag"><b>Origin</b> Dublin. Click the map to move the origin, or choose a place on the right.</div></div>
+   <div class="maptag" id="maptag"><b>Origin</b> Dublin. Tap the map to move it, or choose a place in the panel.</div></div>
 
   <form class="console" id="console" autocomplete="off">
    <div class="step"><label for="origin">I · Origin</label>
