@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtuvian Odyssey · Journey</title>
+<meta name="description" content="A field instrument for randomness and meaning: independently generated coordinates, an honest statistical check, a map, and a diary that returns to each journey over a year.">
+<meta property="og:title" content="Virtuvian Odyssey · Journey">
+<meta property="og:description" content="The geography of chance. The biography of meaning.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+/* VOICE: a quiet field laboratory; exact, unhurried, no promises.
+   IDEA: a Renaissance navigator's instrument case opened over a modern map.
+   PICTURE: the live map with the cloud of 768 points, the 48 cells and the chosen point.
+   COLOUR and TYPE: pine and charcoal ground, aged ivory text, brass for the instrument; Cormorant titles, EB Garamond text, Instrument Sans controls.
+   LAYOUT: instrument first (map + console), then mechanism, modes, classifications, calibration, diary, origins, limits. */
+:root{--bg:#0d1714;--bg2:#121e1a;--card:#16241f;--line:#2a3b34;--ink:#ece4d0;--mute:#a8a596;--brass:#c9a45c;--brass2:#e2c588;--att:#d9a54a;--void:#86a8c8;--pow:#d97a5c;--ok:#7fc4a6;--bad:#e08a70}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "EB Garamond",Georgia,serif;overflow-x:clip}
+a{color:var(--brass2)}a:hover{color:#fff}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:22px}
+.sans,button,input,select,textarea,label,.nav a{font-family:"Instrument Sans",system-ui,sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(36px,5vw,72px) 0;border-top:1px solid var(--line)}
+.band.alt{background:var(--bg2)}
+.lede{color:var(--mute);max-width:68ch;font-size:18px}
+.nav{position:sticky;top:0;z-index:1000;background:rgba(13,23,20,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px 18px;align-items:center;overflow-x:auto;padding-top:10px;padding-bottom:10px;white-space:nowrap}
+.nav b{font-family:Cinzel,serif;font-weight:500;color:var(--brass);letter-spacing:.06em;margin-right:8px;font-size:15px}
+.nav a{color:var(--mute);text-decoration:none;font-size:14px}.nav a:hover{color:var(--ink)}
+header.top{padding:34px 0 18px}
+header.top .sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:24px;color:var(--brass2);margin:0}
+.inst{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.inst{grid-template-columns:minmax(0,1fr)}}
+.mapbox{position:sticky;top:60px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0a1210;height:min(72vh,640px);min-height:420px}
+#map{position:absolute;inset:0}
+.maptag{position:absolute;left:12px;bottom:26px;z-index:500;background:rgba(13,23,20,.86);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:13px/1.4 "Instrument Sans",sans-serif;color:var(--mute);max-width:70%}
+.maptag b{color:var(--ink)}
+.console{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.step{border-bottom:1px solid var(--line);padding:12px 0}.step:last-child{border:0}
+.step>label,.lab{display:block;font-size:13px;color:var(--brass2);margin-bottom:6px;letter-spacing:.02em}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,input[type=text],input[type=number],textarea{width:100%;background:#0f1a17;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:16px}
+textarea{min-height:70px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--brass)}
+button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:#1b2c26;color:var(--ink);padding:10px 14px;font-size:15px;cursor:pointer}
+button:hover{border-color:var(--brass)}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--brass2);outline-offset:2px}
+button.primary{background:var(--brass);color:#14100a;border-color:var(--brass);font-weight:600;width:100%;font-size:16px}
+button.primary:hover{background:var(--brass2)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.modes label,.srcs label{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:14px;cursor:pointer;color:var(--ink)}
+.modes input,.srcs input{accent-color:var(--brass);margin-top:4px}
+.modes label:has(input:checked),.srcs label:has(input:checked){border-color:var(--brass);background:#1d2b23}
+.srcs{display:grid;gap:6px}.srcs small{display:block;color:var(--mute);font-size:12.5px;line-height:1.35}
+.hint{font:13px/1.45 "Instrument Sans",sans-serif;color:var(--mute);margin:6px 0 0}
+.log{font:13px/1.5 "Instrument Sans",sans-serif;color:var(--mute);margin-top:10px;min-height:20px}
+.log .okk{color:var(--ok)}.log .err{color:var(--bad)}
+.result{margin-top:18px;display:none;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}
+.result.on{display:grid}
+@media(max-width:900px){.result{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.big{font-family:"Cormorant Garamond",serif;font-size:clamp(26px,3vw,34px);line-height:1.1;margin:2px 0 8px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font:14px/1.45 "Instrument Sans",sans-serif}
+.kv dt{color:var(--mute)}.kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.verdict{margin:12px 0 0;padding:10px 12px;border-radius:9px;background:#13201c;border:1px solid var(--line);font-size:16px}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.pipe{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:900px){.pipe{grid-template-columns:minmax(0,1fr)}}
+.pipefig{min-height:520px}
+.node{cursor:pointer}.node rect{fill:#16241f;stroke:#3a5047;stroke-width:1.2;transition:stroke .2s,fill .2s}
+.node text{fill:var(--ink);font:500 13px "Instrument Sans",sans-serif;pointer-events:none}
+.node .s{fill:var(--mute);font-size:11px}
+.node.on rect,.node:hover rect{stroke:var(--brass);fill:#1f2f27}
+.node:focus-visible rect{stroke:var(--brass2);stroke-width:2.4}
+.edge{stroke:#4b6157;stroke-width:1.3;fill:none}
+.detail{position:sticky;top:76px}
+.formula{background:#0f1a17;border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin:10px 0;font:13.5px/1.55 ui-monospace,Menlo,monospace;color:var(--brass2);overflow-x:auto;white-space:pre}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.mode h3{display:flex;gap:10px;align-items:baseline}.mode h3 span{font-family:Cinzel,serif;font-size:15px;color:var(--brass)}
+.mode p{margin:.3em 0;font-size:16px}.mode .eq{font:13px/1.4 "Instrument Sans",sans-serif;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:10px 10px 10px 0;border-bottom:1px solid var(--line)}
+th{font:600 13px "Instrument Sans",sans-serif;color:var(--brass2)}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 10px;font:12.5px "Instrument Sans",sans-serif;color:var(--mute);margin:2px 4px 2px 0}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media(max-width:900px){.cols2{grid-template-columns:minmax(0,1fr)}}
+.bars{display:grid;gap:3px;margin-top:10px}
+.bar{display:grid;grid-template-columns:3.4em minmax(0,1fr) 3.8em;gap:8px;align-items:center;font:12.5px "Instrument Sans",sans-serif;color:var(--mute)}
+.bar i{display:block;height:12px;background:#3b5148;border-radius:3px}.bar i.hot{background:var(--pow)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.stat div{background:#0f1a17;border:1px solid var(--line);border-radius:10px;padding:10px}
+.stat b{display:block;font-family:"Cormorant Garamond",serif;font-size:30px;line-height:1;color:var(--brass2)}
+.stat span{font:12.5px/1.35 "Instrument Sans",sans-serif;color:var(--mute)}
+.entry{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;background:#111c18}
+.entry .h{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:space-between;font:13px "Instrument Sans",sans-serif;color:var(--mute)}
+.entry p{margin:.4em 0}
+.due{font:12.5px "Instrument Sans",sans-serif;color:var(--brass2)}
+.chk{display:flex;flex-wrap:wrap;gap:6px}
+.chk label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13.5px;cursor:pointer}
+.chk input{accent-color:var(--brass)}
+footer{padding:36px 0 60px;color:var(--mute);font-size:15px;border-top:1px solid var(--line)}
+.leaflet-container{background:#0a1210;font-family:"Instrument Sans",sans-serif}
+.leaflet-control-attribution{background:rgba(13,23,20,.8)!important;color:#9a978a!important}.leaflet-control-attribution a{color:#c9b78a!important}
+.leaflet-bar a{background:#16241f!important;color:var(--ink)!important;border-color:var(--line)!important}
+.dest-ic{width:26px;height:26px;border-radius:50%;border:2px solid #14100a;background:var(--brass2);box-shadow:0 0 0 6px rgba(226,197,136,.25),0 0 24px rgba(226,197,136,.6)}
+.org-ic{width:14px;height:14px;border-radius:50%;background:var(--ink);border:3px solid var(--bg)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--card);border:1px solid var(--brass);color:var(--ink);padding:10px 16px;border-radius:10px;font:14px "Instrument Sans",sans-serif;z-index:2000;display:none}
+@media(max-width:600px){.modes{grid-template-columns:minmax(0,1fr)}.stat{grid-template-columns:minmax(0,1fr)}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--brass2);font:12.5px "Instrument Sans",sans-serif}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Sections"><div class="wrap"><b>VIRTUVIAN · JOURNEY</b><a href="#instrument">Instrument</a><a href="#mechanism">How it works</a><a href="#modes">Six modes</a><a href="#classes">Classifications</a><a href="#calibration">Calibration</a><a href="#chronos">Chronos diary</a><a href="#origins">Origins</a><a href="#limits">Limits</a></div></nav>
+
+<main>
+<section id="instrument" class="wrap">
+ <header class="top">
+  <h1>Virtuvian Odyssey · Journey</h1>
+  <p class="sub">The geography of chance. The biography of meaning.</p>
+  <p class="lede">Randomness chooses the place. You go, look, and write down what happened, including nothing. Then you come back to it in a week, a month, a year, and watch whether its meaning changes. A laboratory of sequence and meaning, not an oracle.</p>
+ </header>
+
+ <div class="inst">
+  <div class="mapbox"><div id="map" role="application" aria-label="Map of the search area and generated points"></div>
+   <div class="maptag" id="maptag"><b>Origin</b> Dublin. Click the map to move the origin, or choose a place on the right.</div></div>
+
+  <form class="console" id="console" autocomplete="off">
+   <div class="step"><label for="origin">I · Origin</label>
+    <select id="origin">
+     <option value="53.3498,-6.2603">Dublin, city centre</option>
+     <option value="53.3587,-6.2672">Dublin, Dorset St × Blessington St (approx.)</option>
+     <option value="53.3522,-6.2803">Dublin, Phoenix Park gate (approx.)</option>
+     <option value="56.9496,24.1052">Riga, Old Town</option>
+     <option value="56.1311,27.0049">Aglona, Latgale (approx.)</option>
+     <option value="custom">Custom (set on map)</option>
+    </select>
+    <div class="row" style="margin-top:8px"><button type="button" id="geo">Use my location</button><span class="hint" id="orgtxt"></span></div>
+   </div>
+   <div class="step"><label for="radius">II · Radius <span id="radtxt" class="sans" style="color:var(--ink)"></span></label>
+    <input type="range" id="radius" min="200" max="10000" step="100" value="1500" aria-describedby="radhint">
+    <p class="hint" id="radhint">Points are spread with equal probability per square metre over the circle, measured on the sphere.</p>
+   </div>
+   <div class="step"><span class="lab">III · Mode</span>
+    <div class="modes" id="modes" role="radiogroup" aria-label="Mode"></div>
+   </div>
+   <div class="step"><span class="lab">IV · Source of chance</span>
+    <div class="srcs" id="srcs" role="radiogroup" aria-label="Source of randomness"></div>
+   </div>
+   <div class="step"><label for="intent">V · Intentio <span class="sans" style="color:var(--mute);font-size:12px">(optional, stays on this device)</span></label>
+    <textarea id="intent" placeholder="A question, a state, an image you carry today"></textarea>
+    <p class="hint">Only a salted fingerprint of it enters the record. The words never touch the numbers: chance must stay independent of what you hope for.</p>
+   </div>
+   <div class="step"><button type="submit" class="primary" id="go">Commit and draw</button>
+    <div class="log" id="log" aria-live="polite"></div></div>
+  </form>
+ </div>
+
+ <div class="result" id="result">
+  <div class="card" id="rcard"></div>
+  <div class="card"><h3>The 48 cells</h3><p class="hint" style="margin-top:0">Four rings of equal area, twelve sectors each. With 768 points every cell expects 16. Colour shows how far each cell strays.</p>
+   <div class="fig" style="min-height:320px"><svg id="polar" role="img" aria-label="Polar chart of point counts in 48 equal-area cells"></svg></div>
+   <p class="hint" id="polarhint">Hover or tap a cell.</p></div>
+ </div>
+</section>
+
+<section id="mechanism" class="band alt"><div class="wrap">
+ <h2>How it works</h2>
+ <p class="lede">Every step from your intention to the point on the map, in order. Click a stage to open its working. Nothing here learns from you, and no language model sits anywhere in the chain of chance.</p>
+ <div class="pipe" style="margin-top:20px">
+  <div class="fig pipefig"><svg id="pipe" role="group" aria-label="Pipeline diagram"></svg></div>
+  <div class="card detail" id="pdetail" aria-live="polite"></div>
+ </div>
+</div></section>
+
+<section id="modes" class="band"><div class="wrap">
+ <h2>Six modes of the journey</h2>
+ <p class="lede">The first four take their shape from the randonaut vocabulary. The last two are our own: a journey in three acts, and a blind journey in which you learn how the point was chosen only after you have written down what you saw.</p>
+ <div class="grid3" id="modecards" style="margin-top:18px"></div>
+</div></section>
+
+<section id="classes" class="band alt"><div class="wrap">
+ <h2>Classifications and definitions</h2>
+ <div class="cols2" style="margin-top:14px">
+  <div><h3>Points: their words and ours</h3>
+   <table class="stack"><thead><tr><th>Randonaut term</th><th>Here</th><th>What it is</th></tr></thead><tbody id="ptypes"></tbody></table></div>
+  <div><h3>How a coincidence is judged</h3>
+   <p>The cognitive psychologists Mark Johansen and Magda Osman describe the experience of a coincidence in three stages, which they call the 3C model. The diary follows the same order, so that noticing, explaining and judging stay separate.</p>
+   <table class="stack"><thead><tr><th>Stage</th><th>In the diary</th></tr></thead><tbody>
+    <tr><td data-l="Stage">1 · Co-incidence detection: a surprising repetition is noticed</td><td data-l="In the diary">Observatio: what was there, as plain fact</td></tr>
+    <tr><td data-l="Stage">2 · Causal mechanism search: is there an ordinary cause?</td><td data-l="In the diary">The field for ordinary explanations, filled before any reading</td></tr>
+    <tr><td data-l="Stage">3 · Coincidence versus cause judgement</td><td data-l="In the diary">Hermeneutica: your reading, marked as reading, and a rating</td></tr>
+   </tbody></table>
+   <p class="hint">Source: Johansen and Osman, <a href="https://orca.cardiff.ac.uk/id/eprint/76252/">Coincidences: a fundamental consequence of rational cognition</a>, New Ideas in Psychology, 2015.</p></div>
+ </div>
+ <h3 style="margin-top:30px">What may be found: the five types from the Synchronicity &amp; Serendipity field</h3>
+ <div class="grid3" id="ctypes" style="margin-top:10px"></div>
+</div></section>
+
+<section id="calibration" class="band"><div class="wrap">
+ <h2>Calibration: what pure chance looks like</h2>
+ <p class="lede">Scan 48 cells and one of them will always look crowded and one empty. That is arithmetic, not a sign. Run a thousand worlds of pure chance and see how often a single cell crosses the usual line of significance before and after the correction this instrument applies.</p>
+ <div class="cols2" style="margin-top:14px">
+  <div class="card"><button type="button" id="runnull">Run 1,000 null worlds</button>
+   <div class="stat" id="nullstat"><div><b>·</b><span>worlds where the fullest cell looks significant uncorrected (p &lt; 0.05)</span></div><div><b>·</b><span>after the correction for 48 cells</span></div><div><b>·</b><span>typical count in the fullest cell (16 expected)</span></div></div></div>
+  <div class="card"><h3>Count in the fullest cell, 1,000 worlds</h3><div class="bars" id="nullbars"><p class="hint">Press the button to run.</p></div></div>
+ </div>
+</div></section>
+
+<section id="chronos" class="band alt"><div class="wrap">
+ <h2>Chronos: the diary</h2>
+ <p class="lede">Write what was there before you write what it meant. A journey where nothing happened is a full result. Each entry asks to be revisited after 7, 30, 180 and 365 days, and a revisit is added beside the original, never over it.</p>
+ <div class="cols2" style="margin-top:14px">
+  <form class="card" id="obsform" autocomplete="off">
+   <span class="lab">Journey</span><p id="obsrun" class="hint" style="margin-top:0">Draw a point first; it will appear here.</p>
+   <span class="lab">Status</span>
+   <div class="chk" id="status"><label><input type="radio" name="st" value="visited" checked> Visited</label><label><input type="radio" name="st" value="skipped"> Skipped</label><label><input type="radio" name="st" value="unsafe"> Unsafe, not visited</label><label><input type="radio" name="st" value="failed"> Could not reach</label></div>
+   <label class="lab" for="fact" style="margin-top:12px">Observatio · what was there, plainly</label><textarea id="fact" placeholder="Objects, words, people, sounds, the weather, or that nothing stood out"></textarea>
+   <label class="lab" for="ordinary" style="margin-top:12px">Ordinary explanations you can see</label><textarea id="ordinary" placeholder="Before any reading: what would explain it without coincidence?"></textarea>
+   <span class="lab" style="margin-top:12px">Found</span>
+   <div class="chk" id="found"></div>
+   <span class="lab" style="margin-top:12px">Type, if any</span>
+   <div class="chk" id="ctype"></div>
+   <label class="lab" for="reading" style="margin-top:12px">Hermeneutica · your reading, marked as reading</label><textarea id="reading"></textarea>
+   <label class="lab" for="match" style="margin-top:12px">How coincidental does it feel? <span id="matchtxt">0</span> of 6</label><input type="range" id="match" min="0" max="6" value="0">
+   <div class="row" style="margin-top:14px"><button type="submit" class="primary" id="savebtn" disabled>Save to the diary</button></div>
+  </form>
+  <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Entries</h3>
+   <div class="row"><button type="button" id="exp">Export JSON</button><button type="button" id="cpy">Copy</button><label class="sans" style="display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:0 12px;min-height:44px;cursor:pointer;font-size:15px">Import<input type="file" id="imp" accept="application/json" style="display:none"></label></div></div>
+   <p class="hint">Stored only in this browser. Export keeps your copy; nothing is sent anywhere.</p>
+   <div id="entries"><p class="hint">No entries yet.</p></div></div>
+ </div>
+</div></section>
+
+<section id="origins" class="band"><div class="wrap cols2">
+ <div><h2>Origins</h2>
+  <p>In January 2019 a Telegram bot called the Fatum Project began sending people to coordinates produced by a random number generator; its idea was that random walks could break the routines that keep a life in place. The circus performer Joshua Lengfelder found it, built his own bot from its code and started the r/randonauts community. In February 2020, as the pandemic began, Randonautica launched as an app and spread across TikTok and YouTube. Its points came from the quantum random number generator of the Australian National University, which measures fluctuations of the vacuum.</p>
+  <p>This instrument began on 1 December 2026, when the coincidence researcher Magda Osman, answering a letter, pointed towards randonautics. The same day her surname gave back a forgotten name: <a href="https://virtuvian.eu/synchronicity">The name that came back</a>. A research letter led to a method, and the method became this tool.</p></div>
+ <div><h2>What we changed</h2>
+  <p>Randonautica's attractor and void calculation, libAttract, is proprietary, and the app speaks of intention shaping the points. Here every step is open, chance is kept apart from intention, the anomaly is tested against the 48 comparisons it was chosen from, and the public drand beacon lets anyone verify the randomness after the fact. The diary is built for a year, in line with the longitudinal diary study Johansen and Osman have described, extended from five weeks to twelve months.</p>
+  <p class="hint">Sources: <a href="https://en.wikipedia.org/wiki/Randonautica">Randonautica</a> · <a href="https://drand.love/">drand</a> · <a href="https://quantumnumbers.anu.edu.au/">ANU Quantum Numbers</a> · <a href="https://orca.cardiff.ac.uk/id/eprint/130229/">Johansen and Osman 2020, Coincidence judgment in causal reasoning</a></p></div>
+</div></section>
+
+<section id="limits" class="band alt"><div class="wrap">
+ <h2>Limits and safety</h2>
+ <div class="cols2"><ul>
+  <li>The point is drawn over all ground in the circle. It may fall on water, a road, a railway or private land. Look before you go; skipping is recorded, never hidden.</li>
+  <li>Go in daylight, tell someone where you are, and never enter where you are not allowed.</li>
+  <li>A crowded or empty cell is a fact about this draw of numbers. It predicts nothing about the place.</li>
+  <li>Quantum numbers need a paid key held on a server, so that source is shown but not yet connected. Quantum chance is not claimed to make coincidences more likely.</li></ul>
+ <ul>
+  <li>The drand beacon is verified in your browser against the published key of the quicknet network. A local run can be replayed, but it is not independently certified.</li>
+  <li>Nothing stops anyone from drawing many times and keeping the best. The diary records every run, so a researcher can see them all.</li>
+  <li>One person's journeys are a case study, not evidence about people in general.</li>
+  <li>Map tiles come from CARTO and OpenStreetMap; showing the map tells their servers the area you are looking at. Your diary and intention never leave this browser.</li></ul></div>
+</div></section>
+</main>
+<footer><div class="wrap">Virtuvian Odyssey · Journey, protocol VJ-1 · Spirit of Time · <a href="https://virtuvian.eu/">virtuvian.eu</a> · <a href="https://virtuvian.eu/synchronicity">Synchronicity &amp; Serendipity</a></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="vendor/virtuvian-bls.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast=t=>{const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2600)};
+const PROTO="VJ-1",A=6371.0088,N=768,RINGS=4,SECT=12,CELLS=48,EXP=N/CELLS;
+const QUICK={hash:"52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971",pk:"83cf0f2896adee7eb8b5f01fcad3912212c437e0073e911fb90022d3e760183c8c4b450b6a0a6c3ac6a5776a2d1064510d1fec758c921cc22b0e17e63aaf4bcb5ed66304de9cf809bd274ca73bab4af5a6e9c76a4bc09e76eae8991ef5ece45a",period:3,genesis:1692803367,hosts:["https://api.drand.sh","https://api2.drand.sh","https://drand.cloudflare.com"]};
+
+/* ---------- data ---------- */
+const MODES=[
+ {k:"terra",n:"I",t:"Terra Incognita",short:"One point, nothing chosen",d:"A single coordinate drawn with equal chance anywhere in the circle. No scan, no selection: the purest encounter with the unknown.",eq:"Randonaut equivalent: a blind spot, quantum or pseudo."},
+ {k:"attractor",n:"II",t:"Attractor",short:"The most crowded cell",d:"768 points fall into 48 equal-area cells. The fullest cell is chosen and a fresh point is drawn inside it. Its excess is tested against all 48 cells.",eq:"Randonaut equivalent: attractor."},
+ {k:"void",n:"III",t:"Void",short:"The emptiest cell",d:"The same scan, choosing the sparsest cell: a statistical silence. The point inside it is drawn independently, not picked as a landmark.",eq:"Randonaut equivalent: void."},
+ {k:"power",n:"IV",t:"Power",short:"The strongest deviation",d:"Whichever is more extreme, the fullest or the emptiest cell, judged by exact binomial tails and corrected for 96 one-sided tests.",eq:"Randonaut equivalent: power anomaly."},
+ {k:"odyssey",n:"V",t:"Odyssey",short:"Three encounters in sequence",d:"Three independent points around the same origin, computed at once and sealed. The next opens only after you record the previous one or skip it.",eq:"Our own mode."},
+ {k:"blind",n:"VI",t:"Blind Journey",short:"Method revealed afterwards",d:"Chance itself allocates one of the first four methods. You see only the point; how it was chosen is revealed after you write what you saw.",eq:"Our own mode."}];
+const SRCS=[
+ {k:"local",t:"Local",d:"32 bytes from your device's cryptographic generator (Web Crypto). Fast; replayable from the seed, not certified by anyone else.",on:true},
+ {k:"beacon",t:"Public beacon · drand",d:"A future round of the drand quicknet network, committed to before it exists, its signature verified here. Anyone can recompute the point.",on:true},
+ {k:"hybrid",t:"Hybrid",d:"Local bytes combined with the beacon: unpredictable even to the network, still auditable after the reveal.",on:true},
+ {k:"quantum",t:"Quantum · ANU",d:"Needs a paid key kept on a server. Prepared in the protocol, not connected yet.",on:false}];
+const CTYPES=[
+ ["Synchronicity","An inner state, image, thought or dream meets an outer event that matches it in meaning, with no visible cause between them."],
+ ["Serendipity","Something needed or useful is found by chance, usually while looking for something else, or not looking at all."],
+ ["Seriality","The same name, number, person or image returns again and again in different settings."],
+ ["Empathic resonance","Feeling from inside what a stranger is carrying, before or without words. The hardest to check."],
+ ["Siquilistics","An earlier event receives its meaning later, through a later event, while the earlier fact stays unchanged."]];
+const FOUND=["Nothing unusual","Object","Word or sign","Encounter","Place or memory","Absence"];
+const PTYPES=[
+ ["Blind spot (quantum or pseudo)","Terra Incognita","One random point. No density, no selection."],
+ ["Attractor","Attractor","Where random points happened to crowd together."],
+ ["Void","Void","Where random points happened to be scarce."],
+ ["Power / anomaly","Power","The more extreme of the two."],
+ ["Intention-driven anomaly","Not used","The app claims intention shapes the numbers. Here intention is recorded but kept away from the numbers, so the claim can be tested rather than assumed."],
+ ["—","Odyssey","Three sealed points, opened one after another."],
+ ["—","Blind Journey","The method is hidden until the observation is written."]];
+
+/* ---------- crypto helpers ---------- */
+const enc=new TextEncoder();
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+const unhex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
+const rand=n=>crypto.getRandomValues(new Uint8Array(n));
+const sha=async b=>new Uint8Array(await crypto.subtle.digest("SHA-256",typeof b==="string"?enc.encode(b):b));
+const cat=(...a)=>{const o=new Uint8Array(a.reduce((s,x)=>s+x.length,0));let i=0;a.forEach(x=>{o.set(x,i);i+=x.length});return o};
+const u32be=n=>{const b=new Uint8Array(4);new DataView(b.buffer).setUint32(0,n);return b};
+const canon=o=>JSON.stringify(o,Object.keys(o).sort());
+async function hkdf(ikm,salt,info){const k=await crypto.subtle.importKey("raw",ikm,"HKDF",false,["deriveBits"]);return new Uint8Array(await crypto.subtle.deriveBits({name:"HKDF",hash:"SHA-256",salt:enc.encode(salt),info},k,256))}
+class Stream{ /* HMAC-SHA256(seed, label || uint32_be(counter)), eight uint32 per block */
+ constructor(key,label){this.key=key;this.label=enc.encode(label);this.c=0;this.buf=[]}
+ async u32(){if(!this.buf.length){const b=new Uint8Array(await crypto.subtle.sign("HMAC",this.key,cat(this.label,u32be(this.c++))));const v=new DataView(b.buffer);for(let i=0;i<8;i++)this.buf.push(v.getUint32(i*4))}return this.buf.shift()}
+ async uni(){return((await this.u32())+0.5)/4294967296}
+ async below(n){const lim=Math.floor(4294967296/n)*n;let x;do{x=await this.u32()}while(x>=lim);return x%n} /* rejection sampling, no modulo bias */
+}
+const hmacKey=seed=>crypto.subtle.importKey("raw",seed,{name:"HMAC",hash:"SHA-256"},false,["sign"]);
+
+/* ---------- geometry on the sphere ---------- */
+const rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI;
+function capPoint(lat,lon,Rkm,u,v){const p1=rad(lat),l1=rad(lon),d=2*Math.asin(Math.sqrt(u)*Math.sin(Rkm/(2*A))),th=2*Math.PI*v;
+ const p2=Math.asin(Math.sin(p1)*Math.cos(d)+Math.cos(p1)*Math.sin(d)*Math.cos(th));
+ let l2=l1+Math.atan2(Math.sin(th)*Math.sin(d)*Math.cos(p1),Math.cos(d)-Math.sin(p1)*Math.sin(p2));
+ let L=deg(l2);L=((L+540)%360)-180;return[deg(p2),L]}
+function distBear(a,b){const p1=rad(a[0]),p2=rad(b[0]),dl=rad(b[1]-a[1]);const h=Math.sin((p2-p1)/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2;
+ const d=2*A*Math.asin(Math.min(1,Math.sqrt(h)));const y=Math.sin(dl)*Math.cos(p2),x=Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl);return[d,(deg(Math.atan2(y,x))+360)%360]}
+const compass=b=>["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"][Math.round(b/22.5)%16];
+
+/* ---------- exact binomial tails ---------- */
+const LF=[0];for(let i=1;i<=N;i++)LF[i]=LF[i-1]+Math.log(i);
+const P=1/CELLS,pmf=k=>Math.exp(LF[N]-LF[k]-LF[N-k]+k*Math.log(P)+(N-k)*Math.log(1-P));
+const PM=[];for(let k=0;k<=N;k++)PM[k]=pmf(k);
+const upper=k=>{let s=0;for(let i=k;i<=N;i++)s+=PM[i];return Math.min(1,s)},lower=k=>{let s=0;for(let i=0;i<=k;i++)s+=PM[i];return Math.min(1,s)};
+const fmtP=p=>p>=0.001?p.toFixed(3):p.toExponential(1);
+
+/* fast generator for null worlds only (calibration, never coordinates): xoshiro128** */
+function xo(seedBytes){const v=new DataView(seedBytes.buffer,seedBytes.byteOffset,16);let a=v.getUint32(0),b=v.getUint32(4),c=v.getUint32(8),d=v.getUint32(12);
+ return()=>{const r=Math.imul(((Math.imul(b,5)<<7)|(Math.imul(b,5)>>>25)),9)>>>0;const t=b<<9;c^=a;d^=b;b^=c;a^=d;c^=t;d=(d<<11)|(d>>>21);return r/4294967296}}
+function nullMax(next,B){const out=[];const cnt=new Int32Array(CELLS);for(let w=0;w<B;w++){cnt.fill(0);for(let i=0;i<N;i++){const c=Math.floor(next()*RINGS)*SECT+Math.floor(next()*SECT);cnt[c]++}let mx=0,mn=1e9;for(const x of cnt){if(x>mx)mx=x;if(x<mn)mn=x}out.push([mx,mn])}return out}
+
+/* ---------- map ---------- */
+let origin=[53.3498,-6.2603];
+const map=L.map("map",{preferCanvas:true,zoomControl:true,worldCopyJump:true}).setView(origin,14);
+L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",{maxZoom:19,subdomains:"abcd",attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+const gArea=L.layerGroup().addTo(map),gCells=L.layerGroup().addTo(map),gPts=L.layerGroup().addTo(map),gDest=L.layerGroup().addTo(map);
+const orgIc=L.divIcon({className:"",html:'<div class="org-ic"></div>',iconSize:[14,14],iconAnchor:[7,7]});
+const destIc=L.divIcon({className:"",html:'<div class="dest-ic"></div>',iconSize:[26,26],iconAnchor:[13,13]});
+const radiusM=()=>+$("radius").value;
+function drawArea(){gArea.clearLayers();L.circle(origin,{radius:radiusM(),color:"#c9a45c",weight:1.2,fill:true,fillOpacity:.04,dashArray:"4 6"}).addTo(gArea);L.marker(origin,{icon:orgIc,keyboard:false}).addTo(gArea);
+ $("radtxt").textContent=radiusM()>=1000?(radiusM()/1000).toFixed(1)+" km":radiusM()+" m";$("orgtxt").textContent=origin[0].toFixed(4)+", "+origin[1].toFixed(4)}
+function setOrigin(ll,label){origin=[+ll[0],+ll[1]];clearRun();drawArea();map.fitBounds(L.latLng(origin).toBounds(radiusM()*2.2));$("maptag").innerHTML="<b>Origin</b> "+esc(label||"custom point")+". Radius "+esc($("radtxt").textContent)+"."}
+map.on("click",e=>{if(busy)return;$("origin").value="custom";setOrigin([e.latlng.lat,e.latlng.lng],"set on the map")});
+$("origin").addEventListener("change",e=>{if(e.target.value==="custom")return;setOrigin(e.target.value.split(","),e.target.selectedOptions[0].textContent)});
+$("radius").addEventListener("input",()=>{clearRun();drawArea()});
+$("radius").addEventListener("change",()=>map.fitBounds(L.latLng(origin).toBounds(radiusM()*2.2)));
+$("geo").addEventListener("click",()=>{if(!navigator.geolocation){toast("Location is not available here");return}
+ navigator.geolocation.getCurrentPosition(p=>{$("origin").value="custom";setOrigin([p.coords.latitude,p.coords.longitude],"your location")},()=>toast("Location was not shared"),{enableHighAccuracy:true,timeout:12000})});
+
+function cellPoly(r,s,Rkm){const pts=[],u0=r/RINGS,u1=(r+1)/RINGS,v0=s/SECT,v1=(s+1)/SECT,st=6;
+ for(let i=0;i<=st;i++)pts.push(capPoint(origin[0],origin[1],Rkm,u1,v0+(v1-v0)*i/st));
+ if(r===0)pts.push(origin);else for(let i=st;i>=0;i--)pts.push(capPoint(origin[0],origin[1],Rkm,u0,v0+(v1-v0)*i/st));return pts}
+const devCol=c=>{const z=(c-EXP)/Math.sqrt(EXP*(1-P));const a=Math.min(1,Math.abs(z)/3);return z>=0?`rgba(217,165,74,${.05+a*.55})`:`rgba(134,168,200,${.05+a*.55})`};
+
+/* ---------- console ---------- */
+$("modes").innerHTML=MODES.map((m,i)=>`<label><input type="radio" name="mode" value="${m.k}" ${i===0?"checked":""}><span><b>${m.n} · ${m.t}</b><br><small style="color:var(--mute)">${m.short}</small></span></label>`).join("");
+$("srcs").innerHTML=SRCS.map((s,i)=>`<label ${s.on?"":'style="opacity:.55;cursor:not-allowed"'}><input type="radio" name="src" value="${s.k}" ${i===0?"checked":""} ${s.on?"":"disabled"}><span><b>${s.t}</b><small>${s.d}</small></span></label>`).join("");
+$("modecards").innerHTML=MODES.map(m=>`<div class="card mode"><h3><span>${m.n}</span>${m.t}</h3><p>${m.d}</p><p class="eq">${m.eq}</p></div>`).join("");
+$("ptypes").innerHTML=PTYPES.map(r=>`<tr><td data-l="Randonaut term">${r[0]}</td><td data-l="Here">${r[1]}</td><td data-l="What it is">${r[2]}</td></tr>`).join("");
+$("ctypes").innerHTML=CTYPES.map(c=>`<div class="card mode"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join("");
+$("found").innerHTML=FOUND.map(f=>`<label><input type="checkbox" value="${f}"> ${f}</label>`).join("");
+$("ctype").innerHTML=CTYPES.map(c=>`<label><input type="checkbox" value="${c[0]}"> ${c[0]}</label>`).join("");
+$("match").addEventListener("input",e=>$("matchtxt").textContent=e.target.value);
+
+const log=(t,cls)=>{$("log").innerHTML+=`<div class="${cls||""}">${esc(t)}</div>`};
+let busy=false,run=null,odyIdx=0;
+function clearRun(){gCells.clearLayers();gPts.clearLayers();gDest.clearLayers();run=null;$("result").classList.remove("on");$("savebtn").disabled=true;$("obsrun").textContent="Draw a point first; it will appear here."}
+
+/* ---------- drand ---------- */
+const roundAt=t=>Math.floor((t-QUICK.genesis)/QUICK.period)+1;
+async function fetchRound(r){const deadline=Date.now()+40000;let lastErr;
+ while(Date.now()<deadline){for(const h of QUICK.hosts){try{const res=await fetch(`${h}/${QUICK.hash}/public/${r}`,{cache:"no-store"});if(res.ok)return await res.json();lastErr="round not yet published"}catch(e){lastErr=String(e)}}await new Promise(z=>setTimeout(z,1500))}
+ throw new Error("beacon unavailable: "+lastErr)}
+
+/* ---------- the draw ---------- */
+async function scan(key){const s=new Stream(key,"cloud"),pts=[],cnt=new Array(CELLS).fill(0);
+ for(let i=0;i<N;i++){const u=await s.uni(),v=await s.uni();const c=Math.floor(u*RINGS)*SECT+Math.floor(v*SECT);cnt[c]++;pts.push([u,v,c])}return{pts,cnt}}
+async function pickTie(key,label,ids){if(ids.length===1)return ids[0];const s=new Stream(key,label);return ids[await s.below(ids.length)]}
+async function inCell(key,label,c,Rkm){const s=new Stream(key,label);const r=Math.floor(c/SECT),q=c%SECT;const u=(r+await s.uni())/RINGS,v=(q+await s.uni())/SECT;return capPoint(origin[0],origin[1],Rkm,u,v)}
+async function terra(key,label,Rkm){const s=new Stream(key,label);return capPoint(origin[0],origin[1],Rkm,await s.uni(),await s.uni())}
+async function selectScan(key,mode,cnt){const mx=Math.max(...cnt),mn=Math.min(...cnt);
+ const pa=upper(mx),pv=lower(mn);let kind=mode;if(mode==="power")kind=pa<=pv?"attractor":"void";
+ const ids=cnt.map((x,i)=>i).filter(i=>cnt[i]===(kind==="attractor"?mx:mn));const cell=await pickTie(key,"tie",ids);
+ const p=kind==="attractor"?pa:pv,m=mode==="power"?96:48;return{kind,cell,k:cnt[cell],p,pfw:Math.min(1,m*p),m}}
+
+async function draw(){
+ if(busy)return;busy=true;$("go").disabled=true;$("log").innerHTML="";clearRun();
+ try{
+ const mode=document.querySelector('input[name=mode]:checked').value,src=document.querySelector('input[name=src]:checked').value,Rkm=radiusM()/1000;
+ const created=new Date().toISOString();
+ const salt=rand(16),itext=$("intent").value.trim();const ihash=itext?hex(await sha(cat(salt,enc.encode(itext)))):"";
+ const local=rand(32),localHash=hex(await sha(local));
+ let round=null;if(src!=="local")round=roundAt(Date.now()/1000)+2;
+ const params={v:PROTO,created,origin:[+origin[0].toFixed(6),+origin[1].toFixed(6)],radius_m:radiusM(),mode,src,round,local_hash:src==="beacon"?"":localHash,intention_hash:ihash,chain:src==="local"?"":QUICK.hash};
+ const commit=hex(await sha(canon(params)));
+ log("Commitment sealed: "+commit.slice(0,16)+"…");
+ let beacon=null,ikm;
+ if(src!=="local"){log("Waiting for drand quicknet round "+round+", which does not exist yet…");
+  const b=await fetchRound(round);
+  const ok=window.VirtuvianBLS&&VirtuvianBLS.verifyQuicknet(b.signature,round,QUICK.pk);
+  const rnd=hex(await sha(unhex(b.signature)));
+  if(!ok||rnd!==b.randomness)throw new Error("beacon signature did not verify; the run is void");
+  log("Round "+round+" verified against the network's public key.","okk");beacon=b;}
+ if(src==="local")ikm=local;else if(src==="beacon")ikm=unhex(beacon.randomness);else{const bb=unhex(beacon.randomness);ikm=local.map((x,i)=>x^bb[i])}
+ const seed=await hkdf(ikm,"virtuvian-journey/"+PROTO,enc.encode(commit));const key=await hmacKey(seed);
+ log("Seed derived. Drawing "+N+" points…");
+ let method=mode;if(mode==="blind"){const s=new Stream(key,"blind");method=["terra","attractor","void","power"][await s.below(4)]}
+ const out={params,commit,seed:hex(seed),local:src==="beacon"?"":hex(local),beacon,salt:hex(salt),mode,method,dests:[],sel:null,cloud:null};
+ if(method==="odyssey"){for(let j=1;j<=3;j++)out.dests.push(await terra(key,"odyssey-"+j,Rkm))}
+ else if(method==="terra"){out.dests.push(await terra(key,"dest",Rkm))}
+ else{const sc=await scan(key);out.cloud=sc;out.sel=await selectScan(key,method,sc.cnt);out.dests.push(await inCell(key,"dest",out.sel.cell,Rkm));
+  const ns=new Uint8Array(await crypto.subtle.sign("HMAC",key,enc.encode("null-worlds")));const nm=nullMax(xo(ns),999);
+  const obs=out.sel.kind==="attractor"?out.sel.k:out.sel.k;const ge=out.sel.kind==="attractor"?nm.filter(x=>x[0]>=obs).length:nm.filter(x=>x[1]<=obs).length;out.sel.pmc=(1+ge)/1000}
+ run=out;odyIdx=0;render(Rkm);log("Done. The point is on the map.","okk");
+ }catch(e){log("Run failed: "+e.message+". Nothing was replaced; start a new run if you wish.","err")}
+ busy=false;$("go").disabled=false}
+$("console").addEventListener("submit",e=>{e.preventDefault();draw()});
+
+function render(Rkm){const r=run,blind=r.mode==="blind"&&!r.revealed;r.Rkm=Rkm;gCells.clearLayers();gPts.clearLayers();
+ if(r.cloud&&!blind){r.cloud.cnt.forEach((c,i)=>{L.polygon(cellPoly(Math.floor(i/SECT),i%SECT,Rkm),{color:i===r.sel.cell?"#e2c588":"#2f443b",weight:i===r.sel.cell?2.4:.6,fillColor:devCol(c),fillOpacity:1}).addTo(gCells)});
+  const pts=r.cloud.pts;let i=0;const step=()=>{const end=Math.min(pts.length,i+64);for(;i<end;i++){const ll=capPoint(origin[0],origin[1],Rkm,pts[i][0],pts[i][1]);L.circleMarker(ll,{radius:1.6,stroke:false,fillColor:"#ece4d0",fillOpacity:.75}).addTo(gPts)}if(i<pts.length)requestAnimationFrame(step)};step();
+  drawPolar(r.cloud.cnt,r.sel.cell)}else{$("polar").innerHTML="";$("polarhint").textContent=blind?"Hidden in a blind journey until you record what you saw.":"This mode draws single points, so there is no scan to show."}
+ showDest();$("result").classList.add("on");$("savebtn").disabled=false;$("obsrun").textContent=label()}
+function label(){const r=run,m=MODES.find(x=>x.k===r.mode);return `${m.t}${r.mode==="odyssey"?" · encounter "+(odyIdx+1)+" of 3":""} · ${r.params.src} · ${r.dests[odyIdx][0].toFixed(5)}, ${r.dests[odyIdx][1].toFixed(5)} · ${r.commit.slice(0,10)}`}
+function showDest(){const r=run,d=r.dests[odyIdx];gDest.clearLayers();L.marker(d,{icon:destIc,title:"Destination"}).addTo(gDest);
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ setTimeout(()=>{reduce?map.setView(d,17):map.flyTo(d,17,{duration:2.6})},r.cloud?900:200);
+ const [dk,br]=distBear(origin,d),blindHide=r.mode==="blind"&&!r.revealed,m=MODES.find(x=>x.k===(r.mode==="blind"?"blind":r.method));
+ let stats="";if(r.sel&&!blindHide){const s=r.sel;const ok=s.pfw<0.05;stats=`<dl class="kv" style="margin-top:12px"><dt>Selected cell</dt><dd>ring ${Math.floor(s.cell/SECT)+1}, sector ${s.cell%SECT+1}</dd><dt>Points in it</dt><dd>${s.k} (16 expected)</dd><dt>One-sided binomial p</dt><dd>${fmtP(s.p)}</dd><dt>Corrected for ${s.m} tests</dt><dd>${fmtP(s.pfw)}</dd><dt>Against 999 null worlds</dt><dd>${fmtP(s.pmc)}</dd></dl>
+  <p class="verdict">${ok?"A deviation stronger than chance usually gives, even after the correction. It is a fact about these numbers, not a forecast about the place.":"Within ordinary fluctuation once all "+s.m+" comparisons are counted. Every scan has a fullest and an emptiest cell."}</p>`}
+ $("rcard").innerHTML=`<p class="sans" style="margin:0;color:var(--brass2);font-size:13px">${esc(m.n)} · ${esc(m.t)}${r.mode==="odyssey"?" · encounter "+(odyIdx+1)+" of 3":""}${r.mode==="blind"&&r.revealed?" · method was "+esc(MODES.find(x=>x.k===r.method).t):""}</p>
+  <p class="big">${d[0].toFixed(5)}, ${d[1].toFixed(5)}</p>
+  <p class="sans" style="margin:0;color:var(--mute)">${dk<1?Math.round(dk*1000)+" m":dk.toFixed(2)+" km"} ${compass(br)} of the origin · bearing ${Math.round(br)}°</p>
+  <div class="row" style="margin-top:12px"><a class="sans" href="https://www.openstreetmap.org/?mlat=${d[0].toFixed(6)}&mlon=${d[1].toFixed(6)}#map=18/${d[0].toFixed(6)}/${d[1].toFixed(6)}" target="_blank" rel="noopener">OpenStreetMap</a><a class="sans" href="https://www.google.com/maps/search/?api=1&query=${d[0].toFixed(6)},${d[1].toFixed(6)}" target="_blank" rel="noopener">Google Maps</a></div>
+  ${stats}
+  ${blindHide?'<p class="verdict">The method stays hidden until you save what you saw in the diary.</p>':""}
+  <p class="hint">Look before you go: water, roads, private land. Skipping is a full result.</p>
+  <dl class="kv" style="margin-top:10px"><dt>Source</dt><dd>${esc(r.params.src)}${r.beacon?" · round "+r.params.round:""}</dd><dt>Commitment</dt><dd class="mono">${r.commit.slice(0,24)}…</dd><dt>Seed</dt><dd class="mono">${r.seed.slice(0,24)}…</dd></dl>
+  <div class="row" style="margin-top:12px"><button type="button" id="rep">Replay and verify</button><button type="button" id="cpr">Copy run record</button><a class="sans" href="#chronos">Record what you see</a></div>`;
+ $("rep").onclick=replay;$("cpr").onclick=()=>copy(JSON.stringify(record(),null,1))}
+function record(){const r=run;return{protocol:PROTO,params:r.params,commitment:r.commit,seed:r.seed,local_seed:r.local,intention_salt:r.salt,beacon:r.beacon,mode:r.mode,method:(r.mode!=="blind"||r.revealed)?r.method:"concealed",destinations:r.dests,selection:r.sel?{cell:r.sel.cell,count:r.sel.k,p:r.sel.p,p_corrected:r.sel.pfw,p_monte_carlo:r.sel.pmc}:null}}
+async function replay(){const r=run;const params=r.params;const c=hex(await sha(canon(params)));let ikm;
+ if(params.src==="local")ikm=unhex(r.local);else if(params.src==="beacon")ikm=unhex(r.beacon.randomness);else{const bb=unhex(r.beacon.randomness);ikm=unhex(r.local).map((x,i)=>x^bb[i])}
+ if(params.src!=="beacon"&&hex(await sha(unhex(r.local)))!==params.local_hash){toast("Local seed does not match its commitment");return}
+ const seed=hex(await hkdf(ikm,"virtuvian-journey/"+PROTO,enc.encode(c)));toast(c===r.commit&&seed===r.seed?"Replay matches: commitment and seed reproduced exactly":"Replay mismatch")}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast("Copied")}catch(e){toast("Copy was blocked by the browser")}}
+
+/* ---------- polar chart of 48 cells ---------- */
+function drawPolar(cnt,sel){const s=$("polar"),W=s.clientWidth||320,H=s.clientHeight||320,R=Math.min(W,H)/2-8,cx=W/2,cy=H/2;let h="";
+ for(let i=0;i<CELLS;i++){const r=Math.floor(i/SECT),q=i%SECT,r0=R*Math.sqrt(r/RINGS),r1=R*Math.sqrt((r+1)/RINGS),a0=2*Math.PI*q/SECT-Math.PI/2,a1=2*Math.PI*(q+1)/SECT-Math.PI/2;
+  const P=(rr,a)=>`${(cx+rr*Math.cos(a)).toFixed(1)},${(cy+rr*Math.sin(a)).toFixed(1)}`;
+  const d=r0===0?`M${cx},${cy} L${P(r1,a0)} A${r1},${r1} 0 0 1 ${P(r1,a1)} Z`:`M${P(r0,a0)} L${P(r1,a0)} A${r1},${r1} 0 0 1 ${P(r1,a1)} L${P(r0,a1)} A${r0},${r0} 0 0 0 ${P(r0,a0)} Z`;
+  h+=`<path d="${d}" fill="${devCol(cnt[i])}" stroke="${i===sel?"#e2c588":"#2f443b"}" stroke-width="${i===sel?2.5:.8}" data-i="${i}" tabindex="0" aria-label="Cell ring ${r+1} sector ${q+1}: ${cnt[i]} points"/>`}
+ h+=`<text x="${cx}" y="12" text-anchor="middle" fill="#a8a596" font-size="11" font-family="Instrument Sans">N</text>`;s.innerHTML=h;
+ const show=e=>{const i=+e.target.dataset.i;if(isNaN(i))return;const c=cnt[i];$("polarhint").textContent=`Ring ${Math.floor(i/SECT)+1}, sector ${i%SECT+1}: ${c} points. Upper tail p ${fmtP(upper(c))}, lower tail p ${fmtP(lower(c))}.`};
+ s.onmouseover=show;s.onfocusin=show;s.onclick=show}
+new ResizeObserver(()=>{if(run&&run.cloud&&!(run.mode==="blind"&&!run.revealed))drawPolar(run.cloud.cnt,run.sel.cell)}).observe($("polar"));
+
+/* ---------- pipeline diagram ---------- */
+const STAGES=[
+ {k:"intentio",t:"Intentio",s:"you",x:0,y:0,d:"You may write a question, a state or an image. It stays on this device. Only a fingerprint enters the record: SHA-256 of a random salt joined to your words, so that later you can show what you wrote without anyone having seen it before.",f:"intention_hash = SHA-256( salt₁₂₈ ‖ text )"},
+ {k:"commit",t:"Commitment",s:"sealed first",x:1,y:0,d:"Before any chance is known, the parameters are frozen and sealed: origin, radius, mode, source, the hash of the local seed, the intention fingerprint, and for the beacon a future round number. Changing anything afterwards breaks the seal.",f:"C = SHA-256( canonical JSON of parameters )"},
+ {k:"local",t:"Local",s:"Web Crypto",x:0,y:1,d:"Thirty-two bytes from the operating system's cryptographic generator. Unpredictable, but only you can vouch that you did not draw several times.",f:"local = getRandomValues( 32 bytes )"},
+ {k:"beacon",t:"drand beacon",s:"public",x:1,y:1,d:"The drand quicknet network publishes a new random value every three seconds, signed jointly by independent organisations. The run commits to a round that does not exist yet, waits for it, and checks its BLS signature against the network's public key here in the browser.",f:"msg = SHA-256( round as 8 bytes )\nverify BLS( signature, msg, quicknet key )\nbeacon = SHA-256( signature )"},
+ {k:"quantum",t:"ANU quantum",s:"not connected",x:2,y:1,d:"The Australian National University measures vacuum fluctuations to produce random numbers. Its service now needs a paid key held on a server, so it is designed into the protocol but not yet switched on.",f:"quantum = 32 bytes via server proxy (planned)"},
+ {k:"seed",t:"Seed",s:"XOR + HKDF",x:1,y:2,d:"Sources are combined by XOR, which keeps the result uniform as long as one input is uniform and independent, then condensed by HKDF-SHA256 bound to the commitment. Hashing cannot add chance; it only keeps it.",f:"ikm  = local ⊕ beacon   (or one of them)\nseed = HKDF-SHA256( ikm, salt = \"virtuvian-journey/VJ-1\", info = C )"},
+ {k:"stream",t:"Stream",s:"HMAC counter",x:1,y:3,d:"Each purpose draws from its own labelled stream, so the cloud, the tie-break, the destination and the blind allocation never reuse the same numbers. Whole numbers are chosen by rejection, which avoids the small bias of a remainder.",f:"block_n = HMAC-SHA256( seed, label ‖ n )\nu = ( x + 0.5 ) / 2³²"},
+ {k:"geo",t:"Geometria",s:"spherical cap",x:0,y:4,d:"Two uniform numbers become a point with equal chance per square metre of the circle on the Earth's surface. The square root keeps the centre from being favoured.",f:"δ  = 2·asin( √u · sin( R / 2a ) ),  θ = 2πv\nφ₂ = asin( sinφ₁ cosδ + cosφ₁ sinδ cosθ )\nλ₂ = λ₁ + atan2( sinθ sinδ cosφ₁, cosδ − sinφ₁ sinφ₂ )"},
+ {k:"scan",t:"Scan",s:"48 cells",x:2,y:4,d:"For the scan modes 768 points fall into four rings of equal area and twelve sectors. Each cell expects 16. The chosen cell is tested with an exact binomial tail, then corrected for the number of cells it was chosen from, and checked again against 999 simulated worlds.",f:"p     = P( X ≥ k ),  X ~ Bin( 768, 1/48 )\np_fw  = min( 1, 48·p )   (96 for Power)\np_mc  = ( 1 + #null ≥ k ) / 1000"},
+ {k:"dest",t:"Destination",s:"drawn, not picked",x:1,y:5,d:"Inside the chosen cell a fresh point is drawn from its own stream. No landmark is preferred and no point is quietly replaced; skipping is recorded.",f:"u = ( ring + u′ ) / 4,  v = ( sector + v′ ) / 12"},
+ {k:"obs",t:"Observatio",s:"plain fact",x:0,y:6,d:"At the place: what was there. Objects, words, people, sounds, or that nothing stood out. Ordinary explanations are written next, before any reading.",f:"fact → ordinary causes → reading"},
+ {k:"herm",t:"Hermeneutica",s:"reading",x:1,y:6,d:"Your interpretation, marked as interpretation, and a rating of how coincidental it feels. This follows the third stage of the 3C model: judging coincidence against cause.",f:"rating 0…6, types optional"},
+ {k:"chronos",t:"Chronos",s:"7 · 30 · 180 · 365",x:2,y:6,d:"Each entry asks to be revisited after a week, a month, half a year and a year. A revisit is added beside the original, never over it. This is where siquilistics lives: meaning that arrives late.",f:"follow-ups append; the original is never edited"}];
+const EDGES=[["intentio","commit"],["commit","beacon"],["local","seed"],["beacon","seed"],["quantum","seed"],["commit","seed"],["seed","stream"],["stream","geo"],["stream","scan"],["geo","dest"],["scan","dest"],["dest","obs"],["obs","herm"],["herm","chronos"]];
+let pOn="seed";
+function drawPipe(){const s=$("pipe"),W=s.clientWidth||600,H=s.clientHeight||520;const cw=Math.min(170,(W-24)/3-12),ch=44,gx=(W-cw)/2,gy=(H-ch)/6.4;
+ const pos=k=>{const n=STAGES.find(x=>x.k===k);return[12+n.x*(W-24-cw)/2,6+n.y*gy]};let h="";
+ EDGES.forEach(([a,b])=>{const[x1,y1]=pos(a),[x2,y2]=pos(b);const sx=x1+cw/2,sy=y1+ch,ex=x2+cw/2,ey=y2;h+= (y1===y2)?`<path class="edge" d="M${x1+cw},${y1+ch/2} L${x2},${y2+ch/2}"/>`:`<path class="edge" d="M${sx},${sy} C${sx},${(sy+ey)/2} ${ex},${(sy+ey)/2} ${ex},${ey}"/>`});
+ STAGES.forEach(n=>{const[x,y]=pos(n.k);h+=`<g class="node${n.k===pOn?" on":""}" data-k="${n.k}" tabindex="0" role="button" aria-label="${n.t}"><rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="9" ${n.k==="quantum"?'stroke-dasharray="4 4"':""}/><text x="${x+12}" y="${y+19}">${n.t}</text><text class="s" x="${x+12}" y="${y+35}">${n.s}</text></g>`});
+ s.innerHTML=h}
+function showStage(k){pOn=k;const n=STAGES.find(x=>x.k===k);$("pdetail").innerHTML=`<p class="sans" style="margin:0;color:var(--brass2);font-size:13px">${esc(n.s)}</p><h3>${esc(n.t)}</h3><p>${n.d}</p><div class="formula">${esc(n.f)}</div>`;drawPipe()}
+$("pipe").addEventListener("click",e=>{const g=e.target.closest(".node");if(g)showStage(g.dataset.k)});
+$("pipe").addEventListener("keydown",e=>{const g=e.target.closest(".node");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();showStage(g.dataset.k);setTimeout(()=>{const n=document.querySelector(`.node[data-k="${g.dataset.k}"]`);n&&n.focus()},0)}});
+new ResizeObserver(drawPipe).observe($("pipe"));showStage("seed");
+
+/* ---------- calibration ---------- */
+$("runnull").addEventListener("click",()=>{const nm=nullMax(xo(rand(16)),1000);const mx=nm.map(x=>x[0]);
+ const crit=(()=>{let k=16;while(upper(k)>=0.05)k++;return k})(),critFw=(()=>{let k=16;while(48*upper(k)>=0.05)k++;return k})();
+ const raw=mx.filter(x=>x>=crit).length/10,fw=mx.filter(x=>x>=critFw).length/10;const sorted=[...mx].sort((a,b)=>a-b),med=sorted[500];
+ $("nullstat").innerHTML=`<div><b>${raw.toFixed(1)}%</b><span>worlds where the fullest cell looks significant uncorrected (≥ ${crit} points)</span></div><div><b>${fw.toFixed(1)}%</b><span>after the correction for 48 cells (≥ ${critFw} points)</span></div><div><b>${med}</b><span>median count in the fullest cell (16 expected)</span></div>`;
+ const lo=Math.min(...mx),hi=Math.max(...mx),hist={};mx.forEach(x=>hist[x]=(hist[x]||0)+1);const top=Math.max(...Object.values(hist));let h="";
+ for(let k=lo;k<=hi;k++){const c=hist[k]||0;h+=`<div class="bar"><span>${k}</span><i class="${k>=critFw?"hot":""}" style="width:${(c/top*100).toFixed(1)}%"></i><span>${c}</span></div>`}
+ $("nullbars").innerHTML=h+`<p class="hint">Bars in colour reach the corrected line. Pure chance, nothing else.</p>`});
+
+/* ---------- diary in IndexedDB ---------- */
+let db=null;const mem=[];
+try{const rq=indexedDB.open("virtuvian-journey",1);rq.onupgradeneeded=()=>{rq.result.createObjectStore("entries",{keyPath:"id"})};rq.onsuccess=()=>{db=rq.result;list()};rq.onerror=()=>list()}catch(e){list()}
+const store=m=>db?db.transaction("entries",m).objectStore("entries"):null;
+function all(){return new Promise(res=>{const s=store("readonly");if(!s)return res(mem.slice());const r=s.getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>res(mem.slice())})}
+function put(e){return new Promise(res=>{const s=store("readwrite");if(!s){const i=mem.findIndex(x=>x.id===e.id);i>=0?mem[i]=e:mem.push(e);return res()}const r=s.put(e);r.onsuccess=res;r.onerror=res})}
+const DUE=[7,30,180,365];
+async function list(){const es=(await all()).sort((a,b)=>b.recorded_at.localeCompare(a.recorded_at));if(!es.length){$("entries").innerHTML='<p class="hint">No entries yet.</p>';return}
+ const now=Date.now();$("entries").innerHTML=es.map(e=>{const age=(now-Date.parse(e.recorded_at))/864e5;const next=DUE.find(d=>!(e.followups||[]).some(f=>f.offset===d));
+  const due=next?(age>=next?`Revisit due: ${next} days`:`Next revisit in ${Math.ceil(next-age)} days`):"All four revisits done";
+  return `<div class="entry"><div class="h"><span>${esc(e.recorded_at.slice(0,16).replace("T"," "))} · ${esc(e.mode_label)} · ${esc(e.status)}</span><span class="mono">${esc(e.commit.slice(0,10))}</span></div>
+  <p>${esc(e.fact)||'<span class="hint">No note.</span>'}</p>${e.ordinary?`<p class="hint">Ordinary: ${esc(e.ordinary)}</p>`:""}${e.reading?`<p><i>${esc(e.reading)}</i></p>`:""}
+  <div>${(e.found||[]).concat(e.types||[]).map(t=>`<span class="chip">${esc(t)}</span>`).join("")}<span class="chip">rating ${esc(e.match)}/6</span></div>
+  ${(e.followups||[]).map(f=>`<p class="hint">+${esc(f.offset)} days, ${esc(f.at.slice(0,10))}: ${esc(f.note)}</p>`).join("")}
+  <div class="row"><span class="due">${due}</span>${next?`<button type="button" data-fu="${esc(e.id)}" data-off="${next}">Add the ${next}-day revisit</button>`:""}</div></div>`}).join("")}
+$("entries").addEventListener("click",async ev=>{const b=ev.target.closest("[data-fu]");if(!b)return;const f=document.createElement("div");f.className="entry";
+ f.innerHTML=`<label class="lab" for="funote">Revisit after ${esc(b.dataset.off)} days: what has changed in how you read it?</label><textarea id="funote"></textarea><div class="row" style="margin-top:8px"><button type="button" id="fusave">Add beside the original</button></div>`;b.closest(".entry").after(f);$("funote").focus();
+ $("fusave").onclick=async()=>{const es=await all();const e=es.find(x=>x.id===b.dataset.fu);(e.followups=e.followups||[]).push({offset:+b.dataset.off,at:new Date().toISOString(),note:$("funote").value.trim()});await put(e);list();toast("Revisit added")}});
+$("obsform").addEventListener("submit",async ev=>{ev.preventDefault();if(!run)return;
+ const e={id:run.commit+"-"+odyIdx,commit:run.commit,recorded_at:new Date().toISOString(),mode_label:MODES.find(x=>x.k===run.mode).t+(run.mode==="odyssey"?" "+(odyIdx+1)+"/3":""),
+  status:document.querySelector('input[name=st]:checked').value,fact:$("fact").value.trim(),ordinary:$("ordinary").value.trim(),reading:$("reading").value.trim(),
+  found:[...$("found").querySelectorAll("input:checked")].map(x=>x.value),types:[...$("ctype").querySelectorAll("input:checked")].map(x=>x.value),match:+$("match").value,
+  point:run.dests[odyIdx],run:record(),followups:[]};
+ if(run.mode==="blind"){run.revealed=true;e.run=record();e.method_revealed=MODES.find(x=>x.k===run.method).t}
+ await put(e);["fact","ordinary","reading"].forEach(i=>$(i).value="");$("obsform").querySelectorAll("input[type=checkbox]").forEach(x=>x.checked=false);$("match").value=0;$("matchtxt").textContent="0";
+ list();toast(run.mode==="blind"?"Saved. The method was "+e.method_revealed:"Saved to the diary");
+ if(run.mode==="odyssey"&&odyIdx<2){odyIdx++;showDest();$("obsrun").textContent=label();toast("Encounter "+(odyIdx+1)+" of 3 is open")}else if(run.mode==="blind")render(run.Rkm)});
+async function exportText(){return JSON.stringify({app:"Virtuvian Odyssey · Journey",protocol:PROTO,exported:new Date().toISOString(),entries:await all()},null,1)}
+$("exp").addEventListener("click",async()=>{const b=new Blob([await exportText()],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="virtuvian-journey-diary.json";document.body.appendChild(a);a.click();a.remove()});
+$("cpy").addEventListener("click",async()=>copy(await exportText()));
+$("imp").addEventListener("change",async ev=>{const f=ev.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());const es=Array.isArray(j.entries)?j.entries:[];let n=0;for(const e of es){if(e&&typeof e.id==="string"&&typeof e.recorded_at==="string"&&typeof e.commit==="string"){await put(e);n++}}list();toast(n+" entries imported")}catch(e){toast("That file could not be read")}ev.target.value=""});
+
+drawArea();setTimeout(()=>map.fitBounds(L.latLng(origin).toBounds(radiusM()*2.2)),50);
+}
+</script>
+</body>
+</html>
