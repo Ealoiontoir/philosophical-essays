@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Crossing · a flight over one corner of Dublin</title>
+<meta name="description" content="From Riga to one Dublin crossroads: the places of the Dorset Street coincidences, flown over in 3D, with the dates as they happened.">
+<meta property="og:title" content="The Crossing · a flight over one corner of Dublin">
+<meta property="og:description" content="Riga, Brown Thomas, the corner of two photographs, Osman, the elephant, the crossing. Virtuvian · Spirit of Time.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;1,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
+<style>
+/* VOICE: a witness's account, plain and exact; the camera does the feeling.
+   IDEA: a slow documentary flight, from one city to one corner, chapter by chapter.
+   PICTURE: the full-screen 3D map itself, globe to street level.
+   COLOUR and TYPE: night pine and charcoal, ivory text, brass markers and sight lines; Cormorant titles, EB Garamond text.
+   LAYOUT: map fixed behind; chapters scroll on the left; controls at the end. */
+:root{--bg:#0b1411;--card:rgba(13,23,20,.86);--line:#2a3b34;--ink:#ece4d0;--mute:#a8a596;--brass:#c9a45c;--brass2:#e2c588}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "EB Garamond",Georgia,serif;overflow-x:clip}
+a{color:var(--brass2)}
+#map{position:fixed;inset:0;z-index:0}
+.top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;gap:10px;align-items:center;padding:10px max(3vw,12px);background:linear-gradient(rgba(11,20,17,.92),rgba(11,20,17,0))}
+.top a,.top button{font:600 14px "Instrument Sans",sans-serif;text-decoration:none;color:var(--brass2);border:1px solid var(--brass);background:rgba(201,164,92,.12);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:38px;white-space:nowrap}
+.top a:hover,.top button:hover{background:var(--brass);color:#14100a}
+.top b{font-family:Cinzel,serif;font-weight:500;letter-spacing:.08em;color:var(--brass);font-size:14px;margin-left:4px}
+.top .sp{flex:1}
+.story{position:relative;z-index:10;width:min(440px,92vw);margin-left:max(3vw,12px);padding:40vh 0 30vh}
+.ch{background:var(--card);border:1px solid var(--line);border-left:2px solid var(--line);border-radius:14px;padding:18px 20px;margin:0 0 70vh;backdrop-filter:blur(6px);transition:border-color .4s,opacity .4s;opacity:.55}
+.ch.on{border-left-color:var(--brass);opacity:1}
+.ch .when{font:600 13px "Instrument Sans",sans-serif;letter-spacing:.04em;color:var(--brass2);margin:0 0 4px}
+.ch h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(26px,3vw,34px);line-height:1.08;margin:0 0 8px}
+.ch p{margin:.4em 0}
+.ch .where{font:13px "Instrument Sans",sans-serif;color:var(--mute)}
+.intro{margin-top:-20vh}
+.intro h1{font-family:"Cormorant Garamond",serif;font-size:clamp(38px,5vw,60px);line-height:1;margin:0 0 10px}
+.intro .sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:var(--brass2);margin:0 0 12px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{font:600 15px "Instrument Sans",sans-serif;border-radius:999px;padding:11px 16px;border:1px solid var(--brass);background:var(--brass);color:#14100a;cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
+.btn.ghost{background:transparent;color:var(--brass2)}
+.btn:hover{background:var(--brass2);color:#14100a}
+.pin{position:relative;width:18px;height:18px}
+.pin i{position:absolute;inset:0;border-radius:50%;background:var(--brass2);border:2px solid #14100a;box-shadow:0 0 18px rgba(226,197,136,.8)}
+.pin::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid rgba(226,197,136,.7);animation:pulse 2.2s ease-out infinite}
+.pin.dim i{background:#8f8a78;box-shadow:none}.pin.dim::after{display:none}
+.pin span{position:absolute;left:24px;top:-6px;white-space:nowrap;font:600 12.5px "Instrument Sans",sans-serif;color:var(--ink);background:rgba(11,20,17,.82);border:1px solid var(--line);border-radius:8px;padding:3px 8px}
+@keyframes pulse{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.hud{position:fixed;right:max(2vw,10px);bottom:22px;z-index:20;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.hud .seg{display:flex;gap:4px;background:rgba(11,20,17,.88);border:1px solid var(--line);border-radius:12px;padding:4px}
+.hud .seg button{font:13px "Instrument Sans",sans-serif;border:0;background:transparent;color:var(--mute);border-radius:8px;padding:7px 10px;cursor:pointer;min-height:36px}
+.hud .seg button[aria-pressed=true]{background:var(--brass);color:#14100a;font-weight:600}
+.cap{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:15;font:13px "Instrument Sans",sans-serif;color:var(--mute);background:rgba(11,20,17,.8);border:1px solid var(--line);border-radius:999px;padding:6px 14px;pointer-events:none;max-width:90vw;text-align:center}
+.maplibregl-ctrl-attrib{background:rgba(11,20,17,.75)!important;color:#9a978a!important}.maplibregl-ctrl-attrib a{color:#c9b78a!important}
+@media(max-width:700px){.story{width:auto;margin:0 10px;padding-top:55vh}.ch{margin-bottom:60vh}.hud{bottom:auto;top:62px;right:10px}.cap{bottom:10px}.top b{display:none}}
+@media (prefers-reduced-motion:reduce){.pin::after{animation:none}}
+</style>
+</head>
+<body>
+<div id="map" role="application" aria-label="3D map of the places in the story"></div>
+<header class="top"><a href="https://virtuvian.eu/synchronicity.html">← Synchronicity</a><a href="https://virtuvian.eu/journey/">Journey</a><b>THE CROSSING</b><span class="sp"></span><button type="button" id="play">▶ Play the flight</button></header>
+<div class="hud"><div class="seg" id="style" role="group" aria-label="Map style"><button data-k="night" aria-pressed="true">Night</button><button data-k="satellite" aria-pressed="false">Satellite</button></div></div>
+<div class="cap" id="cap">Scroll, or press Play</div>
+
+<main class="story" id="story">
+ <section class="ch intro on" data-ch="intro">
+  <p class="when">Virtuvian · Spirit of Time</p>
+  <h1>The Crossing</h1>
+  <p class="sub">A flight over one corner of Dublin</p>
+  <p>Two cities, twenty years, and a few hundred metres of street where several coincidences of my life gathered. The places are real and marked from open map data; the dates are those of my records and photo files. Nothing is added between them.</p>
+  <div class="btns"><button class="btn" type="button" id="play2">▶ Play the flight</button><a class="btn ghost" href="#riga">Scroll through it</a></div>
+ </section>
+</main>
+
+<script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* places: [lng, lat] */
+const P={
+ riga:[24.1064,56.9489],
+ bt:[-6.25999,53.34187],
+ corner:[-6.265073,53.356365],   /* Dorset St x Blessington St: the two photographs (Aivar's pin) */
+ crossing:[-6.26385,53.35752],   /* Eccles St x Dorset St Upper: OpenStreetMap street nodes */
+ osman:[-6.26696,53.35840]       /* Eccles St x Nelson St: OpenStreetMap street lines */
+};
+const dist=(a,b)=>{const R=6371008.8,t=x=>x*Math.PI/180;const dφ=t(b[1]-a[1]),dλ=t(b[0]-a[0]);const h=Math.sin(dφ/2)**2+Math.cos(t(a[1]))*Math.cos(t(b[1]))*Math.sin(dλ/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+const bear=(a,b)=>{const t=x=>x*Math.PI/180,φ1=t(a[1]),φ2=t(b[1]),dλ=t(b[0]-a[0]);return (Math.atan2(Math.sin(dλ)*Math.cos(φ2),Math.cos(φ1)*Math.sin(φ2)-Math.sin(φ1)*Math.cos(φ2)*Math.cos(dλ))*180/Math.PI+360)%360};
+const m=x=>x<1000?Math.round(x/5)*5+" m":(x/1000).toLocaleString("en",{maximumFractionDigits:0})+" km";
+const dCorner=dist(P.crossing,P.corner),dOsman=dist(P.crossing,P.osman),dFlight=dist(P.riga,P.bt);
+
+const CH=[
+ {id:"riga",when:"Riga · about 1998 to 2000",t:"The boutique",where:"Riga, the Old Town",cam:{center:P.riga,zoom:13.6,pitch:50,bearing:-20},pin:"riga",
+  p:["A man used to come into the Venezia boutique where I worked. He was never a friend and hardly a customer: five or six visits over those years, always looking slowly, never buying, with a face that stayed in memory."]},
+ {id:"bt",when:"Dublin · about 2019, and a year later",t:"Brown Thomas, the basement menswear",where:`Grafton Street, ${m(dFlight)} from Riga`,cam:{center:P.bt,zoom:16.6,pitch:58,bearing:30},pin:"bt",fly:true,
+  p:["More than twenty years later I saw him in Dublin, in the basement menswear of Brown Thomas, behaving exactly the same way.","About a year later, with my daughter, I met him there again."]},
+ {id:"corner1",when:"29 November 2021 · 10:39",t:"A stranger on the steps",where:"Dorset Street × Blessington Street",cam:{center:P.corner,zoom:18.2,pitch:66,bearing:40},pin:"corner",
+  p:["Driving to college, I stopped at this corner and, for no reason I could name, photographed a stranger sitting on the steps whose hands were shaking. I felt from inside how heavy it was for him.","It was my only photograph that day."]},
+ {id:"corner2",when:"30 November 2021 · about 10:25",t:"The man from Riga, on the same spot",where:"The same corner, the next morning",cam:{center:P.corner,zoom:18.6,pitch:72,bearing:160},pin:"corner",
+  p:["The next morning, on exactly that spot, stood the man from Riga, in the same kind of clothes, with a Brown Thomas bag. Goosebumps went through my whole body and my own hands trembled. I photographed him too.","Later a former colleague from the Venezia boutique, who saw the same man there in those years, looked at the photograph and recognised him."]},
+ {id:"osman",when:"2022",t:"Osman and the wallet",where:"Eccles Street × Nelson Street, near the Mater Hospital",cam:{center:P.osman,zoom:18.2,pitch:64,bearing:-60},pin:"osman",
+  p:["I lost my wallet for the first time in my life: several hundred euro, my cards and licence. The Garda called: a man had handed it in with everything still inside.","I met him here to thank him, a modest man named Osman, who did not want a reward. Only later did I realise that he lives about 300 metres round the corner from the spot of the Dorset Street photographs."]},
+ {id:"elephant",when:"16 April 2023",t:"The elephant at the crossing",where:"Dorset Street × Blessington Street",cam:{center:P.corner,zoom:17.4,pitch:60,bearing:-110},pin:"corner",
+  p:["I planned a painting of an elephant standing on this crossing, as my measure of the improbable: meeting two such coincidences on one corner felt as unlikely as meeting an elephant there."]},
+ {id:"crossing",when:"The view",t:"One point, the places in sight",where:"Eccles Street × Dorset Street Upper",cam:{center:P.crossing,zoom:17.2,pitch:62,bearing:245},pin:"crossing",lines:true,
+  p:[`From this crossing I can see the places: the corner of the two photographs, ${m(dCorner)} to the south-west along Dorset Street, and the corner where I met Osman, ${m(dOsman)} to the west along Eccles Street.`,"The events happened in different years, with different people. I have mapped them and looked for correspondences; I have found no common cause.","A third place is also in sight: the old school of John, the man from the pull-up bars, where we met again at the Chinese New Year in February 2025. Its exact spot is not yet marked here."]},
+ {id:"name",when:"1 December 2026",t:"The name came back",where:"Back over Eccles Street",cam:{center:P.osman,zoom:16.8,pitch:55,bearing:20},pin:"osman",lines:true,
+  p:["In a class on artificial intelligence I told this story and could not recall the name of the man who returned my wallet.","Minutes later I opened a long-awaited email from the coincidence researcher Magda Osman. At the sight of her surname the name came back: Osman."],
+  end:true}
+];
+$("story").insertAdjacentHTML("beforeend",CH.map(c=>`<section class="ch" id="${c.id}" data-ch="${c.id}"><p class="when">${esc(c.when)}</p><h2>${esc(c.t)}</h2>${c.p.map(x=>`<p>${esc(x)}</p>`).join("")}<p class="where">${esc(c.where)}</p>${c.end?`<div class="btns"><button class="btn" type="button" data-walk="corner">Walk to the corner</button><button class="btn" type="button" data-walk="osman">Walk to Osman's corner</button><a class="btn ghost" href="https://virtuvian.eu/journey/#crossing">Start a Journey from this crossing</a><a class="btn ghost" href="https://virtuvian.eu/synchronicity.html">The full chains</a></div><p class="where" style="margin-top:12px">Map data © OpenStreetMap contributors, tiles OpenFreeMap; imagery © Esri. Street positions from OpenStreetMap; the corner of the photographs from my own pin.</p>`:""}</section>`).join(""));
+
+/* ---------- map ---------- */
+const map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/liberty",center:P.riga,zoom:3.2,pitch:0,bearing:0,attributionControl:{compact:true},maxPitch:85});
+map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),"top-right");
+const NIGHT={background:"#0b1411",water:"#0d2231",land:"#111c18",park:"#13241b",road:"#3b4b44",roadMinor:"#26332e",building:"#1f2b27",text:"#cfc4a6",halo:"#0b1411"};
+function nightify(){const L=map.getStyle().layers;for(const l of L){const id=l.id;try{
+ if(l.type==="background")map.setPaintProperty(id,"background-color",NIGHT.background);
+ else if(l.type==="fill"){map.setPaintProperty(id,"fill-color",/water/.test(id)?NIGHT.water:/park|wood|grass|forest|landcover/.test(id)?NIGHT.park:/building/.test(id)?NIGHT.building:NIGHT.land);if(/landuse|landcover/.test(id))map.setPaintProperty(id,"fill-opacity",.6)}
+ else if(l.type==="line"){if(/water|river|stream|canal/.test(id))map.setPaintProperty(id,"line-color",NIGHT.water);else if(/boundary/.test(id))map.setPaintProperty(id,"line-color","#3a4741");else map.setPaintProperty(id,"line-color",/motorway|trunk|primary|secondary/.test(id)?NIGHT.road:NIGHT.roadMinor)}
+ else if(l.type==="fill-extrusion"){map.setPaintProperty(id,"fill-extrusion-color",["interpolate",["linear"],["coalesce",["get","render_height"],8],0,"#1c2724",40,"#33433d"]);map.setPaintProperty(id,"fill-extrusion-opacity",.92)}
+ else if(l.type==="symbol"){map.setPaintProperty(id,"text-color",NIGHT.text);map.setPaintProperty(id,"text-halo-color",NIGHT.halo);if(/poi/.test(id))map.setLayoutProperty(id,"visibility","none")}
+}catch(e){}}}
+let ready=false;
+map.on("style.load",()=>{
+ try{map.setProjection({type:"globe"})}catch(e){}
+ try{map.setSky({"sky-color":"#0b1411","horizon-color":"#24352e","fog-color":"#0b1411","sky-horizon-blend":0.6,"horizon-fog-blend":0.6,"fog-ground-blend":0.4,"atmosphere-blend":["interpolate",["linear"],["zoom"],0,1,10,1,12,0]})}catch(e){}
+ nightify();
+ const first=map.getStyle().layers.find(l=>l.type==="symbol")?.id;
+ map.addSource("esri",{type:"raster",tiles:["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:19,attribution:"Imagery © Esri"});
+ map.addLayer({id:"esri",type:"raster",source:"esri",layout:{visibility:"none"},paint:{"raster-brightness-max":.85,"raster-saturation":-.25}},first);
+ map.addSource("sight",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
+ map.addLayer({id:"sight-glow",type:"line",source:"sight",paint:{"line-color":"#e2c588","line-width":10,"line-opacity":.18,"line-blur":6}});
+ map.addLayer({id:"sight",type:"line",source:"sight",paint:{"line-color":"#e2c588","line-width":2.4,"line-dasharray":[2,1.5]}});
+ ready=true;go(current||"intro",true);
+});
+/* markers */
+const LABEL={riga:"Riga · the boutique",bt:"Brown Thomas",corner:"The corner of the photographs",crossing:"The crossing",osman:"Osman's corner"};
+const MK={};for(const k in LABEL){const el=document.createElement("div");el.className="pin dim";el.innerHTML=`<i></i><span>${esc(LABEL[k])}</span>`;MK[k]={el,m:new maplibregl.Marker({element:el,anchor:"center"}).setLngLat(P[k]).addTo(map)}}
+function light(k,showAll){for(const x in MK){MK[x].el.classList.toggle("dim",x!==k);MK[x].el.style.display=(showAll||x===k||["corner","crossing","osman"].includes(x)&&["corner","crossing","osman"].includes(k))?"":"none"}}
+/* sight lines that draw in */
+let lineAnim=null;
+function drawLines(on){if(lineAnim)cancelAnimationFrame(lineAnim);const src=map.getSource("sight");if(!src)return;if(!on){src.setData({type:"FeatureCollection",features:[]});return}
+ const t0=performance.now(),D=reduce?1:1800;const seg=(a,b,f)=>[a,[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]];
+ const step=now=>{const f=Math.min(1,(now-t0)/D),e=1-Math.pow(1-f,3);src.setData({type:"FeatureCollection",features:[{type:"Feature",geometry:{type:"LineString",coordinates:seg(P.crossing,P.corner,e)}},{type:"Feature",geometry:{type:"LineString",coordinates:seg(P.crossing,P.osman,e)}}]});if(f<1)lineAnim=requestAnimationFrame(step)};lineAnim=requestAnimationFrame(step)}
+/* camera */
+let current=null,orbit=null,walking=false;
+function stopOrbit(){if(orbit){cancelAnimationFrame(orbit);orbit=null}}
+function startOrbit(){if(reduce)return;stopOrbit();let last=performance.now();const f=now=>{if(!walking&&!map.isMoving()){map.setBearing(map.getBearing()+(now-last)*0.004)}last=now;orbit=requestAnimationFrame(f)};orbit=requestAnimationFrame(f)}
+function go(id,instant){current=id;document.querySelectorAll(".ch").forEach(s=>s.classList.toggle("on",s.dataset.ch===id));if(!ready)return;stopOrbit();
+ if(id==="intro"){light(null,true);drawLines(false);$("cap").textContent="Scroll, or press Play";const o={center:[9,54.5],zoom:3.3,pitch:0,bearing:0};instant?map.jumpTo(o):map.flyTo({...o,duration:3000,essential:true});return}
+ const c=CH.find(x=>x.id===id);light(c.pin,false);drawLines(!!c.lines);$("cap").textContent=c.when+" · "+c.where;
+ const opts={...c.cam,essential:true};
+ if(instant||reduce)map.jumpTo(opts);else if(c.fly)map.flyTo({...opts,duration:9000,curve:1.7,speed:.6});else map.flyTo({...opts,duration:4200,curve:1.3});
+ map.once("moveend",()=>{if(current===id)startOrbit()})}
+let autoplay=false,timer=null;
+/* scroll chapters */
+if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);document.querySelectorAll(".ch").forEach(s=>ScrollTrigger.create({trigger:s,start:"top 60%",end:"bottom 40%",onEnter:()=>!autoplay&&go(s.dataset.ch),onEnterBack:()=>!autoplay&&go(s.dataset.ch)}))}
+else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!autoplay)go(e.target.dataset.ch)}),{rootMargin:"-40% 0px -40% 0px"});document.querySelectorAll(".ch").forEach(s=>io.observe(s))}
+/* autoplay: the whole story from above */
+function play(){if(autoplay){stopPlay();return}autoplay=true;$("play").textContent="■ Stop";let i=0;const seq=CH.map(c=>c.id);
+ const next=()=>{if(!autoplay)return;const id=seq[i];document.getElementById(id).scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});go(id);const c=CH[i];i++;
+  const wait=(c.fly?10500:5200)+c.p.join(" ").length*22;if(i<seq.length)timer=setTimeout(next,wait);else timer=setTimeout(stopPlay,wait)};next()}
+function stopPlay(){autoplay=false;clearTimeout(timer);$("play").textContent="▶ Play the flight"}
+$("play").addEventListener("click",play);$("play2").addEventListener("click",play);
+/* walking at eye level along the street */
+function walk(to){stopPlay();stopOrbit();walking=true;drawLines(true);light(to,false);MK.crossing.el.style.display="";MK.crossing.el.classList.remove("dim");
+ const a=P.crossing,b=P[to],br=bear(a,b),D=reduce?10:Math.max(7000,dist(a,b)*45);$("cap").textContent=`Walking from the crossing to ${LABEL[to].toLowerCase()} · ${m(dist(a,b))}`;
+ map.flyTo({center:a,zoom:18.9,pitch:78,bearing:br,duration:reduce?0:2500,essential:true});
+ map.once("moveend",()=>{const t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;map.jumpTo({center:[a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e],zoom:18.9,pitch:78,bearing:br});if(k<1)requestAnimationFrame(f);else{walking=false;map.flyTo({center:b,zoom:18,pitch:60,bearing:br+150,duration:3000});map.once("moveend",startOrbit)}};requestAnimationFrame(f)})}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-walk]");if(b)walk(b.dataset.walk)});
+/* style switch */
+$("style").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!ready)return;const sat=b.dataset.k==="satellite";map.setLayoutProperty("esri","visibility",sat?"visible":"none");
+ map.getStyle().layers.forEach(l=>{if(l.type==="fill"&&!/building/.test(l.id))map.setLayoutProperty(l.id,"visibility",sat?"none":"visible")});
+ document.querySelectorAll("#style button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+map.on("mousedown",stopOrbit);map.on("touchstart",stopOrbit);
+}
+</script>
+</body>
+</html>

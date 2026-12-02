@@ -181,7 +181,8 @@ footer{padding:36px 0 60px;color:var(--mute);font-size:15px;border-top:1px solid
    <div class="step"><label for="origin">I · Origin</label>
     <select id="origin">
      <option value="53.3498,-6.2603">Dublin, city centre</option>
-     <option value="53.3587,-6.2672">Dublin, Dorset St × Blessington St (approx.)</option>
+     <option value="53.35752,-6.26385">Dublin, the crossing · Eccles St × Dorset St</option>
+     <option value="53.356365,-6.265073">Dublin, Dorset St × Blessington St · the photographs</option>
      <option value="53.3522,-6.2803">Dublin, Phoenix Park gate (approx.)</option>
      <option value="56.9496,24.1052">Riga, Old Town</option>
      <option value="56.1311,27.0049">Aglona, Latgale (approx.)</option>
@@ -688,6 +689,7 @@ $("cpy").addEventListener("click",async()=>copy(await exportText()));
 $("imp").addEventListener("change",async ev=>{const f=ev.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());const es=Array.isArray(j.entries)?j.entries:[];let n=0;for(const e of es){if(e&&typeof e.id==="string"&&typeof e.recorded_at==="string"&&typeof e.commit==="string"){await put(e);n++}}list();toast(n+" entries imported")}catch(e){toast("That file could not be read")}ev.target.value=""});
 
 drawArea();setTimeout(()=>map.fitBounds(L.latLng(origin).toBounds(radiusM()*2.2)),50);
+if(location.hash==="#crossing"){$("origin").value="53.35752,-6.26385";setOrigin([53.35752,-6.26385],"the crossing, Eccles St × Dorset St");setTimeout(()=>$("instrument").scrollIntoView(),400)}
 }
 </script>
 <script type="module">
