@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Conversations with Heroes · An Unfinished Dialogue — Virtuvian</title>
+<meta name="description" content="Fifty-one short films from 26 October to 2 December 2026: Aivar Drukalski puts his own artworks in a room with the people who shaped his thinking and asks one question each time. Fictional encounters, real questions, openly labelled.">
+<link rel="canonical" href="https://virtuvian.eu/dialogues/">
+<meta property="og:title" content="Conversations with Heroes · An Unfinished Dialogue">
+<meta property="og:description" content="An artist, his own works, and the people who shaped his thinking. One question, one answer, one withheld gesture. 51 conversations and counting.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://virtuvian.eu/dialogues/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c1411;--bg2:#111c18;--card:#15221d;--line:#2a3b34;--ink:#ece4d0;--mute:#a8a596;--brass:#c9a45c;--brass2:#e2c588;--rose:#d98a6c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "EB Garamond",Georgia,serif;overflow-x:clip}
+a{color:var(--brass2)}a:hover{color:#fff}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+/* background: the artist's own paintings, drifting */
+.bgart{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bgart .strip{position:absolute;left:0;display:flex;gap:2vw;width:max-content;animation:drift 220s linear infinite;opacity:.13;filter:saturate(.7) blur(.4px)}
+.bgart .strip.s2{animation-duration:300s;animation-direction:reverse;opacity:.09}
+.bgart img{height:34vh;width:auto;border-radius:6px;display:block}
+.bgart:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(12,20,17,.55),rgba(12,20,17,.94) 70%)}
+@keyframes drift{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.bgart .strip{animation:none}}
+main,.nav,footer{position:relative;z-index:1}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(12,20,17,.93);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;gap:16px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:9px 4vw}
+.nav .in::-webkit-scrollbar{display:none}
+.nav b{font-family:Cinzel,serif;font-weight:500;color:var(--brass);letter-spacing:.06em;font-size:15px;flex:none}
+.nav a{color:var(--mute);text-decoration:none;font:14px "Instrument Sans",sans-serif;flex:none}.nav a:hover{color:var(--ink)}
+.pill{flex:none;min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid var(--brass);background:rgba(201,164,92,.12);color:var(--brass2)!important;font:600 14px "Instrument Sans",sans-serif;display:inline-flex;align-items:center}
+.pill:hover{background:var(--brass);color:#14100a!important}
+.sitemenu{position:fixed;inset:0;z-index:200;background:rgba(8,13,11,.97);overflow:auto}
+.sitemenu[hidden]{display:none}
+.sm-in{width:min(900px,92vw);margin:5vh auto;padding-bottom:40px}
+.sm-k{font-family:Cinzel,serif;font-size:13px;letter-spacing:.16em;color:var(--brass)}
+.sitemenu ul{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sitemenu li a{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;color:var(--ink);font-family:"Cormorant Garamond",serif;font-size:24px;line-height:1.15;background:#101b17}
+.sitemenu li a span{display:block;font:13.5px "Instrument Sans",sans-serif;color:var(--mute);margin-top:2px}
+.sitemenu li a:hover,.sitemenu li a[aria-current]{border-color:var(--brass)}
+@media(max-width:600px){.sitemenu ul{grid-template-columns:1fr}}
+/* hero */
+.hero{min-height:88vh;display:grid;align-content:center;padding:9vh 0 6vh}
+.kick{font-family:Cinzel,serif;letter-spacing:.22em;font-size:13px;color:var(--brass);margin:0 0 14px}
+h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(46px,8vw,104px);line-height:.95;margin:0;letter-spacing:-.01em}
+h1 em{color:var(--brass2);font-style:italic}
+.sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(21px,2.6vw,30px);color:var(--brass2);margin:20px 0 0;max-width:30ch}
+.counter{display:flex;gap:clamp(18px,4vw,54px);flex-wrap:wrap;margin-top:44px;font:14px "Instrument Sans",sans-serif;color:var(--mute)}
+.counter b{display:block;font:500 clamp(34px,4.6vw,56px)/1 "Cormorant Garamond",serif;color:var(--ink)}
+.live{display:inline-flex;align-items:center;gap:8px}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 0 rgba(217,138,108,.6);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(217,138,108,0)}100%{box-shadow:0 0 0 0 rgba(217,138,108,0)}}
+.ticker{margin-top:56px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:14px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ticker .tr{display:inline-block;animation:drift 260s linear infinite;font:italic 22px "Cormorant Garamond",serif;color:var(--ink)}
+.ticker .tr span{margin-right:48px}.ticker .tr span:before{content:"✦";color:var(--brass);margin-right:16px;font-style:normal;font-size:13px;vertical-align:3px}
+/* sections */
+.band{padding:clamp(48px,7vw,96px) 0;border-top:1px solid var(--line)}
+.band.alt{background:rgba(17,28,24,.82)}
+h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(34px,4.6vw,56px);line-height:1.02;margin:0 0 18px}
+.lede{color:var(--mute);max-width:68ch;font-size:19px}
+.method{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:34px}
+.method div{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card)}
+.method b{display:block;font-family:Cinzel,serif;font-weight:500;color:var(--brass);letter-spacing:.08em;font-size:13px;margin-bottom:6px}
+.method p{margin:0;font-size:16px}
+.honest{margin-top:22px;border-left:3px solid var(--rose);padding:12px 18px;background:rgba(217,138,108,.07);font:15px/1.55 "Instrument Sans",sans-serif;color:var(--ink);max-width:90ch}
+@media(max-width:860px){.method{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.method{grid-template-columns:1fr}}
+/* timeline */
+.tl{position:relative;height:92px;margin:34px 0 8px}
+.tl:before{content:"";position:absolute;left:0;right:0;top:46px;height:1px;background:var(--line)}
+.tl button{position:absolute;top:38px;width:16px;height:16px;margin-left:-8px;border-radius:50%;border:1px solid var(--brass);background:var(--bg);padding:0}
+.tl button:hover,.tl button:focus-visible{background:var(--brass2);outline:none}
+.tl button.mono{border-style:dashed}
+.tl .lab{position:absolute;top:0;font:12px "Instrument Sans",sans-serif;color:var(--mute);transform:translateX(-50%);white-space:nowrap}
+.tl .lab.b{top:70px}
+.tl .tip{position:absolute;top:-36px;transform:translateX(-50%);background:var(--card);border:1px solid var(--brass);padding:4px 10px;border-radius:8px;font:13px "Instrument Sans",sans-serif;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s}
+/* movements */
+.mv{padding:clamp(40px,6vw,80px) 0;border-top:1px solid var(--line)}
+.mvh{display:grid;grid-template-columns:auto 1fr;gap:4px 22px;align-items:end;margin-bottom:26px}
+.mvn{font:500 clamp(60px,8vw,110px)/.8 "Cormorant Garamond",serif;color:var(--brass);opacity:.8;grid-row:span 2}
+.mvh h3{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(28px,3.4vw,42px);margin:0;line-height:1.05}
+.mvh .d{font:13px "Instrument Sans",sans-serif;color:var(--mute);letter-spacing:.06em}
+.mvh p{grid-column:2;margin:6px 0 0;color:var(--mute);max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);text-align:left;padding:0;color:var(--ink);display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:var(--brass);outline:none}
+.card .ph{position:relative;aspect-ratio:9/12;background:#0a110e center/cover no-repeat;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block;transition:transform .6s}
+.card:hover .ph img{transform:scale(1.04)}
+.card .ph .fb{position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;font:italic 22px "Cormorant Garamond",serif;color:var(--brass2);background:radial-gradient(circle at 50% 40%,#1d2e27,#0a110e)}
+.card .play{position:absolute;right:10px;bottom:10px;width:40px;height:40px;border-radius:50%;background:rgba(12,20,17,.78);border:1px solid var(--brass);display:grid;place-items:center;color:var(--brass2);font-size:14px}
+.card .tx{padding:12px 14px 16px}
+.card .who{font-family:Cinzel,serif;font-size:12.5px;letter-spacing:.09em;color:var(--brass)}
+.card .q{font:italic 19px/1.25 "Cormorant Garamond",serif;margin-top:6px}
+.card .dt{font:12px "Instrument Sans",sans-serif;color:var(--mute);margin-top:8px}
+/* stage */
+.stage{position:fixed;inset:0;z-index:300;background:#070b09;display:grid;grid-template-columns:minmax(0,auto) minmax(300px,440px);gap:min(4vw,48px);align-items:center;justify-content:center;padding:max(16px,3vh) 4vw}
+.stage[hidden]{display:none}
+.frame{height:min(88vh,calc((92vw - 340px) * 16 / 9));aspect-ratio:9/16;max-width:100%;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000;position:relative}
+.frame iframe{width:100%;height:100%;border:0;display:block}
+.cap{max-height:88vh;overflow:auto}
+.cap .who{font-family:Cinzel,serif;letter-spacing:.12em;color:var(--brass);font-size:14px}
+.cap h4{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(30px,3vw,42px);margin:4px 0 2px;line-height:1.05}
+.cap .dt{font:13px "Instrument Sans",sans-serif;color:var(--mute)}
+.line{margin:18px 0 0;padding-left:14px;border-left:2px solid var(--line)}
+.line.A{border-color:var(--brass)}
+.line small{display:block;font:12px "Instrument Sans",sans-serif;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+.line q{font:italic 24px/1.25 "Cormorant Garamond",serif;quotes:"“" "”"}
+.meta{margin-top:20px;font:14px/1.55 "Instrument Sans",sans-serif;color:var(--mute)}
+.meta b{color:var(--ink);font-weight:500}
+.ctl{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.ctl button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font:14px "Instrument Sans",sans-serif}
+.ctl button:hover{border-color:var(--brass)}
+.x{position:fixed;top:14px;right:16px;z-index:310;border:1px solid var(--brass);background:rgba(12,20,17,.9);color:var(--brass2);border-radius:999px;padding:8px 16px;font:600 14px "Instrument Sans",sans-serif}
+.fine{font:12.5px "Instrument Sans",sans-serif;color:var(--mute);margin-top:18px}
+@media(max-width:860px){.stage{display:block;overflow:auto;padding:62px 5vw 40px}.frame{height:auto;width:min(100%,calc(74vh * 9 / 16));margin:0 auto}.cap{max-height:none;margin:22px auto 0;max-width:520px}}
+/* theses */
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:4px 0 26px}
+.lang button{border:0;background:transparent;color:var(--mute);padding:7px 16px;font:600 13px "Instrument Sans",sans-serif}
+.lang button[aria-pressed=true]{background:var(--brass);color:#14100a}
+.th{counter-reset:t;display:grid;gap:14px}
+.th li{list-style:none;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:20px 22px 20px 74px;position:relative}
+.th li:before{counter-increment:t;content:counter(t,upper-roman);position:absolute;left:20px;top:16px;font:500 26px "Cormorant Garamond",serif;color:var(--brass)}
+.th li b{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:25px;line-height:1.15;margin-bottom:6px}
+.th li p{margin:0}
+.th li .src{display:block;font:12.5px "Instrument Sans",sans-serif;color:var(--mute);margin-top:8px}
+[data-l]{display:none}body.ru [data-l=ru],body:not(.ru) [data-l=en]{display:revert}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.qs div{border-top:1px solid var(--brass);padding:12px 2px;font:italic 23px/1.25 "Cormorant Garamond",serif}
+.qs small{display:block;font:normal 12.5px "Instrument Sans",sans-serif;color:var(--mute);margin-top:6px}
+@media(max-width:700px){.qs{grid-template-columns:1fr}.th li{padding-left:58px}}
+footer{border-top:1px solid var(--line);padding:40px 0 70px;font:14px "Instrument Sans",sans-serif;color:var(--mute)}
+footer .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="bgart" aria-hidden="true"><div class="strip" id="s1" style="top:6vh"></div><div class="strip s2" id="s2" style="top:56vh"></div></div>
+
+<nav class="nav" aria-label="Site"><div class="in">
+ <a class="pill" href="https://virtuvian.eu/">⌂ Home</a>
+ <button type="button" class="pill" id="menubtn" aria-haspopup="dialog">Menu</button>
+ <b>CONVERSATIONS</b>
+ <a href="#method">How it is made</a><a href="#thread">The thread</a><a href="#m1">The films</a><a href="#theses">Theses</a><a href="#open">Open questions</a>
+ <a href="https://virtuvian.eu/gallery.html">Gallery</a><a href="https://virtuvian.eu/aii.html">AI &amp; I</a><a href="https://virtuvian.eu/synchronicity.html">Synchronicity</a>
+</div></nav>
+
+<div class="sitemenu" id="sitemenu" hidden role="dialog" aria-modal="true" aria-label="Site menu"><div class="sm-in">
+ <div style="display:flex;justify-content:space-between;align-items:center"><span class="sm-k">The rooms of virtuvian.eu</span><button type="button" id="menuclose" class="pill">Close ✕</button></div>
+ <ul><li><a href="https://virtuvian.eu/">Home<span>the front door</span></a></li><li><a href="https://virtuvian.eu/dialogues/" aria-current="page">Conversations<span>with heroes · you are here</span></a></li><li><a href="https://virtuvian.eu/beacons-of-thought">Beacons of Thought<span>the minds that arrived later</span></a></li><li><a href="https://virtuvian.eu/synchronicity.html">Synchronicity<span>the field of coincidences</span></a></li><li><a href="https://virtuvian.eu/journey/">Journey<span>the game with chance</span></a></li><li><a href="https://virtuvian.eu/spirit-of-time.html">Spirit of Time<span>the inner life of creation</span></a></li><li><a href="https://virtuvian.eu/gallery.html">Gallery<span>the paintings</span></a></li><li><a href="https://virtuvian.eu/aii.html">AI &amp; I<span>the conversation with machines</span></a></li><li><a href="https://virtuvian.eu/furniture.html">The Work of Things<span>objects and their right to continue</span></a></li><li><a href="https://virtuvian.eu/the-room.html">The Room<span>history, power, witness</span></a></li><li><a href="https://virtuvian.eu/two-letters-virtuvian/">Two Letters<span>how the name came</span></a></li><li><a href="https://virtuvian.eu/contact.html">Contact<span>write to me</span></a></li></ul>
+</div></div>
+
+<main>
+<section class="hero wrap" aria-label="Introduction">
+ <p class="kick">VIRTUVIAN · SPIRIT OF TIME · AN UNFINISHED DIALOGUE</p>
+ <h1>Conversations<br>with <em>Heroes</em></h1>
+ <p class="sub">An artist, his own works, and the people who taught him to ask. One question, one answer, one withheld gesture.</p>
+ <div class="counter">
+  <div><b id="cN">51</b>conversations so far</div>
+  <div><b id="cH">46</b>voices</div>
+  <div><b>15 s</b>each, vertical</div>
+  <div><b id="cD">38</b>days · 26 Oct → 2 Dec 2026</div>
+  <div class="live"><i></i>still going</div>
+ </div>
+ <div class="ticker" aria-hidden="true"><div class="tr" id="ticker"></div></div>
+</section>
+
+<section class="band alt" id="method"><div class="wrap">
+ <h2>How it is made</h2>
+ <p class="lede">Each film starts from a real photograph: Aivar beside one of his own works (a painting, a drawing, an assemblage, once his father's marquetry). Into that room he brings a figure from his archive of thinkers and artists, and an ordinary object that holds the question: a stamp, a turnstile, a shredder, a key, a hand-crank. Then fifteen seconds. He asks; the guest answers; someone almost does something, and stops.</p>
+ <div class="method">
+  <div><b>I · THE WORK</b><p>His own artwork stays on the wall, untouched. The prompt forbids the model to animate it.</p></div>
+  <div><b>II · THE OBJECT</b><p>One physical thing carries the problem: the empty frame, the chained teacups, the blank museum label.</p></div>
+  <div><b>III · THE EXCHANGE</b><p>One question from Aivar. One line back that does not answer, but sharpens the question.</p></div>
+  <div><b>IV · THE PAUSE</b><p>The last seconds hold an action left undone: STOP not pressed, stamp not applied, box left open.</p></div>
+ </div>
+ <p class="honest"><b>Said plainly.</b> These encounters never happened. Every line spoken by a guest was written by Aivar, with AI, and voiced by a synthetic actor. None of it is a quotation, a recording or an endorsement by the person shown or their estate. The films were generated in Grok Imagine from his photographs and prompts; each prompt itself states “original fictional dialogue, not authentic quotations”. What is real: the artworks, the questions, and the record kept day by day. Dates below are the dates of the files in his archive.</p>
+</div></section>
+
+<section class="band" id="thread"><div class="wrap">
+ <h2>The thread</h2>
+ <p class="lede">One dot per conversation, laid out in time. It begins with the trace of the hand and arrives at the machine. Dashed dots are the days he spoke alone. Tap a dot to open the film.</p>
+ <div class="tl" id="tl" role="list"></div>
+</div></section>
+
+<div id="movements"></div>
+
+<section class="band alt" id="theses"><div class="wrap">
+ <h2>Twelve theses</h2>
+ <p class="lede" data-l="en">What the series says when the fifty-one scenes are read as one conversation, set against the core of this site: the Codex, the Quiet Collaboration with AI since 2022, and the book in progress.</p>
+ <p class="lede" data-l="ru">Что говорит серия, если прочитать пятьдесят одну сцену как один разговор, на фоне ядра этого сайта: Кодекса, «Тихого Сотрудничества» с ИИ с 2022 года и книги, которая пишется.</p>
+ <div class="lang" role="group" aria-label="Language"><button type="button" id="len" aria-pressed="true">English</button><button type="button" id="lru" aria-pressed="false">Русский</button></div>
+ <ol class="th" id="th"></ol>
+</div></section>
+
+<section class="band" id="open"><div class="wrap">
+ <h2>Open questions</h2>
+ <p class="lede">Left on the table, because they belong to now: artificial intelligence, memory, labour, power. Each comes from one of the films.</p>
+ <div class="qs" id="qs"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ Conversations with Heroes is an ongoing work by Aivar Drukalski (Ealoiontoir · A.D. Archi), Dublin. New conversations are added at the end; earlier ones are not edited.
+ <div class="row"><a class="pill" href="https://virtuvian.eu/">⌂ Home</a><a class="pill" href="https://virtuvian.eu/gallery.html">Gallery</a><a class="pill" href="https://virtuvian.eu/aii.html">AI &amp; I</a><a class="pill" href="https://virtuvian.eu/synchronicity.html">Synchronicity</a><a class="pill" href="#top" onclick="scrollTo({top:0});return false">↑ Top</a></div>
+</div></footer>
+
+<div class="stage" id="stage" hidden role="dialog" aria-modal="true" aria-label="Film">
+ <button type="button" class="x" id="sx">Close ✕</button>
+ <div class="frame" id="frame"></div>
+ <div class="cap" id="cap"></div>
+</div>
+
+<script>
+const ITEMS=[{"id": "1Rn3RJXo-xDVC-YIqKokWWIi2ajm9KoAS", "t": "2026-10-26T23:22", "hero": "Jean Tinguely", "kind": "dialogue", "art": "Aivar's red-framed assemblage of watches, mechanisms, bracelets, white Cervélo bicycle component.", "lines": [{"who": "H", "text": "We built machines to save time, then built a world that takes it back"}, {"who": "A", "text": "If progress frees our hands, why does it own our attention?"}], "end": ""}, {"id": "1H9sqQItUJtG7z0OX79nbrVYmwwcbI4rt", "t": "2026-10-26T23:32", "hero": "Hannah Arendt", "kind": "dialogue", "art": "Aivar's letter collage; typewriter with blank paper; empty chair.", "lines": [{"who": "A", "text": "The machine arranged the words, who is speaking?"}, {"who": "H", "text": "Whoever is prepared to answer for them"}], "end": "Arendt turns the empty chair toward Aivar."}, {"id": "1DnJbXo0LAc837D1HcffKOhHDQSIseypy", "t": "2026-10-26T23:33", "hero": "Alexander Calder", "kind": "dialogue", "art": "photograph of Aivar's artwork; physical balance/tray, supporting beam.", "lines": [{"who": "A", "text": "Can perfect balance make an unstable world feel safe?"}, {"who": "H", "text": "Only until you ask who is carrying the weight"}], "end": ""}, {"id": "1mIrZDPPPVeO99ilFP4kFDcvHhxXdjdxe", "t": "2026-10-26T23:35", "hero": "Agnes Martin", "kind": "dialogue", "art": "Aivar's honeycomb artwork (irregular pattern); precise metal hexagon template.", "lines": [{"who": "A", "text": "Should I correct every irregularity?"}, {"who": "H", "text": "Only if you want the work to stop answering back"}], "end": ""}, {"id": "1zlhc184JqVimwL0UO59f8UBIlX6CXE4S", "t": "2026-10-27T18:40", "hero": "Giorgio Morandi", "kind": "dialogue", "art": "Aivar's CHIMNEYS artwork; oversized blank museum label hiding a tin.", "lines": [{"who": "A", "text": "Why does a simple object need such a long explanation?"}, {"who": "H", "text": "Perhaps the explanation is what keeps you from looking"}], "end": ""}, {"id": "1S79lkr7H18eCNfqcehZZxEIaFiNPBsyv", "t": "2026-10-27T18:40", "hero": "Walter Benjamin", "kind": "dialogue", "art": "Aivar's framed artwork; empty brass frame.", "lines": [{"who": "A", "text": "Can perfect proportions make a broken world coherent?"}, {"who": "H", "text": "They can organise a picture, they cannot reconcile the world"}], "end": ""}, {"id": "19-bVAD-nFz40RAEsFSS_0N7ezr9jTNYY", "t": "2026-10-27T23:07", "hero": "Constantin Brâncuși", "kind": "dialogue", "art": "Aivar's engraved portrait; polishing cloth, folded paper crane.", "lines": [{"who": "A", "text": "Would you polish away every trace of the hand?"}, {"who": "H", "text": "Then what would tell you how it came into being?"}], "end": ""}, {"id": "1ARe1Y97z4IxgLvlX3fqtBiAOOxQoXJqO", "t": "2026-10-27T23:08", "hero": "Rachel Whiteread", "kind": "dialogue", "art": "Aivar's artwork; empty plaster recess, phone on tripod.", "lines": [{"who": "A", "text": "Can a perfect recording tell us who is missing?"}, {"who": "H", "text": "It can preserve the space, it cannot become the person"}], "end": ""}, {"id": "1XCguvsRcJ-hPGn7GlFuP2gXsANu8F3Ll", "t": "2026-10-27T23:08", "hero": "Vilhelm Hammershøi", "kind": "dialogue", "art": "Aivar's CROSSBAR painting with four faces; phone face down on windowsill.", "lines": [{"who": "A", "text": "Why is a room full of faces still lonely?"}, {"who": "H", "text": "Perhaps being visible is not the same as being met"}], "end": ""}, {"id": "14LQ97j2j4q6zOcW7wn2iWc7dZr6xpi8b", "t": "2026-10-27T23:08", "hero": "Simone Weil", "kind": "dialogue", "art": "Aivar's drawing; transparent cloche over a living plant.", "lines": [{"who": "A", "text": "When does protecting something become a way of owning it?"}, {"who": "H", "text": "When we stop noticing what it needs to become"}], "end": ""}, {"id": "1RZOY_iOOZUkmh6_OPtcyyyLAVTmMwZTI", "t": "2026-10-27T23:08", "hero": "Alberto Burri", "kind": "dialogue", "art": "Aivar's framed artwork; transparent sheet over folded cardboard.", "lines": [{"who": "A", "text": "When does correction start destroying the work?"}, {"who": "H", "text": "When the surface becomes perfect and the material falls silent"}], "end": ""}, {"id": "1tRio_xUAxvbAEQrR2lpkouJCWYL9MLPB", "t": "2026-10-27T23:08", "hero": "Agnes Denes", "kind": "dialogue", "art": "Aivar's round landscape artwork; clear cover over soil with grass tuft.", "lines": [{"who": "A", "text": "Why does the landscape fit the display better than life?"}, {"who": "H", "text": "Because the display was designed to contain the view"}], "end": ""}, {"id": "1smprFmFcClNS07LF6tgWCy4sqr0t7Ab-", "t": "2026-10-29T14:57", "hero": "Agnès Varda", "kind": "dialogue", "art": "Aivar's artwork photo; cardboard scraps, white framing mask.", "lines": [{"who": "A", "text": "Does the frame make this art, and that rubbish?"}, {"who": "H", "text": "Perhaps the most important thing is what you left outside"}], "end": ""}, {"id": "1nv8qkuC92FQTh9IpSE6s5gckZ8r1gaJI", "t": "2026-10-29T14:58", "hero": "Barbara Hepworth", "kind": "dialogue", "art": "Aivar's WINTER BRIDGE sketch; cardboard panel with oval opening.", "lines": [{"who": "A", "text": "Why does removing something make this space feel more connected?"}, {"who": "H", "text": "Because the opening belongs to both sides, the wall belongs to neither"}], "end": ""}, {"id": "1_sbXfHYwd1FVYy8xNGakxQrCv5pq8Vnw", "t": "2026-10-29T14:58", "hero": "Joseph Cornell", "kind": "dialogue", "art": "Aivar's FATHERLAND landscape painting (worn frame); wooden box with one old key.", "lines": [{"who": "A", "text": "What does a key preserve when the door is gone?"}, {"who": "H", "text": "The distance between keeping something and being able to return"}], "end": ""}, {"id": "1E0B37yYRmIWa4sAybIhKpjt3P-JoK27p", "t": "2026-10-29T14:58", "hero": "Antoni Tàpies", "kind": "dialogue", "art": "photograph of Aivar's drawings; worn leather briefcase, cleaning brush.", "lines": [{"who": "A", "text": "If I remove every mark, what am I preserving?"}, {"who": "H", "text": "A case that looks unused, and a life with nowhere to leave its trace"}], "end": ""}, {"id": "1olmdHCvAiLPhrvlrSftD2Ry8ulmZGidu", "t": "2026-10-31T12:24", "hero": "Eva Hesse", "kind": "dialogue", "art": "Aivar's CARE painting; sagging fabric, clamps, metal ruler.", "lines": [{"who": "A", "text": "Would making it perfectly straight make it better?"}, {"who": "H", "text": "Better for the ruler, perhaps, but what happens to the material?"}], "end": ""}, {"id": "1ROGEwaPmLn1S0XipveiuJ3mEh1HsBHSa", "t": "2026-10-31T12:24", "hero": "Giorgio de Chirico", "kind": "dialogue", "art": "Aivar's geometric artwork; measuring tape, wooden doorway model.", "lines": [{"who": "A", "text": "We can measure everything here, so why do we still feel lost?"}, {"who": "H", "text": "A measured world is not yet a place you can inhabit"}], "end": ""}, {"id": "1-RXjY2eKxYyR8ZRTgOsXRySjjalAY8tO", "t": "2026-10-31T12:24", "hero": "John Cage", "kind": "dialogue", "art": "Aivar's studio drawing (with lettering); headphones, empty bottle, open window.", "lines": [{"who": "A", "text": "If we remove the soundtrack, what is left?"}, {"who": "H", "text": "The room, unless you have already decided it has nothing to say"}], "end": ""}, {"id": "1R3Iv67HCYEVmA_n3XZDcFFiry8Yl5mRD", "t": "2026-10-31T12:24", "hero": "Lygia Clark", "kind": "dialogue", "art": "photograph of Aivar's actual WIRE BRIEFCASE; white panel with handle, nothing opens.", "lines": [{"who": "A", "text": "Why give me a handle if nothing opens?"}, {"who": "H", "text": "Perhaps they wanted your participation, without giving you any power"}], "end": ""}, {"id": "1zuZfuuackrPiTuXHD_Dzyy7mJv4PJ3Gg", "t": "2026-11-04T16:59", "hero": "Franz Kafka", "kind": "dialogue", "art": "closed notebooks, three clamps.", "lines": [{"who": "A", "text": "Have we protected the thought?"}, {"who": "H", "text": "Yes, from ever being read"}], "end": ""}, {"id": "1ig0VDdRX6FRNc8_b9uUdkMASkiid6ujj", "t": "2026-11-04T17:00", "hero": "Hiroshi Sugimoto", "kind": "dialogue", "art": "Aivar's painting with painted duck; yellow toy duck; harbour.", "lines": [{"who": "A", "text": "Does a louder image help us see?"}, {"who": "H", "text": "Sometimes it only teaches the sea to compete for attention"}], "end": ""}, {"id": "1jGsl6h7umLXb5QdC1IPgl1xhWHig4Vhb", "t": "2026-11-04T17:00", "hero": "Sophie Taeuber-Arp", "kind": "dialogue", "art": "Aivar's colourful artwork; loom, loose red thread.", "lines": [{"who": "A", "text": "Can a shared pattern bring us together?"}, {"who": "H", "text": "Only if it leaves room for someone who does not fit"}], "end": "red thread laid across pattern, an interruption."}, {"id": "1Mr3ideCxsOCVoHanNbt3WMP80T665pPx", "t": "2026-11-04T17:10", "hero": "Buckminster Fuller", "kind": "dialogue", "art": "Aivar's red and white artwork; stationary conveyor, identical white shapes, red shape blocked by gate, unplugged plug.", "lines": [{"who": "A", "text": "The system works perfectly"}, {"who": "H", "text": "For the shapes it accepts, what happens to everything else?"}], "end": ""}, {"id": "1iAIzYfPNmeLx30OAEMv_n7RNneDvV6zW", "t": "2026-11-05T22:17", "hero": "Aivar, alone", "kind": "monologue", "art": "unfinished hand-bound book, thread through folded section.", "lines": [{"who": "A", "text": "I thought this book would explain my life. Now I suspect it will show me where my explanations stopped me seeing."}], "end": ""}, {"id": "1s5Q5Y6X4aYNf2zIjOSXsRajSGVBmFvNe", "t": "2026-11-05T22:17", "hero": "Aivar, alone", "kind": "monologue", "art": "two photographs of paintings — earlier train image and later image.", "lines": [{"who": "A", "text": "These photographs show what changed. They cannot tell us what I knew. When does looking back become quietly rewriting the beginning?"}], "end": ""}, {"id": "1mOaOY4mEzpDtkrVxe2jvwsmalxfwBQ-0", "t": "2026-11-05T22:17", "hero": "Aivar, alone", "kind": "monologue", "art": "desk, rough page and clean sheet, pencil; rain.", "lines": [{"who": "A", "text": "If I cannot change my own sentence, whose freedom am I defending? Trusting myself must include the possibility that I have misunderstood."}], "end": ""}, {"id": "12_LQTh__AtNIQeO6leAjqzZshfDcl3Vi", "t": "2026-11-05T22:17", "hero": "Unnamed older craftsman", "kind": "dialogue", "art": "damaged wooden joint with crack.", "lines": [{"who": "H", "text": "The crack is here."}, {"who": "A", "text": "Then show me why it matters. I need your knowledge, not permission to stop asking."}], "end": ""}, {"id": "1jP65PKwpXlv2eerJj3PC4I9LqEaHX5qn", "t": "2026-11-13T09:20", "hero": "Edmund Husserl", "kind": "dialogue", "art": "Aivar's painting; black metal sample with silver-green reflection.", "lines": [{"who": "A", "text": "I called it silver, then noticed green, what had I stopped seeing?"}, {"who": "H", "text": "Perhaps the name settled the question before you examined the appearance"}], "end": ""}, {"id": "1iySIdWi28pcKVV10WeTJesFr-5rGcIeS", "t": "2026-11-13T22:57", "hero": "UNIDENTIFIED — file \"doomsday. mp4\"", "kind": "dialogue", "art": "Aivar's painting with faces, red sun, mushroom-cloud trees; map with red line drawn by older man in suit.", "lines": [], "end": ""}, {"id": "1rgbD6vfg4Y1j0qBLzk_D4JI9n31P7JUO", "t": "2026-11-14T22:39", "hero": "Gustav Metzger", "kind": "dialogue", "art": "Aivar's moth drawing; plastic packaging on bench.", "lines": [{"who": "A", "text": "An exhibition about fragile life. Why does protecting it require all this plastic?"}, {"who": "H", "text": "Then include the waste in the account. Concern is easy when somebody else pays."}], "end": ""}, {"id": "1tdtCal8onBR6gWlx41kDRByxLfsycYcJ", "t": "2026-11-14T22:39", "hero": "Andrea Fraser", "kind": "dialogue", "art": "Aivar's artwork; loading bay, pallet, pallet jack.", "lines": [{"who": "A", "text": "The gallery calls art priceless. Why is the labour behind it so cheap?"}, {"who": "H", "text": "Ask who gets named on the wall, and who must leave through this door."}], "end": ""}, {"id": "1XrK4mzfmIpDK2ob2nvNHVrIhc3AZrWia", "t": "2026-11-14T22:39", "hero": "Guy Debord", "kind": "dialogue", "art": "Aivar's artwork + its reproductions on tote bags; museum shop.", "lines": [{"who": "A", "text": "If rebellion sells in the museum shop, who is it still threatening?"}, {"who": "H", "text": "Perhaps nobody. Buying the image of refusal can replace refusing anything."}], "end": ""}, {"id": "1wRvoRs0qCDzcv5EXIWVK6EPpNst37_QQ", "t": "2026-11-16T21:59", "hero": "Bertolt Brecht", "kind": "dialogue", "art": "Aivar's JUNGLE artwork; red curtain, steel turnstile.", "lines": [{"who": "A", "text": "If protest needs permission, is it still protest?"}, {"who": "H", "text": "Ask who controls the gate, and what would happen if you refused the assigned role."}], "end": ""}, {"id": "1H8iMD08zFd4hfXtjuuK4_pvTzYQ-4Gft", "t": "2026-11-16T21:59", "hero": "Hans Haacke", "kind": "dialogue", "art": "Aivar's CHIMNEYS painting; exposed brick, whitewashed wall, roller.", "lines": [{"who": "A", "text": "What does this white wall keep us from seeing?"}, {"who": "H", "text": "The conditions that paid for it. Ask who gains when the exhibition calls itself independent."}], "end": ""}, {"id": "1btmrkAussTsDFyR0yfn9-Pf1B_-QnoBa", "t": "2026-11-16T22:01", "hero": "Käthe Kollwitz", "kind": "dialogue", "art": "Aivar's COINCIDENCE painting; rolled red carpet, grey pavement.", "lines": [{"who": "A", "text": "Why is suffering easier to admire than to stand beside?"}, {"who": "H", "text": "Because an image lets us choose the distance. What happens when comfort stops being guaranteed?"}], "end": ""}, {"id": "1kyyny7R9P15B1fq5ZiC0XVfy960xfpFo", "t": "2026-11-17T20:50", "hero": "Mierle Laderman Ukeles", "kind": "dialogue", "art": "Aivar's painting; floor squeegee, dirty water.", "lines": [{"who": "A", "text": "Why is my gesture called art, while cleaning up after it is just a job?"}, {"who": "H", "text": "Who gets to create, and who must keep making creation possible?"}], "end": ""}, {"id": "14C-RzFJWNuoI_jtNdKsAIjU0idsPmRkO", "t": "2026-11-17T20:56", "hero": "Michael Landy", "kind": "dialogue", "art": "Aivar's geometric colour artwork; paper shredder, red stop button.", "lines": [{"who": "A", "text": "If destruction becomes a beautiful product, what have we refused?"}, {"who": "H", "text": "Perhaps nothing. We may simply have given consumption a more radical appearance."}], "end": ""}, {"id": "1V-bs6k6W-xjRkdvI8PF2zmjJrQ9RC90q", "t": "2026-11-17T20:56", "hero": "Ana Mendieta", "kind": "dialogue", "art": "Aivar's cardboard swan artwork; clay tray with hand impression, water jug.", "lines": [{"who": "A", "text": "If the trace disappears, what does the image preserve?"}, {"who": "H", "text": "Perhaps our desire to keep it. Or our talent for making loss beautiful."}], "end": ""}, {"id": "1e6wup-ZzeWKKwI6ejAG8tbEGDExL64Px", "t": "2026-11-19T19:00", "hero": "Mona Hatoum", "kind": "dialogue", "art": "Aivar's b/w city artwork; two white teacups chained by handles.", "lines": [{"who": "A", "text": "We are connected. Why does moving my cup disturb yours?"}, {"who": "H", "text": "A connection can carry care. It can also make your freedom depend on mine."}], "end": ""}, {"id": "1TbpOndzcTV5j8SBhzS8BAMUSOK6HZq1X", "t": "2026-11-19T19:00", "hero": "Alfredo Jaar", "kind": "dialogue", "art": "terracotta-and-black artwork behind Venetian blinds; Aivar holds blind control.", "lines": [{"who": "A", "text": "If I control what becomes visible, am I already controlling the story?"}, {"who": "H", "text": "Yes. Opening the blind does not explain why you closed it."}], "end": ""}, {"id": "1yxaytjNa9-7oXRN9gXYPCRmRgydZO_tl", "t": "2026-11-19T19:00", "hero": "Doris Salcedo", "kind": "dialogue", "art": "wooden horse marquetry made by Aivar's FATHER when young; felt-wrapped bronze bell.", "lines": [{"who": "A", "text": "My father made this when he was young. What am I preserving?"}, {"who": "H", "text": "His work. But must remembering him mean keeping everything untouched?"}], "end": ""}, {"id": "1YZkxgBvEievuqm70-RysD4OvSFhYYItG", "t": "2026-11-25T16:38", "hero": "Pope Francis", "kind": "dialogue", "art": "Aivar's GHOST painting — praying figure, churches.", "lines": [{"who": "A", "text": "I painted power with its hands in prayer. Why do we mistake that gesture for innocence?"}, {"who": "H", "text": "Because a gesture is easier to see than responsibility."}], "end": ""}, {"id": "1kK38gpYgoREyYuM0sbDZWL6VXpzw08a5", "t": "2026-11-25T16:41", "hero": "Vilém Flusser", "kind": "dialogue", "art": "painting, vending machine, plaster hearts; three buttons.", "lines": [{"who": "A", "text": "Three buttons. Identical hearts. Am I choosing, or just operating the programme?"}, {"who": "H", "text": "Does your art change the programme—or simply make the machine more attractive?"}], "end": ""}, {"id": "1K8qe_5MZji3OrL0YVWtdXRnsiPNkAOOX", "t": "2026-11-25T16:51", "hero": "Adrian Piper", "kind": "dialogue", "art": "pink-red painting, transparent tray, gold discs.", "lines": [{"who": "A", "text": "I call it my interpretation. When does that become permission to speak for someone else?"}, {"who": "H", "text": "When you stop leaving room for their answer."}], "end": "one disc lowered into tray, soft click."}, {"id": "1NK8lG85XcM0nKoMR18n1UK59S8DStFCL", "t": "2026-11-27T12:17", "hero": "Joseph Weizenbaum", "kind": "dialogue", "art": "Aivar's street painting (older man, woman in blue coat); tape recorder, reels; Aivar holds tape.", "lines": [{"who": "A", "text": "When a machine always answers, how do I know when I have given it authority?"}, {"who": "H", "text": "Ask which decisions you have stopped examining because its voice feels familiar."}], "end": "Weizenbaum's hand beside STOP, not pressing."}, {"id": "18AnzSaARWLDQ6lGHYbQmW31i0Q9UXrON", "t": "2026-11-27T12:17", "hero": "Hito Steyerl", "kind": "dialogue", "art": "cardboard artwork, red inkpad, wooden stamp, b/w synthetic portrait of Aivar, word EVIDENCE.", "lines": [{"who": "A", "text": "This image looks like evidence. But the meeting never happened. What am I certifying?"}, {"who": "H", "text": "Your power to persuade. The stamp cannot supply a witness."}], "end": "stamp lowered without touching."}, {"id": "1SML3nd2CCIHG84BPQrJSz7xMwCS9P3Cv", "t": "2026-11-27T12:17", "hero": "Kate Crawford", "kind": "dialogue", "art": "artwork, constructed cotton cloud sculpture, cables, radiator, transparent hose.", "lines": [{"who": "A", "text": "We call it the cloud. Who carries the weight of everything I ask it to create?"}, {"who": "H", "text": "Start with the people and resources your image leaves outside the frame."}], "end": "unresolved silence."}, {"id": "1s06mokyIjYupXYbJ_B1s1BS5XRgtjrFy", "t": "2026-12-02T15:41", "hero": "Shoshana Zuboff", "kind": "dialogue", "art": "artwork with chessboard, red thread on white pawn.", "lines": [{"who": "A", "text": "I thought this was my move. Who put the thread on my piece?"}, {"who": "H", "text": "Ask who profits when your next move becomes predictable."}], "end": "Aivar lifts fingers, leaves pawn, looks at thread."}, {"id": "1Nrceny5NWgR4AJkD4R0Jt2cP3SNnaRt_", "t": "2026-12-02T15:42", "hero": "Timnit Gebru", "kind": "dialogue", "art": "grey artwork, sorting panel, slot, lever, round portrait token.", "lines": [{"who": "A", "text": "I don't fit. Should I change myself?"}, {"who": "H", "text": "First ask who decided what counts as a fit."}], "end": ""}, {"id": "1lRJvIlEzHHkIfelwuq3i_0D5MuSj6lt4", "t": "2026-12-02T15:42", "hero": "Jaron Lanier", "kind": "dialogue", "art": "Aivar's portrait of Francis Bacon (turquoise), hand-crank generator, lamp, AUTOMATIC sign.", "lines": [{"who": "A", "text": "If this is automatic, why am I still turning the handle?"}, {"who": "H", "text": "Calling it intelligent can make the people doing the work disappear."}], "end": "crank stops, lamp dims."}];
+const MOVES=[
+ {n:"I",to:"2026-10-31T23",title:"The trace of the hand",p:"Twenty conversations in six days. Should the irregularity be corrected, the mark cleaned away, the surface polished? Almost every guest defends what the hand leaves, and the material's right to answer back. On the very first day the machine is already in the room: Arendt at the typewriter."},
+ {n:"II",to:"2026-11-04T23",title:"The system and what it refuses",p:"A conveyor that works perfectly for the shapes it accepts. A woven pattern with a red thread laid across it. Notebooks clamped shut to protect a thought from being read."},
+ {n:"III",to:"2026-11-05T23",title:"Alone at the desk",p:"The guests leave. Aivar speaks to camera: an unfinished hand-bound book, a sentence he cannot change, two photographs that rewrite the beginning. And one nameless craftsman pointing at a crack."},
+ {n:"IV",to:"2026-11-17T23",title:"Who pays for the white wall",p:"The museum, the shop, the loading bay, the shredder. The conversation turns to institutions and to the bill: who is named on the wall, who leaves by the service door, who cleans up after the gesture."},
+ {n:"V",to:"2026-11-25T23",title:"Connection and its weight",p:"Two cups chained by their handles. A blind that reveals and hides. A bell wrapped in felt beside a father's marquetry. When does interpretation become speaking for someone else?"},
+ {n:"VI",to:"2026-12-31",title:"The machine in the room",p:"The series arrives where it began: the voice that always answers, the evidence of a meeting that never happened, the cloud's weight, the thread on the pawn, the handle still turning, the slot that decides what fits."}
+];
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmt=t=>{const d=new Date(t+":00Z");return d.getUTCDate()+" "+MON[d.getUTCMonth()]+" "+d.getUTCFullYear()};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const thumb=id=>"https://lh3.googleusercontent.com/d/"+id+"=w480";
+const firstQ=it=>{const a=it.lines.find(l=>l.who==="A");return a?a.text:(it.lines[0]||{}).text||"Dialogue to be added";};
+ITEMS.forEach((it,i)=>{it.i=i;it.m=MOVES.findIndex(m=>it.t<=m.to)});
+
+// counters + ticker
+document.getElementById("cN").textContent=ITEMS.length;
+document.getElementById("cH").textContent=new Set(ITEMS.filter(i=>i.kind==="dialogue"&&!/^UNIDENTIFIED/.test(i.hero)).map(i=>i.hero)).size;
+document.getElementById("ticker").innerHTML=[...ITEMS,...ITEMS].map(it=>"<span>"+esc(firstQ(it))+"</span>").join("");
+
+// background paintings
+const ART=["/dialogues/bg/a00.webp", "/dialogues/bg/a01.webp", "/dialogues/bg/a02.webp", "/dialogues/bg/a03.webp", "/dialogues/bg/a04.webp", "/dialogues/bg/a05.webp", "/dialogues/bg/a06.webp", "/dialogues/bg/a07.webp", "/dialogues/bg/a08.webp", "/dialogues/bg/a09.webp", "/dialogues/bg/a10.webp", "/dialogues/bg/a11.webp", "/dialogues/bg/a12.webp", "/dialogues/bg/a13.webp", "/dialogues/bg/a14.webp", "/dialogues/bg/a15.webp"];
+const sh=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+["s1","s2"].forEach((id,k)=>{const a=sh(ART.slice());document.getElementById(id).innerHTML=[...a,...a].map(s=>'<img alt="" loading="lazy" src="'+s+'">').join("")});
+
+// timeline
+(function(){const tl=document.getElementById("tl");const t0=Date.parse("2026-10-26T00:00Z"),t1=Date.parse("2026-12-03T00:00Z");
+ const pos=t=>((Date.parse(t+":00Z")-t0)/(t1-t0)*100);
+ const byDay={};let h="";
+ ITEMS.forEach(it=>{const day=it.t.slice(0,10);byDay[day]=(byDay[day]||0)+1;const n=byDay[day]-1;
+  const x=pos(day+"T12:00")+(n-1.5)*0.55;
+  h+='<button type="button" role="listitem" class="'+(it.kind==="monologue"?"mono":"")+'" style="left:'+x.toFixed(2)+'%" data-i="'+it.i+'" aria-label="'+esc(it.hero+", "+fmt(it.t))+'"></button>'});
+ [["2026-10-26","26 Oct"],["2026-11-05","5 Nov"],["2026-11-19","19 Nov"],["2026-12-02","2 Dec"]].forEach(([d,l],k)=>h+='<span class="lab'+(k%2?" b":"")+'" style="left:'+pos(d+"T12:00")+'%">'+l+'</span>');
+ h+='<span class="tip" id="tip"></span>';tl.innerHTML=h;const tip=document.getElementById("tip");
+ tl.addEventListener("pointerover",e=>{const b=e.target.closest("button");if(!b)return;const it=ITEMS[+b.dataset.i];tip.textContent=it.hero.replace(/^UNIDENTIFIED.*/,"Doomsday")+" · "+fmt(it.t);tip.style.left=b.style.left;tip.style.opacity=1});
+ tl.addEventListener("pointerout",()=>tip.style.opacity=0);
+ tl.addEventListener("click",e=>{const b=e.target.closest("button");if(b)openStage(+b.dataset.i)});
+})();
+
+// movements
+(function(){let h="";MOVES.forEach((m,k)=>{const its=ITEMS.filter(i=>i.m===k);if(!its.length)return;
+ h+='<section class="mv wrap" id="m'+(k+1)+'"><div class="mvh"><div class="mvn">'+m.n+'</div><div><div class="d">'+fmt(its[0].t)+(its.length>1&&its[0].t.slice(0,10)!==its[its.length-1].t.slice(0,10)?" – "+fmt(its[its.length-1].t):"")+" · "+its.length+" films</div><h3>"+m.title+'</h3></div><p>'+m.p+'</p></div><div class="grid">';
+ its.forEach(it=>{const name=/^UNIDENTIFIED/.test(it.hero)?"Doomsday":it.hero;
+  h+='<button type="button" class="card" data-i="'+it.i+'"><div class="ph"><img loading="lazy" alt="'+esc("Still: "+name+" and Aivar")+'" src="'+thumb(it.id)+'" onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'fb\',textContent:this.dataset.n}))" data-n="'+esc(name)+'"><span class="play">▶</span></div><div class="tx"><div class="who">'+esc(name)+'</div><div class="q">'+esc(firstQ(it))+'</div><div class="dt">'+fmt(it.t)+'</div></div></button>'});
+ h+="</div></section>"});
+ const box=document.getElementById("movements");box.innerHTML=h;
+ box.addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openStage(+c.dataset.i)});
+})();
+
+// stage
+const stage=document.getElementById("stage"),frame=document.getElementById("frame"),cap=document.getElementById("cap");let cur=-1,lastFocus=null;
+function openStage(i){cur=(i+ITEMS.length)%ITEMS.length;const it=ITEMS[cur];const name=/^UNIDENTIFIED/.test(it.hero)?"Doomsday":it.hero;
+ if(stage.hidden)lastFocus=document.activeElement;
+ frame.innerHTML='<iframe src="https://drive.google.com/file/d/'+it.id+'/preview" allow="autoplay; fullscreen" allowfullscreen title="'+esc(name+" and Aivar")+'"></iframe>';
+ let L=it.lines.map(l=>'<div class="line '+l.who+'"><small>'+(l.who==="A"?"Aivar":esc(name))+'</small><q>'+esc(l.text)+'</q></div>').join("");
+ if(!it.lines.length)L='<p class="meta">This film was added to the archive under the title “Doomsday”. Its dialogue and speaker will be named here.</p>';
+ const mv=MOVES[it.m];
+ cap.innerHTML='<div class="who">'+mv.n+" · "+esc(mv.title.toUpperCase())+'</div><h4>'+esc(name)+'</h4><div class="dt">'+fmt(it.t)+" · film "+(cur+1)+" of "+ITEMS.length+'</div>'+L+
+  (it.art?'<div class="meta"><b>In the room.</b> '+esc(it.art)+'</div>':"")+(it.end?'<div class="meta"><b>The pause.</b> '+esc(it.end)+'</div>':"")+
+  '<div class="ctl"><button type="button" data-go="-1">← Previous</button><button type="button" data-go="1">Next →</button></div><p class="fine">Fictional encounter. The guest’s line is original writing, not a quotation. If the film does not start, open it on <a target="_blank" rel="noopener" href="https://drive.google.com/file/d/'+it.id+'/view">Google Drive ↗</a>.</p>';
+ stage.hidden=false;document.body.style.overflow="hidden";history.replaceState(null,"","#film-"+(cur+1));document.getElementById("sx").focus()}
+function closeStage(){stage.hidden=true;frame.innerHTML="";document.body.style.overflow="";history.replaceState(null,"",location.pathname);if(lastFocus)lastFocus.focus()}
+document.getElementById("sx").onclick=closeStage;
+cap.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)openStage(cur+ +b.dataset.go)});
+stage.addEventListener("click",e=>{if(e.target===stage)closeStage()});
+addEventListener("keydown",e=>{if(stage.hidden)return;if(e.key==="Escape")closeStage();if(e.key==="ArrowRight")openStage(cur+1);if(e.key==="ArrowLeft")openStage(cur-1)});
+const hm=location.hash.match(/^#film-(\d+)/);if(hm)openStage(+hm[1]-1);
+
+// menu
+const sm=document.getElementById("sitemenu");
+document.getElementById("menubtn").onclick=()=>{sm.hidden=false;document.getElementById("menuclose").focus()};
+document.getElementById("menuclose").onclick=()=>{sm.hidden=true;document.getElementById("menubtn").focus()};
+sm.addEventListener("click",e=>{if(e.target.closest("a"))sm.hidden=true});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!sm.hidden)sm.hidden=true});
+
+// theses
+const TH=[{"en": ["The question stays with the living.", "Fifty times Aivar asks, and the guest does not answer. The guest hands the question back, sharper: “First ask who decided what counts as a fit.” The form refuses the oracle. This has been the rule of the core since 2022, in the Quiet Collaboration with AI: friction over validation."], "ru": ["Вопрос остаётся у живого.", "Пятьдесят раз Айвар спрашивает, и ни разу гость не отвечает. Он возвращает вопрос, только острее: «Сначала спроси, кто решил, что считается подходящим». Форма отказывается от оракула. Это правило ядра с 2022 года, в «Тихом Сотрудничестве» с ИИ: трение важнее одобрения."], "src": "Gebru · 2 Dec · and the series as a whole"}, {"en": ["The withheld gesture.", "Almost every scene ends with an action left undone. Weizenbaum's hand rests beside STOP without pressing it. The stamp comes down and stops short of the portrait. The brush is put down and the worn corner stays worn. The box stays open, the ruler is laid aside, the notebooks stay clamped. In the age of autocomplete the series practises non-completion. Its ethics live in the last three seconds."], "ru": ["Удержанный жест.", "Почти каждая сцена заканчивается недоделанным действием. Рука Вейценбаума лежит рядом с STOP и не нажимает. Штамп опускается и не касается портрета. Щётка отложена, потёртый угол остаётся потёртым. Шкатулка открыта, линейка отложена, тетради остаются в струбцинах. В эпоху автодополнения серия упражняется в незавершении. Её этика живёт в последних трёх секундах."], "src": "Weizenbaum · Steyerl · Tàpies · Cornell · Hesse · Kafka"}, {"en": ["The end was there on the first day.", "On 26 October, among the first four films, Aivar sits at a typewriter: “The machine arranged the words, who is speaking?” Arendt: “Whoever is prepared to answer for them,” and she turns the empty chair towards him. Five weeks later the series reaches Weizenbaum, Lanier, Zuboff and Gebru. It did not drift towards AI. It came back to the question it opened with."], "ru": ["Конец был в первом дне.", "26 октября, среди первых четырёх фильмов, Айвар сидит за пишущей машинкой: «Машина расставила слова, кто говорит?» Арендт: «Тот, кто готов за них ответить», и поворачивает к нему пустой стул. Через пять недель серия приходит к Вейценбауму, Ланье, Зубофф и Гебру. Она не дрейфовала к ИИ. Она вернулась к вопросу, с которого началась."], "src": "Arendt · 26 Oct → Gebru · 2 Dec"}, {"en": ["From the hand to the handle.", "The first movement asks what the hand leaves behind: Martin, Brâncuși, Burri and Tàpies all refuse to polish the trace away. The last asks who is still turning the handle. Next to Lanier, by a sign reading AUTOMATIC: “If this is automatic, why am I still turning the handle?” It is one question at two scales: who made this mark, and who is doing the work inside a system that hides them."], "ru": ["От руки к рукоятке.", "Первая часть спрашивает, что оставляет рука: Мартин, Бранкузи, Бурри и Тапиес отказываются полировать след. Последняя спрашивает, кто всё ещё крутит ручку. Рядом с Ланье, под табличкой AUTOMATIC: «Если это автоматически, почему я всё ещё кручу ручку?» Это один вопрос в двух масштабах: чей это след и кто работает внутри системы, которая его прячет."], "src": "Martin · Brâncuși · Burri · Tàpies → Lanier"}, {"en": ["Evidence is not a witness.", "Steyerl's scene describes the series itself: “This image looks like evidence. But the meeting never happened. What am I certifying?” Her answer: “Your power to persuade. The stamp cannot supply a witness.” So the page says it plainly. A synthetic meeting can carry a true question. It cannot vouch for a meeting. Only the person who signs it and answers for it can do that."], "ru": ["Улика не свидетель.", "Сцена со Штейерль описывает саму серию: «Это изображение выглядит как улика. Но встречи не было. Что я заверяю?» Ответ: «Свою силу убеждать. Печать не может предоставить свидетеля». Поэтому страница говорит это прямо. Синтетическая встреча может нести настоящий вопрос. Заверить встречу она не может. Гарант один: тот, кто подписывает и отвечает."], "src": "Steyerl · 27 Nov"}, {"en": ["Interpretation and the voices of the dead.", "Piper: interpretation becomes speaking for someone else “when you stop leaving room for their answer.” The series gives voices to Kafka, Arendt, Weil and Benjamin, who cannot reply. What protects it is the form: one short line, a question handed back, and the label “fictional” said out loud. The series carries its own critique and keeps it in view."], "ru": ["Интерпретация и голоса ушедших.", "Пайпер: интерпретация становится говорением за другого, «когда ты перестаёшь оставлять место для его ответа». Серия даёт голос Кафке, Арендт, Вейль, Беньямину, которые не могут возразить. Её страховка в форме: короткая реплика, вопрос, возвращённый назад, и открыто названная фикция. Серия содержит собственную критику и держит её на виду."], "src": "Piper · 25 Nov"}, {"en": ["Memory without resurrection.", "Whiteread: a perfect recording “can preserve the space, it cannot become the person.” Cornell: a key keeps “the distance between keeping something and being able to return.” Salcedo sits beside the marquetry Aivar's father made when he was young: “must remembering him mean keeping everything untouched?” Against today's promise of digital immortality, and in dialogue with Epstein's “cognitive immortality”, the series takes the sober side: the form is preserved, the life does not come back."], "ru": ["Память без воскрешения.", "Уайтрид: идеальная запись «может сохранить пространство, но не может стать человеком». Корнелл: ключ хранит «расстояние между тем, чтобы хранить, и тем, чтобы суметь вернуться». Сальседо рядом с маркетри, которое отец Айвара сделал в молодости: «разве помнить его значит не трогать ничего?» Против нынешнего обещания цифрового бессмертия, в диалоге с «когнитивным бессмертием» Эпштейна, серия выбирает трезвую сторону: форма сохраняется, жизнь не возвращается."], "src": "Whiteread · Cornell · Salcedo"}, {"en": ["The remainder that does not fit.", "Fuller: “For the shapes it accepts, what happens to everything else?” Taeuber-Arp: a pattern unites only “if it leaves room for someone who does not fit.” Varda: “the most important thing is what you left outside.” Crawford: what “your image leaves outside the frame.” In the latest film Aivar says it in his own voice: “I don't fit. Should I change myself?” The same question runs through the loom, the conveyor and the classifier."], "ru": ["Остаток, который не помещается.", "Фуллер: «Для форм, которые она принимает. А что со всем остальным?» Тойбер-Арп: узор объединяет, только «если оставляет место тому, кто не вписывается». Варда: «самое важное, возможно, то, что ты оставил снаружи». Кроуфорд: то, что «твоё изображение оставляет за кадром». В последнем фильме Айвар говорит это своим голосом: «Я не подхожу. Мне измениться?» Один вопрос проходит через ткацкий станок, конвейер и классификатор."], "src": "Fuller · Taeuber-Arp · Varda · Crawford · Gebru"}, {"en": ["The institution and the bill.", "In mid-November the conversation turns to who pays. Haacke: “The conditions that paid for it.” Fraser: who gets named on the wall and who leaves through the service door. Metzger: “Concern is easy when somebody else pays.” Ukeles: who keeps making creation possible. Then Crawford, beside a cotton cloud on a hose: the weight of everything we ask the machine to create. The material cost of AI is the art world's old question about hidden labour, at planetary scale."], "ru": ["Институция и счёт.", "В середине ноября разговор поворачивает к тому, кто платит. Хааке: «Условия, которые за неё заплатили». Фрейзер: кого называют на стене, а кто уходит через служебную дверь. Мецгер: «Забота легка, когда платит кто-то другой». Юкелес: кто поддерживает возможность творить. Затем Кроуфорд у ватного облака на шланге: вес всего, что мы просим машину создать. Материальная цена ИИ — это старый вопрос арт-мира о скрытом труде, только в планетарном масштабе."], "src": "Haacke · Fraser · Metzger · Ukeles → Crawford"}, {"en": ["Sequelism, practised.", "In a monologue of 5 November: “When does looking back become quietly rewriting the beginning?” That is Aivar's own word, sequelism (сиквелизм): new events change how the chapters already written are read. The page is built the same way. Each new conversation goes at the end and casts new light on the earlier ones. It is unfinished on purpose."], "ru": ["Сиквелизм на практике.", "Монолог 5 ноября: «Когда взгляд назад начинает тихо переписывать начало?» Это собственное слово Айвара, сиквелизм: новые события меняют понимание уже написанных глав. Страница устроена так же: каждый новый разговор добавляется в конец и по-новому освещает прежние. Она незавершённа намеренно."], "src": "Monologue · 5 Nov"}, {"en": ["The medium is in the dock.", "The tool that renders the meeting, a generative video model, is the tool under questioning by Weizenbaum, Lanier, Zuboff and Gebru. Aivar does not step outside the machine to criticise it. He asks from inside, on camera, and leaves the seams showing. That is the stance of the Codex and the Quiet Collaboration: working with AI every day, and not letting its familiar voice make the decisions. Weizenbaum: “Ask which decisions you have stopped examining because its voice feels familiar.”"], "ru": ["Медиум на скамье подсудимых.", "Инструмент, который рисует встречу (генеративная видеомодель), и есть тот инструмент, о котором спрашивают Вейценбаум, Ланье, Зубофф и Гебру. Айвар не выходит из машины, чтобы её критиковать. Он спрашивает изнутри, в кадре, и оставляет швы видимыми. Это позиция Кодекса и «Тихого Сотрудничества»: работать с ИИ ежедневно и не отдавать решений его знакомому голосу. Вейценбаум: «Спроси, какие решения ты перестал проверять, потому что его голос кажется знакомым»."], "src": "Weizenbaum · 27 Nov"}, {"en": ["What is new, said without inflation.", "Until very recently an artist could not, in one afternoon, put his own paintings in a room with Hannah Arendt or Joseph Weizenbaum and hear his question turned back on him. Now he can. The novelty is not the trick. It is the discipline applied to it: real works, real questions, invented answers, openly labelled, kept day after day as one continuous record."], "ru": ["Что здесь нового, без преувеличения.", "Ещё недавно художник не мог за один день посадить свои картины в комнату с Ханной Арендт или Джозефом Вейценбаумом и услышать свой вопрос возвращённым. Теперь может. Новизна не в трюке, а в дисциплине вокруг него: настоящие работы, настоящие вопросы, придуманные ответы, открыто названные, и непрерывная запись день за днём."], "src": ""}];
+document.getElementById("th").innerHTML=TH.map(t=>'<li><div data-l="en"><b>'+t.en[0]+'</b><p>'+t.en[1]+'</p></div><div data-l="ru"><b>'+t.ru[0]+'</b><p>'+t.ru[1]+'</p></div>'+(t.src?'<span class="src">'+t.src+'</span>':"")+'</li>').join("");
+const setL=ru=>{document.body.classList.toggle("ru",ru);document.getElementById("len").setAttribute("aria-pressed",!ru);document.getElementById("lru").setAttribute("aria-pressed",ru)};
+document.getElementById("len").onclick=()=>setL(false);document.getElementById("lru").onclick=()=>setL(true);
+
+// open questions
+const OQ=[["Who profits when your next move becomes predictable?", "Zuboff · the red thread on the white pawn"], ["When a machine always answers, which decisions have you stopped examining?", "Weizenbaum · the hand beside STOP"], ["Who carries the weight of everything we ask it to create?", "Crawford · the cloud on a hose"], ["The image looks like evidence; the meeting never happened. What are you certifying?", "Steyerl · the stamp held back"], ["If progress frees our hands, why does it own our attention?", "Tinguely · the watches that take time back"], ["Calling it intelligent can make the people doing the work disappear. Who is turning the handle?", "Lanier · AUTOMATIC"], ["When does preserving someone become speaking for them?", "Piper · Whiteread"], ["If protest needs permission, is it still protest?", "Brecht · the turnstile"]];
+document.getElementById("qs").innerHTML=OQ.map(q=>'<div>'+esc(q[0])+'<small>'+esc(q[1])+'</small></div>').join("");
+</script>
+</body>
+</html>
