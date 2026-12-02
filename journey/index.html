@@ -139,6 +139,7 @@ th{font:600 13px "Instrument Sans",sans-serif;color:var(--brass2)}
 footer{padding:36px 0 60px;color:var(--mute);font-size:15px;border-top:1px solid var(--line)}
 .leaflet-container{background:#0a1210;font-family:"Instrument Sans",sans-serif}
 .leaflet-control-attribution{background:rgba(13,23,20,.8)!important;color:#9a978a!important}.leaflet-control-attribution a{color:#c9b78a!important}
+.movebtn{min-height:38px;padding:6px 12px;font:600 13px "Instrument Sans",sans-serif;border-radius:10px;border:1px solid var(--brass);background:rgba(13,23,20,.9);color:var(--brass2);margin-top:8px!important}.movebtn[aria-pressed=true]{background:var(--brass);color:#14100a}
 .mapsw{display:flex;gap:4px;background:rgba(13,23,20,.88);border:1px solid var(--line);border-radius:12px;padding:4px}.mapsw button{min-height:36px;padding:6px 11px;font-size:13px;border-radius:8px;border:0;background:transparent;color:var(--mute)}.mapsw button[aria-pressed=true]{background:var(--brass);color:#14100a;font-weight:600}
 @media(max-width:600px){.mapsw button{padding:6px 8px;font-size:12px}}
 .leaflet-bar a{background:#16241f!important;color:var(--ink)!important;border-color:var(--line)!important}
@@ -475,7 +476,10 @@ function nullMax(next,B){const out=[];const cnt=new Int32Array(CELLS);for(let w=
 
 /* ---------- map ---------- */
 let origin=[53.3498,-6.2603];
-const map=L.map("map",{preferCanvas:true,zoomControl:true,worldCopyJump:true}).setView(origin,14);
+const coarse=matchMedia("(pointer: coarse)").matches;
+const map=L.map("map",{preferCanvas:true,zoomControl:true,worldCopyJump:true,dragging:!coarse}).setView(origin,14);
+if(coarse){const Mv=L.Control.extend({options:{position:"topleft"},onAdd(){const b=L.DomUtil.create("button","movebtn");b.type="button";b.textContent="✋ Move map";b.setAttribute("aria-pressed","false");L.DomEvent.disableClickPropagation(b);
+ b.addEventListener("click",()=>{const on=!map.dragging.enabled();on?map.dragging.enable():map.dragging.disable();b.setAttribute("aria-pressed",on);b.textContent=on?"✓ Done moving":"✋ Move map"});return b}});map.addControl(new Mv())}
 const ESRI="https://server.arcgisonline.com/ArcGIS/rest/services/",EA='Tiles &copy; <a href="https://www.esri.com/">Esri</a> and its data partners',OA='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 const T=(u,o)=>L.tileLayer(u,Object.assign({maxZoom:19,maxNativeZoom:18},o));
 const BASES={
@@ -778,7 +782,7 @@ frame();
 const G=window.gsap;
 if(G&&window.ScrollTrigger&&!reduce){G.registerPlugin(ScrollTrigger);
  if(window.SplitText){G.registerPlugin(SplitText);document.fonts.ready.then(()=>{const sp=new SplitText("#ht",{type:"chars,words"});G.from(sp.chars,{yPercent:110,opacity:0,stagger:0.025,duration:1.1,ease:"expo.out",delay:.2})})}
- G.timeline({scrollTrigger:{trigger:hero,start:"top top",end:"+=230%",scrub:1,pin:true,anticipatePin:1,onUpdate:s=>{const p=s.progress;setPhase(p<.22?0:p<.5?1:p<.75?2:3)}}})
+ G.timeline({scrollTrigger:{trigger:hero,start:"top top",end:innerWidth<700?"+=120%":"+=230%",scrub:1,pin:true,anticipatePin:1,onUpdate:s=>{const p=s.progress;setPhase(p<.22?0:p<.5?1:p<.75?2:3)}}})
   .to(st,{mix:1,duration:.45,ease:"none"}).to(st,{cam:1,duration:.5,ease:"power1.inOut"},.15).to(st,{hi:1,duration:.2},.5).to(st,{beam:1,duration:.25},.72).to({},{duration:.08});
  G.utils.toArray(".reveal").forEach(el=>G.to(el,{opacity:1,y:0,duration:.9,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 90%"}}));
  G.utils.toArray("section.band h2").forEach(el=>G.from(el,{opacity:0,y:24,duration:1,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%"}}));
