@@ -83,7 +83,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* places: [lng, lat] */
 const P={
- riga:[24.1064,56.9489],
+ riga:[24.12167,56.95796],      /* Baznicas iela x Gertrudes iela, St Gertrude Old Church (OpenStreetMap) */
  bt:[-6.25999,53.34187],
  corner:[-6.265073,53.356365],   /* Dorset St x Blessington St: the two photographs (Aivar's pin) */
  crossing:[-6.26385,53.35752],   /* Eccles St x Dorset St Upper: OpenStreetMap street nodes */
@@ -95,7 +95,7 @@ const m=x=>x<1000?Math.round(x/5)*5+" m":(x/1000).toLocaleString("en",{maximumFr
 const dCorner=dist(P.crossing,P.corner),dOsman=dist(P.crossing,P.osman),dFlight=dist(P.riga,P.bt);
 
 const CH=[
- {id:"riga",when:"Riga · about 1998 to 2000",t:"The boutique",where:"Riga, the Old Town",cam:{center:P.riga,zoom:13.6,pitch:50,bearing:-20},pin:"riga",
+ {id:"riga",when:"Riga · about 1998 to 2000",t:"The boutique",where:"Riga, the corner of Baznīcas and Ģertrūdes streets, by St Gertrude’s Old Church",cam:{center:P.riga,zoom:17.2,pitch:60,bearing:-30},pin:"riga",
   p:["A man used to come into the Venezia boutique where I worked. He was never a friend and hardly a customer: five or six visits over those years, always looking slowly, never buying, with a face that stayed in memory."]},
  {id:"bt",when:"Dublin · about 2019, and a year later",t:"Brown Thomas, the basement menswear",where:`Grafton Street, ${m(dFlight)} from Riga`,cam:{center:P.bt,zoom:16.6,pitch:58,bearing:30},pin:"bt",fly:true,
   p:["More than twenty years later I saw him in Dublin, in the basement menswear of Brown Thomas, behaving exactly the same way.","About a year later, with my daughter, I met him there again."]},
@@ -140,7 +140,7 @@ map.on("style.load",()=>{
  ready=true;go(current||"intro",true);
 });
 /* markers */
-const LABEL={riga:"Riga · the boutique",bt:"Brown Thomas",corner:"The corner of the photographs",crossing:"The crossing",osman:"Osman's corner"};
+const LABEL={riga:"Riga · Baznīcas × Ģertrūdes",bt:"Brown Thomas",corner:"The corner of the photographs",crossing:"The crossing",osman:"Osman's corner"};
 const MK={};for(const k in LABEL){const el=document.createElement("div");el.className="pin dim";el.innerHTML=`<i></i><span>${esc(LABEL[k])}</span>`;MK[k]={el,m:new maplibregl.Marker({element:el,anchor:"center"}).setLngLat(P[k]).addTo(map)}}
 function light(k,showAll){for(const x in MK){MK[x].el.classList.toggle("dim",x!==k);MK[x].el.style.display=(showAll||x===k||["corner","crossing","osman"].includes(x)&&["corner","crossing","osman"].includes(k))?"":"none"}}
 /* sight lines that draw in */
