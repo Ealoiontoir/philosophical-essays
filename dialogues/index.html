@@ -286,7 +286,8 @@ document.getElementById("sx").onclick=closeStage;
 cap.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)openStage(cur+ +b.dataset.go)});
 stage.addEventListener("click",e=>{if(e.target===stage)closeStage()});
 addEventListener("keydown",e=>{if(stage.hidden)return;if(e.key==="Escape")closeStage();if(e.key==="ArrowRight")openStage(cur+1);if(e.key==="ArrowLeft")openStage(cur-1)});
-const hm=location.hash.match(/^#film-(\d+)/);if(hm)openStage(+hm[1]-1);
+function onHash(){const hm=location.hash.match(/^#film-(\d+)/);if(hm){openStage(+hm[1]-1);return}const el=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView()}
+addEventListener("hashchange",onHash);onHash();
 
 // menu
 const sm=document.getElementById("sitemenu");
