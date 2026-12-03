@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Криптографическая тревога · The Cryptographic Alarm</title>
+<meta name="description" content="Научный прорыв или начало перераспределения цифровой власти? Исследование NUCLEUS · CRYPTO-INTEL-001, 3 декабря 2026. A scientific breakthrough or the start of a redistribution of digital power?">
+<meta property="og:title" content="Криптографическая тревога · The Cryptographic Alarm">
+<meta property="og:description" content="Хронология, финансы, политика, матрица конкурирующих гипотез и прогноз на 12 месяцев · Chronology, money, politics, a competing-hypotheses matrix and a 12-month forecast">
+<meta property="og:image" content="hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Idea: an engraved scientific plate. Black-umber paper, gold hairlines, a lattice that runs under everything, one cold teal glint for what is still unknown. */
+  --bg:#0b0907; --bg2:#14100b; --bg3:#1c1710; --ink:#ece3d0; --muted:#a39a88; --rule:#3a3125;
+  --gold:#cfa95e; --gold2:#e8c983; --teal:#5fc1b6; --red:#d0644a; --grey:#7c7468; --violet:#a48ad6;
+  --display:"Cormorant Garamond",Georgia,serif; --body:"Source Serif 4",Georgia,serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:19px;line-height:1.66;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(rgba(207,169,94,.07) 1px,transparent 1.4px);background-size:28px 28px}
+body.lang-ru .en, body.lang-en .ru{display:none!important}
+a{color:var(--gold2);text-decoration-color:rgba(207,169,94,.45);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--teal));z-index:40;width:0}
+.bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 22px;
+  background:rgba(11,9,7,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);font:12px var(--mono)}
+.bar .mark{letter-spacing:.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .mark b{color:var(--gold);font-weight:500}
+.seg{display:inline-flex;border:1px solid var(--gold);border-radius:999px;overflow:hidden;flex:none}
+.seg button{font:600 12px var(--mono);letter-spacing:.1em;background:transparent;color:var(--gold);border:0;padding:6px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--gold);color:var(--bg)}
+
+/* hero */
+.hero{position:relative;min-height:92vh;display:grid;align-items:end;overflow:hidden;border-bottom:1px solid var(--rule)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9;filter:saturate(.95) contrast(1.04)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,9,7,.15) 0%,rgba(11,9,7,.25) 45%,rgba(11,9,7,.96) 92%)}
+.hero .in{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 6vw 7vh;width:100%}
+.kicker{font:500 12px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:var(--display);font-weight:500;font-size:clamp(46px,8.4vw,118px);line-height:.98;margin:.25em 0 .2em;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--gold2)}
+.lede{font-family:var(--display);font-size:clamp(22px,2.6vw,32px);line-height:1.3;max-width:820px;color:#e6dcc6;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:28px;font:12px var(--mono);letter-spacing:.08em;color:var(--muted)}
+.meta span b{color:var(--ink);font-weight:500}
+
+/* layout */
+main{max-width:1180px;margin:0 auto;padding:0 6vw}
+section{padding:88px 0 20px;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:0}
+.sec-head{display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:baseline;margin-bottom:28px}
+.num{font-family:var(--display);font-size:64px;line-height:1;color:var(--gold);font-weight:400}
+h2{font-family:var(--display);font-weight:500;font-size:clamp(32px,4.4vw,54px);line-height:1.06;margin:0}
+h2 small{display:block;font:500 12px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+h3{font-family:var(--display);font-weight:600;font-size:28px;line-height:1.15;margin:44px 0 12px;color:var(--gold2)}
+.prose{max-width:740px;margin-left:144px}
+.prose p{margin:0 0 1.05em}
+.wide{margin-left:144px}
+.pull{font-family:var(--display);font-style:italic;font-size:clamp(26px,3.2vw,38px);line-height:1.25;color:var(--gold2);border-left:2px solid var(--gold);padding:4px 0 4px 26px;margin:34px 0;max-width:820px}
+.note{font:13px/1.6 var(--mono);color:var(--muted);border-top:1px dashed var(--rule);padding-top:10px;margin-top:14px;max-width:820px}
+.tag{display:inline-block;font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:3px;border:1px solid currentColor;white-space:nowrap}
+.t-ok{color:var(--teal)}.t-no{color:var(--red)}.t-hyp{color:var(--gold)}.t-off{color:var(--violet)}
+
+/* key judgments */
+.kj{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:8px 0 0 144px}
+.kj div{background:var(--bg2);padding:22px 22px 24px}
+.kj .lvl{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.kj p{margin:10px 0 0;font-size:17px;line-height:1.55}
+
+/* timeline */
+.tl{position:relative;margin:10px 0 0 144px;padding-left:34px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--gold),var(--teal))}
+.tl .ev{position:relative;padding:0 0 26px}
+.tl .ev::before{content:"";position:absolute;left:-31px;top:9px;width:11px;height:11px;border:1px solid var(--gold);background:var(--bg);transform:rotate(45deg)}
+.tl .ev.hot::before{background:var(--gold)}
+.tl .ev.now::before{background:var(--teal);border-color:var(--teal);box-shadow:0 0 0 6px rgba(95,193,182,.15)}
+.tl .d{font:600 12px var(--mono);letter-spacing:.12em;color:var(--gold)}
+.tl .ev.now .d{color:var(--teal)}
+.tl .t{font-size:17.5px;line-height:1.55;max-width:720px}
+.tl .s{font:12px var(--mono);color:var(--muted)}
+.tl .era{font:600 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:6px 0 14px -34px;padding-left:34px}
+
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:16.5px;line-height:1.45}
+.tbl th{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid var(--gold)}
+.tbl td{padding:12px;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl tr:hover td{background:rgba(207,169,94,.04)}
+.tbl td:first-child{color:#f3ead7}
+.tblwrap{overflow-x:auto;margin-left:144px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:8px 0 0 144px}
+.stat{border:1px solid var(--rule);background:var(--bg2);padding:18px 18px 16px;position:relative}
+.stat .v{font-family:var(--display);font-size:52px;line-height:1;color:var(--gold2)}
+.stat .v.no{color:var(--red)}
+.stat .l{font-size:14.5px;line-height:1.4;color:var(--muted);margin-top:8px}
+.stat::before{content:"";position:absolute;top:-1px;left:-1px;width:14px;height:14px;border-top:1px solid var(--gold);border-left:1px solid var(--gold)}
+
+/* figures */
+figure{margin:34px 0 10px 144px;padding:22px 22px 16px;border:1px solid var(--rule);background:linear-gradient(180deg,var(--bg2),var(--bg))}
+figure .ft{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+figure .fs{font-size:15px;color:var(--muted);margin-bottom:12px}
+figcaption{font:12px/1.55 var(--mono);color:var(--muted);margin-top:10px}
+svg text{font-family:var(--mono)}
+.chart svg{width:100%;height:auto;display:block}
+
+/* two models */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0 0 144px}
+.duo div{border:1px solid var(--rule);padding:22px;background:var(--bg2)}
+.duo div:last-child{border-color:var(--gold)}
+.duo h4{margin:0 0 6px;font-family:var(--display);font-size:26px;font-weight:600}
+.duo p{margin:0 0 10px;font-size:16.5px}
+.duo .k{font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+
+/* ACH */
+.ach-ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.ach-ctrl .seg button{padding:6px 12px}
+.btn{font:600 12px var(--mono);letter-spacing:.08em;background:transparent;color:var(--muted);border:1px solid var(--rule);padding:6px 12px;border-radius:999px;cursor:pointer}
+.btn:hover{color:var(--ink);border-color:var(--muted)}
+.ach{width:100%;border-collapse:collapse;font-size:15.5px}
+.ach th{font:600 11px var(--mono);letter-spacing:.1em;color:var(--muted);padding:8px 6px;border-bottom:1px solid var(--gold);text-align:center}
+.ach th:first-child{text-align:left}
+.ach td{padding:8px 6px;border-bottom:1px solid var(--rule);text-align:center;font:500 14px var(--mono)}
+.ach td:first-child{text-align:left;font:16px var(--body)}
+.ach tr.off td{opacity:.28}
+.ach label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.ach input{accent-color:var(--gold);margin-top:5px}
+.ach .w{font:11px var(--mono);color:var(--muted);margin-left:auto;white-space:nowrap;padding-left:8px}
+.c2{color:var(--teal);font-weight:600}.c1{color:#8fcfc6}.c0{color:var(--grey)}.cm1{color:#e39a83}.cm2{color:var(--red);font-weight:600}
+.ach tfoot td{border-bottom:0;border-top:1px solid var(--gold);font-weight:600;color:var(--gold2);padding-top:12px}
+.achgrid{display:grid;grid-template-columns:1.35fr 1fr;gap:26px;align-items:start}
+.hyps{display:grid;gap:8px;margin-top:4px}
+.hyps div{font-size:15px;line-height:1.4;padding-left:46px;position:relative}
+.hyps b{position:absolute;left:0;top:0;font:600 13px var(--mono);color:var(--gold)}
+
+/* formula */
+.formula{font-family:var(--display);font-size:clamp(24px,3vw,34px);text-align:center;padding:18px 10px;margin:18px 0 0 144px;border:1px solid var(--rule);background:var(--bg2);letter-spacing:.02em}
+.formula i{font-style:italic}
+.formula sub{font-size:.55em}
+
+/* indicators */
+.ind{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:10px;margin:8px 0 0 144px}
+.ind div{border:1px solid var(--rule);padding:14px 14px 12px;background:var(--bg2);display:grid;grid-template-columns:72px 1fr;gap:8px;align-items:start}
+.ind b{font:600 12px var(--mono);color:var(--teal);letter-spacing:.06em;padding-top:3px}
+.ind span{font-size:15.5px;line-height:1.4}
+
+/* conclusion */
+.concl{margin-left:144px;max-width:800px}
+.concl p{margin:0 0 1.05em}
+.concl .lead{font-family:var(--display);font-size:clamp(26px,3vw,34px);line-height:1.3;color:#f1e7d1}
+.rank{list-style:none;padding:0;margin:20px 0 30px}
+.rank li{display:grid;grid-template-columns:160px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--rule);font-size:17px}
+.rank li span:first-child{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding-top:4px}
+
+.sources{margin-left:144px;columns:2;column-gap:40px;font-size:15px;line-height:1.5;padding:0;list-style:none}
+.sources li{break-inside:avoid;margin:0 0 10px;padding-left:18px;position:relative}
+.sources li::before{content:"◆";position:absolute;left:0;top:1px;font-size:9px;color:var(--gold)}
+.sources .src-org{font:11px var(--mono);letter-spacing:.08em;color:var(--muted);text-transform:uppercase;display:block}
+
+footer{max-width:1180px;margin:0 auto;padding:46px 6vw 70px;font:12px var(--mono);letter-spacing:.08em;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease}
+.reveal.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:860px){
+  body{font-size:18px}
+  .sec-head{grid-template-columns:1fr;gap:6px}
+  .num{font-size:44px}
+  .prose,.wide,.kj,.tl,.tblwrap,.stats,figure,.duo,.formula,.ind,.concl,.sources{margin-left:0}
+  .duo,.achgrid{grid-template-columns:1fr}
+  .sources{columns:1}
+  .rank li{grid-template-columns:1fr;gap:4px}
+  figure{padding:16px 12px}
+  .hero{min-height:84vh}
+}
+</style>
+</head>
+<body class="lang-ru">
+<div class="progress" id="progress"></div>
+<header class="bar">
+  <div class="mark"><b>NUCLEUS</b> · CRYPTO-INTEL-001 · <span class="ru">Spirit of Time · Стратегическая разведка</span><span class="en">Spirit of Time · Strategic Intelligence</span></div>
+  <div class="seg" role="group" aria-label="Language">
+    <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<div class="hero">
+  <img src="hero.jpg" alt="" onerror="this.style.display='none'">
+  <div class="in">
+    <div class="kicker"><span class="ru">AHI / NUCLEUS · Аналитическое расследование</span><span class="en">AHI / NUCLEUS · Analytical investigation</span></div>
+    <h1><span class="ru">Криптографическая <em>тревога</em></span><span class="en">The Cryptographic <em>Alarm</em></span></h1>
+    <p class="lede"><span class="ru">Научный прорыв или начало перераспределения цифровой власти?</span><span class="en">A scientific breakthrough, or the beginning of a redistribution of digital power?</span></p>
+    <div class="meta">
+      <span><span class="ru">Дата</span><span class="en">Date</span>: <b class="ru">3 декабря 2026</b><b class="en">3 December 2026</b></span>
+      <span><span class="ru">Метод</span><span class="en">Method</span>: <b>OSINT · ACH · Event Study · <span class="ru">сценарии</span><span class="en">scenarios</span></b></span>
+      <span><span class="ru">Статус</span><span class="en">Status</span>: <b class="ru">открытая гипотеза, подлежит проверке</b><b class="en">open hypothesis, subject to testing</b></span>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<!-- 0. Key judgments -->
+<section class="reveal">
+  <div class="sec-head"><div class="num">◆</div><h2><small class="ru">Коротко</small><small class="en">In brief</small><span class="ru">Ключевые выводы</span><span class="en">Key judgments</span></h2></div>
+  <div class="prose">
+    <p class="ru">В конце ноября 2026 года почти одновременно заговорили крупнейшие технологические корпорации, американские спецслужбы и государственные институты: фундаментальные механизмы цифровой безопасности нужно модернизировать быстрее. Само по себе это не доказательство глобальной угрозы. Но сочетание научных открытий, согласованной корпоративной коммуникации, реакции государства и нервного финансового рынка позволяет рассмотреть происходящее как системный процесс.</p>
+    <p class="en">At the end of November 2026, the largest technology corporations, US intelligence agencies and state institutions began saying almost simultaneously that the basic machinery of digital security has to be modernised faster. On its own that does not prove a global threat. But the combination of scientific discoveries, coordinated corporate communication, state reaction and a nervous financial market lets us read what is happening as a systemic process.</p>
+  </div>
+  <div class="kj">
+    <div><span class="lvl t-ok">● <span class="ru">Высокая уверенность</span><span class="en">High confidence</span></span><p class="ru">Математический прорыв реален, но практический взлом действующей криптографии публично не продемонстрирован.</p><p class="en">The mathematical breakthrough is real, but no practical break of cryptography in use has been publicly demonstrated.</p></div>
+    <div><span class="lvl t-ok">● <span class="ru">Высокая уверенность</span><span class="en">High confidence</span></span><p class="ru">Программа криптографического перехода существовала с 2024 года. Событие её ускоряет, а не создаёт.</p><p class="en">The cryptographic migration programme has existed since 2024. The event accelerates it rather than creating it.</p></div>
+    <div><span class="lvl t-hyp">● <span class="ru">Средняя уверенность</span><span class="en">Medium confidence</span></span><p class="ru">Реальное открытие одновременно становится инструментом экономической и политической мобилизации. Одно не исключает другого.</p><p class="en">A real discovery is simultaneously becoming an instrument of economic and political mobilisation. One does not exclude the other.</p></div>
+    <div><span class="lvl t-no">● <span class="ru">Низкая уверенность</span><span class="en">Low confidence</span></span><p class="ru">Версии об искусственно организованной панике или скрытом массовом взломе не подтверждаются открытыми данными.</p><p class="en">Neither an engineered panic nor a hidden mass-scale break is supported by the open evidence.</p></div>
+  </div>
+</section>
+
+<!-- I. Question -->
+<section class="reveal">
+  <div class="sec-head"><div class="num">I</div><h2><small class="ru">Постановка вопроса</small><small class="en">The question</small><span class="ru">Не только криптография</span><span class="en">More than cryptography</span></h2></div>
+  <div class="prose">
+    <p class="ru">Исследовательский вопрос звучит так: не становится ли реальная технологическая угроза одновременно механизмом формирования нового рынка, перераспределения капитала и усиления зависимости общества от ограниченного числа технологических инфраструктур?</p>
+    <p class="en">The research question is this: is a real technological threat also becoming a mechanism for forming a new market, redistributing capital and deepening society's dependence on a small number of technological infrastructures?</p>
+    <p class="ru">Здесь важно избежать двух одинаково непродуктивных крайностей: безусловного доверия заявлениям корпораций и предположения о заговоре только потому, что их интересы совпали.</p>
+    <p class="en">Two equally unproductive extremes have to be avoided: unconditional trust in corporate statements, and the assumption of a conspiracy simply because interests coincide.</p>
+    <p class="ru">Метод: структурированный разведывательный анализ. Анализ конкурирующих гипотез (ACH) Ричардса Хойера, проверка источников по стандарту ICD 203, выявление экономических стимулов, событийный анализ рынка и прогноз по наблюдаемым индикаторам. Происходящее рассматривается как пересечение четырёх процессов.</p>
+    <p class="en">Method: structured intelligence analysis. Richards Heuer's Analysis of Competing Hypotheses (ACH), source evaluation under the ICD 203 standard, mapping of economic incentives, a market event study and forecasting by observable indicators. What is happening is read as the intersection of four processes.</p>
+  </div>
+  <figure>
+    <div class="ft"><span class="ru">Четыре процесса</span><span class="en">Four processes</span></div>
+    <div class="fs"><span class="ru">Событие лежит на их пересечении, а не в одном из них</span><span class="en">The event sits where they intersect, not inside any one of them</span></div>
+    <div class="chart" id="fig-four"></div>
+  </figure>
+</section>
+
+<!-- II. Chronology -->
+<section class="reveal">
+  <div class="sec-head"><div class="num">II</div><h2><small class="ru">Что установлено документально</small><small class="en">What is documented</small><span class="ru">Хронология</span><span class="en">Chronology</span></h2></div>
+  <div class="tl">
+    <div class="era ru">Подготовленная почва · 2024–2026</div><div class="era en">Prepared ground · 2024–2026</div>
+    <div class="ev"><div class="d">13.08.2024</div><div class="t ru">NIST утверждает первые три стандарта постквантовой криптографии: ML-KEM, ML-DSA, SLH-DSA.</div><div class="t en">NIST approves the first three post-quantum cryptography standards: ML-KEM, ML-DSA, SLH-DSA.</div><div class="s">NIST</div></div>
+    <div class="ev"><div class="d">23.06.2025</div><div class="t ru">Евросоюз публикует дорожную карту перехода на постквантовые стандарты.</div><div class="t en">The European Union publishes its roadmap for the transition to post-quantum standards.</div><div class="s ru">Европейская комиссия</div><div class="s en">European Commission</div></div>
+    <div class="ev"><div class="d">06.2026</div><div class="t ru">Президентский указ США об ускоренной модернизации криптографической инфраструктуры: сроки для федеральных систем, требования к подрядчикам, продвижение стандартов NIST за рубежом.</div><div class="t en">A US executive order on accelerated modernisation of cryptographic infrastructure: deadlines for federal systems, contractor requirements, promotion of NIST standards abroad.</div><div class="s ru">Белый дом</div><div class="s en">The White House</div></div>
+    <div class="era ru">Ноябрь 2026 · накопление</div><div class="era en">November 2026 · build-up</div>
+    <div class="ev"><div class="d">16.11.2026</div><div class="t ru">Anthropic передаёт внешним криптографам ещё не опубликованные математические результаты, полученные с помощью ИИ.</div><div class="t en">Anthropic shares unpublished, AI-derived mathematical results with outside cryptographers.</div><div class="s">CIRG</div></div>
+    <div class="ev"><div class="d">18.11.2026</div><div class="t ru">ЕЦБ предупреждает о переоценённости ИИ-компаний, долговом финансировании инфраструктуры и риске переоценки активов.</div><div class="t en">The ECB warns of overvalued AI companies, debt-financed infrastructure and the risk of an asset repricing.</div><div class="s">ECB · Financial Stability Review</div></div>
+    <div class="ev"><div class="d">27–29.11.2026</div><div class="t ru">В соцсетях расходятся слухи о взломе RSA-2048. Доказательств практического взлома нет.</div><div class="t en">Rumours of a broken RSA-2048 spread on social media. There is no evidence of a practical break.</div><div class="s">The Verge</div></div>
+    <div class="ev hot"><div class="d">30.11.2026</div><div class="t ru">Anthropic публикует четыре теоретические работы о криптографии на решётках. Это не демонстрация взлома RSA.</div><div class="t en">Anthropic publishes four theoretical papers on lattice cryptography. This is not a demonstration of breaking RSA.</div><div class="s">Anthropic · CIRG</div></div>
+    <div class="era ru">Декабрь 2026 · реакция</div><div class="era en">December 2026 · reaction</div>
+    <div class="ev"><div class="d">01.12.2026</div><div class="t ru">Cloudflare и британский NCSC: опубликованные открытия не компрометируют действующие постквантовые системы.</div><div class="t en">Cloudflare and the UK NCSC: the published discoveries do not compromise current post-quantum systems.</div><div class="s">Cloudflare · NCSC</div></div>
+    <div class="ev hot"><div class="d">02.12.2026</div><div class="t ru">NSA выпускает срочную рекомендацию ускорить переход. Восемь компаний (Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle) публикуют совместное заявление. В отдельном заявлении NSA, CISA и ONCD говорится, что непосредственной и повсеместной угрозы нет.</div><div class="t en">The NSA issues an urgent advisory to accelerate migration. Eight companies (Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle) publish a joint statement. A separate NSA, CISA and ONCD statement says there is no immediate, widespread threat.</div><div class="s">NSA · Anthropic</div></div>
+    <div class="ev now"><div class="d">03.12.2026 · <span class="ru">сегодня</span><span class="en">today</span></div><div class="t ru">Падают криптовалюты, растут акции Cloudflare, CrowdStrike и Zscaler (+5–10% в ранней торговле). Глава Cloudflare призывает не недооценивать риск для RSA и эллиптических кривых.</div><div class="t en">Crypto-assets fall; Cloudflare, CrowdStrike and Zscaler shares rise (+5–10% in early trading). Cloudflare's CEO warns against underestimating the risk to RSA and elliptic curves.</div><div class="s">Reuters · MarketWatch · WSJ</div></div>
+  </div>
+  <p class="pull wide"><span class="ru">Первый вывод: сегодняшнее событие не создаёт программу модернизации с нуля. Оно ускоряет уже запущенный политический, технологический и экономический процесс.</span><span class="en">First conclusion: today's event does not create the modernisation programme from scratch. It accelerates a political, technological and economic process already under way.</span></p>
+  <h3 class="wide"><span class="ru">Что подтверждено, а что нет</span><span class="en">What is confirmed and what is not</span></h3>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th><span class="ru">Утверждение</span><span class="en">Claim</span></th><th><span class="ru">Статус</span><span class="en">Status</span></th></tr></thead>
+    <tbody>
+      <tr><td><span class="ru">Восемь компаний призвали ускорить переход на новую криптографию</span><span class="en">Eight companies called for a faster move to new cryptography</span></td><td><span class="tag t-ok"><span class="ru">Подтверждено</span><span class="en">Confirmed</span></span></td></tr>
+      <tr><td><span class="ru">Правительство получило от компаний закрытые сведения об открытиях ИИ</span><span class="en">The government received non-public information on AI discoveries from the companies</span></td><td><span class="tag t-ok"><span class="ru">Подтверждено</span><span class="en">Confirmed</span></span></td></tr>
+      <tr><td><span class="ru">RSA-2048 практически взломан</span><span class="en">RSA-2048 has been broken in practice</span></td><td><span class="tag t-no"><span class="ru">Не подтверждено</span><span class="en">Not confirmed</span></span></td></tr>
+      <tr><td><span class="ru">ECDSA практически взломан</span><span class="en">ECDSA has been broken in practice</span></td><td><span class="tag t-no"><span class="ru">Не подтверждено</span><span class="en">Not confirmed</span></span></td></tr>
+      <tr><td><span class="ru">AES-256 скомпрометирован</span><span class="en">AES-256 is compromised</span></td><td><span class="tag t-no"><span class="ru">Не подтверждено</span><span class="en">Not confirmed</span></span></td></tr>
+      <tr><td><span class="ru">Банки и платёжные системы перестанут работать</span><span class="en">Banks and payment systems will stop working</span></td><td><span class="tag t-hyp"><span class="ru">Гипотеза</span><span class="en">Hypothesis</span></span></td></tr>
+      <tr><td><span class="ru">Все частные переписки станут доступны</span><span class="en">All private correspondence will become readable</span></td><td><span class="tag t-hyp"><span class="ru">Гипотеза</span><span class="en">Hypothesis</span></span></td></tr>
+      <tr><td><span class="ru">Криптографическую модернизацию нужно ускорить</span><span class="en">Cryptographic modernisation must be accelerated</span></td><td><span class="tag t-off"><span class="ru">Официальная рекомендация</span><span class="en">Official recommendation</span></span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- III. Technology -->
+<section class="reveal">
+  <div class="sec-head"><div class="num">III</div><h2><small class="ru">Технологический аспект</small><small class="en">Technology</small><span class="ru">Что на самом деле нашёл ИИ</span><span class="en">What the AI actually found</span></h2></div>
+  <div class="prose">
+    <p class="ru">Первоисточник открыт: репозиторий Anthropic с четырьмя математическими работами и формализацией результатов на языке Lean 4. По документации репозитория, открытия сделаны исследовательской моделью Claude, формализация тоже выполнена моделями ИИ.</p>
+    <p class="en">The primary source is open: an Anthropic repository with four mathematical papers and a formalisation of the results in Lean 4. According to the repository's documentation, the discoveries were made by a research model of Claude, and the formalisation was also done by AI models.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="v">4</div><div class="l ru">научные работы</div><div class="l en">research papers</div></div>
+    <div class="stat"><div class="v">132</div><div class="l ru">основных формализованных утверждения</div><div class="l en">core formalised statements</div></div>
+    <div class="stat"><div class="v">190</div><div class="l ru">дополнительных утверждений</div><div class="l en">supporting statements</div></div>
+    <div class="stat"><div class="v no"><span class="ru">Нет</span><span class="en">No</span></div><div class="l ru">подтверждённого практического взлома RSA-2048</div><div class="l en">confirmed practical break of RSA-2048</div></div>
+  </div>
+  <div class="prose" style="margin-top:28px">
+    <p class="ru">Главный результат: новый квантовый алгоритм для определённых задач на структурированных решётках, асимптотически быстрее прежних. Но независимая группа CIRG отмечает, что даже 2<sup>1000</sup> квантовых операций недостаточно для атаки на минимальные параметры действующих стандартов ML-KEM и ML-DSA. Классических улучшений против основных решёточных систем Anthropic не сообщает.</p>
+    <p class="en">The main result: a new quantum algorithm for certain problems on structured lattices, asymptotically faster than earlier methods. But the independent group CIRG notes that even 2<sup>1000</sup> quantum operations are not enough to attack the smallest parameter sets of the current ML-KEM and ML-DSA standards. Anthropic reports no classical improvement against mainstream lattice systems.</p>
+  </div>
+  <figure>
+    <div class="ft"><span class="ru">Вычислительная дистанция</span><span class="en">The computational distance</span></div>
+    <div class="fs"><span class="ru">Порядок величины, log₁₀. Каждая клетка шкалы в 10 раз больше предыдущей</span><span class="en">Order of magnitude, log₁₀. Each step on the scale is ten times the previous one</span></div>
+    <div class="chart" id="fig-scale"></div>
+    <figcaption><span class="ru">2¹²⁸ — классический уровень стойкости, принятый в стандартах (NIST level 1). 10⁸⁰ — общепринятая оценка числа атомов в наблюдаемой Вселенной. 2¹⁰⁰⁰ ≈ 10³⁰¹ — оценка CIRG для новой атаки, и даже её недостаточно.</span><span class="en">2¹²⁸ is the classical security level used in the standards (NIST level 1). 10⁸⁰ is the common estimate of atoms in the observable universe. 2¹⁰⁰⁰ ≈ 10³⁰¹ is CIRG's figure for the new attack, and even that falls short.</span></figcaption>
+  </figure>
+  <p class="pull wide"><span class="ru">Математический прорыв есть. Практический прорыв публично не продемонстрирован. Но важнее алгоритма другое: ИИ стал самостоятельным инструментом математического поиска там, где десятилетиями держались прежние представления о сложности.</span><span class="en">There is a mathematical breakthrough. A practical one has not been publicly shown. But what matters more than the algorithm is this: AI has become an independent instrument of mathematical search where long-held assumptions about hardness used to stand.</span></p>
+  <div class="prose">
+    <p class="ru">Хорошая новость для обычных пользователей: шифрование дисков (FileVault, BitLocker) построено на симметричном AES. Возможный взлом RSA или ECDSA сам по себе не означает взлом AES.</p>
+    <p class="en">Good news for ordinary users: disk encryption (FileVault, BitLocker) is built on symmetric AES. A possible break of RSA or ECDSA does not by itself mean a break of AES.</p>
+  </div>
+</section>
+
+<!-- IV. Finance -->
+<section class="reveal">
+  <div class="sec-head"><div class="num">IV</div><h2><small class="ru">Финансовый аспект</small><small class="en">Money</small><span class="ru">Кому нужен новый рынок</span><span class="en">Who needs a new market</span></h2></div>
+  <div class="prose">
+    <p class="ru">Криптографическое предупреждение прозвучало ровно тогда, когда финансовые регуляторы стали всё серьёзнее говорить о переоценённости ИИ-компаний. ЕЦБ в ноябрьском докладе выделил три вещи: высокие оценки, растущее долговое финансирование инфраструктуры и риск переоценки активов при смене ожиданий инвесторов. 2 декабря Reuters написал о распродаже долговых инструментов, связанных с дата-центрами.</p>
+    <p class="en">The cryptographic warning came exactly when financial regulators were speaking ever more seriously about overvalued AI companies. In its November report the ECB singled out three things: high valuations, growing debt financing of infrastructure, and the risk of repricing if investor expectations shift. On 2 December Reuters reported a sell-off in debt instruments tied to data centres.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="v">$5,5<span class="ru"> трлн</span><span class="en">T</span></div><div class="l ru">прогноз капзатрат американских техгигантов до 2030 (ЕЦБ)</div><div class="l en">projected capex of US tech giants to 2030 (ECB)</div></div>
+    <div class="stat"><div class="v">&gt;3%</div><div class="l ru">ВВП США в год на инфраструктуру ИИ, 2025–2032</div><div class="l en">of US GDP a year on AI infrastructure, 2025–2032</div></div>
+    <div class="stat"><div class="v">$125,1<span class="ru"> млрд</span><span class="en">B</span></div><div class="l ru">долгосрочный долг Alphabet на 30.09.2026</div><div class="l en">Alphabet long-term debt at 30 Sep 2026</div></div>
+  </div>
+  <figure>
+    <div class="ft"><span class="ru">Alphabet — капитальные расходы</span><span class="en">Alphabet — capital expenditure</span></div>
+    <div class="fs"><span class="ru">Первые девять месяцев года, млрд долларов США</span><span class="en">First nine months of the year, US$ billion</span></div>
+    <div class="chart" id="fig-capex"></div>
+    <figcaption><span class="ru">Источник: квартальная отчётность Alphabet (SEC), 30.09.2026. Рост расходов не доказывает пузырь, но создаёт потребность в устойчивых будущих доходах.</span><span class="en">Source: Alphabet quarterly filing (SEC), 30 Sep 2026. Rising spend does not prove a bubble, but it creates a need for durable future revenue.</span></figcaption>
+  </figure>
+  <h3 class="wide"><span class="ru">Две экономики</span><span class="en">Two economies</span></h3>
+  <div class="duo">
+    <div><div class="k ru">Добровольный спрос</div><div class="k en">Voluntary demand</div><h4><span class="ru">Экономика возможностей</span><span class="en">Economy of opportunity</span></h4><p class="ru">ИИ покупают ради производительности, творчества и конкурентного преимущества. Подписку можно отменить.</p><p class="en">AI is bought for productivity, creativity and competitive edge. A subscription can be cancelled.</p></div>
+    <div><div class="k ru">В том числе регуляторный спрос</div><div class="k en">Including regulatory demand</div><h4><span class="ru">Экономика необходимости</span><span class="en">Economy of necessity</span></h4><p class="ru">Инфраструктуру модернизируют ради безопасности, соответствия стандартам и продолжения деятельности. Банк, атомная станция или ведомство не могут отказаться.</p><p class="en">Infrastructure is modernised for security, compliance and continuity. A bank, a nuclear plant or a ministry cannot opt out.</p></div>
+  </div>
+  <figure>
+    <div class="ft"><span class="ru">Контур экономических стимулов</span><span class="en">The incentive loop</span></div>
+    <div class="fs"><span class="ru">Гипотетическая модель стимулов, а не доказанная схема координации</span><span class="en">A hypothetical model of incentives, not a proven scheme of coordination</span></div>
+    <div class="chart" id="fig-loop"></div>
+  </figure>
+  <h3 class="wide"><span class="ru">Карта интересов</span><span class="en">Map of interests</span></h3>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th><span class="ru">Участник</span><span class="en">Actor</span></th><th><span class="ru">Потенциальный интерес</span><span class="en">Potential interest</span></th></tr></thead>
+    <tbody>
+      <tr><td>Anthropic</td><td><span class="ru">Криптоанализ, госконтракты, репутация передовых моделей. Ещё 27 октября предложила госорганам скидку 40% через GSA</span><span class="en">Cryptanalysis, government contracts, frontier-model reputation. Already on 27 October it offered agencies a 40% discount through the GSA</span></td></tr>
+      <tr><td>OpenAI</td><td><span class="ru">Институциональное внедрение ИИ, безопасность, корпоративный сектор</span><span class="en">Institutional adoption of AI, security, the enterprise sector</span></td></tr>
+      <tr><td>Microsoft · Amazon · Google · Oracle</td><td><span class="ru">Модернизация облаков (Azure, AWS, Google Cloud), государственные и корпоративные облачные системы</span><span class="en">Cloud modernisation (Azure, AWS, Google Cloud), government and enterprise cloud systems</span></td></tr>
+      <tr><td>Cloudflare</td><td><span class="ru">Роль поставщика защищённой интернет-инфраструктуры</span><span class="en">Role as a provider of secured internet infrastructure</span></td></tr>
+      <tr><td>Apple</td><td><span class="ru">Безопасность устройств и доверие к экосистеме</span><span class="en">Device security and trust in the ecosystem</span></td></tr>
+      <tr><td><span class="ru">Правительство США</span><span class="en">US government</span></td><td><span class="ru">Технологическое лидерство и защита национальной инфраструктуры</span><span class="en">Technological leadership and protection of national infrastructure</span></td></tr>
+      <tr><td><span class="ru">Компании кибербезопасности</span><span class="en">Cybersecurity firms</span></td><td><span class="ru">Расширение рынка защитных услуг</span><span class="en">A larger market for protective services</span></td></tr>
+      <tr><td><span class="ru">Банки и малый бизнес</span><span class="en">Banks and small business</span></td><td><span class="ru">Не выигрывают: дополнительные расходы и требования</span><span class="en">Not winners: added costs and requirements</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note wide"><span class="ru">Это карта потенциальных стимулов. Финансовая выгода от события не доказывает, что выгодополучатель его организовал.</span><span class="en">This is a map of potential incentives. Profiting from an event does not prove that the beneficiary organised it.</span></p>
+</section>
+
+<!-- V. Politics -->
+<section class="reveal">
+  <div class="sec-head"><div class="num">V</div><h2><small class="ru">Политический аспект</small><small class="en">Politics</small><span class="ru">Кто определит стандарты доверия</span><span class="en">Who will set the standards of trust</span></h2></div>
+  <div class="prose">
+    <p class="ru">Совместное заявление ONCD, NSA и CISA от 2 декабря использует термин Super Intelligence (SI) — сверхинтеллект — и описывает сотрудничество государства с разработчиками ИИ, облачными компаниями, производителями полупроводников и владельцами критической инфраструктуры как стратегическое направление. Это не значит, что государство доказало создание сверхинтеллекта. Это значит, что изменился политический язык.</p>
+    <p class="en">The joint ONCD, NSA and CISA statement of 2 December uses the term Super Intelligence (SI) and describes the state's cooperation with AI developers, cloud companies, chipmakers and owners of critical infrastructure as a strategic line. This does not mean the state has proven that superintelligence exists. It means the political language has changed.</p>
+    <p class="ru">ИИ перестаёт быть только коммерческой технологией и получает статус стратегической инфраструктуры, как энергетика, полупроводники, спутники и связь. Возникает новая взаимозависимость: государству нужны вычислительные ресурсы и компетенции компаний, компании получают институциональный спрос, регуляторное влияние и доступ к госсектору.</p>
+    <p class="en">AI stops being only a commercial technology and acquires the status of strategic infrastructure, like energy, semiconductors, satellites and telecoms. A new interdependence emerges: the state needs the companies' compute and expertise; the companies gain institutional demand, regulatory influence and access to the public sector.</p>
+  </div>
+  <div class="kj">
+    <div><span class="lvl t-hyp">01</span><p class="ru"><b>Сближение государства и корпораций.</b> Компании получают роль в нацбезопасности, государство — основания для координации и контроля.</p><p class="en"><b>State and corporations converge.</b> Companies gain a role in national security; the state gains grounds for coordination and control.</p></div>
+    <div><span class="lvl t-hyp">02</span><p class="ru"><b>Борьба за международные стандарты.</b> Указ прямо предусматривает продвижение стандартов NIST за рубежом. Это официальная политика, а не догадка.</p><p class="en"><b>A contest over international standards.</b> The executive order explicitly provides for promoting NIST standards abroad. That is stated policy, not a guess.</p></div>
+    <div><span class="lvl t-no">03</span><p class="ru"><b>Ограничение доступа к мощным моделям.</b> Если модели ускоряют криптоанализ, их могут счесть технологией двойного назначения: лицензии, закрытые контуры, экспортный контроль. Пока это прогноз.</p><p class="en"><b>Restricted access to powerful models.</b> If models speed up cryptanalysis they may be treated as dual-use: licensing, closed research enclaves, export controls. For now this is a forecast.</p></div>
+  </div>
+  <div class="prose" style="margin-top:26px">
+    <p class="ru">Важный противовес: европейская программа постквантового перехода существовала независимо от американского заявления. Это аргумент против объяснения всего процесса одними интересами американских корпораций. Европа, Китай и другие центры будут защищать собственную криптографическую и вычислительную независимость. Конкуренция идёт уже не только между моделями, но между целыми инфраструктурами цифрового доверия.</p>
+    <p class="en">An important counterweight: Europe's post-quantum programme existed independently of the American statement. That argues against explaining the whole process by the interests of US corporations alone. Europe, China and other centres will defend their own cryptographic and computational independence. The competition is no longer only between models but between whole infrastructures of digital trust.</p>
+  </div>
+</section>
+
+<!-- VI. Psychology -->
+<section class="reveal">
+  <div class="sec-head"><div class="num">VI</div><h2><small class="ru">Психология информационного кризиса</small><small class="en">The psychology of an information crisis</small><span class="ru">Асимметрия знания</span><span class="en">Asymmetry of knowledge</span></h2></div>
+  <div class="prose">
+    <p class="ru">Общество получает предупреждение о фундаментальной угрозе, но не имеет технической информации, чтобы самостоятельно оценить её масштаб. В такой структуре одни и те же организации могут выступать сразу в нескольких ролях.</p>
+    <p class="en">Society receives a warning of a fundamental threat but lacks the technical information to judge its scale for itself. In such a structure the same organisations can play several roles at once.</p>
+  </div>
+  <figure>
+    <div class="ft"><span class="ru">Три роли одного участника</span><span class="en">Three roles of one actor</span></div>
+    <div class="fs"><span class="ru">Аналитическая модель возможной обратной связи, а не доказанная схема</span><span class="en">An analytical model of a possible feedback loop, not a proven scheme</span></div>
+    <div class="chart" id="fig-roles"></div>
+  </figure>
+  <div class="prose">
+    <p class="ru">Такая структура может сложиться естественно, без тайного соглашения: участники искренне стремятся к безопасности и одновременно получают выгоду. Работает механизм рефлексивности: ожидания рынка меняют сам рынок, а изменения воспринимаются как подтверждение ожиданий. 3 декабря Reuters и WSJ уже фиксируют разнонаправленную реакцию криптовалют и защитных компаний. Утверждать, что предупреждение было ради этой реакции, оснований нет.</p>
+    <p class="en">Such a structure can arise naturally, with no secret agreement: participants sincerely pursue security and profit at the same time. Reflexivity is at work: market expectations change the market, and the change is then read as proof of the expectation. On 3 December Reuters and the WSJ already record opposite moves in crypto-assets and security stocks. There are no grounds to claim the warning was issued for the sake of that move.</p>
+  </div>
+</section>
+
+<!-- VII. ACH -->
+<section class="reveal">
+  <div class="sec-head"><div class="num">VII</div><h2><small class="ru">Профессиональный реестр</small><small class="en">Professional register</small><span class="ru">Матрица конкурирующих гипотез</span><span class="en">Competing-hypotheses matrix</span></h2></div>
+  <div class="prose">
+    <p class="ru">Метод Хойера ищет не доказательства любимой гипотезы, а факты, способные её опровергнуть. Побеждает гипотеза с наименьшим числом противоречий, а не с наибольшим числом подтверждений. Отключайте отдельные факты, чтобы проверить устойчивость вывода.</p>
+    <p class="en">Heuer's method does not look for evidence for a favourite hypothesis; it looks for facts that could refute it. The winner is the hypothesis with the fewest inconsistencies, not the most confirmations. Switch individual facts off to test how robust the conclusion is.</p>
+  </div>
+  <figure>
+    <div class="achgrid">
+      <div>
+        <div class="ach-ctrl">
+          <div class="seg" role="group" aria-label="Weights"><button type="button" data-w="1" aria-pressed="true"><span class="ru">С весами</span><span class="en">Weighted</span></button><button type="button" data-w="0" aria-pressed="false"><span class="ru">Без весов</span><span class="en">Unweighted</span></button></div>
+          <button type="button" class="btn" id="ach-reset"><span class="ru">Восстановить</span><span class="en">Reset</span></button>
+        </div>
+        <div style="overflow-x:auto"><table class="ach" id="ach"></table></div>
+      </div>
+      <div>
+        <div class="ft"><span class="ru">Баллы противоречий</span><span class="en">Inconsistency score</span></div>
+        <div class="fs"><span class="ru">Меньше — лучше</span><span class="en">Lower is better</span></div>
+        <div class="chart" id="fig-ach"></div>
+        <div class="hyps">
+          <div><b>H1</b><span class="ru">Реальный научный прорыв, требующий превентивных мер</span><span class="en">A real scientific breakthrough requiring preventive measures</span></div>
+          <div><b>H2</b><span class="ru">Преимущественно коммерческий ажиотаж ради спроса</span><span class="en">Mainly commercial hype to stimulate demand</span></div>
+          <div><b>H3</b><span class="ru">Ускорение государственной технологической политики и стандартизации</span><span class="en">Acceleration of state technology policy and standardisation</span></div>
+          <div><b>H4</b><span class="ru">Уже существует нераскрытый практический массовый взлом</span><span class="en">A practical mass-scale break already exists, undisclosed</span></div>
+        </div>
+      </div>
+    </div>
+    <figcaption><span class="ru">+2 / +1 — согласуется · · — нейтрально · −1 / −2 — противоречит. Оценки и веса экспертные, а не статистические вероятности; часть свидетельств взаимосвязана.</span><span class="en">+2 / +1 consistent · · neutral · −1 / −2 inconsistent. Scores and weights are expert judgments, not statistical probabilities; some evidence is interdependent.</span></figcaption>
+  </figure>
+  <div class="prose">
+    <p class="ru"><b>Результат:</b> научная (H1) и политико-институциональная (H3) гипотезы лучше всего согласуются с открытыми данными. Чисто коммерческая версия (H2) не объясняет всего массива фактов, но как дополнительный процесс — коммерческое использование реального открытия — остаётся правдоподобной. Скрытый массовый взлом (H4) логически не исключён, но имеет слабую публичную базу: против него говорят и независимые криптографы, и сами ведомства.</p>
+    <p class="en"><b>Result:</b> the scientific (H1) and political-institutional (H3) hypotheses fit the open evidence best. The purely commercial reading (H2) does not explain the whole body of facts, but as an additional process — commercial use of a real discovery — it remains plausible. A hidden mass-scale break (H4) is not logically excluded, but its public basis is weak: both independent cryptographers and the agencies themselves argue against it.</p>
+  </div>
+</section>
+
+<!-- VIII. Event study -->
+<section class="reveal">
+  <div class="sec-head"><div class="num">VIII</div><h2><small class="ru">Проверка финансовой гипотезы</small><small class="en">Testing the financial hypothesis</small><span class="ru">Событийный анализ</span><span class="en">Event study</span></h2></div>
+  <div class="prose">
+    <p class="ru">Чтобы понять, принесли ли заявления компаниям аномальную выгоду, финансовая экономика использует событийный анализ. Аномальная доходность — это фактическая доходность акции минус ожидаемая по её исторической связи с рынком:</p>
+    <p class="en">To learn whether the statements brought the companies abnormal gains, financial economics uses an event study. Abnormal return is a stock's actual return minus the return expected from its historical link to the market:</p>
+  </div>
+  <div class="formula"><i>AR</i><sub>i,t</sub> = <i>R</i><sub>i,t</sub> − (<i>α</i><sub>i</sub> + <i>β</i><sub>i</sub><i>R</i><sub>m,t</sub>) &nbsp;&nbsp;·&nbsp;&nbsp; <i>CAR</i><sub>i</sub> = Σ<sub>t₁…t₂</sub> <i>AR</i><sub>i,t</sub></div>
+  <figure>
+    <div class="ft"><span class="ru">Окно события и группы сравнения</span><span class="en">Event window and comparison groups</span></div>
+    <div class="fs"><span class="ru">27 ноября — 11 декабря 2026. Часть окна ещё не наступила</span><span class="en">27 November — 11 December 2026. Part of the window has not happened yet</span></div>
+    <div class="chart" id="fig-window"></div>
+    <figcaption><span class="ru">Параллельно: объёмы торгов, опционные позиции, сделки руководителей, новые госконтракты, изменения прогнозов выручки. Расчёт не выполнен: полной выборки нет. Выдавать выдуманные проценты вероятности манипуляции было бы методологически неверно.</span><span class="en">In parallel: trading volumes, options positioning, insider transactions, new government contracts, revenue-guidance changes. The calculation has not been run: the full sample does not exist yet. Producing invented probabilities of manipulation would be methodologically wrong.</span></figcaption>
+  </figure>
+</section>
+
+<!-- IX. Forecast -->
+<section class="reveal">
+  <div class="sec-head"><div class="num">IX</div><h2><small class="ru">Дедуктивный прогноз</small><small class="en">Deductive forecast</small><span class="ru">Ближайшие 12 месяцев</span><span class="en">The next 12 months</span></h2></div>
+  <div class="prose">
+    <p class="ru">Это не предсказание неизбежного, а сценарии, выведенные из уже существующих обязательств, стимулов и институциональных решений. Прогноз зафиксирован 3 декабря 2026 года и может быть проверен.</p>
+    <p class="en">This is not a prophecy of the inevitable but scenarios deduced from commitments, incentives and institutional decisions that already exist. The forecast is fixed on 3 December 2026 and can be checked.</p>
+  </div>
+  <figure>
+    <div class="ft"><span class="ru">Сценарии по горизонту и уверенности</span><span class="en">Scenarios by horizon and confidence</span></div>
+    <div class="fs"><span class="ru">Месяцы от 3 декабря 2026</span><span class="en">Months from 3 December 2026</span></div>
+    <div class="chart" id="fig-gantt"></div>
+  </figure>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th style="width:18%"><span class="ru">Горизонт</span><span class="en">Horizon</span></th><th><span class="ru">Что ожидается</span><span class="en">What to expect</span></th></tr></thead>
+    <tbody>
+      <tr><td><span class="ru">7–14 дней · до 17.12</span><span class="en">7–14 days · to 17 Dec</span></td><td><span class="ru">Новые заявления криптографов, ведомств и компаний. Активная реклама «постквантовых» продуктов. Резкие колебания рынков на слухах.</span><span class="en">More statements from cryptographers, agencies and companies. Aggressive marketing of "post-quantum" products. Sharp market swings on rumours.</span></td></tr>
+      <tr><td><span class="ru">1–3 месяца · зима</span><span class="en">1–3 months · winter</span></td><td><span class="ru">Корпоративные программы криптоаудита, защитные ИИ-агенты, госрекомендации и требования к поставщикам критической инфраструктуры.</span><span class="en">Corporate crypto-audit programmes, defensive AI agents, government guidance and requirements for critical-infrastructure suppliers.</span></td></tr>
+      <tr><td><span class="ru">3–6 месяцев · весна 2027</span><span class="en">3–6 months · spring 2027</span></td><td><span class="ru">Возможное разделение рынка на обычные коммерческие модели и закрытые исследовательские контуры. Внимание к опасным возможностям автономных агентов.</span><span class="en">A possible split between ordinary commercial models and closed research enclaves. Scrutiny of dangerous capabilities in autonomous agents.</span></td></tr>
+      <tr><td><span class="ru">6–12 месяцев · 2027</span><span class="en">6–12 months · 2027</span></td><td><span class="ru">Ускоренная модернизация, рост требований к цифровой идентификации и подписям, укрепление крупнейших защищённых облаков.</span><span class="en">Faster modernisation, tougher requirements for digital identity and code signing, consolidation of the largest secured clouds.</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note wide"><span class="ru">Новый рынок безопасности не обязательно спасёт весь сектор ИИ от коррекции. Он перераспределяет инвестиции, но не отменяет долгов, стоимости электроэнергии и необходимости окупать инфраструктуру.</span><span class="en">A new security market will not necessarily save the whole AI sector from a correction. It redistributes investment but does not cancel debt, the cost of electricity or the need to pay back the infrastructure.</span></p>
+</section>
+
+<!-- X. Indicators -->
+<section class="reveal">
+  <div class="sec-head"><div class="num">X</div><h2><small class="ru">Реестр наблюдения</small><small class="en">Watch register</small><span class="ru">Как отличить угрозу от ажиотажа</span><span class="en">How to tell a threat from hype</span></h2></div>
+  <div class="prose">
+    <p class="ru">Смотреть нужно не на слова руководителей, а на действия. Экстренная замена корневых сертификатов, внеплановая ротация ключей, срочные изменения протоколов банков, воспроизводимая атака на RSA или ECDSA — признаки реальной угрозы. Рекламные заявления без технических подтверждений — признак коммерческого ажиотажа. Независимые подтверждения из разных стран усиливают версию о реальной глобальной проблеме.</p>
+    <p class="en">Watch actions, not executives' words. Emergency replacement of root certificates, unscheduled key rotation, urgent changes to bank protocols, a reproducible attack on RSA or ECDSA — these signal a real threat. Marketing claims without technical confirmation signal commercial hype. Independent confirmation from several countries strengthens the case for a real global problem.</p>
+  </div>
+  <div class="ind">
+    <div><b>NUC-01</b><span class="ru">Независимое воспроизведение открытий</span><span class="en">Independent reproduction of the discoveries</span></div>
+    <div><b>NUC-02</b><span class="ru">Практические атаки на RSA или ECDSA</span><span class="en">Practical attacks on RSA or ECDSA</span></div>
+    <div><b>NUC-03</b><span class="ru">Изменение рекомендаций NIST</span><span class="en">Changes to NIST guidance</span></div>
+    <div><b>NUC-04</b><span class="ru">Новые госбюджеты и контракты</span><span class="en">New government budgets and contracts</span></div>
+    <div><b>NUC-05</b><span class="ru">Аномальная доходность акций подписантов</span><span class="en">Abnormal returns of signatories' shares</span></div>
+    <div><b>NUC-06</b><span class="ru">Сделки руководителей и крупных акционеров</span><span class="en">Insider and major-shareholder trades</span></div>
+    <div><b>NUC-07</b><span class="ru">Платные продукты криптографической защиты</span><span class="en">Paid cryptographic-protection products</span></div>
+    <div><b>NUC-08</b><span class="ru">Обязательные требования к частному сектору</span><span class="en">Mandatory requirements for the private sector</span></div>
+    <div><b>NUC-09</b><span class="ru">Концентрация рынка облачных услуг</span><span class="en">Concentration of the cloud market</span></div>
+    <div><b>NUC-10</b><span class="ru">Долги и капзатраты ИИ-компаний</span><span class="en">Debt and capex of AI companies</span></div>
+    <div><b>NUC-11</b><span class="ru">Ограничения распространения передовых моделей</span><span class="en">Limits on distributing frontier models</span></div>
+    <div><b>NUC-12</b><span class="ru">Альтернативные европейские и азиатские решения</span><span class="en">Alternative European and Asian solutions</span></div>
+  </div>
+</section>
+
+<!-- XI. Conclusion -->
+<section class="reveal">
+  <div class="sec-head"><div class="num">XI</div><h2><small class="ru">Итог</small><small class="en">Conclusion</small><span class="ru">Не заговор и не случайность</span><span class="en">Neither conspiracy nor accident</span></h2></div>
+  <div class="concl">
+    <p class="lead ru">Самое вероятное объяснение — не искусственно созданная угроза, а новый экономический и политический порядок, который складывается вокруг реальной технологической неопределённости.</p>
+    <p class="lead en">The most probable explanation is not a manufactured threat but a new economic and political order taking shape around a real technological uncertainty.</p>
+    <ul class="rank">
+      <li><span class="t-ok ru">Ядро · установлено</span><span class="t-ok en">Core · established</span><span class="ru">ИИ действительно нашёл новые математические пути в криптоанализе. Действующая криптография сегодня не взломана, расстояние до практической атаки огромно.</span><span class="en">AI really has found new mathematical routes in cryptanalysis. Cryptography in use is not broken today; the distance to a practical attack is vast.</span></li>
+      <li><span class="t-ok ru">Каркас · установлено</span><span class="t-ok en">Frame · established</span><span class="ru">Государства (США и ЕС) готовили переход с 2024 года. Событие стало катализатором подготовленной программы, а не её причиной.</span><span class="en">States (the US and the EU) have been preparing the transition since 2024. The event became a catalyst for a prepared programme, not its cause.</span></li>
+      <li><span class="t-hyp ru">Наложение · вероятно</span><span class="t-hyp en">Overlay · likely</span><span class="ru">Индустрия ИИ, которой нужно окупить колоссальные долговые вложения, получает новую категорию спроса — необходимость, от которой нельзя отказаться. Это следует из стимулов, а не из сговора.</span><span class="en">An AI industry that must pay back enormous debt-financed outlays gains a new category of demand — a necessity that cannot be declined. This follows from incentives, not collusion.</span></li>
+      <li><span class="t-hyp ru">Открыто · следить</span><span class="t-hyp en">Open · watch</span><span class="ru">Есть ли у компаний закрытые результаты сверх опубликованных. Государство говорит о полученных сведениях, но не уточняет, о каких.</span><span class="en">Whether the companies hold results beyond those published. The state speaks of information received but does not say which.</span></li>
+      <li><span class="t-no ru">Маловероятно</span><span class="t-no en">Unlikely</span><span class="ru">Организованная паника ради поддержки пузыря или уже идущий скрытый массовый взлом. Открытые данные этого не подтверждают.</span><span class="en">An engineered panic to prop up the bubble, or a hidden mass-scale break already under way. The open evidence does not support either.</span></li>
+    </ul>
+    <p class="ru">Индустрия ИИ, похоже, переходит от стадии демонстрации возможностей к стадии институциональной необходимости. Раньше общество убеждали, что ИИ поможет работать быстрее. Теперь звучит другой аргумент: без передового ИИ общество не сможет защитить собственную цифровую инфраструктуру. Это принципиально иная позиция на рынке.</p>
+    <p class="en">The AI industry appears to be moving from a stage of demonstrating capability to a stage of institutional necessity. Society used to be told that AI would help it work faster. Now a different argument is heard: without frontier AI, society will be unable to defend its own digital infrastructure. That is a fundamentally different market position.</p>
+  </div>
+  <figure>
+    <div class="ft"><span class="ru">Самоподдерживающийся цикл</span><span class="en">The self-sustaining cycle</span></div>
+    <div class="fs"><span class="ru">ИИ одновременно находит уязвимости, создаёт угрозы и защищает от них</span><span class="en">AI simultaneously finds vulnerabilities, creates threats and defends against them</span></div>
+    <div class="chart" id="fig-spiral"></div>
+  </figure>
+  <div class="concl">
+    <p class="ru">Чем совершеннее инструменты нападения, тем больше ресурсов нужно для защиты. Чем совершеннее защита, тем сложнее инструменты её проверки. Так может сложиться длинный инвестиционный цикл со своей логикой, почти независимой от рынка обычных ИИ-подписок.</p>
+    <p class="en">The better the tools of attack, the more resources defence requires. The better the defence, the more sophisticated the tools needed to test it. This can produce a long investment cycle with its own logic, largely independent of the market for ordinary AI subscriptions.</p>
+    <p class="pull ru">Главный вопрос не в том, сколько заработают корпорации, а в том, кто будет контролировать инфраструктуру, от которой зависит способность человека хранить информацию, подтверждать свою личность и сохранять цифровую автономию.</p>
+    <p class="pull en">The real question is not how much the corporations will earn, but who will control the infrastructure on which a person's ability to keep information, prove their identity and preserve digital autonomy depends.</p>
+    <p class="ru">Для AHI / NUCLEUS из этого следует один практический принцип: Ядро должно пережить не только смену модели ИИ или исчезновение платформы, но и смену технологических стандартов, на которых построена его защита. Переносимость, независимые архивы, открытые стандарты и архитектура, не привязанная к одному поставщику. И никакой паники: не удалять переписки, не отключать банковские сервисы и не ставить неизвестные программы с обещанием «квантовой защиты» — именно на волне таких новостей появляются мошеннические инструменты.</p>
+    <p class="en">For AHI / NUCLEUS this yields one practical principle: the Nucleus must survive not only a change of AI model or the disappearance of a platform, but a change of the technological standards its protection rests on. Portability, independent archives, open standards and an architecture not tied to a single vendor. And no panic: do not delete correspondence, do not switch off banking services and do not install unknown software promising "quantum protection" — it is exactly on waves of news like this that fraudulent tools appear.</p>
+  </div>
+</section>
+
+<!-- Sources -->
+<section class="reveal">
+  <div class="sec-head"><div class="num">§</div><h2><small class="ru">Источники</small><small class="en">Sources</small><span class="ru">Ссылки</span><span class="en">References</span></h2></div>
+  <ul class="sources">
+    <li><span class="src-org">Anthropic</span><a href="https://www.anthropic.com/news">Anthropic Newsroom</a> — <span class="ru">совместное заявление восьми компаний, 02.12.2026; работы о криптографии на решётках, 30.11.2026</span><span class="en">joint statement of eight companies, 2 Dec 2026; lattice cryptography papers, 30 Nov 2026</span></li>
+    <li><span class="src-org">Anthropic</span><a href="https://www.anthropic.com/research/discovering-cryptographic-weaknesses">Discovering cryptographic weaknesses with Claude</a> — <span class="ru">предыстория, июль 2026</span><span class="en">background, July 2026</span></li>
+    <li><span class="src-org">OfficeChai</span><a href="https://officechai.com/ai/anthropic-discovers-quantum-algorithm-against-ml-kem-and-ml-dsa-lattice-cryptography-but-post-quantum-encryption-remains-safe/">Anthropic discovers quantum algorithm against ML-KEM and ML-DSA, but post-quantum encryption remains safe</a> — <span class="ru">оценка CIRG</span><span class="en">CIRG assessment</span></li>
+    <li><span class="src-org">Cloudflare</span><a href="https://blog.cloudflare.com/">The Cloudflare Blog</a> — <span class="ru">оценка открытий, 01.12.2026</span><span class="en">assessment of the discoveries, 1 Dec 2026</span></li>
+    <li><span class="src-org">NSA</span><a href="https://www.nsa.gov/Press-Room/">NSA Press Room</a> — <span class="ru">рекомендация и заявление NSA · CISA · ONCD, 02.12.2026</span><span class="en">advisory and NSA · CISA · ONCD statement, 2 Dec 2026</span></li>
+    <li><span class="src-org">NCSC</span><a href="https://www.ncsc.gov.uk/">UK National Cyber Security Centre</a> — <span class="ru">оценка, 01.12.2026</span><span class="en">assessment, 1 Dec 2026</span></li>
+    <li><span class="src-org">NIST</span><a href="https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards">NIST releases first 3 finalized post-quantum encryption standards</a> — 13.08.2024</li>
+    <li><span class="src-org">European Commission</span><a href="https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography">Coordinated implementation roadmap for the transition to post-quantum cryptography</a> — 23.06.2025</li>
+    <li><span class="src-org">The White House · HPCwire</span><a href="https://www.hpcwire.com/?p=192240">Executive Order on post-quantum cryptography</a> — <span class="ru">июнь 2026</span><span class="en">June 2026</span></li>
+    <li><span class="src-org">ECB</span><a href="https://www.ecb.europa.eu/press/financial-stability-publications/fsr/html/index.en.html">Financial Stability Review</a> — <span class="ru">ноябрь 2026</span><span class="en">November 2026</span></li>
+    <li><span class="src-org">Alphabet · SEC</span><a href="https://abc.xyz/investor/">Alphabet Investor Relations</a> — <span class="ru">квартальная отчётность, 30.09.2026</span><span class="en">quarterly filing, 30 Sep 2026</span></li>
+    <li><span class="src-org">Reuters · MarketWatch · WSJ</span><a href="https://www.reuters.com/technology/">Reuters Technology</a> — <span class="ru">рынки 02–03.12.2026</span><span class="en">markets, 2–3 Dec 2026</span></li>
+    <li><span class="src-org">CIA · Center for the Study of Intelligence</span><a href="https://www.cia.gov/resources/csi/books-monographs/psychology-of-intelligence-analysis-2/">Richards J. Heuer Jr., Psychology of Intelligence Analysis</a></li>
+    <li><span class="src-org">ODNI</span><a href="https://www.dni.gov/files/documents/ICD/ICD-203.pdf">Intelligence Community Directive 203: Analytic Standards</a></li>
+  </ul>
+</section>
+
+</main>
+<footer>
+  <span>NUCLEUS · CRYPTO-INTEL-001 · <span class="ru">редакция 1.0 · 3 декабря 2026</span><span class="en">edition 1.0 · 3 December 2026</span></span>
+  <span><a href="../">Ealoiontoir · Philosophical Essays</a> · <a href="https://archieire.substack.com/">Substack</a></span>
+</footer>
+
+<script>
+(function(){
+  /* ---------- language ---------- */
+  var body=document.body, btns=document.querySelectorAll('.bar .seg button');
+  function setLang(l){
+    body.classList.remove('lang-ru','lang-en'); body.classList.add('lang-'+l);
+    document.documentElement.lang=l;
+    btns.forEach(function(b){b.setAttribute('aria-pressed', b.dataset.lang===l?'true':'false')});
+    document.title = l==='ru' ? 'Криптографическая тревога · NUCLEUS' : 'The Cryptographic Alarm · NUCLEUS';
+    try{localStorage.setItem('crypto-alarm-lang',l)}catch(e){}
+    try{var u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)}catch(e){}
+    renderAll();
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
+  var q=null; try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+  var saved=null; try{saved=localStorage.getItem('crypto-alarm-lang')}catch(e){}
+  var L = (q==='en'||q==='ru')?q:(saved==='en'||saved==='ru')?saved:((navigator.language||'').slice(0,2)==='ru'?'ru':'en');
+  function T(ru,en){return body.classList.contains('lang-en')?en:ru}
+
+  var C={gold:'#cfa95e',gold2:'#e8c983',teal:'#5fc1b6',red:'#d0644a',ink:'#ece3d0',muted:'#a39a88',rule:'#3a3125',bg:'#0b0907',bg2:'#14100b',grey:'#7c7468'};
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+
+  /* ---------- fig: four processes ---------- */
+  function figFour(){
+    var W=900,H=380,cx=450,cy=190,r=118,o=82;
+    var items=[[T('Технологический','Technological'),T('решётки · Lean 4 · криптоанализ','lattices · Lean 4 · cryptanalysis'),-1,-1,C.teal],
+               [T('Финансовый','Financial'),T('капзатраты · долг · пузырь','capex · debt · bubble'),1,-1,C.gold],
+               [T('Политический','Political'),T('указ · NSA · стандарты','executive order · NSA · standards'),-1,1,'#a48ad6'],
+               [T('Информационный','Informational'),T('слухи · рефлексивность','rumours · reflexivity'),1,1,C.red]];
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(T('Четыре пересекающихся процесса','Four intersecting processes'))+'">';
+    items.forEach(function(it){var x=cx+it[2]*o,y=cy+it[3]*o*0.62;
+      s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+it[4]+'" fill-opacity=".07" stroke="'+it[4]+'" stroke-opacity=".75" stroke-width="1.2"/>';
+      var tx=cx+it[2]*(o+r*0.95), ty=y+it[3]*44, anc=it[2]<0?'end':'start';
+      s+='<text x="'+tx+'" y="'+ty+'" text-anchor="'+anc+'" fill="'+it[4]+'" font-size="15" font-weight="600" letter-spacing="1">'+esc(it[0].toUpperCase())+'</text>';
+      s+='<text x="'+tx+'" y="'+(ty+20)+'" text-anchor="'+anc+'" fill="'+C.muted+'" font-size="12.5">'+esc(it[1])+'</text>';});
+    s+='<path d="M'+cx+' '+(cy-13)+' L'+(cx+13)+' '+cy+' L'+cx+' '+(cy+13)+' L'+(cx-13)+' '+cy+'Z" fill="'+C.gold2+'"/>';
+    s+='<text x="'+cx+'" y="'+(cy+36)+'" text-anchor="middle" fill="'+C.ink+'" font-size="12" letter-spacing="2">'+esc(T('СОБЫТИЕ 30.11–03.12','EVENT 30 NOV–3 DEC'))+'</text></svg>';
+    document.getElementById('fig-four').innerHTML=s;
+  }
+
+  /* ---------- fig: log scale ---------- */
+  function figScale(){
+    var W=900,H=250,l=230,rgt=40,top=26,bh=34,gap=30,max=320;
+    var rows=[['2¹²⁸',38.5,T('классическая стойкость (NIST level 1)','classical security level (NIST level 1)'),C.teal],
+              ['10⁸⁰',80,T('атомов в наблюдаемой Вселенной','atoms in the observable universe'),C.muted],
+              ['2¹⁰⁰⁰',301,T('квантовых операций — и этого мало','quantum operations — and still not enough'),C.gold]];
+    var sx=function(v){return l+(W-l-rgt)*v/max};
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(T('Логарифмическая шкала сложности','Logarithmic scale of difficulty'))+'">';
+    for(var t=0;t<=300;t+=50){s+='<line x1="'+sx(t)+'" x2="'+sx(t)+'" y1="'+(top-6)+'" y2="'+(top+3*(bh+gap)-gap+6)+'" stroke="'+C.rule+'" stroke-dasharray="2 4"/><text x="'+sx(t)+'" y="'+(H-14)+'" text-anchor="middle" fill="'+C.muted+'" font-size="11">10^'+t+'</text>';}
+    rows.forEach(function(r,i){var y=top+i*(bh+gap);
+      s+='<text x="'+(l-16)+'" y="'+(y+bh/2+7)+'" text-anchor="end" fill="'+r[3]+'" font-size="22" font-weight="600">'+r[0]+'</text>';
+      s+='<rect x="'+l+'" y="'+y+'" width="'+(sx(r[1])-l)+'" height="'+bh+'" fill="'+r[3]+'" fill-opacity="'+(i===2?.85:.55)+'"/>';
+      var inside=r[1]>150; s+='<text x="'+(inside?sx(r[1])-10:sx(r[1])+10)+'" y="'+(y+bh/2+5)+'" text-anchor="'+(inside?'end':'start')+'" fill="'+(inside?C.bg:C.ink)+'" font-size="13">'+esc(r[2])+'</text>';});
+    s+='</svg>'; document.getElementById('fig-scale').innerHTML=s;
+  }
+
+  /* ---------- fig: capex ---------- */
+  function figCapex(){
+    var W=900,H=270,l=110,top=30,bw=150,base=210,max=140;
+    var data=[['2025',63.6,C.muted],['2026',132,C.gold]];
+    var sy=function(v){return base-(base-top)*v/max};
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Alphabet capex">';
+    [0,35,70,105,140].forEach(function(t){s+='<line x1="'+l+'" x2="560" y1="'+sy(t)+'" y2="'+sy(t)+'" stroke="'+C.rule+'"/><text x="'+(l-10)+'" y="'+(sy(t)+4)+'" text-anchor="end" fill="'+C.muted+'" font-size="11">'+t+'</text>';});
+    data.forEach(function(d,i){var x=l+60+i*(bw+90);
+      s+='<rect x="'+x+'" y="'+sy(d[1])+'" width="'+bw+'" height="'+(base-sy(d[1]))+'" fill="'+d[2]+'" fill-opacity="'+(i?0.9:0.5)+'"/>';
+      s+='<text x="'+(x+bw/2)+'" y="'+(sy(d[1])-10)+'" text-anchor="middle" fill="'+C.ink+'" font-size="18" font-weight="600">$'+String(d[1]).replace('.',T(',','.'))+'</text>';
+      s+='<text x="'+(x+bw/2)+'" y="'+(base+22)+'" text-anchor="middle" fill="'+C.muted+'" font-size="13">'+d[0]+'</text>';});
+    s+='<path d="M'+(l+60+bw+10)+' '+(sy(63.6)-8)+' Q '+(l+60+bw+45)+' '+(sy(110))+' '+(l+60+bw+80)+' '+(sy(132)+6)+'" fill="none" stroke="'+C.gold2+'" stroke-width="1.2" stroke-dasharray="3 3"/>';
+    s+='<text x="610" y="96" fill="'+C.gold2+'" font-family="Cormorant Garamond,serif" font-size="58">+107,5%</text>'.replace('107,5',T('107,5','107.5'));
+    s+='<text x="612" y="126" fill="'+C.muted+'" font-size="13">'+esc(T('рост за год','year-on-year growth'))+'</text>';
+    s+='<text x="612" y="172" fill="'+C.ink+'" font-size="22" font-weight="600">+$68'+T(',4 млрд','.4B')+'</text>';
+    s+='<text x="612" y="196" fill="'+C.muted+'" font-size="13">'+esc(T('дополнительных расходов','additional spending'))+'</text>';
+    s+='</svg>'; document.getElementById('fig-capex').innerHTML=s;
+  }
+
+  /* ---------- fig: incentive loop ---------- */
+  function figLoop(){
+    var W=900,H=400,cx=450,cy=200,R=140;
+    var nodes=[[T('Колоссальные вложения в ИИ','Colossal AI investment'),T('дата-центры · долг','data centres · debt'),C.gold],
+               [T('Необходимость окупаемости','Need for payback'),T('давление кредиторов','pressure from lenders'),C.red],
+               [T('Новый рынок безопасности','New security market'),T('криптография · аудит · агенты','cryptography · audit · agents'),C.teal],
+               [T('Госконтракты и модернизация','Contracts and modernisation'),T('обязательный спрос','mandatory demand'),'#a48ad6']];
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(T('Контур стимулов','Incentive loop'))+'"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="'+C.gold+'"/></marker></defs>';
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="'+C.rule+'" stroke-dasharray="2 5"/>';
+    var ang=[-90,0,90,180];
+    for(var i=0;i<4;i++){var a1=(ang[i]+22)*Math.PI/180,a2=(ang[(i+1)%4]-22)*Math.PI/180;
+      s+='<path d="M'+(cx+R*Math.cos(a1))+' '+(cy+R*Math.sin(a1))+' A '+R+' '+R+' 0 0 1 '+(cx+R*Math.cos(a2))+' '+(cy+R*Math.sin(a2))+'" fill="none" stroke="'+C.gold+'" stroke-width="1.4" marker-end="url(#ah)"/>';}
+    nodes.forEach(function(n,i){var a=ang[i]*Math.PI/180,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);
+      s+='<rect x="'+(x-7)+'" y="'+(y-7)+'" width="14" height="14" transform="rotate(45 '+x+' '+y+')" fill="'+n[2]+'"/>';
+      var tx=x,ty=y,anc='middle';
+      if(i===0){ty=y-40} if(i===2){ty=y+34} if(i===1){tx=x+24;anc='start';ty=y-6} if(i===3){tx=x-24;anc='end';ty=y-6}
+      s+='<text x="'+tx+'" y="'+ty+'" text-anchor="'+anc+'" fill="'+C.ink+'" font-size="14.5" font-weight="600">'+esc(n[0])+'</text>';
+      s+='<text x="'+tx+'" y="'+(ty+19)+'" text-anchor="'+anc+'" fill="'+C.muted+'" font-size="12">'+esc(n[1])+'</text>';});
+    s+='<text x="'+cx+'" y="'+(cy-4)+'" text-anchor="middle" fill="'+C.gold2+'" font-family="Cormorant Garamond,serif" font-size="25" font-style="italic">'+esc(T('экономика','economy of'))+'</text>';
+    s+='<text x="'+cx+'" y="'+(cy+24)+'" text-anchor="middle" fill="'+C.gold2+'" font-family="Cormorant Garamond,serif" font-size="25" font-style="italic">'+esc(T('необходимости','necessity'))+'</text></svg>';
+    document.getElementById('fig-loop').innerHTML=s;
+  }
+
+  /* ---------- fig: roles ---------- */
+  function figRoles(){
+    var W=900,H=300,cx=450,cy=150;
+    var roles=[[160,T('Обнаруживает уязвимость','Finds the vulnerability'),T('исследовательская модель','research model'),C.teal],
+               [450,T('Предупреждает о ней','Warns about it'),T('заявление · брифинг','statement · briefing'),C.gold],
+               [740,T('Продаёт защиту','Sells the protection'),T('облако · аудит · агенты','cloud · audit · agents'),C.red]];
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(T('Три роли','Three roles'))+'"><defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="'+C.muted+'"/></marker></defs>';
+    s+='<path d="M215 70 L395 70" stroke="'+C.muted+'" marker-end="url(#ah2)"/><path d="M505 70 L685 70" stroke="'+C.muted+'" marker-end="url(#ah2)"/>';
+    s+='<path d="M740 110 C 740 270, 160 270, 160 110" fill="none" stroke="'+C.muted+'" stroke-dasharray="4 4" marker-end="url(#ah2)"/>';
+    s+='<text x="450" y="268" text-anchor="middle" fill="'+C.muted+'" font-size="12">'+esc(T('доход финансирует следующий поиск','revenue funds the next search'))+'</text>';
+    roles.forEach(function(r){s+='<circle cx="'+r[0]+'" cy="70" r="42" fill="'+r[3]+'" fill-opacity=".09" stroke="'+r[3]+'"/>';
+      s+='<text x="'+r[0]+'" y="132" text-anchor="middle" fill="'+C.ink+'" font-size="14.5" font-weight="600">'+esc(r[1])+'</text>';
+      s+='<text x="'+r[0]+'" y="152" text-anchor="middle" fill="'+C.muted+'" font-size="12">'+esc(r[2])+'</text>';});
+    ['◇','◆','◈'].forEach(function(g,i){s+='<text x="'+roles[i][0]+'" y="80" text-anchor="middle" fill="'+roles[i][3]+'" font-size="26">'+g+'</text>'});
+    s+='</svg>'; document.getElementById('fig-roles').innerHTML=s;
+  }
+
+  /* ---------- ACH ---------- */
+  var FACTS=[
+    [T('Опубликованы математические работы','Mathematical papers published'),2,[2,-1,0,0]],
+    [T('Независимая оценка криптографов','Independent assessment by cryptographers'),3,[2,-1,0,-1]],
+    [T('Миграция планировалась с 2024 года','Migration planned since 2024'),2,[1,-1,2,0]],
+    [T('Рост капзатрат ИИ-индустрии','Rising capex of the AI industry'),1,[0,1,0,0]],
+    [T('Государственный указ июня 2026','June 2026 executive order'),2,[1,0,2,0]],
+    [T('Совместное заявление восьми компаний','Joint statement of eight companies'),1,[1,1,1,0]],
+    [T('Ведомства отрицают непосредственную массовую угрозу','Agencies deny an immediate mass threat'),3,[1,0,1,-2]],
+    [T('Реакция финансовых рынков','Financial market reaction'),1,[0,1,0,0]]
+  ];
+  var achOn=[1,1,1,1,1,1,1,1], achW=1;
+  function cls(v){return v===2?'c2':v===1?'c1':v===0?'c0':v===-1?'cm1':'cm2'}
+  function fmt(v){return v>0?'+'+v:v===0?'·':'−'+Math.abs(v)}
+  function scores(){var inc=[0,0,0,0];FACTS.forEach(function(f,i){if(!achOn[i])return;f[2].forEach(function(v,h){if(v<0)inc[h]+=-v*(achW?f[1]:1)})});return inc}
+  function renderACH(){
+    var facts=[
+      ['Опубликованы математические работы','Mathematical papers published'],['Независимая оценка криптографов','Independent assessment by cryptographers'],['Миграция планировалась с 2024 года','Migration planned since 2024'],['Рост капзатрат ИИ-индустрии','Rising capex of the AI industry'],['Государственный указ июня 2026','June 2026 executive order'],['Совместное заявление восьми компаний','Joint statement of eight companies'],['Ведомства отрицают непосредственную массовую угрозу','Agencies deny an immediate mass threat'],['Реакция финансовых рынков','Financial market reaction']];
+    var h='<thead><tr><th>'+T('Факт','Evidence')+'</th><th>H1</th><th>H2</th><th>H3</th><th>H4</th></tr></thead><tbody>';
+    FACTS.forEach(function(f,i){h+='<tr class="'+(achOn[i]?'':'off')+'"><td><label><input type="checkbox" data-i="'+i+'" '+(achOn[i]?'checked':'')+'><span>'+esc(T(facts[i][0],facts[i][1]))+'</span><span class="w">'+(achW?'×'+f[1]:'')+'</span></label></td>';
+      f[2].forEach(function(v){h+='<td class="'+cls(v)+'">'+fmt(v)+'</td>'});h+='</tr>';});
+    var sc=scores();
+    h+='</tbody><tfoot><tr><td>'+T('Баллы противоречий','Inconsistency')+'</td>'+sc.map(function(v){return '<td>'+v+'</td>'}).join('')+'</tr></tfoot>';
+    var t=document.getElementById('ach'); t.innerHTML=h;
+    t.querySelectorAll('input').forEach(function(inp){inp.addEventListener('change',function(){achOn[+inp.dataset.i]=inp.checked?1:0;renderACH()})});
+    var W=420,H=260,l=40,top=18,bw=58,gap=34,base=210,max=Math.max(10,Math.max.apply(null,sc));
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="ACH">';
+    s+='<line x1="'+l+'" x2="'+(W-10)+'" y1="'+base+'" y2="'+base+'" stroke="'+C.rule+'"/>';
+    var best=Math.min.apply(null,sc);
+    sc.forEach(function(v,i){var x=l+20+i*(bw+gap),hh=(base-top-24)*v/max,col=v===best?C.teal:(v>=max*0.7?C.red:C.gold);
+      s+='<rect x="'+x+'" y="'+(base-hh)+'" width="'+bw+'" height="'+Math.max(hh,2)+'" fill="'+col+'" fill-opacity=".85"/>';
+      s+='<text x="'+(x+bw/2)+'" y="'+(base-hh-8)+'" text-anchor="middle" fill="'+C.ink+'" font-size="18" font-weight="600">'+v+'</text>';
+      s+='<text x="'+(x+bw/2)+'" y="'+(base+22)+'" text-anchor="middle" fill="'+C.gold+'" font-size="14" font-weight="600">H'+(i+1)+'</text>';});
+    s+='</svg>'; document.getElementById('fig-ach').innerHTML=s;
+  }
+  document.querySelectorAll('.ach-ctrl .seg button').forEach(function(b){b.addEventListener('click',function(){achW=+b.dataset.w;document.querySelectorAll('.ach-ctrl .seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});renderACH()})});
+  document.getElementById('ach-reset').addEventListener('click',function(){achOn=[1,1,1,1,1,1,1,1];renderACH()});
+
+  /* ---------- event window ---------- */
+  function figWindow(){
+    var W=900,H=250,l=40,r=40,y=70;
+    var d0=Date.UTC(2026,10,27), d1=Date.UTC(2026,11,11), day=864e5, n=(d1-d0)/day;
+    var sx=function(d){return l+(W-l-r)*((d-d0)/day)/n};
+    var today=Date.UTC(2026,11,3);
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(T('Окно события','Event window'))+'">';
+    s+='<rect x="'+sx(today)+'" y="'+(y-26)+'" width="'+(sx(d1)-sx(today))+'" height="52" fill="url(#hatch)"/>';
+    s+='<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="'+C.rule+'" stroke-width="3"/></pattern></defs>';
+    s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+y+'" y2="'+y+'" stroke="'+C.gold+'"/>';
+    for(var i=0;i<=n;i++){var d=d0+i*day,x=sx(d),dt=new Date(d);s+='<line x1="'+x+'" x2="'+x+'" y1="'+(y-5)+'" y2="'+(y+5)+'" stroke="'+C.gold+'"/>';
+      if(i%2===0||i===n)s+='<text x="'+x+'" y="'+(y+24)+'" text-anchor="middle" fill="'+C.muted+'" font-size="11">'+dt.getUTCDate()+'.'+(dt.getUTCMonth()+1)+'</text>';}
+    var evs=[[Date.UTC(2026,10,30),T('работы','papers'),C.gold],[Date.UTC(2026,11,2),T('NSA · заявление','NSA · statement'),C.gold2],[today,T('сегодня','today'),C.teal]];
+    evs.forEach(function(e,i){var x=sx(e[0]);s+='<circle cx="'+x+'" cy="'+y+'" r="6" fill="'+e[2]+'"/><text x="'+x+'" y="'+(y-16-(i===1?12:0))+'" text-anchor="middle" fill="'+e[2]+'" font-size="12" font-weight="600">'+esc(e[1])+'</text>';});
+    var groups=[[T('Компании-подписанты','Signatory companies'),C.gold],[T('Контрольная группа технологий','Tech control group'),C.muted],[T('Криптовалютный сектор','Crypto sector'),C.red],[T('Независимая кибербезопасность','Independent cybersecurity'),C.teal]];
+    groups.forEach(function(g,i){var gx=l+i*215,gy=176;s+='<rect x="'+gx+'" y="'+gy+'" width="12" height="12" fill="'+g[1]+'"/><text x="'+(gx+20)+'" y="'+(gy+11)+'" fill="'+C.ink+'" font-size="12.5">'+esc(g[0])+'</text>';});
+    s+='<text x="'+l+'" y="222" fill="'+C.muted+'" font-size="12">'+esc(T('Заштрихованная часть: дни после 3 декабря — данных ещё нет','Hatched: days after 3 December — no data yet'))+'</text>';
+    s+='</svg>'; document.getElementById('fig-window').innerHTML=s;
+  }
+
+  /* ---------- gantt ---------- */
+  function figGantt(){
+    var W=900,l=330,r=30,top=34,rh=50,rows=[
+      ['A',T('Ускоренная криптографическая модернизация','Accelerated cryptographic modernisation'),1,12,'high'],
+      ['B',T('Дополнительный рынок безопасности ИИ','An additional AI-security market'),1,6,'high'],
+      ['C',T('Усиление технологической централизации','Stronger technological centralisation'),6,12,'mid'],
+      ['D',T('Криптотема поддерживает оценки ИИ-компаний','The crypto theme props up AI valuations'),3,12,'mid'],
+      ['E',T('Масштабная компрометация RSA и ECDSA','Mass compromise of RSA and ECDSA'),0,12,'low']];
+    var H=top+rows.length*rh+60, sx=function(m){return l+(W-l-r)*m/12};
+    var col={high:C.teal,mid:C.gold,low:C.red};
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(T('Сценарии','Scenarios'))+'">';
+    for(var m=0;m<=12;m+=3){s+='<line x1="'+sx(m)+'" x2="'+sx(m)+'" y1="'+(top-10)+'" y2="'+(top+rows.length*rh)+'" stroke="'+C.rule+'" stroke-dasharray="2 4"/><text x="'+sx(m)+'" y="'+(top-16)+'" text-anchor="middle" fill="'+C.muted+'" font-size="11">'+m+'</text>';}
+    rows.forEach(function(rw,i){var y=top+i*rh+10;
+      s+='<text x="10" y="'+(y+20)+'" fill="'+C.gold+'" font-size="16" font-weight="600">'+rw[0]+'</text>';
+      s+='<text x="38" y="'+(y+19)+'" fill="'+C.ink+'" font-size="13">'+esc(rw[1])+'</text>';
+      if(rw[4]==='low'){s+='<rect x="'+sx(0)+'" y="'+(y+4)+'" width="'+(sx(12)-sx(0))+'" height="22" fill="none" stroke="'+col.low+'" stroke-dasharray="5 5"/><text x="'+(sx(6))+'" y="'+(y+19)+'" text-anchor="middle" fill="'+col.low+'" font-size="11.5">'+esc(T('горизонт неопределён','horizon undefined'))+'</text>';}
+      else s+='<rect x="'+sx(rw[2])+'" y="'+(y+4)+'" width="'+(sx(rw[3])-sx(rw[2]))+'" height="22" fill="'+col[rw[4]]+'" fill-opacity=".8"/>';});
+    var lg=[[T('высокая уверенность','high confidence'),col.high],[T('средняя','medium'),col.mid],[T('низкая','low'),col.low]];
+    lg.forEach(function(g,i){var gx=l+i*190,gy=top+rows.length*rh+22;s+='<rect x="'+gx+'" y="'+gy+'" width="12" height="12" fill="'+g[1]+'"/><text x="'+(gx+20)+'" y="'+(gy+11)+'" fill="'+C.muted+'" font-size="12">'+esc(g[0])+'</text>';});
+    s+='</svg>'; document.getElementById('fig-gantt').innerHTML=s;
+  }
+
+  /* ---------- spiral ---------- */
+  function figSpiral(){
+    var W=900,H=360,cx=450,cy=180,s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(T('Цикл нападения и защиты','Attack and defence cycle'))+'">';
+    var pts=[];for(var t=0;t<=6*Math.PI;t+=0.05){var rr=14+t*8.4;pts.push((cx+rr*Math.cos(t)).toFixed(1)+','+(cy+rr*0.78*Math.sin(t)).toFixed(1))}
+    s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+C.gold+'" stroke-opacity=".65" stroke-width="1.2"/>';
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="7" fill="'+C.teal+'"/>';
+    var lab=[[cx+205,cy-118,T('Инструменты нападения','Tools of attack'),T('находить уязвимости','find weaknesses'),C.red,'start'],
+             [cx-205,cy+128,T('Инструменты защиты','Tools of defence'),T('закрывать уязвимости','close weaknesses'),C.teal,'end'],
+             [cx+205,cy+128,T('Проверка защиты','Testing the defence'),T('нужен ещё более сильный ИИ','needs an even stronger AI'),C.gold,'start'],
+             [cx-205,cy-118,T('Новые ресурсы','New resources'),T('вычисления · капитал · контракты','compute · capital · contracts'),'#a48ad6','end']];
+    lab.forEach(function(a){s+='<text x="'+a[0]+'" y="'+a[1]+'" text-anchor="'+a[5]+'" fill="'+a[4]+'" font-size="14.5" font-weight="600">'+esc(a[2])+'</text><text x="'+a[0]+'" y="'+(a[1]+19)+'" text-anchor="'+a[5]+'" fill="'+C.muted+'" font-size="12">'+esc(a[3])+'</text>'});
+    s+='<text x="'+cx+'" y="'+(cy+30)+'" text-anchor="middle" fill="'+C.ink+'" font-size="11" letter-spacing="2">'+esc(T('ЯДРО','NUCLEUS'))+'</text></svg>';
+    document.getElementById('fig-spiral').innerHTML=s;
+  }
+
+  function renderAll(){figFour();figScale();figCapex();figLoop();figRoles();renderACH();figWindow();figGantt();figSpiral()}
+  setLang(L);
+
+  /* ---------- progress + reveal ---------- */
+  var pr=document.getElementById('progress');
+  window.addEventListener('scroll',function(){var h=document.documentElement;pr.style.width=(100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+'%'},{passive:true});
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.06});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)})}
+  else document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('on')});
+})();
+</script>
+</body>
+</html>
