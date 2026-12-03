@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Discoveries · Открытия · Virtuvian</title>
+<meta name="description" content="Synchronicity is mathematics: formulas, hypotheses and the newest discoveries as interactive 3D works. Синхрония — это математика: формулы, гипотезы и новейшие открытия как интерактивные 3D-работы.">
+<link rel="canonical" href="https://virtuvian.eu/discoveries/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Virtuvian">
+<meta property="og:url" content="https://virtuvian.eu/discoveries/">
+<meta property="og:title" content="Discoveries · Открытия — Virtuvian">
+<meta property="og:description" content="Formulas, hypotheses and the newest discoveries you can walk through, with levers in your hands. Формулы, гипотезы и новейшие открытия, по которым можно пройти с рычагами в руках.">
+<meta property="og:image" content="https://virtuvian.eu/discoveries/og.jpg">
+<meta property="og:image:secure_url" content="https://virtuvian.eu/discoveries/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Discoveries — Virtuvian">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://virtuvian.eu/discoveries/og.jpg">
+<script>(function(){var q=location.search.match(/[?&]lang=(en|ru)/),l=q?q[1]:(/^(ru|uk|be)/i.test(navigator.language||'')?'ru':'en');var d=document.documentElement;d.lang=l;d.classList.add('l-'+l)})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Cormorant+SC:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тихий музейный зал; IDEA: зал формул с витринами-картами; PICTURE: превью работ во всю ширину карточки;
+   COLOUR+TYPE: ночной синий, золото; Cormorant SC + Cormorant Garamond; LAYOUT: заголовок, сетка витрин, раскрытие на месте */
+:root{--bg:#070a17;--ink:#ece6d6;--dim:#a8a293;--gold:#d8b46a;--line:rgba(216,180,106,.24)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(110% 70% at 20% 0,#0e1530 0,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:19px/1.6 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
+.l-en .ru,.l-ru .en{display:none!important}
+.vx-fm{padding-top:clamp(80px,9vw,120px)}
+.lang{position:fixed;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));z-index:5;display:flex;border:1px solid var(--line);border-radius:999px;background:rgba(8,11,25,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:3px}
+.lang button{border:0;background:none;min-height:34px;padding:0 13px;font:600 15px/1 "Cormorant SC",serif;color:var(--dim);border-radius:999px;cursor:pointer}
+.lang button.on{background:rgba(216,180,106,.2);color:#fff3d6}
+.vx-fm{max-width:1240px;margin:0 auto;padding:clamp(56px,8vw,110px) max(4vw,16px) 40px}
+.vx-k{font:500 15px/1.3 "Cormorant SC",serif;letter-spacing:.08em;color:var(--dim);margin:0 0 .6em}
+h1{font:500 clamp(40px,5.5vw,72px)/1.04 "Cormorant SC",Georgia,serif;color:var(--gold);margin:0 0 .3em;text-wrap:balance;text-shadow:0 0 30px rgba(216,180,106,.25)}
+.vx-i{max-width:62ch;margin:0 0 1.8em;opacity:.9;font-size:20px}
+.vx-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px;align-items:start}
+.vx-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#070a17}
+.vx-card.open{grid-column:1/-1}
+.vx-card.open .vx-img{display:none}
+.vx-img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}
+.vx-body{padding:16px 20px 18px}
+h3{margin:0 0 .25em;font:500 26px/1.15 "Cormorant SC",Georgia,serif;color:var(--ink)}
+.vx-m{margin:0 0 .9em;opacity:.82}
+.vx-b{display:flex;flex-wrap:wrap;gap:8px}
+.vx-b a,.vx-b button{font:500 16px/1 "Cormorant Garamond",serif;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid rgba(216,180,106,.3);border-radius:999px;padding:0 16px;min-height:42px;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+.vx-b a:hover,.vx-b button:hover{border-color:var(--gold)}
+.vx-b button[aria-expanded=true]{background:rgba(216,180,106,.18);border-color:var(--gold)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.vx-fr{display:none;position:relative;height:min(88vh,880px);min-height:520px;border-top:1px solid rgba(216,180,106,.2)}
+.vx-card.open .vx-fr{display:block}
+.vx-fr iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.vx-soon{display:flex;flex-direction:column;justify-content:center;min-height:240px;padding:24px;background:linear-gradient(160deg,rgba(216,180,106,.07),transparent 60%)}
+.vx-soon h3{color:#bdb6a5}
+.vx-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}.vx-nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:17px}.vx-nav a:hover{border-color:var(--gold)}
+.vx-h{font:500 clamp(28px,3vw,38px)/1.1 "Cormorant SC",serif;color:var(--gold);margin:1.6em 0 .6em;scroll-margin-top:70px}
+.vx-grid.one{grid-template-columns:minmax(0,1fr)}.vx-grid.one .vx-soon{min-height:150px}
+html{scroll-behavior:smooth}
+footer{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 60px;color:var(--dim);font-size:16px}
+footer a{color:var(--gold)}
+@media(max-width:820px){.vx-grid{grid-template-columns:minmax(0,1fr)}.vx-fr{height:82vh;min-height:480px}}
+</style>
+</head>
+<body>
+<div class="lang" role="group" aria-label="Language / Язык"><button data-l="ru">RU</button><button data-l="en">EN</button></div>
+<section id="discoveries" class="vx-fm">
+  <p class="vx-k">Virtuvian · Synchronicity</p>
+  <h1><span class="en">Discoveries</span><span class="ru">Открытия</span></h1>
+  <p class="vx-i en">Synchronicity is always mathematics: algorithms, fractals, the hidden order inside what looks like chance. Here the formulas, the hypotheses and the newest discoveries become places you can walk through, with levers in your hands. Each work stays folded until you open it.</p>
+  <p class="vx-i ru">Синхрония — это всегда математика: алгоритмы, фракталы, скрытый порядок внутри того, что выглядит случайностью. Здесь формулы, гипотезы и новейшие открытия становятся пространствами, по которым можно пройти с рычагами в руках. Каждая работа свёрнута, пока вы её не откроете.</p>
+  <nav class="vx-nav"><a href="#formulas"><span class="en">Formulas</span><span class="ru">Формулы</span></a><a href="#hypotheses"><span class="en">Hypotheses</span><span class="ru">Гипотезы</span></a><a href="#latest"><span class="en">Latest discoveries</span><span class="ru">Последние открытия</span></a></nav>
+
+  <h2 class="vx-h" id="formulas"><span class="en">Formulas</span><span class="ru">Формулы</span></h2>
+  <div class="vx-grid">
+    <article class="vx-card">
+      <img class="vx-img" src="riemann-hypothesis/og.jpg" alt="3D landscape of the Riemann zeta function" width="1200" height="630">
+      <div class="vx-body">
+        <h3><span class="en">The Riemann Hypothesis</span><span class="ru">Гипотеза Римана</span></h3>
+        <p class="vx-m en">The zeros of ζ, the music of the primes and 167 years of computation, up to the formal proof of November 2026.</p>
+        <p class="vx-m ru">Нули ζ, музыка простых чисел и 167 лет вычислений — до формального доказательства в ноябре 2026 года.</p>
+        <div class="vx-b">
+          <button type="button" aria-expanded="false" data-path="riemann-hypothesis/"></button>
+          <a class="full" href="riemann-hypothesis/" target="_blank" rel="noopener"></a>
+        </div>
+      </div>
+      <div class="vx-fr"></div>
+    </article>
+    <article class="vx-card vx-soon">
+      <h3><span class="en">Fractals and algorithms of coincidence</span><span class="ru">Фракталы и алгоритмы совпадений</span></h3>
+      <p class="vx-m"><span class="en">Next in this room.</span><span class="ru">Следующая работа в этом зале.</span></p>
+    </article>
+  </div>
+
+  <h2 class="vx-h" id="hypotheses"><span class="en">Hypotheses</span><span class="ru">Гипотезы</span></h2>
+  <div class="vx-grid one">
+    <article class="vx-card vx-soon">
+      <h3><span class="en">The Poincaré Conjecture</span><span class="ru">Гипотеза Пуанкаре</span></h3>
+      <p class="vx-m"><span class="en">In preparation.</span><span class="ru">Готовится.</span></p>
+    </article>
+  </div>
+
+  <h2 class="vx-h" id="latest"><span class="en">Latest discoveries</span><span class="ru">Последние открытия</span></h2>
+  <div class="vx-grid one">
+    <article class="vx-card vx-soon">
+      <h3><span class="en">The newest results, visualised as they appear</span><span class="ru">Новейшие результаты — визуализация по мере их появления</span></h3>
+      <p class="vx-m"><span class="en">This room opens with the first work.</span><span class="ru">Зал откроется с первой работой.</span></p>
+    </article>
+  </div>
+</section>
+<footer><a href="https://virtuvian.eu/synchronicity.html"><span class="en">← Synchronicity</span><span class="ru">← Синхрония</span></a> · <a href="https://virtuvian.eu/">virtuvian.eu</a></footer>
+<script>
+{
+let LANG=document.documentElement.lang==='ru'?'ru':'en';
+const T=(en,ru)=>LANG==='en'?en:ru;
+function paint(){
+  document.querySelectorAll('.vx-b button[data-path]').forEach(b=>{const open=b.getAttribute('aria-expanded')==='true';b.textContent=open?T('Fold ▴','Свернуть ▴'):T('Open here ▾','Открыть здесь ▾')});
+  document.querySelectorAll('.vx-b a.full').forEach(a=>{a.textContent=T('Full screen ↗','На весь экран ↗');a.href=a.getAttribute('href').split('?')[0]+'?lang='+LANG});
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===LANG));
+  document.title=T('Discoveries · Virtuvian','Открытия · Virtuvian');
+}
+function setLang(l){LANG=l;const d=document.documentElement;d.lang=l;d.classList.toggle('l-en',l==='en');d.classList.toggle('l-ru',l==='ru');paint();
+  try{const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)}catch(e){}}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+document.querySelectorAll('.vx-b button[data-path]').forEach(b=>b.addEventListener('click',()=>{
+  const card=b.closest('.vx-card'),fr=card.querySelector('.vx-fr'),open=!card.classList.contains('open');
+  if(open){fr.innerHTML='';const f=document.createElement('iframe');f.src=b.dataset.path+'?lang='+LANG;f.title=card.querySelector('h3').textContent;f.allow='fullscreen; autoplay';fr.appendChild(f)}
+  card.classList.toggle('open',open);b.setAttribute('aria-expanded',open);paint();
+  if(open)card.scrollIntoView({behavior:'smooth',block:'start'});
+}));
+setLang(LANG);
+}
+</script>
+<script>if(window.top===window){var s=document.createElement("script");s.src="/home-pill.js?v=1";s.defer=true;document.head.appendChild(s)}</script>
+</body>
+</html>

@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Riemann Hypothesis · Гипотеза Римана · Virtuvian</title>
+<meta name="description" content="An interactive 3D landscape of the Riemann zeta function: zeros, primes and the 167-year road to the proof. Интерактивный 3D-пейзаж дзета-функции: нули, простые числа и 167 лет пути к доказательству.">
+<link rel="canonical" href="https://virtuvian.eu/discoveries/riemann-hypothesis/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Virtuvian">
+<meta property="og:url" content="https://virtuvian.eu/discoveries/riemann-hypothesis/">
+<meta property="og:title" content="The Riemann Hypothesis · Гипотеза Римана — 1859–2026">
+<meta property="og:description" content="A living 3D map of the zeta function: the zeros, the music of the primes and the computations that led to the proof. Живая 3D-карта дзета-функции: нули, музыка простых чисел и вычисления, которые вели к доказательству.">
+<meta property="og:image" content="https://virtuvian.eu/discoveries/riemann-hypothesis/og.jpg">
+<meta property="og:image:secure_url" content="https://virtuvian.eu/discoveries/riemann-hypothesis/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="3D landscape of the Riemann zeta function with the golden critical line and glowing zeros">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://virtuvian.eu/discoveries/riemann-hypothesis/og.jpg">
+<link rel="artifact-thumbnail" href="og.jpg">
+<script>(function(){var q=location.search.match(/[?&]lang=(en|ru)/),h=location.hash.match(/^#(en|ru)$/),l=q?q[1]:h?h[1]:(/^(ru|uk|be)/i.test(navigator.language||'')?'ru':'en');var d=document.documentElement;d.lang=l;d.classList.add('l-'+l);if(window.top!==window)d.classList.add('inframe')})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+SC:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: музейный, точный, без мистики — математика как пейзаж
+   IDEA: обсерватория дзета-функции; от пейзажа нулей к музыке простых чисел и хронике решения
+   PICTURE: 3D-рельеф |ζ(s)| с золотой критической прямой, затем живые графики-приборы
+   COLOUR+TYPE: ночной синий Virtuvian, золото, холодный голубой, угольно-красный акцент; Cormorant SC + Cormorant Garamond
+   LAYOUT: 3D на первый экран с рычагами, далее разделы «текст слева — прибор справа», хроника, статус */
+:root{--bg:#070a17;--bg2:#0b1024;--ink:#ece6d6;--dim:#a8a293;--mute:#7d7a6e;--gold:#d8b46a;--ice:#9cc8ff;--ember:#e0875b;--line:rgba(216,180,106,.24);--panel:rgba(8,11,25,.7)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 "Cormorant Garamond",Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Cormorant SC",Georgia,serif;font-weight:500;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,3.4vw,44px);color:var(--gold);margin-bottom:.45em}
+h3{font-size:22px;color:var(--ink);margin-bottom:.3em}
+p{margin:0 0 .8em;text-wrap:pretty}
+a{color:var(--gold)}
+i.m,.m{font-style:italic;white-space:nowrap}
+.k{font:500 15px/1.3 "Cormorant SC",serif;color:var(--dim);letter-spacing:.06em;margin-bottom:.6em}
+/* hero */
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,#0e1530 0,var(--bg) 60%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.htxt{position:absolute;left:max(20px,env(safe-area-inset-left));top:max(20px,env(safe-area-inset-top));max-width:min(470px,calc(100vw - 40px));pointer-events:none}
+.htxt h1{font-size:clamp(38px,5vw,66px);color:var(--gold);text-shadow:0 0 30px rgba(216,180,106,.3)}
+.htxt .sub{font-size:clamp(18px,1.6vw,21px);font-style:italic;color:var(--dim);margin:.25em 0 .7em}
+.htxt .lead{font-size:17.5px;opacity:.9}
+.badge{display:inline-flex;gap:8px;align-items:center;margin-top:.4em;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(8,11,25,.55);font-size:16px;pointer-events:auto}
+.badge b{color:var(--gold);font-weight:600}
+.lab{position:absolute;left:0;top:0;pointer-events:none;font:500 14px/1.1 "Cormorant Garamond",serif;white-space:nowrap;color:var(--dim);text-shadow:0 0 8px #000,0 0 3px #000;transition:opacity .3s}
+.lab.g{color:#f1d08e;font-size:15.5px}.lab.b{color:#b9d6ff}.lab.r{color:#f3a37c}.lab.z{color:#ffe9b8;font-size:13px}
+.dock{position:absolute;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(1020px,calc(100vw - 20px));background:var(--panel);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:10px 18px 12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.hint{color:var(--dim);font-style:italic;font-size:15.5px}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+button{font:500 16px/1 "Cormorant Garamond",serif;color:var(--ink);background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:38px;cursor:pointer;transition:border-color .2s,background .2s}
+button:hover{border-color:var(--gold)}
+button.on{background:rgba(216,180,106,.17);border-color:var(--gold);color:#fff3d6}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 24px;margin-top:8px}
+.dock .ctl{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lv label{display:flex;justify-content:space-between;gap:10px;font-size:16px;color:var(--dim)}
+.lv label span:first-child{color:var(--ink)}
+.lv output{font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--gold) var(--p,50%),rgba(255,255,255,.16) var(--p,50%))}
+input[type=range]::-moz-range-track{height:2px;background:rgba(255,255,255,.16)}
+input[type=range]::-moz-range-progress{height:2px;background:var(--gold)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-8px;border-radius:50%;background:#f3dca6;box-shadow:0 0 14px rgba(216,180,106,.85);border:0}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#f3dca6;border:0;box-shadow:0 0 14px rgba(216,180,106,.85)}
+#busy{font-style:italic;color:var(--gold);font-size:15px;min-width:9em;text-align:right}
+#toggle{display:none}
+.cue{position:absolute;right:max(20px,env(safe-area-inset-right));top:max(22px,env(safe-area-inset-top));font-style:italic;color:var(--dim);font-size:16px;text-decoration:none}
+/* sections */
+.band{border-top:1px solid rgba(216,180,106,.12)}
+.sec{max-width:1280px;margin:0 auto;padding:clamp(48px,7vw,104px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,60px);align-items:start}
+.txt p{color:#ddd6c5}
+.txt .note{font-size:16.5px;color:var(--dim);font-style:italic}
+.formula{font-size:24px;color:#f1e3c0;margin:.3em 0 .8em;line-height:1.5}
+.formula .s{font-size:16px;color:var(--dim);font-style:italic;display:block}
+.fig{position:relative;height:clamp(300px,40vw,470px);border:1px solid var(--line);border-radius:14px;background:#050813;overflow:hidden}
+.fig.sm{height:clamp(120px,12vw,150px);margin-top:10px}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.read{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:10px;font-size:16.5px;color:var(--dim)}
+.read b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+.tgl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15.5px;color:var(--dim);margin-top:8px}
+.key i{display:inline-block;width:18px;height:2px;vertical-align:middle;margin-right:6px}
+.cards{max-width:1280px;margin:0 auto;padding:0 max(5vw,16px) clamp(48px,6vw,90px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:14px;padding:20px 22px;background:linear-gradient(160deg,rgba(216,180,106,.06),transparent 60%)}
+.card .n{font:500 34px/1 "Cormorant SC",serif;color:var(--gold);margin-bottom:.3em}
+.card p{font-size:17.5px;margin:0}
+/* timeline */
+.tl{max-width:1280px;margin:0 auto;padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.tlgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,44px);margin-top:18px}
+.stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.stat>div{border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.stat small{display:block;color:var(--dim);font-size:15px}
+.stat b{font:500 clamp(24px,2.6vw,32px)/1.15 "Cormorant SC",serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.meter{height:6px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:8px;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#b9893c,#f3dca6);width:0;transition:width .5s}
+#mcard{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--bg2);min-height:190px}
+#mcard .y{font:500 40px/1 "Cormorant SC",serif;color:var(--gold)}
+#mcard .w{font:500 21px/1.25 "Cormorant SC",serif;margin:.35em 0 .4em}
+#mcard p{font-size:18px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips button{min-height:34px;font-size:15px;padding:0 11px}
+.status{max-width:900px;margin:0 auto;padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.status .big{font-size:clamp(21px,2vw,25px);line-height:1.5;color:#efe7d3}
+.src{font-size:16px;color:var(--dim)}
+.src a{color:var(--dim)}
+footer{text-align:center;color:var(--mute);font-size:15px;padding:30px 16px 50px}
+#veil{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:9;transition:opacity 1.4s;font:500 22px "Cormorant SC",serif;letter-spacing:.18em;color:var(--dim);text-align:center;padding:20px}
+#veil.gone{opacity:0;pointer-events:none}
+@media(max-width:860px){
+  .sec{grid-template-columns:minmax(0,1fr)}
+  .tlgrid{grid-template-columns:minmax(0,1fr)}
+  .cards{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:720px){
+  #toggle{display:inline-flex;align-items:center}
+  .dock.closed .ctl,.dock.closed .hint{display:none}
+  .htxt .lead{font-size:16px}
+  .cue{display:none}
+html:not(.inframe) .htxt{top:max(68px,calc(env(safe-area-inset-top) + 60px))}
+  .lab.z{display:none}
+}
+@media(max-width:480px){.ctl,.dock .ctl{grid-template-columns:minmax(0,1fr)}.htxt .lead{display:none}.stat{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#veil,.meter i{transition:none}}
+.l-en .ru,.l-ru .en{display:none!important}
+.lang{position:fixed;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));z-index:8;display:flex;border:1px solid var(--line);border-radius:999px;background:rgba(8,11,25,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:3px}
+.lang button{border:0;background:none;min-height:34px;padding:0 13px;font:600 15px/1 "Cormorant SC",serif;letter-spacing:.06em;color:var(--dim)}
+.lang button.on{background:rgba(216,180,106,.2);color:#fff3d6}
+.cue{display:none}
+@media(max-width:720px){.htxt{max-width:calc(100vw - 130px)}}
+</style>
+</head>
+<body>
+<div id="veil"><span class="ru">Гипотеза Римана</span><span class="en">The Riemann Hypothesis</span></div>
+<div class="lang" role="group" aria-label="Language / Язык"><button data-l="ru" lang="ru">RU</button><button data-l="en" lang="en">EN</button></div>
+
+<!-- ═══ HERO · 3D ═══ -->
+<section class="hero" id="top">
+  <canvas id="gl" aria-label="3D landscape of the Riemann zeta function / Трёхмерный рельеф дзета-функции Римана"></canvas>
+  <div id="labs"></div>
+  <div class="htxt">
+    <div class="k">1859 · 2026</div>
+    <h1><span class="ru">Гипотеза Римана</span><span class="en">The Riemann Hypothesis</span></h1>
+    <div class="sub"><span class="ru">Пейзаж дзета-функции, в котором спрятаны простые числа</span><span class="en">A landscape of the zeta function, where the primes are hidden</span></div>
+    <p class="lead ru">Высота рельефа показывает величину ζ(s), цвет — её фазу. Каждая воронка — ноль функции. Риман предположил, что все нетривиальные нули лежат на одной золотой линии <i class="m">Re s = ½</i>.</p>
+    <p class="lead en">Height shows the size of ζ(s), colour shows its phase. Every funnel is a zero of the function. Riemann conjectured that all the non-trivial zeros lie on one golden line, <i class="m">Re s = ½</i>.</p>
+    <a class="badge" href="#status"><span class="ru"><b>Ноябрь 2026</b> формально доказана →</span><span class="en"><b>November 2026</b> formally proved →</span></a>
+  </div>
+  <div class="dock" id="dock">
+    <div class="bar">
+      <div class="btns">
+        <button id="toggle" aria-expanded="false"><span class="ru">Рычаги</span><span class="en">Levers</span></button>
+        <button id="bPhase" class="on" aria-pressed="true"><span class="ru">Фаза цветом</span><span class="en">Phase colour</span></button>
+        <button id="bLab" class="on" aria-pressed="true"><span class="ru">Подписи</span><span class="en">Labels</span></button>
+        <button id="bFly" class="on" aria-pressed="true"><span class="ru">Облёт</span><span class="en">Orbit</span></button>
+        <button id="bUp"><span class="ru">Выше по прямой ↑</span><span class="en">Higher up the line ↑</span></button>
+      </div>
+      <span class="hint"><span class="ru">Влево-вправо — вращать · щипок — приблизить</span><span class="en">Swipe sideways to rotate · pinch to zoom</span></span>
+      <span id="busy"></span>
+    </div>
+    <div class="ctl" id="ctlHero"></div>
+  </div>
+</section>
+
+<!-- ═══ ESSENCE ═══ -->
+<div class="band" id="essence">
+  <div class="sec" style="padding-bottom:28px">
+    <div class="txt">
+      <div class="k"><span class="ru">Суть за минуту</span><span class="en">The idea in one minute</span></div>
+      <h2 class="ru">Почему одна линия решает судьбу простых чисел</h2>
+      <h2 class="en">Why one line decides the fate of the primes</h2>
+    </div>
+    <div class="txt ru">
+      <p>Простые числа — 2, 3, 5, 7, 11, 13… — делятся только на себя и на единицу. Они идут без видимого порядка, и вопрос «сколько простых меньше x» мучил математиков веками.</p>
+      <p>Риман в 1859 году показал, что точная формула для простых — это сумма волн. Каждую волну задаёт один ноль функции ζ. Где лежат нули, так и «звучат» простые числа.</p>
+      <p>Гипотеза: все нетривиальные нули лежат на прямой <i class="m">Re s = ½</i>. Это значит, что простые отклоняются от своего среднего не больше чем примерно на <i class="m">√x</i> — максимально ровно, как только возможно.</p>
+    </div>
+    <div class="txt en">
+      <p>Prime numbers — 2, 3, 5, 7, 11, 13… — divide only by themselves and one. They arrive with no visible order, and the question “how many primes are there below x?” occupied mathematicians for centuries.</p>
+      <p>In 1859 Riemann showed that the exact formula for the primes is a sum of waves. Each wave is set by one zero of the function ζ. Where the zeros lie decides how the primes “sound”.</p>
+      <p>The hypothesis: every non-trivial zero lies on the line <i class="m">Re s = ½</i>. Then the primes stray from their average by no more than about <i class="m">√x</i> — as evenly as is possible at all.</p>
+    </div>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="n">∑ = ∏</div><p class="ru">Эйлер (1737): сумма по всем числам равна произведению по простым. Функция ζ — это «паспорт» простых чисел.</p><p class="en">Euler (1737): a sum over all numbers equals a product over the primes. The function ζ is the primes’ passport.</p></div>
+    <div class="card"><div class="n">ρ = ½ + iγ</div><p class="ru">Риман: у ζ есть нули в полосе 0 &lt; Re s &lt; 1. Каждый ноль — частота γ, одна волна в музыке простых.</p><p class="en">Riemann: ζ has zeros in the strip 0 &lt; Re s &lt; 1. Each zero is a frequency γ, one wave in the music of the primes.</p></div>
+    <div class="card"><div class="n">|ψ(x) − x| ≲ √x</div><p class="ru">Если все нули на прямой ½, ошибка в счёте простых минимальна. Сотни теорем годами доказывались с оговоркой «если гипотеза верна».</p><p class="en">If every zero is on the line ½, the error in counting primes is as small as it can be. For decades hundreds of theorems carried the proviso “if the hypothesis is true”.</p></div>
+  </div>
+</div>
+
+<!-- ═══ 1 · EULER ═══ -->
+<div class="band">
+  <div class="sec">
+    <div class="txt">
+      <div class="k"><span class="ru">Рычаг 1 · Эйлер, 1737</span><span class="en">Lever 1 · Euler, 1737</span></div>
+      <h2 class="ru">Сумма равна произведению по простым</h2>
+      <h2 class="en">The sum equals a product over the primes</h2>
+      <div class="formula">ζ(s) = 1 + 1/2<sup>s</sup> + 1/3<sup>s</sup> + … = ∏ 1/(1 − p<sup>−s</sup>)<span class="s ru">слева — все натуральные числа, справа — только простые p</span><span class="s en">left: every natural number; right: only the primes p</span></div>
+      <p class="ru">Двигайте <b>s</b> и число слагаемых <b>N</b>. Золотая кривая — частичная сумма, голубая — частичное произведение по простым до N. Обе сходятся к одной и той же величине. При s = 2 это π²/6.</p>
+      <p class="en">Move <b>s</b> and the number of terms <b>N</b>. The gold curve is the partial sum, the blue one the partial product over primes up to N. Both converge to the same value. At s = 2 it is π²/6.</p>
+      <p class="note ru">Ряд сходится только при s &gt; 1. Риман продолжил функцию на всю комплексную плоскость, и интересное началось именно там, где ряд уже не работает.</p>
+      <p class="note en">The series only converges for s &gt; 1. Riemann extended the function to the whole complex plane, and the interesting part begins exactly where the series stops working.</p>
+    </div>
+    <div>
+      <div class="fig"><canvas id="cvE" aria-label="Euler sum and product / Сумма и произведение Эйлера"></canvas></div>
+      <div class="read" id="rdE"></div>
+      <div class="ctl" id="ctlE"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 2 · SPIRAL ═══ -->
+<div class="band">
+  <div class="sec">
+    <div class="txt">
+      <div class="k"><span class="ru">Рычаг 2 · Критическая прямая</span><span class="en">Lever 2 · The critical line</span></div>
+      <h2 class="ru">Спираль, проходящая через ноль</h2>
+      <h2 class="en">A spiral that passes through zero</h2>
+      <p class="ru">Возьмём вертикальную прямую <i class="m">s = σ + it</i> и будем поднимать t. Значение ζ(s) чертит на плоскости спираль. При <b>σ = ½</b> она снова и снова попадает точно в начало координат: это и есть нули.</p>
+      <p class="en">Take the vertical line <i class="m">s = σ + it</i> and let t climb. The value of ζ(s) draws a spiral on the plane. At <b>σ = ½</b> it hits the origin exactly, again and again: those are the zeros.</p>
+      <p class="ru">Сдвиньте σ хоть немного — и спираль начинает промахиваться. Нижняя полоса — функция Харди Z(t): вещественная, её пересечения с осью — те же нули.</p>
+      <p class="en">Shift σ even slightly and the spiral starts to miss. The strip below is Hardy’s function Z(t): real-valued, and its crossings of the axis are the same zeros.</p>
+      <p class="note ru">Первые нули: 14,1347…, 21,0220…, 25,0109… Их вычислил ещё сам Риман, это нашли в его бумагах в 1932 году.</p>
+      <p class="note en">The first zeros: 14.1347…, 21.0220…, 25.0109… Riemann computed them himself; this was found in his papers in 1932.</p>
+    </div>
+    <div>
+      <div class="fig"><canvas id="cvS" aria-label="The curve ζ(σ+it) / Кривая ζ(σ+it)"></canvas></div>
+      <div class="fig sm"><canvas id="cvZ" aria-label="Hardy Z(t) / Функция Харди Z(t)"></canvas></div>
+      <div class="read" id="rdS"></div>
+      <div class="tgl"><button id="bPlay" class="on" aria-pressed="true"></button><button id="bHalf">σ = ½</button></div>
+      <div class="ctl" id="ctlS"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 3 · MUSIC OF PRIMES ═══ -->
+<div class="band">
+  <div class="sec">
+    <div class="txt">
+      <div class="k"><span class="ru">Рычаг 3 · Явная формула Римана–фон Мангольдта</span><span class="en">Lever 3 · The Riemann–von Mangoldt explicit formula</span></div>
+      <h2 class="ru">Музыка простых чисел</h2>
+      <h2 class="en">The music of the primes</h2>
+      <div class="formula">ψ(x) = x − ∑<sub>ρ</sub> x<sup>ρ</sup>/ρ − ln 2π − ½ ln(1 − x<sup>−2</sup>)<span class="s ru">ψ(x) — «взвешенный счётчик» простых: ступенька ln p на каждом p<sup>k</sup></span><span class="s en">ψ(x) is a weighted prime counter: a step of ln p at every p<sup>k</sup></span></div>
+      <p class="ru">Золотая лестница — настоящие простые числа. Голубая линия собрана <b>только из нулей ζ</b>: плавная прямая x плюс по одной волне на каждый ноль. Добавляйте нули — и волны складываются в ступеньки ровно на простых числах.</p>
+      <p class="en">The gold staircase is the real primes. The blue line is built <b>only from the zeros of ζ</b>: the smooth line x plus one wave per zero. Add zeros and the waves fold into steps exactly at the primes.</p>
+      <p class="ru">Рычаг <b>β</b> — мысленный эксперимент: что, если бы нули сошли с прямой ½? По функциональному уравнению они появились бы парами, β и 1 − β. Тогда волны растут как x<sup>β</sup> и вырываются из коридора, который даёт гипотеза.</p>
+      <p class="en">The <b>β</b> lever is a thought experiment: what if zeros left the line ½? By the functional equation they would appear in pairs, β and 1 − β. Then the waves grow like x<sup>β</sup> and break out of the corridor the hypothesis guarantees.</p>
+    </div>
+    <div>
+      <div class="fig"><canvas id="cvP" aria-label="Primes rebuilt from zeta zeros / Простые числа из нулей дзета-функции"></canvas></div>
+      <div class="key"><span><i style="background:#d8b46a"></i><span class="ru">ψ(x) по простым</span><span class="en">ψ(x) from primes</span></span><span><i style="background:#9cc8ff"></i><span class="ru">из нулей</span><span class="en">from zeros</span></span><span><i style="background:rgba(236,230,214,.35)"></i>x</span><span><i style="background:rgba(216,180,106,.25);height:8px"></i><span class="ru">коридор</span><span class="en">corridor</span> x ± √x·ln²x/8π</span></div>
+      <div class="read" id="rdP"></div>
+      <div class="tgl"><button id="bTrue" class="on" aria-pressed="true"><span class="ru">Настоящие простые</span><span class="en">Real primes</span></button><button id="bBand" class="on" aria-pressed="true"><span class="ru">Коридор</span><span class="en">Corridor</span></button><button id="bTicks" class="on" aria-pressed="true"><span class="ru">Отметки простых</span><span class="en">Prime marks</span></button></div>
+      <div class="ctl" id="ctlP"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 4 · GUE ═══ -->
+<div class="band">
+  <div class="sec">
+    <div class="txt">
+      <div class="k"><span class="ru">Рычаг 4 · Монтгомери и Дайсон, 1972–73</span><span class="en">Lever 4 · Montgomery and Dyson, 1972–73</span></div>
+      <h2 class="ru">Нули отталкиваются, как уровни атомного ядра</h2>
+      <h2 class="en">Zeros repel each other, like the levels of an atomic nucleus</h2>
+      <p class="ru">Если бы нули были разбросаны случайно, близкие пары встречались бы часто (кривая Пуассона). Но нули избегают друг друга. Распределение промежутков между ними совпадает с законом для собственных значений случайных эрмитовых матриц (GUE) — тем же, что описывает уровни энергии тяжёлых ядер.</p>
+      <p class="en">If the zeros were scattered at random, close pairs would be common (the Poisson curve). But the zeros avoid each other. The spacings between them follow the law for eigenvalues of random Hermitian matrices (GUE) — the same law that describes the energy levels of heavy nuclei.</p>
+      <p class="ru">Это открытие случилось за чаем в Принстоне: Монтгомери рассказал Дайсону о своей формуле, и тот узнал в ней формулу из квантовой физики.</p>
+      <p class="en">The discovery happened over tea in Princeton: Montgomery told Dyson about his formula, and Dyson recognised a formula from quantum physics.</p>
+      <p class="note ru">Гистограмма построена по нулям, которые страница вычисляет сама (до высоты t = 1000). Одлыжко проверял то же самое на миллионах нулей у высоты 10<sup>20</sup>.</p>
+      <p class="note en">The histogram uses zeros this page computes itself (up to height t = 1000). Odlyzko tested the same thing on millions of zeros near height 10<sup>20</sup>.</p>
+    </div>
+    <div>
+      <div class="fig"><canvas id="cvG" aria-label="Spacings of zeros vs GUE / Промежутки между нулями и GUE"></canvas></div>
+      <div class="key"><span><i style="background:#d8b46a;height:8px"></i><span class="ru">нули ζ</span><span class="en">zeros of ζ</span></span><span><i style="background:#9cc8ff"></i>GUE</span><span><i style="background:#e0875b"></i><span class="ru">Пуассон</span><span class="en">Poisson</span></span><span><i style="background:rgba(236,230,214,.45)"></i><span class="ru">случайные числа</span><span class="en">random numbers</span></span></div>
+      <div class="read" id="rdG"></div>
+      <div class="tgl"><button id="bGue" class="on" aria-pressed="true">GUE</button><button id="bPoi" class="on" aria-pressed="true"><span class="ru">Пуассон</span><span class="en">Poisson</span></button><button id="bRnd" aria-pressed="false"><span class="ru">Случайные</span><span class="en">Random</span></button><button id="bReroll"><span class="ru">Новый случайный набор</span><span class="en">New random set</span></button></div>
+      <div class="ctl" id="ctlG"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 5 · TIMELINE ═══ -->
+<div class="band">
+  <div class="tl">
+    <div class="k"><span class="ru">Рычаг 5 · Хроника</span><span class="en">Lever 5 · Chronicle</span></div>
+    <h2 class="ru">167 лет: вычисления, которые вели к решению</h2>
+    <h2 class="en">167 years: the computations that led to the solution</h2>
+    <p class="ru" style="max-width:70ch;color:#ddd6c5">Двигайте рычаг по вехам. Слева — сколько нулей к этому моменту проверено и какая доля нулей доказанно лежит на прямой. Вычисления не могли доказать гипотезу, но с каждым порядком делали контрпример всё менее вероятным.</p>
+    <p class="en" style="max-width:70ch;color:#ddd6c5">Move the lever through the milestones. On the left: how many zeros had been checked by then, and what share of zeros was proved to lie on the line. Computation could never prove the hypothesis, but every new order of magnitude made a counterexample less likely.</p>
+    <div class="tlgrid">
+      <div>
+        <div class="stat">
+          <div><small><span class="ru">Проверено нулей — все на прямой</span><span class="en">Zeros checked — all on the line</span></small><b id="sZ">—</b></div>
+          <div><small><span class="ru">Доказанная доля нулей на прямой</span><span class="en">Proved share of zeros on the line</span></small><b id="sP">—</b><div class="meter"><i id="mP"></i></div></div>
+        </div>
+        <div class="fig" style="height:clamp(240px,26vw,320px)"><canvas id="cvT" aria-label="Zeros checked and proved share by year / Проверенные нули и доказанная доля по годам"></canvas></div>
+        <div class="key"><span><i style="background:#d8b46a"></i><span class="ru">проверено нулей (логарифм)</span><span class="en">zeros checked (log scale)</span></span><span><i style="background:#9cc8ff"></i><span class="ru">доказанная доля на прямой, %</span><span class="en">proved share on the line, %</span></span></div>
+      </div>
+      <div>
+        <div id="mcard" aria-live="polite"><div class="y" id="mY"></div><div class="w" id="mW"></div><p id="mT"></p></div>
+        <div class="ctl" id="ctlT" style="grid-template-columns:minmax(0,1fr)"></div>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+</div>
+
+<!-- ═══ STATUS ═══ -->
+<div class="band" id="status">
+  <div class="status ru">
+    <div class="k">Статус на декабрь 2026</div>
+    <h2>Гипотеза стала теоремой</h2>
+    <p class="big">20 ноября 2026 года математик Anthropic Левент Альпёге опубликовал доказательство, найденное вместе с Claude. Это не статья, а формальная библиотека Lean примерно в 17 млн строк и короткая пояснительная заметка. Доказано и классическое утверждение, и его обобщение для L-функций Дирихле.</p>
+    <p class="big">21 ноября Lean FRO и Mathlib Initiative заявили, что проверили доказательство и полностью уверены в его корректности. Проверки шли по четырём критериям: верно ли сформулировано утверждение, компилируется ли библиотека, совпадает ли утверждение с формулировкой Mathlib и принимает ли доказательство ядро Lean.</p>
+    <p>Что остаётся открытым: человеческое понимание. В первые дни Кевин Баззард (Imperial College) говорил, что пока никто не понимает, <i>почему</i> теорема верна. Сейчас идут переводы Lean-кода на язык обычных доказательств. Ещё не ясно, сколько в нём новых идей и что из него следует для более сильных версий гипотезы.</p>
+    <p class="note" style="color:var(--dim);font-style:italic">Предшественник: в августе 2026 года Альпёге и Ральф Фурман вместе с Claude подняли нижнюю границу доли нулей на прямой с примерно 41,7% до более чем 67% — тоже с проверкой в Lean.</p>
+  </div>
+  <div class="status en">
+    <div class="k">Status, December 2026</div>
+    <h2>The hypothesis became a theorem</h2>
+    <p class="big">On 20 November 2026 Anthropic mathematician Levent Alpöge released a proof found together with Claude. It is not a paper but a formal Lean library of about 17 million lines with a short explanatory note. It proves both the classical statement and its generalisation to Dirichlet L-functions.</p>
+    <p class="big">On 21 November the Lean FRO and the Mathlib Initiative announced that they had verified the proof and had full confidence in its correctness. The checks followed four criteria: is the statement right, does the library compile, does the statement match Mathlib’s own, and does the Lean kernel accept the proof.</p>
+    <p>What remains open is human understanding. In the first days Kevin Buzzard (Imperial College) said nobody yet understood <i>why</i> the theorem is true. The Lean code is now being translated into ordinary proofs. It is not yet clear how many new ideas it contains or what it implies for stronger versions of the hypothesis.</p>
+    <p class="note" style="color:var(--dim);font-style:italic">A precursor: in August 2026 Alpöge and Ralph Furman, working with Claude, raised the lower bound for zeros on the line from about 41.7% to more than 67% — also checked in Lean.</p>
+  </div>
+  <div class="status" style="padding-top:0">
+    <p class="src"><span class="ru">Источники:</span><span class="en">Sources:</span> <a href="https://en.wikipedia.org/wiki/Riemann_hypothesis">Wikipedia: Riemann hypothesis</a> · <a href="https://www.aljazeera.com/news/2026/11/21/riemann-hypothesis-has-the-worlds-most-famous-maths-problem-been-cracked">Al Jazeera, 21.11.2026</a> · <a href="https://www.anthropic.com/research/riemann-zeta">Anthropic, Aug 2026</a> · <a href="https://arxiv.org/abs/2004.09765">Platt, Trudgian: RH true up to 3·10¹²</a> · <a href="https://doi.org/10.1007/s40687-019-0199-8">Pratt, Robles, Zaharescu, Zeindler: &gt;5/12</a> · <a href="https://arxiv.org/abs/2405.20552">Guth, Maynard: zero density</a></p>
+  </div>
+</div>
+<footer><a href="../" style="color:var(--gold)"><span class="ru">← Открытия</span><span class="en">← Discoveries</span></a> · <span class="ru">Virtuvian · Living Canvas 004 · все графики считаются в браузере: ζ — алгоритмом Борвейна, нули — формулой Римана–Зигеля</span><span class="en">Virtuvian · Living Canvas 004 · every graph is computed in the browser: ζ by Borwein’s algorithm, the zeros by the Riemann–Siegel formula</span></footer>
+
+<script>
+setTimeout(function(){var v=document.getElementById('veil');if(v&&!v.classList.contains('gone')){v.classList.add('gone')}},14000);
+</script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script id="mathsrc" type="text/plain">
+const LN=[0];for(let k=1;k<=420;k++)LN[k]=Math.log(k);
+const LNPI=Math.log(Math.PI),CO={},GT=[0,0];
+function coef(n){if(CO[n])return CO[n];const d=new Float64Array(n+1);let term=1,sum=1;d[0]=1;
+  for(let i=1;i<=n;i++){term*=(n+i-1)*4*(n-i+1)/((2*i-1)*(2*i));sum+=term;d[i]=sum}
+  const c=new Float64Array(n),dn=d[n];for(let k=0;k<n;k++)c[k]=(k&1?-1:1)*(dn-d[k])/dn;return CO[n]=c}
+function nFor(t){return Math.min(400,Math.max(30,Math.ceil((1.8*Math.abs(t)+26)/10)*10))}
+function etaZ(s,t,o){const n=nFor(t),c=coef(n);let re=0,im=0;
+  for(let k=0;k<n;k++){const L=LN[k+1],m=c[k]*Math.exp(-s*L),a=t*L;re+=m*Math.cos(a);im-=m*Math.sin(a)}
+  const m2=Math.pow(2,1-s),a2=t*Math.LN2,dr=1-m2*Math.cos(a2),di=m2*Math.sin(a2),q=dr*dr+di*di;
+  o[0]=(re*dr+im*di)/q;o[1]=(im*dr-re*di)/q;return o}
+const LP=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function lnGamma(zr,zi,o){zr-=1;let xr=LP[0],xi=0;
+  for(let i=1;i<9;i++){const dr=zr+i,q=dr*dr+zi*zi;xr+=LP[i]*dr/q;xi-=LP[i]*zi/q}
+  const tr=zr+7.5,lr=.5*Math.log(tr*tr+zi*zi),li=Math.atan2(zi,tr),ar=zr+.5;
+  o[0]=0.9189385332046727+(ar*lr-zi*li)-tr+.5*Math.log(xr*xr+xi*xi);
+  o[1]=(ar*li+zi*lr)-zi+Math.atan2(xi,xr);return o}
+function zeta(s,t,o){if(s>=.5)return etaZ(s,t,o);
+  if(Math.abs(s)<1e-12&&Math.abs(t)<1e-12){o[0]=-.5;o[1]=0;return o}
+  etaZ(1-s,t,o);const zr=o[0],zi=-o[1];lnGamma(1-s,-t,GT);
+  const x=Math.PI*s/2,y=Math.PI*t/2,sr=Math.sin(x)*Math.cosh(y),si=Math.cos(x)*Math.sinh(y);
+  const lm=s*Math.LN2+(s-1)*LNPI+GT[0]+.5*Math.log(sr*sr+si*si),ph=t*Math.LN2+t*LNPI+GT[1]+Math.atan2(si,sr);
+  const M=Math.exp(lm),cr=M*Math.cos(ph),ci=M*Math.sin(ph);o[0]=cr*zr-ci*zi;o[1]=cr*zi+ci*zr;return o}
+function thetaX(t){lnGamma(.25,t/2,GT);return GT[1]-t/2*LNPI}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+{
+const MATH=document.getElementById('mathsrc').textContent;
+(0,eval)(MATH);
+const $=id=>document.getElementById(id);
+const TAU=Math.PI*2;
+const mobile=matchMedia('(pointer:coarse)').matches||innerWidth<720;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let LANG=document.documentElement.lang==='en'?'en':'ru';
+const L=(r,e)=>LANG==='en'?e:r;
+const LOC=()=>LANG==='en'?'en-GB':'ru-RU';
+const fmt=(v,d=2)=>v.toLocaleString(LOC(),{minimumFractionDigits:d,maximumFractionDigits:d});
+const big=v=>v.toLocaleString(LOC());
+const HOOKS=[];
+const SUPd='⁰¹²³⁴⁵⁶⁷⁸⁹',sup=n=>String(n).split('').map(d=>SUPd[d]).join('');
+
+/* ── generic levers ── */
+const ALL=[];
+function levers(box,defs,on){
+  box.innerHTML=defs.map(l=>`<div class="lv"><label for="lv-${l.id}"><span id="n-${l.id}"></span><output id="o-${l.id}"></output></label><input type="range" id="lv-${l.id}" min="${l.min}" max="${l.max}" step="${l.step}" value="${l.v}"></div>`).join('');
+  const V={};
+  const paint=l=>{const el=$('lv-'+l.id);el.style.setProperty('--p',((V[l.id]-l.min)/(l.max-l.min)*100)+'%');$('o-'+l.id).textContent=l.fmt?l.fmt(V[l.id]):V[l.id]};
+  const name=l=>{$('n-'+l.id).textContent=L(l.name[0],l.name[1])};
+  defs.forEach(l=>{V[l.id]=l.v;name(l);paint(l);$('lv-'+l.id).addEventListener('input',e=>{V[l.id]=+e.target.value;paint(l);on(l.id)})});
+  V.set=(id,v)=>{V[id]=v;$('lv-'+id).value=v;paint(defs.find(d=>d.id===id))};
+  ALL.push(()=>defs.forEach(l=>{name(l);paint(l)}));
+  return V;
+}
+function toggle(id,on){const b=$(id);b.addEventListener('click',()=>{const v=!b.classList.contains('on');b.classList.toggle('on',v);b.setAttribute('aria-pressed',v);on(v)});return()=>b.classList.contains('on')}
+function Fig(cv,draw){
+  const ctx=cv.getContext('2d'),f={w:0,h:0,req:0};
+  f.draw=()=>{if(f.req)return;f.req=requestAnimationFrame(()=>{f.req=0;const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
+    if(!r.width)return;const W=Math.round(r.width*d),H=Math.round(r.height*d);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+    ctx.setTransform(d,0,0,d,0,0);f.w=r.width;f.h=r.height;ctx.clearRect(0,0,f.w,f.h);draw(ctx,f.w,f.h)})};
+  f.ro=new ResizeObserver(()=>f.draw());f.ro.observe(cv);return f;
+}
+const C={gold:'#d8b46a',ice:'#9cc8ff',ember:'#e0875b',dim:'rgba(236,230,214,.35)',grid:'rgba(236,230,214,.08)'};
+function axisText(ctx,txt,x,y,al='left',col='rgba(236,230,214,.5)'){ctx.fillStyle=col;ctx.font='14px "Cormorant Garamond",serif';ctx.textAlign=al;ctx.fillText(txt,x,y)}
+
+/* ── zeros via Riemann–Siegel, refined with exact ζ below t = 200 ── */
+function thetaA(t){return t/2*Math.log(t/2/Math.PI)-t/2-Math.PI/8+1/(48*t)+7/(5760*t*t*t)}
+function Zrs(t){const a=Math.sqrt(t/TAU),N=Math.floor(a),th=thetaA(t);let s=0;
+  for(let n=1;n<=N;n++)s+=Math.cos(th-t*Math.log(n))/Math.sqrt(n);
+  let p=a-N,cp=Math.cos(TAU*p);if(Math.abs(cp)<1e-9){p+=1e-7;cp=Math.cos(TAU*p)}
+  return 2*s+((N-1)&1?-1:1)*Math.pow(t/TAU,-.25)*Math.cos(TAU*(p*p-p-1/16))/cp}
+const ZEROS=[];
+{let tp=10,zp=Zrs(tp);for(let t=10.04;t<=1000;t+=.04){const z=Zrs(t);if(z*zp<0){let a=tp,b=t,fa=zp;for(let i=0;i<36;i++){const m=(a+b)/2,fm=Zrs(m);if(fm*fa<=0)b=m;else{a=m;fa=fm}}ZEROS.push((a+b)/2)}tp=t;zp=z}}
+{const zE=[0,0],Zex=t=>{zeta(.5,t,zE);const th=thetaX(t);return Math.cos(th)*zE[0]-Math.sin(th)*zE[1]};
+ for(let i=0;i<ZEROS.length&&ZEROS[i]<200;i++){let a=ZEROS[i]-.02,b=ZEROS[i]+.02,fa=Zex(a);if(fa*Zex(b)>0)continue;for(let k=0;k<32;k++){const m=(a+b)/2,fm=Zex(m);if(fm*fa<=0)b=m;else{a=m;fa=fm}}ZEROS[i]=(a+b)/2}}
+
+/* ═══════════ HERO 3D ═══════════ */
+const canvas=$('gl'),hero=document.querySelector('.hero');
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:/[?&]og\b/.test(location.search)})}catch(e){renderer=null}
+const S0=-5,S1=3,TL=36,NS=mobile?81:161,NT=mobile?145:241,SX=2.6,SZ=.78,AMP=3.4;
+const sX=s=>(s-.5)*SX, tZ=(t,t0)=>-(t-t0-TL/2)*SZ;
+let t0=0,relief=1,heroOn=true;
+const labs=$('labs'),busy=$('busy');
+if(renderer){
+  const PR=Math.min(devicePixelRatio||1,mobile?1.5:2);
+  renderer.setPixelRatio(PR);renderer.setSize(hero.clientWidth,hero.clientHeight);
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
+  const scene=new THREE.Scene();scene.background=new THREE.Color(0x070a17);scene.fog=new THREE.Fog(0x070a17,36,82);
+  const camera=new THREE.PerspectiveCamera(50,hero.clientWidth/hero.clientHeight,.1,400);
+  camera.position.set(mobile?20:17,mobile?19:14,mobile?32:21);
+  const controls=new OrbitControls(camera,canvas);
+  Object.assign(controls,{enableDamping:true,dampingFactor:.06,autoRotate:!reduce,autoRotateSpeed:.28,enablePan:false,enableZoom:false,minDistance:10,maxDistance:70,maxPolarAngle:Math.PI*.47});
+  controls.target.set(mobile?-2:-3.4,-1,-1);
+  canvas.addEventListener('pointerdown',()=>{controls.enableZoom=true},{passive:true});
+  const composer=new EffectComposer(renderer);composer.setPixelRatio(PR);composer.setSize(hero.clientWidth,hero.clientHeight);
+  composer.addPass(new RenderPass(scene,camera));
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(hero.clientWidth,hero.clientHeight),.7,.5,.85));
+  composer.addPass(new OutputPass());
+  scene.add(new THREE.HemisphereLight(0xbfd4ff,0x1a1208,.5));
+  const dl=new THREE.DirectionalLight(0xffe2b0,1.25);dl.position.set(-8,20,10);scene.add(dl);
+  const dl2=new THREE.DirectionalLight(0x6f8cff,.4);dl2.position.set(12,6,-14);scene.add(dl2);
+  {const n=2500,p=new Float32Array(n*3);for(let i=0;i<n;i++){const v=new THREE.Vector3().randomDirection().multiplyScalar(140+Math.random()*120);v.y=Math.abs(v.y)*.9+10;p.set([v.x,v.y,v.z],i*3)}
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));
+   scene.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xcfd8ff,size:.6,sizeAttenuation:true,transparent:true,opacity:.55,fog:false})))}
+  const geo=new THREE.BufferGeometry(),N=NS*NT;
+  const pos=new Float32Array(N*3),col=new Float32Array(N*3),idx=[];
+  for(let j=0;j<NT-1;j++)for(let i=0;i<NS-1;i++){const a=j*NS+i,b=a+1,c=a+NS,d=c+1;idx.push(a,c,b,b,c,d)}
+  geo.setIndex(idx);geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+  const mesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.55,metalness:.18,side:THREE.DoubleSide}));scene.add(mesh);
+  const lineMat=(c,o=1)=>new THREE.LineBasicMaterial({color:c,toneMapped:false,transparent:o<1,opacity:o,fog:false});
+  const crit=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshBasicMaterial({color:new THREE.Color(2.6,1.85,.8),toneMapped:false,fog:false}));scene.add(crit);
+  const l0=new THREE.Line(new THREE.BufferGeometry(),lineMat(new THREE.Color(.55,.7,1.1),.55));scene.add(l0);
+  const l1=new THREE.Line(new THREE.BufferGeometry(),lineMat(new THREE.Color(.55,.7,1.1),.55));scene.add(l1);
+  const beams=new THREE.LineSegments(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({vertexColors:true,toneMapped:false,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(beams);
+  const dotMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false,
+    uniforms:{uPR:{value:PR}},vertexShader:`attribute vec3 aCol;attribute float aSize;varying vec3 vC;uniform float uPR;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=aSize*uPR*(300./max(-mv.z,.1));vC=aCol;}`,
+    fragmentShader:`varying vec3 vC;void main(){vec2 q=gl_PointCoord-.5;float d=dot(q,q);if(d>.25)discard;gl_FragColor=vec4(vC*(exp(-d*26.)*1.6+exp(-d*6.)*.25),1.);}`});
+  const dots=new THREE.Points(new THREE.BufferGeometry(),dotMat);dots.frustumCulled=false;scene.add(dots);
+  let LA=null,AR=null,phase=true,labels=!mobile;
+  const pal=[[.86,.64,.30],[.66,.24,.16],[.20,.16,.48],[.10,.44,.46]];
+  const palAt=(u,o)=>{u=((u%1)+1)%1*4;const i=Math.floor(u),f=u-i,a=pal[i],b=pal[(i+1)%4];o[0]=a[0]+(b[0]-a[0])*f;o[1]=a[1]+(b[1]-a[1])*f;o[2]=a[2]+(b[2]-a[2])*f;return o};
+  const hOf=la=>AMP*Math.tanh(Math.max(-6,la)/AMP);
+  function colorize(){if(!LA)return;const c=[0,0,0];
+    for(let k=0;k<N;k++){const la=LA[k],sh=.66+.34*(((la/Math.LN2)%1)+1)%1;
+      if(phase){palAt((AR[k]+Math.PI)/TAU,c)}else{const v=.5+.5*Math.tanh(la/2.5);c[0]=.25+.7*v;c[1]=.2+.55*v;c[2]=.12+.3*v}
+      const dark=la<-1.2?Math.max(.35,1+(la+1.2)*.25):1;
+      col[k*3]=c[0]*sh*dark;col[k*3+1]=c[1]*sh*dark;col[k*3+2]=c[2]*sh*dark}
+    geo.attributes.color.needsUpdate=true}
+  function sampleH(s,t){const fi=(s-S0)/(S1-S0)*(NS-1),fj=(t-t0)/TL*(NT-1);const i=Math.max(0,Math.min(NS-2,Math.floor(fi))),j=Math.max(0,Math.min(NT-2,Math.floor(fj))),u=fi-i,v=fj-j;
+    const g=(a,b)=>hOf(LA[(j+b)*NS+i+a]);return (g(0,0)*(1-u)+g(1,0)*u)*(1-v)+(g(0,1)*(1-u)+g(1,1)*u)*v}
+  const labEls=[];
+  function lab(cls,txt,x,y,z){const e=document.createElement('div');e.className='lab '+cls;e.textContent=txt;labs.appendChild(e);labEls.push({e,v:new THREE.Vector3(x,y,z)})}
+  const subN=n=>String(n).split('').map(d=>'₀₁₂₃₄₅₆₇₈₉'[d]).join('');
+  function markers(){
+    labEls.forEach(o=>o.e.remove());labEls.length=0;
+    const bp=[],bc=[],dp=[],dc=[],ds=[];
+    ZEROS.map((g,n)=>[g,n]).filter(([g])=>g>=t0&&g<=t0+TL).forEach(([g,n])=>{const x=sX(.5),y=sampleH(.5,g)+.12,z=tZ(g,t0);bp.push(x,y,z,x,y+5.5,z);bc.push(1.6,1.15,.5,0,0,0);dp.push(x,y,z);dc.push(2.2,1.6,.75);ds.push(.55);
+      if(labels)lab('z',`γ${subN(n+1)} = ${fmt(g,3)}`,x+.35,y+.9,z)});
+    if(t0<3){[[-2,L('тривиальный ноль −2','trivial zero −2')],[-4,L('тривиальный ноль −4','trivial zero −4')]].forEach(([s,tx])=>{const x=sX(s),y=sampleH(s,0)+.15,z=tZ(0,t0);dp.push(x,y,z);dc.push(1,1.4,2.4);ds.push(.7);bp.push(x,y,z,x,y+4,z);bc.push(.6,.85,1.6,0,0,0);lab('b',tx,x,y+4.4,z)});
+      lab('r',L('полюс s = 1','pole s = 1'),sX(1),AMP+.6,tZ(0,t0))}
+    lab('g',mobile?'Re s = ½':L('Re s = ½ — критическая прямая','Re s = ½ — the critical line'),sX(.5),sampleH(.5,t0+TL)+1.2,tZ(t0+TL,t0));
+    if(labels||!mobile)lab('b','Re s = 0',sX(0)-.3,sampleH(0,t0+TL*.08)+1,tZ(t0+TL*.08,t0));
+    if(labels||!mobile)lab('b',L('Re s = 1 — нулей нет','Re s = 1 — no zeros'),sX(1)+.6,sampleH(1,t0+TL*.08)+1,tZ(t0+TL*.08,t0));
+    lab('',`t = ${Math.round(t0)}`,sX(S1)+.6,0,tZ(t0,t0));lab('',`t = ${Math.round(t0+TL)}`,sX(S1)+.6,0,tZ(t0+TL,t0));
+    beams.geometry.dispose();beams.geometry=new THREE.BufferGeometry();beams.geometry.setAttribute('position',new THREE.Float32BufferAttribute(bp,3));beams.geometry.setAttribute('color',new THREE.Float32BufferAttribute(bc,3));
+    dots.geometry.dispose();dots.geometry=new THREE.BufferGeometry();dots.geometry.setAttribute('position',new THREE.Float32BufferAttribute(dp,3));dots.geometry.setAttribute('aCol',new THREE.Float32BufferAttribute(dc,3));dots.geometry.setAttribute('aSize',new THREE.Float32BufferAttribute(ds,1));
+  }
+  function build(){
+    for(let j=0;j<NT;j++){const t=t0+TL*j/(NT-1);for(let i=0;i<NS;i++){const s=S0+(S1-S0)*i/(NS-1),k=j*NS+i;pos[k*3]=sX(s);pos[k*3+1]=hOf(LA[k]);pos[k*3+2]=tZ(t,t0)}}
+    geo.attributes.position.needsUpdate=true;geo.computeVertexNormals();geo.computeBoundingSphere();colorize();
+    const colAt=s=>Math.round((s-S0)/(S1-S0)*(NS-1));
+    const lineAt=(Ln,s,off)=>{const i=colAt(s),p=[];for(let j=0;j<NT;j++){const k=j*NS+i;p.push(pos[k*3],pos[k*3+1]+off,pos[k*3+2])}Ln.geometry.dispose();Ln.geometry=new THREE.BufferGeometry();Ln.geometry.setAttribute('position',new THREE.Float32BufferAttribute(p,3))};
+    {const i=colAt(.5),pts=[];for(let j=0;j<NT;j++){const k=j*NS+i;pts.push(new THREE.Vector3(pos[k*3],pos[k*3+1]+.08,pos[k*3+2]))}crit.geometry.dispose();crit.geometry=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),NT*2,mobile?.09:.07,6,false)}
+    lineAt(l0,0,.05);lineAt(l1,1,.05);
+    markers();
+  }
+  const W=new Worker(URL.createObjectURL(new Blob([MATH+`
+onmessage=e=>{const {ns,nt,s0,s1,t0,t1,id}=e.data;const la=new Float32Array(ns*nt),ar=new Float32Array(ns*nt),o=[0,0];
+for(let j=0;j<nt;j++){const t=t0+(t1-t0)*j/(nt-1);for(let i=0;i<ns;i++){const s=s0+(s1-s0)*i/(ns-1);zeta(s,t,o);const m=Math.hypot(o[0],o[1]);la[j*ns+i]=isFinite(m)?Math.log(m+1e-30):40;ar[j*ns+i]=isFinite(m)?Math.atan2(o[1],o[0]):0}
+if(j%12===0)postMessage({id,p:j/nt})}
+postMessage({id,la,ar},[la.buffer,ar.buffer])}`],{type:'text/javascript'})));
+  let jid=0,first=true;
+  W.onmessage=e=>{const d=e.data;if(d.id!==jid)return;if(d.p!=null){busy.textContent=L('вычисляю ζ(s)… ','computing ζ(s)… ')+Math.round(d.p*100)+'%';return}
+    LA=d.la;AR=d.ar;busy.textContent='';build();if(first){first=false;window.__heroReady=true;setTimeout(()=>$('veil').classList.add('gone'),150)}};
+  function compute(){jid++;busy.textContent=L('вычисляю ζ(s)…','computing ζ(s)…');W.postMessage({id:jid,ns:NS,nt:NT,s0:S0,s1:S1,t0,t1:t0+TL})}
+  let cT=0;
+  const HV=levers($('ctlHero'),[
+    {id:'t0',name:['Подъём по прямой, t₀','Climb the line, t₀'],min:0,max:150,step:1,v:0,fmt:v=>`t ∈ [${v}; ${v+TL}]`},
+    {id:'rel',name:['Рельеф','Relief'],min:.3,max:2,step:.01,v:1,fmt:v=>Math.round(v*100)+'%'}
+  ],id=>{if(id==='t0'){t0=HV.t0;clearTimeout(cT);cT=setTimeout(compute,280)}else{relief=HV.rel;[mesh,crit,l0,l1,beams,dots].forEach(o=>o.scale.y=relief)}});
+  $('bUp').addEventListener('click',()=>{const nx=ZEROS.find(g=>g>t0+TL)||0;t0=Math.min(150,Math.max(0,Math.round(nx-TL*.4)));if(t0>=150)t0=0;HV.set('t0',t0);compute()});
+  toggle('bPhase',v=>{phase=v;colorize()});
+  toggle('bLab',v=>{labels=v;if(LA)markers()});
+  if(mobile){$('bLab').classList.remove('on');$('bLab').setAttribute('aria-pressed',false)}
+  toggle('bFly',v=>{controls.autoRotate=v});
+  const dock=$('dock'),tg=$('toggle');if(innerWidth<=720)dock.classList.add('closed');
+  tg.addEventListener('click',()=>{const c=dock.classList.toggle('closed');tg.setAttribute('aria-expanded',!c);tg.classList.toggle('on',!c)});
+  const io=new IntersectionObserver(es=>{heroOn=es[0].isIntersecting});io.observe(hero);
+  const v3=new THREE.Vector3();
+  function loop(){requestAnimationFrame(loop);if(!heroOn)return;controls.update();composer.render();
+    const w=hero.clientWidth,h=hero.clientHeight;
+    for(const o of labEls){v3.copy(o.v);v3.y*=relief;v3.project(camera);const vis=v3.z<1&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05;o.e.style.opacity=vis?1:0;o.e.style.transform=`translate(${((v3.x+1)/2*w).toFixed(1)}px,${((1-v3.y)/2*h).toFixed(1)}px) translate(-50%,-100%)`}}
+  addEventListener('resize',()=>{const w=hero.clientWidth,h=hero.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);composer.setSize(w,h)});
+  HOOKS.push(()=>{if(LA)markers()});
+  compute();loop();
+}else{$('veil').classList.add('gone');busy.textContent=L('WebGL недоступен — 3D-пейзаж не показан','WebGL is not available — the 3D landscape is hidden')}
+
+/* ═══════════ 1 · EULER ═══════════ */
+const PR_=[];{const Lm=2000,sv=new Uint8Array(Lm+1);for(let i=2;i<=Lm;i++){if(!sv[i]){PR_.push(i);for(let j=i*i;j<=Lm;j+=i)sv[j]=1}}}
+const EV=levers($('ctlE'),[
+  {id:'s',name:['Показатель s','Exponent s'],min:1.05,max:4,step:.01,v:2,fmt:v=>fmt(v,2)},
+  {id:'n',name:['Слагаемых N','Terms N'],min:2,max:400,step:1,v:60,fmt:v=>v}
+],()=>fE.draw());
+const zR=[0,0];
+const fE=Fig($('cvE'),(ctx,w,h)=>{
+  const s=EV.s,N=EV.n,Z=zeta(s,0,zR)[0];
+  const Lp=46,R=16,T=18,B=34,pw=w-Lp-R,ph=h-T-B;
+  const sum=[],prod=[];let a=0,p=1;for(let k=1;k<=N;k++){a+=Math.pow(k,-s);sum.push(a);if(PR_.includes(k))p/=1-Math.pow(k,-s);prod.push(p)}
+  const ymin=1,ymax=1+(Math.max(Z,a,p)-1)*1.08,X=k=>Lp+Math.log(k)/Math.log(N)*pw,Y=v=>T+ph-(v-ymin)/(ymax-ymin)*ph;
+  ctx.strokeStyle=C.grid;ctx.lineWidth=1;for(let i=0;i<=4;i++){const v=ymin+(ymax-ymin)*i/4,y=Y(v);ctx.beginPath();ctx.moveTo(Lp,y);ctx.lineTo(w-R,y);ctx.stroke();axisText(ctx,fmt(v,2),Lp-6,y+4,'right')}
+  [1,10,100].filter(v=>v<N).forEach(v=>axisText(ctx,String(v),X(v),h-10,'center'));axisText(ctx,w<520?'N = '+N:'N = '+N+L(' (шкала логарифмическая)',' (log scale)'),w-R,h-10,'right');
+  ctx.setLineDash([6,5]);ctx.strokeStyle='rgba(236,230,214,.6)';ctx.beginPath();ctx.moveTo(Lp,Y(Z));ctx.lineTo(w-R,Y(Z));ctx.stroke();ctx.setLineDash([]);
+  axisText(ctx,`ζ(${fmt(s,2)}) = ${fmt(Z,5)}`,w-R-4,Y(Z)-8,'right','rgba(236,230,214,.8)');
+  const path=(arr,c,wd)=>{ctx.strokeStyle=c;ctx.lineWidth=wd;ctx.beginPath();arr.forEach((v,i)=>{const x=X(i+1),y=Y(v);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke()};
+  path(prod,C.ice,2);path(sum,C.gold,2.2);
+  const np=PR_.filter(q=>q<=N).length;
+  $('rdE').innerHTML=`<span>${L('Сумма','Sum')}: <b>${fmt(a,5)}</b></span><span>${L(`Произведение по ${np} простым`,`Product over ${np} primes`)}: <b>${fmt(p,5)}</b></span><span>${Math.abs(s-2)<.005?`π²/6 = <b>${fmt(Math.PI**2/6,5)}</b>`:''}</span>`;
+});
+
+/* ═══════════ 2 · SPIRAL + Z(t) ═══════════ */
+let SP={re:[],im:[],t:[]},ZT={t:[],z:[]},tCur=0,play=!reduce;
+const SV=levers($('ctlS'),[
+  {id:'sg',name:['Сдвиг прямой σ','Shift of the line σ'],min:.1,max:.9,step:.005,v:.5,fmt:v=>fmt(v,3)},
+  {id:'T',name:['Высота T','Height T'],min:20,max:100,step:1,v:50,fmt:v=>v},
+  {id:'sp',name:['Скорость','Speed'],min:.1,max:4,step:.05,v:1,fmt:v=>fmt(v,1)+'×'}
+],id=>{if(id==='sg')calcS();if(id==='T'){calcS();calcZ()}fS.draw()});
+const zo=[0,0];
+function calcS(){const s=SV.sg,T=SV.T,dt=.02,re=[],im=[],tt=[];for(let t=0;t<=T;t+=dt){zeta(s,t,zo);re.push(zo[0]);im.push(zo[1]);tt.push(t)}SP={re,im,t:tt}}
+function calcZ(){const T=SV.T,t=[],z=[];for(let x=0;x<=T;x+=.05){zeta(.5,x,zo);const th=thetaX(x);t.push(x);z.push(Math.cos(th)*zo[0]-Math.sin(th)*zo[1])}ZT={t,z}}
+calcS();calcZ();
+const bPlay=$('bPlay');const playTxt=()=>{bPlay.textContent=play?L('Пауза','Pause'):L('Пуск','Play');bPlay.classList.toggle('on',play);bPlay.setAttribute('aria-pressed',play)};playTxt();
+bPlay.addEventListener('click',()=>{play=!play;playTxt()});
+$('bHalf').addEventListener('click',()=>{SV.set('sg',.5);calcS();fS.draw()});
+const fS=Fig($('cvS'),(ctx,w,h)=>{
+  const {re,im,t}=SP,n=re.length;let x0=-1,x1=2.5,y0=-1.6,y1=1.6;
+  for(let i=0;i<n;i++)if(t[i]>=2){x0=Math.min(x0,re[i]);x1=Math.max(x1,re[i]);y0=Math.min(y0,im[i]);y1=Math.max(y1,im[i])}
+  const pad=.08,cx=(x0+x1)/2,cy=(y0+y1)/2,sc=Math.min(w/((x1-x0)*(1+pad*2)),h/((y1-y0)*(1+pad*2)));
+  const X=v=>w/2+(v-cx)*sc,Y=v=>h/2-(v-cy)*sc;
+  ctx.strokeStyle=C.grid;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,Y(0));ctx.lineTo(w,Y(0));ctx.moveTo(X(0),0);ctx.lineTo(X(0),h);ctx.stroke();
+  axisText(ctx,'Re ζ',w-8,Y(0)-6,'right');axisText(ctx,'Im ζ',X(0)+6,14);
+  const k=Math.min(n-1,Math.max(0,Math.round(tCur/.02)));
+  ctx.lineWidth=1.6;
+  for(let a=1;a<n;a+=24){const b=Math.min(n-1,a+24),u=t[a]/SV.T,past=a<=k;
+    ctx.strokeStyle=`rgba(${Math.round(216+(156-216)*u)},${Math.round(180+(200-180)*u)},${Math.round(106+(255-106)*u)},${past?.95:.3})`;
+    ctx.beginPath();ctx.moveTo(X(re[a-1]),Y(im[a-1]));for(let i=a;i<=b;i++)ctx.lineTo(X(re[i]),Y(im[i]));ctx.stroke()}
+  const m=Math.hypot(re[k],im[k]),hit=m<.06;
+  const r0=hit?16:9;const g=ctx.createRadialGradient(X(0),Y(0),0,X(0),Y(0),r0*2.2);g.addColorStop(0,hit?'rgba(255,236,190,.95)':'rgba(255,236,190,.45)');g.addColorStop(1,'rgba(255,236,190,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(X(0),Y(0),r0*2.2,0,TAU);ctx.fill();
+  ctx.strokeStyle='rgba(255,236,190,.8)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(X(0),Y(0),5,0,TAU);ctx.stroke();
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(X(re[k]),Y(im[k]),4.5,0,TAU);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.25)';ctx.beginPath();ctx.arc(X(re[k]),Y(im[k]),10,0,TAU);ctx.fill();
+  let minD=1e9;for(let i=0;i<=k;i++)if(t[i]>5){const d=Math.hypot(re[i],im[i]);if(d<minD)minD=d}
+  const passed=ZEROS.filter(z=>z<=t[k]).length;
+  $('rdS').innerHTML=`<span>t = <b>${fmt(t[k],2)}</b></span><span>|ζ(s)| = <b>${fmt(m,3)}</b></span><span>${Math.abs(SV.sg-.5)<.003?`${L('пройдено нулей','zeros passed')}: <b>${passed}</b>`:(minD<1e9?`${L('ближе всего к нулю','closest to zero')}: <b>${fmt(minD,3)}</b> — ${L('промах','a miss')}`:'')}</span>`;
+  fZ.draw();
+});
+const fZ=Fig($('cvZ'),(ctx,w,h)=>{
+  const {t,z}=ZT,T=SV.T;let M=.5;for(const v of z)M=Math.max(M,Math.abs(v));M=Math.min(M,6);
+  const X=v=>8+v/T*(w-16),Y=v=>h/2-v/M*(h/2-14);
+  ctx.strokeStyle=C.grid;ctx.beginPath();ctx.moveTo(0,h/2);ctx.lineTo(w,h/2);ctx.stroke();
+  ZEROS.filter(g=>g<=T).forEach(g=>{ctx.fillStyle='rgba(255,226,160,.9)';ctx.beginPath();ctx.arc(X(g),h/2,2.6,0,TAU);ctx.fill()});
+  ctx.strokeStyle=C.ice;ctx.lineWidth=1.5;ctx.beginPath();t.forEach((x,i)=>{const px=X(x),py=Y(Math.max(-M,Math.min(M,z[i])));i?ctx.lineTo(px,py):ctx.moveTo(px,py)});ctx.stroke();
+  ctx.strokeStyle='rgba(255,255,255,.5)';ctx.beginPath();ctx.moveTo(X(tCur),4);ctx.lineTo(X(tCur),h-4);ctx.stroke();
+  axisText(ctx,L('Z(t) на прямой ½ · точки — нули','Z(t) on the line ½ · dots are zeros'),10,16);axisText(ctx,'t = '+T,w-8,h-8,'right');
+});
+const sVis={on:false};new IntersectionObserver(es=>{sVis.on=es[0].isIntersecting}).observe($('cvS'));
+let lastS=performance.now();
+(function spin(now){requestAnimationFrame(spin);const dt=Math.min(.05,(now-lastS)/1000);lastS=now;if(!play||!sVis.on)return;tCur+=dt*SV.sp*SV.T/24;if(tCur>SV.T)tCur=0;fS.draw()})(lastS);
+
+/* ═══════════ 3 · EXPLICIT FORMULA ═══════════ */
+const PV=levers($('ctlP'),[
+  {id:'K',name:['Сколько нулей сложить','Zeros to add'],min:0,max:ZEROS.length,step:1,v:Math.min(40,ZEROS.length),fmt:v=>v},
+  {id:'X',name:['До какого x','Up to x'],min:20,max:300,step:1,v:100,fmt:v=>v},
+  {id:'b',name:['β — нули вне прямой','β — zeros off the line'],min:.5,max:.95,step:.005,v:.5,fmt:v=>v<=.5?L('½ (как есть)','½ (as it is)'):fmt(v,3)},
+  {id:'res',name:['Разрешение','Resolution'],min:300,max:1600,step:50,v:mobile?600:1000,fmt:v=>v+L(' точек',' points')}
+],()=>fP.draw());
+const gTrue=toggle('bTrue',()=>fP.draw()),gBand=toggle('bBand',()=>fP.draw()),gTicks=toggle('bTicks',()=>fP.draw());
+const fP=Fig($('cvP'),(ctx,w,h)=>{
+  const K=PV.K,Xm=PV.X,b=PV.b,M=PV.res,Lp=40,R=12,T=14,B=30,pw=w-Lp-R,ph=h-T-B;
+  const ymax=Xm*1.12,X=x=>Lp+x/Xm*pw,Y=v=>T+ph-Math.max(-.1*ymax,Math.min(ymax,v))/ymax*ph;
+  ctx.strokeStyle=C.grid;for(let i=0;i<=4;i++){const v=ymax*i/4,y=Y(v);ctx.beginPath();ctx.moveTo(Lp,y);ctx.lineTo(w-R,y);ctx.stroke();axisText(ctx,Math.round(v),Lp-6,y+4,'right')}
+  for(let i=0;i<=5;i++){axisText(ctx,Math.round(Xm*i/5),X(Xm*i/5),h-10,'center')}
+  if(gBand()){ctx.fillStyle='rgba(216,180,106,.12)';ctx.beginPath();const xs=[];for(let x=73;x<=Xm;x+=Xm/200)xs.push(x);if(xs.length){xs.forEach((x,i)=>{const e=Math.sqrt(x)*Math.log(x)**2/(8*Math.PI);i?ctx.lineTo(X(x),Y(x+e)):ctx.moveTo(X(x),Y(x+e))});xs.slice().reverse().forEach(x=>{const e=Math.sqrt(x)*Math.log(x)**2/(8*Math.PI);ctx.lineTo(X(x),Y(x-e))});ctx.fill()}}
+  ctx.strokeStyle=C.dim;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X(0),Y(0));ctx.lineTo(X(Xm),Y(Xm));ctx.stroke();
+  const pp=[];for(const p of PR_){if(p>Xm)break;for(let q=p;q<=Xm;q*=p)pp.push([q,Math.log(p),q===p])}pp.sort((a,c)=>a[0]-c[0]);
+  if(gTicks())pp.forEach(([q,,isP])=>{ctx.strokeStyle=isP?'rgba(216,180,106,.6)':'rgba(216,180,106,.25)';ctx.beginPath();ctx.moveTo(X(q),T+ph);ctx.lineTo(X(q),T+ph-(isP?7:4));ctx.stroke()});
+  if(gTrue()){ctx.strokeStyle=C.gold;ctx.lineWidth=1.8;ctx.beginPath();let y=0;ctx.moveTo(X(1),Y(0));for(const [q,l] of pp){ctx.lineTo(X(q),Y(y));y+=l;ctx.lineTo(X(q),Y(y))}ctx.lineTo(X(Xm),Y(y));ctx.stroke()}
+  const G=ZEROS.slice(0,K),b2=1-b,off=b>.5005;let maxOut=0;
+  ctx.strokeStyle=C.ice;ctx.lineWidth=1.5;ctx.beginPath();
+  for(let i=0;i<=M;i++){const x=1.5+(Xm-1.5)*i/M,lx=Math.log(x);let S=0;
+    if(!off){const sx=Math.sqrt(x);for(const g of G){const a=g*lx;S+=sx*(.5*Math.cos(a)+g*Math.sin(a))/(.25+g*g)}}
+    else{const xb=Math.pow(x,b),xb2=Math.pow(x,b2);for(const g of G){const a=g*lx,c=Math.cos(a),s=Math.sin(a);S+=xb*(b*c+g*s)/(b*b+g*g)+xb2*(b2*c+g*s)/(b2*b2+g*g)}}
+    const v=x-2*S-Math.log(TAU)-.5*Math.log(1-1/(x*x));
+    if(x>=73){const e=Math.sqrt(x)*Math.log(x)**2/(8*Math.PI);maxOut=Math.max(maxOut,Math.abs(v-x)/e)}
+    i?ctx.lineTo(X(x),Y(v)):ctx.moveTo(X(x),Y(v))}
+  ctx.stroke();
+  $('rdP').innerHTML=`<span>${L('Нулей в сумме','Zeros in the sum')}: <b>${K}</b>${off?L(' (парами β и 1−β)',' (in pairs β and 1−β)'):''}</span><span>${L('Простых до','Primes up to')} ${Xm}: <b>${PR_.filter(p=>p<=Xm).length}</b></span><span>${Xm>=73?(maxOut>1?`<b style="color:#f3a37c">${L('выход из коридора','out of the corridor')} ×${fmt(maxOut,1)}</b>`:`${L('в коридоре гипотезы','inside the corridor')}: <b>${L('да','yes')}</b>`):''}</span>`;
+});
+
+/* ═══════════ 4 · GUE ═══════════ */
+const SPC=[];for(let i=0;i<ZEROS.length-1;i++){const g=ZEROS[i];SPC.push((ZEROS[i+1]-g)*Math.log(g/TAU)/TAU)}
+let RND=[];function reroll(){const n=SPC.length+1,a=Array.from({length:n},()=>Math.random()).sort((x,y)=>x-y);RND=[];for(let i=0;i<n-1;i++)RND.push((a[i+1]-a[i])*(n-1))}reroll();
+const GV=levers($('ctlG'),[
+  {id:'m',name:['Сколько нулей учесть','Zeros to include'],min:30,max:SPC.length,step:1,v:SPC.length,fmt:v=>v},
+  {id:'bins',name:['Столбиков','Bars'],min:10,max:40,step:1,v:24,fmt:v=>v}
+],()=>fG.draw());
+const gG=toggle('bGue',()=>fG.draw()),gPo=toggle('bPoi',()=>fG.draw()),gRn=toggle('bRnd',()=>fG.draw());
+$('bReroll').addEventListener('click',()=>{reroll();fG.draw()});
+const fG=Fig($('cvG'),(ctx,w,h)=>{
+  const m=GV.m,nb=GV.bins,S=SPC.slice(0,m),R_=RND.slice(0,m),smax=3,bw=smax/nb,Lp=40,Rr=12,T=14,B=30,pw=w-Lp-Rr,ph=h-T-B;
+  const hist=a=>{const c=new Array(nb).fill(0);a.forEach(s=>{const i=Math.floor(s/bw);if(i<nb)c[i]++});return c.map(v=>v/(a.length*bw))};
+  const hz=hist(S),hr=hist(R_),ymax=1.15,X=s=>Lp+s/smax*pw,Y=v=>T+ph-v/ymax*ph;
+  ctx.strokeStyle=C.grid;for(let i=0;i<=4;i++){const v=ymax*i/4;ctx.beginPath();ctx.moveTo(Lp,Y(v));ctx.lineTo(w-Rr,Y(v));ctx.stroke();axisText(ctx,fmt(v,1),Lp-6,Y(v)+4,'right')}
+  for(let s=0;s<=2;s++)axisText(ctx,String(s),X(s),h-10,'center');axisText(ctx,L('промежуток / средний','spacing / mean'),w-Rr,h-10,'right');
+  hz.forEach((v,i)=>{const x=X(i*bw)+1,ww=Math.max(1,X(bw)-X(0)-2);const g=ctx.createLinearGradient(0,Y(v),0,Y(0));g.addColorStop(0,'rgba(243,220,166,.95)');g.addColorStop(1,'rgba(216,180,106,.35)');ctx.fillStyle=g;ctx.fillRect(x,Y(v),ww,Y(0)-Y(v))});
+  if(gRn()){ctx.strokeStyle='rgba(236,230,214,.55)';ctx.lineWidth=1.2;ctx.beginPath();hr.forEach((v,i)=>{const x0=X(i*bw),x1=X((i+1)*bw);i?ctx.lineTo(x0,Y(v)):ctx.moveTo(x0,Y(v));ctx.lineTo(x1,Y(v))});ctx.stroke()}
+  const curve=(f,c,dash)=>{ctx.setLineDash(dash||[]);ctx.strokeStyle=c;ctx.lineWidth=2.2;ctx.beginPath();for(let i=0;i<=200;i++){const s=smax*i/200,v=f(s);i?ctx.lineTo(X(s),Y(v)):ctx.moveTo(X(s),Y(v))}ctx.stroke();ctx.setLineDash([])};
+  if(gPo())curve(s=>Math.exp(-s),C.ember,[7,5]);
+  if(gG())curve(s=>32/Math.PI**2*s*s*Math.exp(-4*s*s/Math.PI),C.ice);
+  const small=a=>a.filter(s=>s<.3).length/a.length*100;
+  $('rdG').innerHTML=`<span>${L('Нулей','Zeros')}: <b>${m+1}</b> (t ≤ ${fmt(ZEROS[m],0)})</span><span>${L('Промежутков &lt; 0,3 среднего: у нулей','Spacings below 0.3 of the mean: zeros')} <b>${fmt(small(S),1)}%</b>, ${L('у случайных','random')} <b>${fmt(small(R_),1)}%</b></span>`;
+});
+
+/* ═══════════ 5 · TIMELINE ═══════════ */
+const MS=[
+ {y:1737,lab:['1737','1737'],w:['Леонард Эйлер','Leonhard Euler'],t:['Произведение по простым: ζ(s) = ∏ 1/(1 − p⁻ˢ). Простые числа впервые «зашиты» в одну функцию. Из него сразу следует, что простых бесконечно много.','The product over primes: ζ(s) = ∏ 1/(1 − p⁻ˢ). For the first time the primes are woven into a single function — and it shows at once that there are infinitely many of them.']},
+ {y:1859,lab:['1859','1859'],w:['Бернхард Риман','Bernhard Riemann'],t:['Короткий мемуар «О числе простых, не превышающих данной величины»: ζ продолжена на комплексную плоскость, получена явная формула через нули, высказана гипотеза. В бумагах — вычисление первых нулей.','A short memoir, “On the number of primes less than a given magnitude”: ζ is extended to the complex plane, the explicit formula through the zeros is derived, the hypothesis is stated. His notes contain the first zeros, computed by hand.'],z:3},
+ {y:1896,lab:['1896','1896'],w:['Адамар и Валле-Пуссен','Hadamard and de la Vallée Poussin'],t:['На прямой Re s = 1 нулей нет. Отсюда теорема о распределении простых: π(x) ~ x / ln x. Первая победа над нулями.','There are no zeros on the line Re s = 1. This gives the Prime Number Theorem: π(x) ~ x / ln x. The first victory over the zeros.']},
+ {y:1900,lab:['1900','1900'],w:['Давид Гильберт','David Hilbert'],t:['Гипотеза Римана входит в 8-ю из 23 проблем, объявленных на Парижском конгрессе.','The Riemann Hypothesis becomes part of the 8th of the 23 problems announced at the Paris congress.']},
+ {y:1903,lab:['1903','1903'],w:['Йорген Грам','Jørgen Gram'],t:['15 первых нулей — все на прямой. Замечен «закон Грама» о чередовании нулей.','The first 15 zeros — all on the line. “Gram’s law” on how zeros alternate is noticed.'],z:15},
+ {y:1914,lab:['1914','1914'],w:['Бэклунд · Харди','Backlund · Hardy'],t:['Бэклунд проверяет 79 нулей (t ≤ 200). Харди доказывает: на критической прямой лежит бесконечно много нулей.','Backlund checks 79 zeros (t ≤ 200). Hardy proves that infinitely many zeros lie on the critical line.'],z:79,p:0},
+ {y:1925,lab:['1925','1925'],w:['Джон Хатчинсон','John Hutchinson'],t:['138 нулей (t ≤ 300); найден первый сбой закона Грама.','138 zeros (t ≤ 300); the first failure of Gram’s law is found.'],z:138},
+ {y:1932,lab:['1932','1932'],w:['Карл Людвиг Зигель','Carl Ludwig Siegel'],t:['Разбирает черновики Римана и восстанавливает его метод — формулу Римана–Зигеля. Риман считал нули сам, просто не публиковал.','Works through Riemann’s notes and recovers his method — the Riemann–Siegel formula. Riemann had computed zeros himself; he simply never published it.']},
+ {y:1936,lab:['1936','1936'],w:['Титчмарш и Комри','Titchmarsh and Comrie'],t:['1 041 ноль — последние, найденные вручную, на настольных машинах.','1,041 zeros — the last found by hand, on desk calculators.'],z:1041},
+ {y:1942,lab:['1942','1942'],w:['Атле Сельберг','Atle Selberg'],t:['Положительная доля всех нулей лежит на прямой — впервые не «бесконечно много», а «процент».','A positive proportion of all zeros lies on the line — for the first time not “infinitely many” but “a percentage”.'],p:1},
+ {y:1953,lab:['1953','1953'],w:['Алан Тьюринг','Alan Turing'],t:['1 104 нуля на Manchester Mark 1 — первая проверка гипотезы на цифровом компьютере. Метод Тьюринга до сих пор используют для контроля.','1,104 zeros on the Manchester Mark 1 — the first check of the hypothesis on a digital computer. Turing’s method is still used for verification.'],z:1104},
+ {y:1956,lab:['1956','1956'],w:['Деррик Лемер','Derrick Lehmer'],t:['25 000 нулей. Найдены очень близкие пары нулей — «феномен Лемера»: гипотеза держится на волоске.','25,000 zeros. Very close pairs of zeros are found — “Lehmer’s phenomenon”: the hypothesis hangs by a thread.'],z:25000},
+ {y:1968,lab:['1968','1968'],w:['Россер, Йоу, Шёнфельд','Rosser, Yohe, Schoenfeld'],t:['3 500 000 нулей, сформулировано «правило Россера».','3,500,000 zeros; “Rosser’s rule” is stated.'],z:3.5e6},
+ {y:1973,lab:['1973','1973'],w:['Монтгомери и Дайсон','Montgomery and Dyson'],t:['Корреляция пар нулей совпадает с формулой для собственных значений случайных матриц — мост между простыми числами и квантовой физикой.','The pair correlation of zeros matches the formula for eigenvalues of random matrices — a bridge between the primes and quantum physics.']},
+ {y:1974,lab:['1974','1974'],w:['Норман Левинсон','Norman Levinson'],t:['Больше трети нулей лежит на прямой.','More than a third of the zeros lie on the line.'],p:33.4},
+ {y:1986,lab:['1986','1986'],w:['ван де Лун, те Риле, Винтер','van de Lune, te Riele, Winter'],t:['1 500 000 001 ноль — все на прямой.','1,500,000,001 zeros — all on the line.'],z:1.5e9},
+ {y:1987,lab:['1987','1987'],w:['Эндрю Одлыжко','Andrew Odlyzko'],t:['Высокоточные нули у высоты 10¹², позже у 10²⁰: статистика GUE подтверждается поразительно точно.','High-precision zeros near height 10¹², later near 10²⁰: the GUE statistics are confirmed with striking accuracy.']},
+ {y:1989,lab:['1989','1989'],w:['Брайан Конри','Brian Conrey'],t:['Больше 2/5 нулей на прямой.','More than 2/5 of the zeros on the line.'],p:40.1},
+ {y:2000,lab:['2000','2000'],w:['Институт Клэя','Clay Mathematics Institute'],t:['Одна из семи задач тысячелетия, премия $1 000 000.','One of the seven Millennium Prize Problems, with a $1,000,000 prize.']},
+ {y:2004,lab:['2004','2004'],w:['Гурдон и Демишель','Gourdon and Demichel'],t:['10¹³ нулей методом Одлыжко–Шёнхаге, плюс выборочные проверки до высоты 10²⁴.','10¹³ zeros with the Odlyzko–Schönhage algorithm, plus spot checks up to height 10²⁴.'],z:1e13},
+ {y:2018,lab:['2018','2018'],w:['Роджерс и Тао','Rodgers and Tao'],t:['Константа де Брёйна–Ньюмана Λ ≥ 0. Гипотеза равносильна Λ ≤ 0 — значит, если она верна, то «впритык».','The de Bruijn–Newman constant satisfies Λ ≥ 0. The hypothesis is equivalent to Λ ≤ 0 — so if it is true, it is only just true.']},
+ {y:2020,lab:['2020','2020'],w:['Пратт, Роблес, Захареску, Зейндлер','Pratt, Robles, Zaharescu, Zeindler'],t:['Больше 5/12 нулей на прямой — около 41,7%.','More than 5/12 of the zeros on the line — about 41.7%.'],p:41.7},
+ {y:2021,lab:['2021','2021'],w:['Платт и Трудгиан','Platt and Trudgian'],t:['Строго, интервальной арифметикой: все 12 363 153 437 138 нулей до высоты 3·10¹² лежат на прямой и простые.','Rigorously, with interval arithmetic: all 12,363,153,437,138 zeros up to height 3·10¹² lie on the line and are simple.'],z:12363153437138},
+ {y:2024,lab:['2024','2024'],w:['Гут и Мейнард','Guth and Maynard'],t:['Новая оценка плотности нулей: впервые примерно за 80 лет улучшен результат Ингама о том, сколько нулей вообще могло бы уйти с прямой.','A new zero-density estimate: the first improvement in about 80 years on Ingham’s bound for how many zeros could leave the line at all.']},
+ {y:2026.6,lab:['авг 2026','Aug 2026'],w:['Альпёге, Фурман и Claude','Alpöge, Furman and Claude'],t:['Больше 67% нулей простые и лежат на прямой — скачок с 41,7%. Доказательство формализовано в Lean.','More than 67% of the zeros are simple and lie on the line — a leap from 41.7%. The proof is formalised in Lean.'],p:67.25},
+ {y:2026.89,lab:['20 ноя 2026','20 Nov 2026'],w:['Левент Альпёге и Claude','Levent Alpöge and Claude'],t:['Формальное доказательство гипотезы Римана и её обобщения для L-функций Дирихле: библиотека Lean примерно в 17 млн строк и пояснительная заметка.','A formal proof of the Riemann Hypothesis and its generalisation to Dirichlet L-functions: a Lean library of about 17 million lines and an explanatory note.'],p:100},
+ {y:2026.9,lab:['21 ноя 2026','21 Nov 2026'],w:['Lean FRO и Mathlib Initiative','Lean FRO and Mathlib Initiative'],t:['Совместное заявление: утверждение и доказательство проверены, корректность подтверждена. Теперь идёт человеческое прочтение.','A joint statement: the statement and the proof have been checked and confirmed correct. Human reading of the proof is now under way.'],p:100}
+];
+const ml=m=>L(m.lab[0],m.lab[1]);
+const TV=levers($('ctlT'),[{id:'i',name:['Веха','Milestone'],min:0,max:MS.length-1,step:1,v:MS.length-1,fmt:v=>ml(MS[v])}],()=>showM());
+function chips(){$('chips').innerHTML=MS.map((m,i)=>`<button data-i="${i}">${ml(m)}</button>`).join('');document.querySelectorAll('#chips button').forEach(b=>b.addEventListener('click',()=>{TV.set('i',+b.dataset.i);showM()}))}
+chips();
+const zAt=y=>{let z=0;MS.forEach(m=>{if(m.y<=y&&m.z)z=Math.max(z,m.z)});return z},pAt=y=>{let p=null;MS.forEach(m=>{if(m.y<=y&&m.p!=null)p=m.p});return p};
+const zTxt=z=>z>=1e9?fmt(z/10**Math.floor(Math.log10(z)),2)+'·10'+sup(Math.floor(Math.log10(z))):big(z);
+const pTxt=p=>p==null?'—':p>=100?L('100% — доказано','100% — proved'):p===0?L('∞ нулей, но 0%','∞ zeros, yet 0%'):p===1?'> 0':p===33.4?'> 1/3':p===40.1?'> 2/5':p===41.7?L('> 41,7%','> 41.7%'):p===67.25?'> 67%':fmt(p,1)+'%';
+function showM(){const m=MS[TV.i],z=zAt(m.y),p=pAt(m.y);
+  $('mY').textContent=ml(m);$('mW').textContent=L(m.w[0],m.w[1]);$('mT').textContent=L(m.t[0],m.t[1]);
+  $('sZ').textContent=z?zTxt(z):'—';$('sP').textContent=pTxt(p);$('mP').style.width=(p||0)+'%';
+  document.querySelectorAll('#chips button').forEach(b=>b.classList.toggle('on',+b.dataset.i===TV.i));fT.draw()}
+const fT=Fig($('cvT'),(ctx,w,h)=>{
+  const y0=1850,y1=2027,Lp=40,R=40,T=14,B=28,pw=w-Lp-R,ph=h-T-B,X=y=>Lp+(Math.max(y0,y)-y0)/(y1-y0)*pw,YZ=v=>T+ph-v/14*ph,YP=v=>T+ph-v/100*ph;
+  ctx.strokeStyle=C.grid;for(let e=0;e<=14;e+=2){ctx.beginPath();ctx.moveTo(Lp,YZ(e));ctx.lineTo(w-R,YZ(e));ctx.stroke();axisText(ctx,'10'+sup(e),Lp-6,YZ(e)+4,'right')}
+  [0,50,100].forEach(v=>axisText(ctx,v+'%',w-R+6,YP(v)+4,'left','rgba(156,200,255,.6)'));
+  [1860,1900,1950,2000,2026].forEach(y=>axisText(ctx,String(y),X(y),h-8,'center'));
+  const step=(get,Yf,c)=>{ctx.strokeStyle=c;ctx.lineWidth=2;ctx.beginPath();let first=true,last=null;for(let y=y0;y<=2026.95;y+=.05){const v=get(y);if(v==null)continue;const px=X(y),py=Yf(v);if(first){ctx.moveTo(px,py);first=false}else{ctx.lineTo(px,Yf(last));ctx.lineTo(px,py)}last=v}ctx.stroke()};
+  step(y=>{const z=zAt(y);return z?Math.log10(z):null},YZ,C.gold);
+  step(y=>pAt(y),YP,C.ice);
+  const cy=MS[TV.i].y;ctx.strokeStyle='rgba(255,255,255,.55)';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(X(cy),T);ctx.lineTo(X(cy),T+ph);ctx.stroke();ctx.setLineDash([]);
+});
+showM();
+
+/* ── language switch ── */
+const figs=[fE,fS,fZ,fP,fG,fT];
+function setLang(l){
+  LANG=l;const d=document.documentElement;d.lang=l;d.classList.toggle('l-en',l==='en');d.classList.toggle('l-ru',l==='ru');
+  document.title=L('Гипотеза Римана · Virtuvian','The Riemann Hypothesis · Virtuvian');
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  ALL.forEach(f=>f());HOOKS.forEach(f=>f());playTxt();chips();showM();figs.forEach(f=>f.draw());
+  try{const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)}catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+setLang(LANG);
+addEventListener('resize',()=>figs.forEach(f=>f.draw()));
+}
+</script>
+<script>if(window.top===window){var s=document.createElement("script");s.src="/home-pill.js?v=1";s.defer=true;document.head.appendChild(s)}</script>
+</body>
+</html>

@@ -157,6 +157,9 @@
 		<li id="pg-journey" class="wsite-menu-item-wrap">
 			<a href="/journey/" class="wsite-menu-item">Journey</a>
 		</li>
+		<li id="pg-discoveries" class="wsite-menu-item-wrap">
+			<a href="/discoveries/" class="wsite-menu-item">Discoveries</a>
+		</li>
 		<li id="pg-dialogues" class="wsite-menu-item-wrap">
 			<a href="/dialogues/" class="wsite-menu-item">Conversations</a>
 		</li>
@@ -570,6 +573,76 @@
 b.addEventListener('click',function(){f.classList.add('playing');v.setAttribute('controls','');var p=v.play();if(p&&p.catch)p.catch(function(){});});
 v.addEventListener('ended',function(){f.classList.remove('playing');v.removeAttribute('controls');v.currentTime=0;});})();
 </script>
+<!-- ═══ DISCOVERIES · cell for synchronicity.html ═══
+     Paste into synchronicity.html after "Maps of the archive" (or after "Two Worlds"), before the Film.
+     It previews the Discoveries room (/discoveries/) and opens its works in place.
+     Self-contained: scoped styles, each work stays folded until opened, then loads in place.
+     To add a new formula (e.g. Poincaré), copy one <article class="vx-card"> and change its links. -->
+<section id="discoveries" class="vx-fm" aria-labelledby="vx-fm-h">
+<style>
+.vx-fm{max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,88px) max(4vw,16px)}
+.vx-fm{font-family:'Cormorant Garamond',Georgia,serif;color:#e2d4bc}
+.vx-fm .vx-k{font-family:'Cinzel',Georgia,serif;font-size:11px;letter-spacing:.38em;text-transform:uppercase;color:#c9a84c;margin:0 0 14px}
+.vx-fm h2{font:500 clamp(32px,3.6vw,46px)/1.08 'Cormorant Garamond',Georgia,serif;color:#ece4d0;margin:0 0 .35em;letter-spacing:.01em}
+.vx-fm .vx-i{font:400 20px/1.55 'Cormorant Garamond',Georgia,serif;max-width:62ch;margin:0 0 1.6em;color:#d9cdb5}
+.vx-fm .vx-m{font:400 18px/1.5 'Cormorant Garamond',Georgia,serif;color:#cfc3ab}
+.vx-fm .vx-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px;align-items:start}
+.vx-fm .vx-card{border:1px solid rgba(216,180,106,.24);border-radius:14px;overflow:hidden;background:#070a17}
+.vx-fm .vx-card.open{grid-column:1/-1}
+.vx-fm .vx-card.open .vx-img{display:none}
+.vx-fm .vx-img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}
+.vx-fm .vx-body{padding:16px 20px 18px}
+.vx-fm h3{margin:0 0 .25em;font:500 27px/1.15 'Cormorant Garamond',Georgia,serif;color:#ece4d0}
+.vx-fm .vx-m{margin:0 0 .9em;opacity:.8}
+.vx-fm .vx-b{display:flex;flex-wrap:wrap;gap:8px}
+.vx-fm .vx-b a,.vx-fm .vx-b button{font:500 17px/1 'Cormorant Garamond',Georgia,serif;color:#ece6d6;background:rgba(255,255,255,.04);border:1px solid rgba(216,180,106,.3);border-radius:999px;padding:0 16px;min-height:42px;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+.vx-fm .vx-b a:hover,.vx-fm .vx-b button:hover{border-color:#d8b46a}
+.vx-fm .vx-b button[aria-expanded=true]{background:rgba(216,180,106,.18);border-color:#d8b46a}
+.vx-fm .vx-fr{display:none;position:relative;height:min(88vh,880px);min-height:520px;border-top:1px solid rgba(216,180,106,.2)}
+.vx-fm .vx-card.open .vx-fr{display:block}
+.vx-fm .vx-fr iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.vx-fm .vx-soon{display:flex;flex-direction:column;justify-content:center;min-height:220px;padding:24px;background:linear-gradient(160deg,rgba(216,180,106,.07),transparent 60%)}
+.vx-fm .vx-soon h3{color:#bdb6a5}
+@media(max-width:820px){.vx-fm .vx-grid{grid-template-columns:minmax(0,1fr)}.vx-fm .vx-fr{height:82vh;min-height:480px}}
+</style>
+<p class="vx-k">DISCOVERIES · FORMULAS, HYPOTHESES, NEW RESULTS</p>
+<h2 id="vx-fm-h">Discoveries</h2>
+<p class="vx-i">Synchronicity is always mathematics: algorithms, fractals, the hidden order inside what looks like chance. Here formulas, hypotheses and the newest discoveries become places you can walk through, with levers in your hands. <a href="/discoveries/" style="color:#d8b46a">Enter the Discoveries room →</a></p>
+<div class="vx-grid">
+  <article class="vx-card">
+    <img class="vx-img" src="/discoveries/riemann-hypothesis/og.jpg" alt="3D landscape of the Riemann zeta function with the golden critical line and glowing zeros" width="1200" height="630" loading="lazy">
+    <div class="vx-body">
+      <h3>The Riemann Hypothesis</h3>
+      <p class="vx-m">The zeros of ζ, the music of the primes and 167 years of computation, up to the formal proof of November 2026. In English and Russian.</p>
+      <div class="vx-b">
+        <button type="button" aria-expanded="false" data-src="/discoveries/riemann-hypothesis/?lang=en">Open here ▾</button>
+        <a href="/discoveries/riemann-hypothesis/?lang=en" target="_blank" rel="noopener">Full screen ↗</a>
+      </div>
+    </div>
+    <div class="vx-fr"></div>
+  </article>
+  <article class="vx-card vx-soon">
+    <h3>Next in the room</h3>
+    <p class="vx-m">Fractals and algorithms of coincidence · the Poincaré Conjecture · the latest discoveries.</p>
+    <div class="vx-b"><a href="/discoveries/">All discoveries →</a></div>
+  </article>
+</div>
+<script>
+(function(){
+  var root=document.getElementById('discoveries');if(!root)return;
+  root.querySelectorAll('.vx-b button[data-src]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var card=b.closest('.vx-card'),fr=card.querySelector('.vx-fr'),open=!card.classList.contains('open');
+      if(open&&!fr.firstChild){var f=document.createElement('iframe');f.src=b.getAttribute('data-src');f.title=card.querySelector('h3').textContent;f.allow='fullscreen; autoplay';fr.appendChild(f)}
+      card.classList.toggle('open',open);b.setAttribute('aria-expanded',open);b.textContent=open?'Fold ▴':'Open here ▾';
+      if(open)card.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+})();
+</script>
+</section>
+<!-- ═══ /Discoveries ═══ -->
+
 	<div class="wsite-section-wrap">
 	<div class="wsite-section wsite-body-section wsite-background-51"  >
 		<div class="wsite-section-content">
@@ -661,6 +734,9 @@ v.addEventListener('ended',function(){f.classList.remove('playing');v.removeAttr
 		</li>
 		<li id="pg-journey" class="wsite-menu-item-wrap">
 			<a href="/journey/" class="wsite-menu-item">Journey</a>
+		</li>
+		<li id="pg-discoveries" class="wsite-menu-item-wrap">
+			<a href="/discoveries/" class="wsite-menu-item">Discoveries</a>
 		</li>
 		<li id="pg-dialogues" class="wsite-menu-item-wrap">
 			<a href="/dialogues/" class="wsite-menu-item">Conversations</a>
