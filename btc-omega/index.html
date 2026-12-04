@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTC-Ω · Эксперимент 2031 · The 2031 Experiment</title>
+<meta name="description" content="Интерактивная лаборатория BTC-Ω: историческая геометрия Bitcoin, изменение структуры циклов, сценарный движок, криптографическая трансформация и виртуальный капитал. NUCLEUS · Spirit of Time · 2026–2031.">
+<meta property="og:title" content="BTC-Ω · Эксперимент 2031 · The 2031 Experiment">
+<meta property="og:description" content="Повторяет ли Bitcoin свой цикл, или меняется сама структура цикла? · Does Bitcoin repeat its cycle, or is the structure of the cycle itself changing?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Same plate as The Cryptographic Alarm: black-umber paper, gold hairlines, teal for what is still unknown. */
+  --bg:#0b0907; --bg2:#14100b; --bg3:#1c1710; --ink:#ece3d0; --muted:#a39a88; --rule:#3a3125;
+  --gold:#cfa95e; --gold2:#e8c983; --teal:#5fc1b6; --red:#d0644a; --grey:#7c7468; --violet:#a48ad6;
+  --display:"Cormorant Garamond",Georgia,serif; --body:"Source Serif 4",Georgia,serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:19px;line-height:1.66;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(rgba(207,169,94,.07) 1px,transparent 1.4px);background-size:28px 28px}
+body.lang-ru .en, body.lang-en .ru{display:none!important}
+a{color:var(--gold2);text-decoration-color:rgba(207,169,94,.45);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--teal));z-index:40;width:0}
+.bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 22px;
+  background:rgba(11,9,7,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);font:12px var(--mono)}
+.bar .mark{letter-spacing:.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .mark b{color:var(--gold);font-weight:500}
+.seg{display:inline-flex;border:1px solid var(--gold);border-radius:999px;overflow:hidden;flex:none}
+.seg button{font:600 12px var(--mono);letter-spacing:.1em;background:transparent;color:var(--gold);border:0;padding:6px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--gold);color:var(--bg)}
+
+/* hero */
+.hero{position:relative;min-height:92vh;display:grid;align-items:end;overflow:hidden;border-bottom:1px solid var(--rule);
+  background:radial-gradient(circle at 50% 42%,rgba(95,193,182,.22) 0,rgba(207,169,94,.12) 7%,transparent 26%),repeating-linear-gradient(60deg,transparent 0 46px,rgba(207,169,94,.10) 46px 47px),repeating-linear-gradient(-60deg,transparent 0 46px,rgba(207,169,94,.10) 46px 47px),linear-gradient(180deg,#120e09,#0b0907)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9;filter:saturate(.95) contrast(1.04)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,9,7,.15) 0%,rgba(11,9,7,.25) 45%,rgba(11,9,7,.96) 92%)}
+.hero .in{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 6vw 7vh;width:100%}
+.kicker{font:500 12px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:var(--display);font-weight:500;font-size:clamp(46px,8.4vw,118px);line-height:.98;margin:.25em 0 .2em;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--gold2)}
+.lede{font-family:var(--display);font-size:clamp(22px,2.6vw,32px);line-height:1.3;max-width:820px;color:#e6dcc6;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:28px;font:12px var(--mono);letter-spacing:.08em;color:var(--muted)}
+.meta span b{color:var(--ink);font-weight:500}
+
+/* layout */
+main{max-width:1180px;margin:0 auto;padding:0 6vw}
+section{padding:88px 0 20px;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:0}
+.sec-head{display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:baseline;margin-bottom:28px}
+.num{font-family:var(--display);font-size:64px;line-height:1;color:var(--gold);font-weight:400}
+h2{font-family:var(--display);font-weight:500;font-size:clamp(32px,4.4vw,54px);line-height:1.06;margin:0}
+h2 small{display:block;font:500 12px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+h3{font-family:var(--display);font-weight:600;font-size:28px;line-height:1.15;margin:44px 0 12px;color:var(--gold2)}
+.prose{max-width:740px;margin-left:144px}
+.prose p{margin:0 0 1.05em}
+.wide{margin-left:144px}
+.pull{font-family:var(--display);font-style:italic;font-size:clamp(26px,3.2vw,38px);line-height:1.25;color:var(--gold2);border-left:2px solid var(--gold);padding:4px 0 4px 26px;margin:34px 0;max-width:820px}
+.note{font:13px/1.6 var(--mono);color:var(--muted);border-top:1px dashed var(--rule);padding-top:10px;margin-top:14px;max-width:820px}
+.tag{display:inline-block;font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:3px;border:1px solid currentColor;white-space:nowrap}
+.t-ok{color:var(--teal)}.t-no{color:var(--red)}.t-hyp{color:var(--gold)}.t-off{color:var(--violet)}
+
+/* key judgments */
+.kj{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:8px 0 0 144px}
+.kj div{background:var(--bg2);padding:22px 22px 24px}
+.kj .lvl{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.kj p{margin:10px 0 0;font-size:17px;line-height:1.55}
+
+/* timeline */
+.tl{position:relative;margin:10px 0 0 144px;padding-left:34px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--gold),var(--teal))}
+.tl .ev{position:relative;padding:0 0 26px}
+.tl .ev::before{content:"";position:absolute;left:-31px;top:9px;width:11px;height:11px;border:1px solid var(--gold);background:var(--bg);transform:rotate(45deg)}
+.tl .ev.hot::before{background:var(--gold)}
+.tl .ev.now::before{background:var(--teal);border-color:var(--teal);box-shadow:0 0 0 6px rgba(95,193,182,.15)}
+.tl .d{font:600 12px var(--mono);letter-spacing:.12em;color:var(--gold)}
+.tl .ev.now .d{color:var(--teal)}
+.tl .t{font-size:17.5px;line-height:1.55;max-width:720px}
+.tl .s{font:12px var(--mono);color:var(--muted)}
+.tl .era{font:600 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:6px 0 14px -34px;padding-left:34px}
+
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:16.5px;line-height:1.45}
+.tbl th{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid var(--gold)}
+.tbl td{padding:12px;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl tr:hover td{background:rgba(207,169,94,.04)}
+.tbl td:first-child{color:#f3ead7}
+.tblwrap{overflow-x:auto;margin-left:144px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:8px 0 0 144px}
+.stat{border:1px solid var(--rule);background:var(--bg2);padding:18px 18px 16px;position:relative}
+.stat .v{font-family:var(--display);font-size:52px;line-height:1;color:var(--gold2)}
+.stat .v.no{color:var(--red)}
+.stat .l{font-size:14.5px;line-height:1.4;color:var(--muted);margin-top:8px}
+.stat::before{content:"";position:absolute;top:-1px;left:-1px;width:14px;height:14px;border-top:1px solid var(--gold);border-left:1px solid var(--gold)}
+
+/* figures */
+figure{margin:34px 0 10px 144px;padding:22px 22px 16px;border:1px solid var(--rule);background:linear-gradient(180deg,var(--bg2),var(--bg))}
+figure .ft{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+figure .fs{font-size:15px;color:var(--muted);margin-bottom:12px}
+figcaption{font:12px/1.55 var(--mono);color:var(--muted);margin-top:10px}
+svg text{font-family:var(--mono)}
+.chart svg{width:100%;height:auto;display:block}
+
+/* two models */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0 0 144px}
+.duo div{border:1px solid var(--rule);padding:22px;background:var(--bg2)}
+.duo div:last-child{border-color:var(--gold)}
+.duo h4{margin:0 0 6px;font-family:var(--display);font-size:26px;font-weight:600}
+.duo p{margin:0 0 10px;font-size:16.5px}
+.duo .k{font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+
+/* ACH */
+.ach-ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.ach-ctrl .seg button{padding:6px 12px}
+.btn{font:600 12px var(--mono);letter-spacing:.08em;background:transparent;color:var(--muted);border:1px solid var(--rule);padding:6px 12px;border-radius:999px;cursor:pointer}
+.btn:hover{color:var(--ink);border-color:var(--muted)}
+.ach{width:100%;border-collapse:collapse;font-size:15.5px}
+.ach th{font:600 11px var(--mono);letter-spacing:.1em;color:var(--muted);padding:8px 6px;border-bottom:1px solid var(--gold);text-align:center}
+.ach th:first-child{text-align:left}
+.ach td{padding:8px 6px;border-bottom:1px solid var(--rule);text-align:center;font:500 14px var(--mono)}
+.ach td:first-child{text-align:left;font:16px var(--body)}
+.ach tr.off td{opacity:.28}
+.ach label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.ach input{accent-color:var(--gold);margin-top:5px}
+.ach .w{font:11px var(--mono);color:var(--muted);margin-left:auto;white-space:nowrap;padding-left:8px}
+.c2{color:var(--teal);font-weight:600}.c1{color:#8fcfc6}.c0{color:var(--grey)}.cm1{color:#e39a83}.cm2{color:var(--red);font-weight:600}
+.ach tfoot td{border-bottom:0;border-top:1px solid var(--gold);font-weight:600;color:var(--gold2);padding-top:12px}
+.achgrid{display:grid;grid-template-columns:1.35fr 1fr;gap:26px;align-items:start}
+.hyps{display:grid;gap:8px;margin-top:4px}
+.hyps div{font-size:15px;line-height:1.4;padding-left:46px;position:relative}
+.hyps b{position:absolute;left:0;top:0;font:600 13px var(--mono);color:var(--gold)}
+
+/* formula */
+.formula{font-family:var(--display);font-size:clamp(24px,3vw,34px);text-align:center;padding:18px 10px;margin:18px 0 0 144px;border:1px solid var(--rule);background:var(--bg2);letter-spacing:.02em}
+.formula i{font-style:italic}
+.formula sub{font-size:.55em}
+
+/* indicators */
+.ind{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:10px;margin:8px 0 0 144px}
+.ind div{border:1px solid var(--rule);padding:14px 14px 12px;background:var(--bg2);display:grid;grid-template-columns:72px 1fr;gap:8px;align-items:start}
+.ind b{font:600 12px var(--mono);color:var(--teal);letter-spacing:.06em;padding-top:3px}
+.ind span{font-size:15.5px;line-height:1.4}
+
+/* conclusion */
+.concl{margin-left:144px;max-width:800px}
+.concl p{margin:0 0 1.05em}
+.concl .lead{font-family:var(--display);font-size:clamp(26px,3vw,34px);line-height:1.3;color:#f1e7d1}
+.rank{list-style:none;padding:0;margin:20px 0 30px}
+.rank li{display:grid;grid-template-columns:160px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--rule);font-size:17px}
+.rank li span:first-child{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding-top:4px}
+
+.sources{margin-left:144px;columns:2;column-gap:40px;font-size:15px;line-height:1.5;padding:0;list-style:none}
+.sources li{break-inside:avoid;margin:0 0 10px;padding-left:18px;position:relative}
+.sources li::before{content:"◆";position:absolute;left:0;top:1px;font-size:9px;color:var(--gold)}
+.sources .src-org{font:11px var(--mono);letter-spacing:.08em;color:var(--muted);text-transform:uppercase;display:block}
+
+footer{max-width:1180px;margin:0 auto;padding:46px 6vw 70px;font:12px var(--mono);letter-spacing:.08em;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease}
+.reveal.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:860px){
+  body{font-size:18px}
+  .sec-head{grid-template-columns:1fr;gap:6px}
+  .num{font-size:44px}
+  .prose,.wide,.kj,.tl,.tblwrap,.stats,figure,.duo,.formula,.ind,.concl,.sources{margin-left:0}
+  .duo,.achgrid{grid-template-columns:1fr}
+  .sources{columns:1}
+  .rank li{grid-template-columns:1fr;gap:4px}
+  figure{padding:16px 12px}
+  .hero{min-height:84vh}
+}
+/* --- BTC-Ω additions --- */
+.hero{background:linear-gradient(180deg,#120e09,#0b0907)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{background:linear-gradient(180deg,rgba(11,9,7,0) 0%,rgba(11,9,7,.1) 45%,rgba(11,9,7,.95) 92%)}
+.omega{font-family:var(--display);color:var(--gold2)}
+.legend3{display:flex;flex-wrap:wrap;gap:10px 18px;margin:18px 0 0 144px;font:12px var(--mono);color:var(--muted)}
+.legend3 span{display:inline-flex;align-items:center;gap:8px}
+.lab{display:grid;grid-template-columns:1fr 1.15fr;gap:26px;align-items:start}
+.ctl{display:grid;gap:18px}
+.ctl label{display:grid;gap:6px;font:12px var(--mono);letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.ctl .row{display:flex;justify-content:space-between;align-items:baseline}
+.ctl output{font:600 15px var(--mono);color:var(--gold2);letter-spacing:0;text-transform:none}
+.ctl input[type=range]{width:100%;accent-color:var(--gold)}
+.ctl input[type=number]{width:100%;background:var(--bg);border:1px solid var(--rule);color:var(--ink);font:500 16px var(--mono);padding:9px 10px;border-radius:2px}
+.ctl input[type=number]:focus{border-color:var(--gold);outline:none}
+.ctl .chk{display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink);cursor:pointer}
+.ctl .chk input{accent-color:var(--gold);width:16px;height:16px}
+.outs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:16px}
+.outs div{background:var(--bg);padding:14px 14px 12px}
+.outs .k{font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.outs .v{font-family:var(--display);font-size:clamp(26px,2.7vw,36px);line-height:1.1;color:var(--gold2);margin-top:4px;white-space:nowrap}
+.outs .v.t{color:var(--teal)}.outs .v.r{color:var(--red)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.traj-keys{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.traj-keys button{font:500 12.5px var(--mono);background:transparent;border:1px solid var(--rule);color:var(--muted);padding:7px 12px;border-radius:999px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.traj-keys button i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.traj-keys button[aria-pressed="true"]{color:var(--ink);border-color:var(--gold)}
+.traj-desc{font-size:16.5px;min-height:3em;margin-top:6px}
+.capsule{margin:8px 0 0 144px;border:1px solid var(--gold);background:radial-gradient(circle at 20% 0%,rgba(207,169,94,.10),transparent 55%),var(--bg2);padding:34px 30px;position:relative}
+.capsule .date{font-family:var(--display);font-size:clamp(64px,10vw,128px);line-height:1;color:var(--gold2);margin:8px 0 6px}
+.capsule .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:22px 0}
+.capsule .grid div{background:var(--bg);padding:14px}
+.capsule .grid b{display:block;font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.capsule .grid span{font-family:var(--display);font-size:28px;color:var(--ink)}
+.capsule .motto{font-family:var(--display);font-style:italic;font-size:clamp(24px,2.8vw,32px);color:var(--gold2);margin:0}
+.countdown{font:600 13px var(--mono);letter-spacing:.14em;color:var(--teal);text-transform:uppercase}
+.stats .stat .v{font-size:clamp(34px,3.6vw,44px)}
+.disclaimer{font:12px/1.6 var(--mono);color:var(--muted);margin:30px 0 0 144px;max-width:820px}
+@media (max-width:860px){.lab{grid-template-columns:1fr}.legend3,.capsule,.stats .stat .v{font-size:clamp(34px,3.6vw,44px)}
+.disclaimer{margin-left:0}.outs{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body class="lang-ru">
+<div class="progress" id="progress"></div>
+<header class="bar">
+  <div class="mark"><b>BTC-Ω</b> · NUCLEUS · <span class="ru">Spirit of Time · 2026–2031</span><span class="en">Spirit of Time · 2026–2031</span></div>
+  <div class="seg" role="group" aria-label="Language">
+    <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<div class="hero">
+  <canvas id="hero-cv" aria-hidden="true"></canvas>
+  <div class="in">
+    <div class="kicker"><span class="ru">NUCLEUS · Интерактивная лаборатория</span><span class="en">NUCLEUS · Interactive laboratory</span></div>
+    <h1>BTC-<em>Ω</em><br><span class="ru">Эксперимент 2031</span><span class="en">The 2031 Experiment</span></h1>
+    <p class="lede"><span class="ru">Повторяет ли Bitcoin свой цикл — или меняется сама структура цикла?</span><span class="en">Does Bitcoin repeat its cycle — or is the structure of the cycle itself changing?</span></p>
+    <div class="meta">
+      <span><span class="ru">Старт</span><span class="en">Start</span>: <b class="ru">4 декабря 2026</b><b class="en">4 December 2026</b></span>
+      <span><span class="ru">Горизонт</span><span class="en">Horizon</span>: <b class="ru">5 лет · до 04.12.2031</b><b class="en">5 years · to 04.12.2031</b></span>
+      <span><span class="ru">Режим</span><span class="en">Mode</span>: <b class="ru">виртуальный эксперимент</b><b class="en">virtual experiment</b></span>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<section class="reveal">
+  <div class="sec-head"><div class="num">◆</div><h2><small class="ru">Принцип работы</small><small class="en">How to read this</small><span class="ru">Три регистра знания</span><span class="en">Three registers of knowledge</span></h2></div>
+  <div class="prose">
+    <p class="ru">BTC-Ω — не прогноз цены, а эксперимент над гипотезой. Всё в этой лаборатории разделено на три регистра, и смешивать их нельзя: исторические наблюдения, математически рассчитанные сценарии и ещё не подтверждённые закономерности. Будущее должно проверить гипотезу, а не быть подогнано под неё.</p>
+    <p class="en">BTC-Ω is not a price forecast but an experiment on a hypothesis. Everything in this laboratory belongs to one of three registers, and they must not be mixed: historical observations, mathematically calculated scenarios and patterns not yet confirmed. The future has to test the hypothesis, not be fitted to it.</p>
+  </div>
+  <div class="kj">
+    <div><span class="lvl t-ok">● <span class="ru">Наблюдение</span><span class="en">Observation</span></span><p class="ru">Исторические вершины и минимумы, глубина падений, кратность роста. Это уже произошло.</p><p class="en">Historical peaks and troughs, drawdown depth, peak multiples. This has already happened.</p></div>
+    <div><span class="lvl t-hyp">● <span class="ru">Расчёт</span><span class="en">Calculation</span></span><p class="ru">Сценарный движок и виртуальный капитал. Арифметика по заданным параметрам, без даты и вероятности.</p><p class="en">The scenario engine and virtual capital. Arithmetic on chosen parameters, with no date and no probability.</p></div>
+    <div><span class="lvl t-no">● <span class="ru">Гипотеза</span><span class="en">Hypothesis</span></span><p class="ru">Структурное созревание Bitcoin и влияние постквантового перехода. Совместимо с данными, но не доказано.</p><p class="en">Bitcoin's structural maturation and the effect of the post-quantum transition. Consistent with the data, not proven.</p></div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="sec-head"><div class="num">I</div><h2><small class="ru">Наблюдение</small><small class="en">Observation</small><span class="ru">Историческая геометрия Bitcoin</span><span class="en">The historical geometry of Bitcoin</span></h2></div>
+  <div class="prose">
+    <p class="ru">Четыре завершённых цикла и вершина 2025 года, взятая в модели за исходную. Каждая точка — отдельный экстремум, а не непрерывная история котировок. На логарифмической шкале видно главное: путь вверх продолжается, но каждый следующий шаг короче предыдущего.</p>
+    <p class="en">Four completed cycles and the 2025 peak, used as the model's starting point. Each point is a separate extreme, not a continuous price history. On a logarithmic scale the essential thing is visible: the climb continues, but each step is shorter than the one before.</p>
+  </div>
+  <figure>
+    <div class="ft"><span class="ru">Эволюция исторических вершин</span><span class="en">Evolution of historical peaks</span></div>
+    <div class="fs"><span class="ru">Логарифмическая шкала, USD · предварительные исторические ориентиры</span><span class="en">Logarithmic scale, USD · preliminary historical reference points</span></div>
+    <div class="chart" id="fig-hist"></div>
+    <figcaption><span class="ru">Значения округлены до ориентиров. ≈ — приблизительная величина. Вершина 2025 года — исходное значение модели BTC-Ω.</span><span class="en">Values rounded to reference points. ≈ means approximate. The 2025 peak is the BTC-Ω model's starting value.</span></figcaption>
+  </figure>
+</section>
+
+<section class="reveal">
+  <div class="sec-head"><div class="num">II</div><h2><small class="ru">Наблюдение</small><small class="en">Observation</small><span class="ru">Меняется сама структура циклов</span><span class="en">The structure of the cycles is changing</span></h2></div>
+  <div class="stats">
+    <div class="stat"><div class="v">−93,75%</div><div class="l">2011</div></div>
+    <div class="stat"><div class="v">−84,87%</div><div class="l">2013–15</div></div>
+    <div class="stat"><div class="v">−83,80%</div><div class="l">2017–18</div></div>
+    <div class="stat"><div class="v" style="color:var(--teal)">−76,67%</div><div class="l">2021–22</div></div>
+  </div>
+  <figure>
+    <div class="ft"><span class="ru">Три процесса одновременно</span><span class="en">Three processes at once</span></div>
+    <div class="fs"><span class="ru">Глубина падений · абсолютная амплитуда · кратность роста вершин</span><span class="en">Drawdown depth · absolute amplitude · peak-to-peak multiple</span></div>
+    <div class="chart" id="fig-three"></div>
+    <figcaption><span class="ru">Сокращение относительной глубины между первым и последним эпизодом — 17,08 процентного пункта.</span><span class="en">Relative depth shrank by 17.08 percentage points between the first and last episodes.</span></figcaption>
+  </figure>
+  <p class="pull wide"><span class="ru">Абсолютная амплитуда растёт, относительная глубина коррекций уменьшается, кратность роста между вершинами сокращается. Это центральное наблюдение BTC-Ω.</span><span class="en">Absolute amplitude grows, relative drawdown depth shrinks, the multiple between peaks contracts. This is the central observation of BTC-Ω.</span></p>
+  <div class="prose">
+    <p class="ru">Наблюдение совместимо с гипотезой структурного созревания: актив становится больше, ликвиднее и институциональнее, поэтому его колебания в процентах затухают. Но четыре эпизода — слишком мало, чтобы назвать это законом. Это пока тенденция, а не доказанная закономерность.</p>
+    <p class="en">The observation is consistent with the structural-maturation hypothesis: the asset grows larger, more liquid and more institutional, so its swings in percentage terms dampen. But four episodes are too few to call it a law. For now it is a tendency, not a proven regularity.</p>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="sec-head"><div class="num">III</div><h2><small class="ru">Расчёт</small><small class="en">Calculation</small><span class="ru">Сценарный движок</span><span class="en">Scenario engine</span></h2></div>
+  <div class="prose">
+    <p class="ru">Двигайте рычаги. Модель берёт исходную вершину, применяет коррекцию, затем кратность следующего роста и, отдельно, постквантовую премию или дисконт. Это условная последовательность событий: без даты и без вероятности достижения уровней.</p>
+    <p class="en">Move the levers. The model takes a starting peak, applies a correction, then the multiple of the next rise and, separately, a post-quantum premium or discount. This is a conditional sequence of events: no date and no probability of reaching any level.</p>
+  </div>
+  <figure>
+    <div class="lab">
+      <div class="ctl">
+        <label><span class="row"><span class="ru">Исходная вершина, USD</span><span class="en">Starting peak, USD</span></span><input type="number" id="s-peak" min="1000" step="100" value="124720"></label>
+        <label><span class="row"><span class="ru">Глубина коррекции</span><span class="en">Correction depth</span><output id="o-depth"></output></span><input type="range" id="s-depth" min="20" max="95" step="1" value="70"></label>
+        <label><span class="row"><span class="ru">Кратность следующей вершины</span><span class="en">Next-peak multiple</span><output id="o-mult"></output></span><input type="range" id="s-mult" min="0.5" max="4" step="0.05" value="1.5"></label>
+        <label><span class="row"><span class="ru">Постквантовая премия / дисконт</span><span class="en">Post-quantum premium / discount</span><output id="o-pq"></output></span><input type="range" id="s-pq" min="-60" max="60" step="1" value="0"></label>
+        <div class="btns">
+          <button type="button" class="btn" id="s-reset"><span class="ru">Восстановить исходные</span><span class="en">Reset defaults</span></button>
+          <button type="button" class="btn" id="s-export"><span class="ru">Экспорт настроек</span><span class="en">Export settings</span></button>
+        </div>
+      </div>
+      <div>
+        <div class="outs">
+          <div><div class="k ru">Условный минимум</div><div class="k en">Conditional low</div><div class="v r" id="r-min"></div></div>
+          <div><div class="k ru">Следующая вершина</div><div class="k en">Next peak</div><div class="v" id="r-next"></div></div>
+          <div><div class="k ru">С криптографическим эффектом</div><div class="k en">With cryptographic effect</div><div class="v t" id="r-pq"></div></div>
+          <div><div class="k ru">Изменение от дна</div><div class="k en">Change from the low</div><div class="v" id="r-x"></div></div>
+        </div>
+        <div class="chart" id="fig-path"></div>
+      </div>
+    </div>
+    <figcaption>min = P × (1 − d) · next = P × m · next<sub>PQ</sub> = next × (1 + q) · <span class="ru">рост от дна</span><span class="en">rise from low</span> = next<sub>PQ</sub> / min</figcaption>
+  </figure>
+</section>
+
+<section class="reveal">
+  <div class="sec-head"><div class="num">IV</div><h2><small class="ru">Гипотеза</small><small class="en">Hypothesis</small><span class="ru">Криптографическая трансформация</span><span class="en">The cryptographic transformation</span></h2></div>
+  <div class="prose">
+    <p class="ru">Подпись транзакций Bitcoin построена на эллиптических кривых (ECDSA, Schnorr) — именно на той криптографии, которую должен заменить постквантовый переход. Об этом подробно — в исследовании <a href="../cryptographic-alarm/">«Криптографическая тревога»</a>. Для Bitcoin вопрос не в том, наступит ли переход, а в том, как сеть его пройдёт. Модель включает пять принципиально разных путей.</p>
+    <p class="en">Bitcoin transactions are signed with elliptic-curve cryptography (ECDSA, Schnorr) — exactly the cryptography the post-quantum transition must replace. See the investigation <a href="../cryptographic-alarm/">The Cryptographic Alarm</a>. For Bitcoin the question is not whether the transition comes, but how the network passes through it. The model includes five fundamentally different paths.</p>
+  </div>
+  <figure>
+    <div class="ft"><span class="ru">Пять траекторий</span><span class="en">Five trajectories</span></div>
+    <div class="fs"><span class="ru">Концептуальные формы, без шкалы. Вероятности сценариев не установлены</span><span class="en">Conceptual shapes, no scale. Scenario probabilities are not established</span></div>
+    <div class="traj-keys" id="traj-keys"></div>
+    <div class="chart" id="fig-traj"></div>
+    <div class="traj-desc" id="traj-desc"></div>
+  </figure>
+</section>
+
+<section class="reveal">
+  <div class="sec-head"><div class="num">V</div><h2><small class="ru">Расчёт</small><small class="en">Calculation</small><span class="ru">Виртуальный капитал</span><span class="en">Virtual capital</span></h2></div>
+  <div class="prose">
+    <p class="ru">Условная покупка и продажа с комиссией за каждую операцию. Можно взять уровни прямо из сценарного движка: покупка на условном минимуме, продажа на вершине с криптографическим эффектом. Без налогов, инфляции и проскальзывания. Это не исторический бэктест.</p>
+    <p class="en">A notional buy and sell with a fee on each trade. Levels can be taken straight from the scenario engine: buy at the conditional low, sell at the peak with the cryptographic effect. No taxes, inflation or slippage. This is not a historical backtest.</p>
+  </div>
+  <figure>
+    <div class="lab">
+      <div class="ctl">
+        <label><span class="row"><span class="ru">Виртуальный капитал, USD</span><span class="en">Virtual capital, USD</span></span><input type="number" id="p-cap" min="0" step="1000" value="100000"></label>
+        <label><span class="row"><span class="ru">Цена покупки, USD</span><span class="en">Buy price, USD</span></span><input type="number" id="p-buy" min="1" step="100"></label>
+        <label><span class="row"><span class="ru">Цена продажи, USD</span><span class="en">Sell price, USD</span></span><input type="number" id="p-sell" min="1" step="100"></label>
+        <label><span class="row"><span class="ru">Комиссия за операцию</span><span class="en">Fee per trade</span><output id="o-fee"></output></span><input type="range" id="p-fee" min="0" max="2" step="0.05" value="0.25"></label>
+        <label class="chk"><input type="checkbox" id="p-link" checked><span class="ru">Использовать уровни из модели выше</span><span class="en">Use levels from the model above</span></label>
+      </div>
+      <div>
+        <div class="outs">
+          <div><div class="k">BTC</div><div class="v" id="q-btc"></div></div>
+          <div><div class="k ru">Итоговый капитал</div><div class="k en">Final capital</div><div class="v" id="q-fin"></div></div>
+          <div><div class="k ru">Прибыль / убыток</div><div class="k en">Profit / loss</div><div class="v" id="q-pl"></div></div>
+          <div><div class="k ru">Доходность</div><div class="k en">Return</div><div class="v" id="q-ret"></div></div>
+        </div>
+        <div class="chart" id="fig-pf"></div>
+      </div>
+    </div>
+    <figcaption>BTC = C × (1 − f) / P<sub>buy</sub> · <span class="ru">итог</span><span class="en">final</span> = BTC × P<sub>sell</sub> × (1 − f)</figcaption>
+  </figure>
+</section>
+
+<section class="reveal">
+  <div class="sec-head"><div class="num">VI</div><h2><small class="ru">Итог</small><small class="en">Conclusion</small><span class="ru">Не повтор, а созревание</span><span class="en">Not repetition but maturation</span></h2></div>
+  <div class="concl">
+    <p class="lead ru">Самая интересная гипотеза не в том, что Bitcoin бесконечно повторяет четырёхлетний цикл, а в том, что сама структура его движения меняется по мере развития системы.</p>
+    <p class="lead en">The most interesting hypothesis is not that Bitcoin endlessly repeats a four-year cycle, but that the very structure of its movement changes as the system develops.</p>
+  </div>
+  <figure>
+    <div class="ft"><span class="ru">Силы, действующие на структуру до 2031 года</span><span class="en">Forces acting on the structure until 2031</span></div>
+    <div class="fs"><span class="ru">Шесть факторов. Знак последнего не установлен</span><span class="en">Six factors. The sign of the last one is not established</span></div>
+    <div class="chart" id="fig-forces"></div>
+  </figure>
+  <div class="concl">
+    <p class="ru">До 2031 года на структуру цикла одновременно действуют глобальная ликвидность, институциональное принятие, конкуренция за капитал со стороны ИИ, политические решения, международное движение USDT и фундаментальная криптографическая модернизация.</p>
+    <p class="en">Until 2031 the structure of the cycle is shaped at once by global liquidity, institutional adoption, competition for capital from AI, political decisions, international USDT flows and a fundamental cryptographic modernisation.</p>
+    <p class="ru">Пять из них действуют в логике созревания: больше капитала, больше правил, меньше относительной волатильности. Шестой — особый. Успешный постквантовый переход способен нарушить историческую тенденцию затухания роста: сеть, пережившая смену собственной математики, получает новое основание доверия. Неудачный переход способен сломать режим целиком. Величина и даже знак этого эффекта пока не установлены, и именно поэтому он — главная переменная эксперимента.</p>
+    <p class="en">Five of them work in the logic of maturation: more capital, more rules, less relative volatility. The sixth is different. A successful post-quantum transition could break the historical trend of dampening growth: a network that survives a change of its own mathematics gains a new foundation of trust. A failed transition could break the regime altogether. The size and even the sign of this effect are not yet established, and that is exactly why it is the experiment's main variable.</p>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="sec-head"><div class="num">VII</div><h2><small class="ru">Капсула времени</small><small class="en">Time capsule</small><span class="ru">Вскрыть в 2031 году</span><span class="en">To be opened in 2031</span></h2></div>
+  <div class="capsule">
+    <div class="kicker">BTC-Ω · NUCLEUS · TIME CAPSULE</div>
+    <div class="date">04.12.2031</div>
+    <div class="countdown" id="countdown"></div>
+    <div class="grid">
+      <div><b class="ru">Объект</b><b class="en">Subject</b><span>Bitcoin</span></div>
+      <div><b class="ru">Горизонт</b><b class="en">Horizon</b><span class="ru">5 лет</span><span class="en">5 years</span></div>
+      <div><b class="ru">Реестр параметров</b><b class="en">Parameter register</b><span>132</span></div>
+      <div><b class="ru">Режим</b><b class="en">Mode</b><span class="ru">виртуальный</span><span class="en">virtual</span></div>
+    </div>
+    <p class="motto ru">Будущее должно проверить нашу гипотезу, а не быть подогнано под неё.</p>
+    <p class="motto en">The future must test our hypothesis, not be fitted to it.</p>
+    <p class="note"><span class="ru">Следующая редакция: полный дневной ряд, MF-DFA, показатель Хёрста, вероятностные коридоры и Монте-Карло.</span><span class="en">Next edition: the full daily series, MF-DFA, the Hurst exponent, probability corridors and Monte Carlo.</span></p>
+  </div>
+  <p class="disclaimer"><span class="ru">Исследовательский эксперимент, а не инвестиционная рекомендация. Все расчёты условны.</span><span class="en">A research experiment, not investment advice. All calculations are conditional.</span></p>
+</section>
+
+</main>
+<footer>
+  <span>BTC-Ω · NUCLEUS · <span class="ru">редакция 1.0 · 4 декабря 2026</span><span class="en">edition 1.0 · 4 December 2026</span></span>
+  <span><a href="../">Ealoiontoir · Philosophical Essays</a> · <a href="../cryptographic-alarm/"><span class="ru">Криптографическая тревога</span><span class="en">The Cryptographic Alarm</span></a></span>
+</footer>
+
+<script>
+(function(){
+  var body=document.body, btns=document.querySelectorAll('.bar .seg button');
+  function isEn(){return body.classList.contains('lang-en')}
+  function T(ru,en){return isEn()?en:ru}
+  function setLang(l){
+    body.classList.remove('lang-ru','lang-en'); body.classList.add('lang-'+l); document.documentElement.lang=l;
+    btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});
+    document.title=l==='ru'?'BTC-Ω · Эксперимент 2031':'BTC-Ω · The 2031 Experiment';
+    try{localStorage.setItem('btc-omega-lang',l)}catch(e){}
+    try{var u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)}catch(e){}
+    renderAll();
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
+  var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+  var saved=null;try{saved=localStorage.getItem('btc-omega-lang')}catch(e){}
+  var L=(q==='en'||q==='ru')?q:(saved==='en'||saved==='ru')?saved:((navigator.language||'').slice(0,2)==='ru'?'ru':'en');
+
+  var C={gold:'#cfa95e',gold2:'#e8c983',teal:'#5fc1b6',red:'#d0644a',ink:'#ece3d0',muted:'#a39a88',rule:'#3a3125',bg:'#0b0907',violet:'#a48ad6',grey:'#7c7468'};
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  function usd(v){if(!isFinite(v))return '—';var s=Math.round(v).toLocaleString(isEn()?'en-US':'ru-RU');return '$'+s.replace(/ /g,' ')}
+  function num(v,d){return v.toLocaleString(isEn()?'en-US':'ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d}).replace(/ /g,' ')}
+  function short(v){if(v>=1e6)return '$'+num(v/1e6,v>=1e7?0:1)+(isEn()?'M':' млн');if(v>=1e3)return '$'+num(v/1e3,v>=1e5?0:1)+(isEn()?'k':' тыс');return '$'+Math.round(v)}
+
+  /* ---------- data ---------- */
+  var CYC=[{y:'2011',peak:32,low:2,approx:false},{y:'2013–15',peak:1163,low:176,approx:false},{y:'2017–18',peak:19750,low:3200,approx:true},{y:'2021–22',peak:69000,low:16100,approx:false},{y:'2025',peak:124720,low:null,approx:false}];
+
+  /* ---------- hero canvas: log spiral of cycles ---------- */
+  function hero(){
+    var cv=document.getElementById('hero-cv'); if(!cv) return; if(window.__heroRaf)cancelAnimationFrame(window.__heroRaf); var ctx=cv.getContext('2d');
+    var dpr=Math.min(2,window.devicePixelRatio||1), w=cv.clientWidth, h=cv.clientHeight; cv.width=w*dpr; cv.height=h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    var cx=w*0.66, cy=h*0.40, t0=performance.now(), reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function frame(now){
+      var t=reduce?0:(now-t0)/1000; ctx.clearRect(0,0,w,h);
+      ctx.strokeStyle='rgba(207,169,94,.07)';ctx.lineWidth=1;
+      for(var gx=0;gx<w;gx+=28){ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,h);ctx.stroke()}
+      for(var gy=0;gy<h;gy+=28){ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(w,gy);ctx.stroke()}
+      var turns=5, R=Math.min(w,h)*0.46;
+      ctx.beginPath();
+      for(var a=0;a<=turns*Math.PI*2;a+=0.02){var k=a/(turns*Math.PI*2), r=R*Math.pow(k,0.62), damp=1+0.18*Math.sin(a*1+t*0.6)*(1-k);
+        var x=cx+r*damp*Math.cos(a-t*0.08), y=cy+r*damp*0.62*Math.sin(a-t*0.08); a===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}
+      ctx.strokeStyle='rgba(207,169,94,.55)';ctx.lineWidth=1.2;ctx.stroke();
+      for(var i=1;i<=5;i++){var a2=i*Math.PI*2*turns/5.2, k2=a2/(turns*Math.PI*2), r2=R*Math.pow(k2,0.62);
+        var px=cx+r2*Math.cos(a2-t*0.08), py=cy+r2*0.62*Math.sin(a2-t*0.08);
+        ctx.fillStyle=i===5?'rgba(95,193,182,.95)':'rgba(232,201,131,.9)';ctx.beginPath();ctx.arc(px,py,i===5?5:3.2,0,7);ctx.fill()}
+      ctx.fillStyle='rgba(95,193,182,.18)';ctx.beginPath();ctx.arc(cx,cy,26+4*Math.sin(t),0,7);ctx.fill();
+      ctx.font='600 46px "Cormorant Garamond",serif';ctx.fillStyle='rgba(232,201,131,.85)';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('Ω',cx,cy+2);
+      if(!reduce) window.__heroRaf=requestAnimationFrame(frame);
+    }
+    window.__heroRaf=requestAnimationFrame(frame);
+  }
+
+  /* ---------- I. history log chart ---------- */
+  function figHist(){
+    var W=900,H=380,l=70,r=40,top=26,b=56, lo=0, hi=Math.log10(300000);
+    var sy=function(v){return top+(H-top-b)*(1-(Math.log10(v)-lo)/(hi-lo))};
+    var n=CYC.length, sx=function(i){return l+(W-l-r)*(i+0.5)/n};
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(T('Вершины и минимумы Bitcoin','Bitcoin peaks and troughs'))+'">';
+    [1,10,100,1000,1e4,1e5].forEach(function(v){s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+sy(v)+'" y2="'+sy(v)+'" stroke="'+C.rule+'" stroke-dasharray="2 4"/><text x="'+(l-10)+'" y="'+(sy(v)+4)+'" text-anchor="end" fill="'+C.muted+'" font-size="11">'+short(v)+'</text>'});
+    var pk=CYC.map(function(c,i){return sx(i)+','+sy(c.peak)}).join(' ');
+    var lw=CYC.filter(function(c){return c.low}).map(function(c,i){return sx(i)+','+sy(c.low)}).join(' ');
+    s+='<polyline points="'+pk+'" fill="none" stroke="'+C.gold+'" stroke-width="1.6"/>';
+    s+='<polyline points="'+lw+'" fill="none" stroke="'+C.red+'" stroke-width="1.3" stroke-dasharray="5 4"/>';
+    CYC.forEach(function(c,i){var x=sx(i);
+      if(c.low){s+='<line x1="'+x+'" x2="'+x+'" y1="'+sy(c.peak)+'" y2="'+sy(c.low)+'" stroke="'+C.rule+'"/>';
+        s+='<circle cx="'+x+'" cy="'+sy(c.low)+'" r="5" fill="'+C.bg+'" stroke="'+C.red+'" stroke-width="1.5"/>';
+        s+='<text x="'+(x+10)+'" y="'+(sy(c.low)+16)+'" fill="'+C.red+'" font-size="12">'+(c.approx?'≈':'')+short(c.low)+'</text>';}
+      var last=i===n-1;
+      s+='<rect x="'+(x-6)+'" y="'+(sy(c.peak)-6)+'" width="12" height="12" transform="rotate(45 '+x+' '+sy(c.peak)+')" fill="'+(last?C.teal:C.gold2)+'"/>';
+      s+='<text x="'+x+'" y="'+(sy(c.peak)-16)+'" text-anchor="middle" fill="'+(last?C.teal:C.ink)+'" font-size="13" font-weight="600">'+(c.approx?'≈':'')+short(c.peak)+'</text>';
+      s+='<text x="'+x+'" y="'+(H-22)+'" text-anchor="middle" fill="'+C.muted+'" font-size="12">'+c.y+'</text>';
+      if(i>0){var m=c.peak/CYC[i-1].peak, mx=(sx(i)+sx(i-1))/2, my=(sy(c.peak)+sy(CYC[i-1].peak))/2-14;
+        s+='<text x="'+mx+'" y="'+my+'" text-anchor="middle" fill="'+C.gold+'" font-size="12" font-style="italic">×'+num(m,m<10?2:1)+'</text>'}});
+    s+='<g font-size="12"><rect x="'+(l+4)+'" y="'+(H-14)+'" width="10" height="3" fill="'+C.gold+'"/><text x="'+(l+20)+'" y="'+(H-10)+'" fill="'+C.muted+'">'+esc(T('вершины','peaks'))+'</text><rect x="'+(l+120)+'" y="'+(H-14)+'" width="10" height="3" fill="'+C.red+'"/><text x="'+(l+136)+'" y="'+(H-10)+'" fill="'+C.muted+'">'+esc(T('минимумы','troughs'))+'</text></g>';
+    s+='</svg>'; document.getElementById('fig-hist').innerHTML=s;
+  }
+
+  /* ---------- II. three processes ---------- */
+  function figThree(){
+    var W=900,H=330,pw=270,gap=45,top=58,base=270;
+    var dd=CYC.slice(0,4).map(function(c){return (1-c.low/c.peak)*100});
+    var amp=CYC.slice(0,4).map(function(c){return c.peak-c.low});
+    var mul=CYC.slice(1).map(function(c,i){return c.peak/CYC[i].peak});
+    var labs4=['2011','13–15','17–18','21–22'], labsM=['→13','→17','→21','→25'];
+    var panels=[[T('Глубина падений, %','Drawdown depth, %'),dd,labs4,function(v){return '−'+num(v,1)+'%'},C.red,T('↓ уменьшается','↓ shrinking'),'lin',100],
+                [T('Абсолютная амплитуда, USD','Absolute amplitude, USD'),amp,labs4,function(v){return short(v)},C.gold,T('↑ растёт','↑ growing'),'log',null],
+                [T('Кратность роста вершин','Peak-to-peak multiple'),mul,labsM,function(v){return '×'+num(v,v<10?2:1)},C.teal,T('↓ сокращается','↓ contracting'),'log',null]];
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(T('Три процесса','Three processes'))+'">';
+    panels.forEach(function(p,k){var x0=k*(pw+gap)+10, vals=p[1], n=vals.length, bw=(pw-20)/n-14;
+      s+='<text x="'+x0+'" y="20" fill="'+C.ink+'" font-size="13" font-weight="600">'+esc(p[0])+'</text>';
+      s+='<text x="'+x0+'" y="40" fill="'+p[4]+'" font-size="12">'+esc(p[5])+'</text>';
+      s+='<line x1="'+x0+'" x2="'+(x0+pw)+'" y1="'+base+'" y2="'+base+'" stroke="'+C.rule+'"/>';
+      var mx=Math.max.apply(null,vals), mn=Math.min.apply(null,vals);
+      vals.forEach(function(v,i){var hgt;
+        if(p[6]==='lin') hgt=(base-top-24)*v/p[7];
+        else {var lmin=Math.log10(mn)-0.4,lmax=Math.log10(mx);hgt=(base-top-24)*(Math.log10(v)-lmin)/(lmax-lmin)}
+        var x=x0+10+i*((pw-20)/n);
+        s+='<rect x="'+x+'" y="'+(base-hgt)+'" width="'+bw+'" height="'+hgt+'" fill="'+p[4]+'" fill-opacity="'+(0.35+0.15*i)+'"/>';
+        s+='<text x="'+(x+bw/2)+'" y="'+(base-hgt-7)+'" text-anchor="middle" fill="'+C.ink+'" font-size="11">'+esc(p[3](v))+'</text>';
+        s+='<text x="'+(x+bw/2)+'" y="'+(base+17)+'" text-anchor="middle" fill="'+C.muted+'" font-size="11">'+p[2][i]+'</text>';});
+      if(p[6]==='log') s+='<text x="'+(x0+pw)+'" y="'+(base+36)+'" text-anchor="end" fill="'+C.grey+'" font-size="10">log</text>';
+    });
+    s+='</svg>'; document.getElementById('fig-three').innerHTML=s;
+  }
+
+  /* ---------- III. scenario engine ---------- */
+  var DEF={peak:124720,depth:70,mult:1.5,pq:0};
+  var el=function(id){return document.getElementById(id)};
+  var S={};
+  function readS(){S.peak=Math.max(1,+el('s-peak').value||DEF.peak);S.depth=+el('s-depth').value;S.mult=+el('s-mult').value;S.pq=+el('s-pq').value;
+    S.min=S.peak*(1-S.depth/100);S.next=S.peak*S.mult;S.nextPQ=S.next*(1+S.pq/100);S.x=S.nextPQ/S.min}
+  function renderS(){
+    readS();
+    el('o-depth').textContent='−'+S.depth+'%'; el('o-mult').textContent='×'+num(S.mult,2); el('o-pq').textContent=(S.pq>0?'+':'')+S.pq+'%';
+    el('r-min').textContent=usd(S.min); el('r-next').textContent=usd(S.next); el('r-pq').textContent=usd(S.nextPQ); el('r-x').textContent=num(S.x,2)+'×';
+    var W=560,H=280,l=74,r=24,top=26,b=46, vals=[S.peak,S.min,S.next,S.nextPQ];
+    var lo=Math.log10(Math.min.apply(null,vals)*0.6), hi=Math.log10(Math.max.apply(null,vals)*1.5);
+    var sy=function(v){return top+(H-top-b)*(1-(Math.log10(v)-lo)/(hi-lo))};
+    var xs=[l+20,l+(W-l-r)*0.45,W-r-40];
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(T('Условная траектория','Conditional path'))+'">';
+    var step=Math.pow(10,Math.floor(hi)); var ticks=[];for(var e=Math.floor(lo);e<=Math.ceil(hi);e++){[1,2,5].forEach(function(m){var v=m*Math.pow(10,e);if(Math.log10(v)>=lo&&Math.log10(v)<=hi)ticks.push(v)})}
+    ticks.forEach(function(v){s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+sy(v)+'" y2="'+sy(v)+'" stroke="'+C.rule+'" stroke-dasharray="2 4"/><text x="'+(l-8)+'" y="'+(sy(v)+4)+'" text-anchor="end" fill="'+C.muted+'" font-size="10.5">'+short(v)+'</text>'});
+    s+='<path d="M'+xs[0]+' '+sy(S.peak)+' C '+(xs[0]+60)+' '+sy(S.peak)+', '+(xs[1]-70)+' '+sy(S.min)+', '+xs[1]+' '+sy(S.min)+' S '+(xs[2]-60)+' '+sy(S.next)+', '+xs[2]+' '+sy(S.next)+'" fill="none" stroke="'+C.gold+'" stroke-width="1.8"/>';
+    if(S.pq!==0) s+='<path d="M'+xs[1]+' '+sy(S.min)+' C '+(xs[1]+70)+' '+sy(S.min)+', '+(xs[2]-60)+' '+sy(S.nextPQ)+', '+xs[2]+' '+sy(S.nextPQ)+'" fill="none" stroke="'+C.teal+'" stroke-width="1.5" stroke-dasharray="5 4"/>';
+    var pts=[[xs[0],S.peak,T('вершина','peak'),C.gold2],[xs[1],S.min,T('минимум','low'),C.red],[xs[2],S.next,T('след. вершина','next peak'),C.gold2]];
+    pts.forEach(function(p){s+='<circle cx="'+p[0]+'" cy="'+sy(p[1])+'" r="5.5" fill="'+p[3]+'"/><text x="'+p[0]+'" y="'+(H-20)+'" text-anchor="middle" fill="'+C.muted+'" font-size="11">'+esc(p[2])+'</text>'});
+    if(S.pq!==0) s+='<rect x="'+(xs[2]-5)+'" y="'+(sy(S.nextPQ)-5)+'" width="10" height="10" transform="rotate(45 '+xs[2]+' '+sy(S.nextPQ)+')" fill="'+C.teal+'"/><text x="'+(xs[2]-12)+'" y="'+(sy(S.nextPQ)+(S.pq>0?-10:18))+'" text-anchor="end" fill="'+C.teal+'" font-size="11">PQ '+(S.pq>0?'+':'')+S.pq+'%</text>';
+    s+='<text x="'+((xs[0]+xs[1])/2)+'" y="'+(sy(Math.sqrt(S.peak*S.min))-8)+'" text-anchor="end" fill="'+C.red+'" font-size="11">−'+S.depth+'%</text>';
+    s+='<text x="'+((xs[1]+xs[2])/2+10)+'" y="'+(sy(Math.sqrt(S.min*S.next))+4)+'" fill="'+C.gold+'" font-size="11">×'+num(S.next/S.min,2)+'</text>';
+    s+='</svg>'; el('fig-path').innerHTML=s;
+    if(el('p-link').checked){el('p-buy').value=Math.round(S.min);el('p-sell').value=Math.round(S.nextPQ)}
+    renderP();
+  }
+  ['s-peak','s-depth','s-mult','s-pq'].forEach(function(id){el(id).addEventListener('input',renderS)});
+  el('s-reset').addEventListener('click',function(){el('s-peak').value=DEF.peak;el('s-depth').value=DEF.depth;el('s-mult').value=DEF.mult;el('s-pq').value=DEF.pq;el('p-cap').value=100000;el('p-fee').value=0.25;el('p-link').checked=true;renderS()});
+  el('s-export').addEventListener('click',function(){
+    var data={experiment:'BTC-Ω',edition:'1.0',exported:new Date().toISOString(),scenario:{start_peak_usd:S.peak,correction_pct:-S.depth,next_peak_multiple:S.mult,pq_effect_pct:S.pq,conditional_low_usd:Math.round(S.min),next_peak_usd:Math.round(S.next),next_peak_pq_usd:Math.round(S.nextPQ),rise_from_low_x:+S.x.toFixed(3)},portfolio:P};
+    try{var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='btc-omega-settings.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}catch(e){}
+  });
+
+  /* ---------- V. portfolio ---------- */
+  var P={};
+  function renderP(){
+    var cap=Math.max(0,+el('p-cap').value||0), buy=Math.max(0.01,+el('p-buy').value||1), sell=Math.max(0,+el('p-sell').value||0), fee=+el('p-fee').value/100;
+    el('o-fee').textContent=num(fee*100,2)+'%';
+    var btc=cap*(1-fee)/buy, fin=btc*sell*(1-fee), pl=fin-cap, ret=cap?pl/cap*100:0;
+    P={capital_usd:cap,buy_usd:buy,sell_usd:sell,fee_pct:+(fee*100).toFixed(2),btc:+btc.toFixed(5),final_usd:Math.round(fin),pl_usd:Math.round(pl),return_pct:+ret.toFixed(2)};
+    el('q-btc').textContent=num(btc,5); el('q-fin').textContent=usd(fin);
+    el('q-pl').textContent=(pl<0?'−':'')+usd(Math.abs(pl)); el('q-pl').className='v '+(pl<0?'r':'t');
+    el('q-ret').textContent=(ret>0?'+':'')+num(ret,2)+'%'; el('q-ret').className='v '+(ret<0?'r':'t');
+    var W=560,H=150,l=10,r=10,mx=Math.max(cap,fin,1), bw=W-l-r-210;
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(T('Капитал до и после','Capital before and after'))+'">';
+    [[T('вложено','invested'),cap,C.muted,30],[T('итог','final'),fin,pl<0?C.red:C.teal,86]].forEach(function(b){var w=bw*b[1]/mx;
+      s+='<text x="'+l+'" y="'+(b[3]+18)+'" fill="'+C.muted+'" font-size="12">'+esc(b[0])+'</text>';
+      s+='<rect x="'+(l+80)+'" y="'+b[3]+'" width="'+Math.max(w,2)+'" height="28" fill="'+b[2]+'" fill-opacity=".8"/>';
+      s+='<text x="'+(l+88+Math.max(w,2))+'" y="'+(b[3]+19)+'" fill="'+C.ink+'" font-size="12.5">'+usd(b[1])+'</text>'});
+    s+='</svg>'; el('fig-pf').innerHTML=s;
+  }
+  ['p-cap','p-buy','p-sell','p-fee'].forEach(function(id){el(id).addEventListener('input',function(){if(id==='p-buy'||id==='p-sell')el('p-link').checked=false;renderP()})});
+  el('p-link').addEventListener('change',renderS);
+
+  /* ---------- IV. trajectories ---------- */
+  var TRJ=[
+    {k:'lead',c:C.teal,ru:'Опережающая адаптация',en:'Pre-emptive adaptation',dru:'Угроза устранена до практической компрометации. Переход становится доказательством устойчивости сети.',den:'The threat is removed before any practical compromise. The transition becomes proof of the network\'s resilience.',f:function(t){return 1+0.05*Math.sin(t*9)*(1-t)+0.45*t*t}},
+    {k:'crisis',c:C.gold2,ru:'Кризис и восстановление',en:'Crisis and recovery',dru:'Первоначальное падение, затем возвращение доверия.',den:'An initial fall, then a return of trust.',f:function(t){return 1-0.55*Math.exp(-Math.pow((t-0.3)/0.12,2))+0.25*Math.max(0,t-0.35)}},
+    {k:'neutral',c:C.muted,ru:'Нейтральная модернизация',en:'Neutral modernisation',dru:'Технический переход без существенной ценовой премии.',den:'A technical transition with no meaningful price premium.',f:function(t){return 1+0.04*Math.sin(t*11)+0.06*t}},
+    {k:'late',c:C.violet,ru:'Запоздалая миграция',en:'Late migration',dru:'Разногласия, рост издержек, проблемы старых кошельков.',den:'Disagreement, rising costs, problems with old wallets.',f:function(t){return 1-0.3*t+0.06*Math.sin(t*14)}},
+    {k:'comp',c:C.red,ru:'Криптографическая компрометация',en:'Cryptographic compromise',dru:'Глубокая потеря доверия и смена рыночного режима.',den:'A deep loss of trust and a change of market regime.',f:function(t){return t<0.38?1-0.08*t:0.28+0.72*Math.exp(-(t-0.38)*14)+0.03*Math.sin(t*20)}}];
+  var trSel=null;
+  function figTraj(){
+    var keys=el('traj-keys'); keys.innerHTML='';
+    TRJ.forEach(function(tr,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',trSel===i?'true':'false');b.innerHTML='<i style="background:'+tr.c+'"></i>'+esc(T(tr.ru,tr.en));b.addEventListener('click',function(){trSel=trSel===i?null:i;figTraj()});keys.appendChild(b)});
+    var W=900,H=320,l=40,r=30,top=20,b=40;
+    var sx=function(t){return l+(W-l-r)*t}, sy=function(v){return top+(H-top-b)*(1-(v-0.15)/(1.6-0.15))};
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(T('Пять траекторий','Five trajectories'))+'">';
+    s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+sy(1)+'" y2="'+sy(1)+'" stroke="'+C.rule+'" stroke-dasharray="3 5"/>';
+    s+='<text x="'+(W/2)+'" y="'+(H-12)+'" text-anchor="middle" fill="'+C.grey+'" font-size="11">'+esc(T('пунктир — исходный уровень доверия','dashed line — baseline level of trust'))+'</text>';
+    s+='<text x="'+l+'" y="'+(H-12)+'" fill="'+C.muted+'" font-size="11">'+esc(T('начало перехода','transition begins'))+'</text><text x="'+(W-r)+'" y="'+(H-12)+'" text-anchor="end" fill="'+C.muted+'" font-size="11">'+esc(T('после перехода','after the transition'))+'</text>';
+    TRJ.forEach(function(tr,i){var pts=[];for(var t=0;t<=1.0001;t+=0.01)pts.push(sx(t).toFixed(1)+','+sy(tr.f(t)).toFixed(1));
+      var on=trSel===null||trSel===i; s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+tr.c+'" stroke-width="'+(trSel===i?2.6:1.5)+'" stroke-opacity="'+(on?0.95:0.15)+'"/>';
+      s+='<circle cx="'+sx(1)+'" cy="'+sy(tr.f(1))+'" r="4" fill="'+tr.c+'" fill-opacity="'+(on?1:0.2)+'"/>'});
+    s+='</svg>'; el('fig-traj').innerHTML=s;
+    el('traj-desc').innerHTML=trSel===null?'<span style="color:var(--muted)">'+esc(T('Выберите траекторию, чтобы выделить её.','Choose a trajectory to highlight it.'))+'</span>':'<b style="color:'+TRJ[trSel].c+'">'+esc(T(TRJ[trSel].ru,TRJ[trSel].en))+'.</b> '+esc(T(TRJ[trSel].dru,TRJ[trSel].den));
+  }
+
+  /* ---------- VI. forces ---------- */
+  function figForces(){
+    var W=900,H=400,cx=450,cy=200,R=150;
+    var F=[[T('Глобальная ликвидность','Global liquidity'),C.gold],[T('Институциональное принятие','Institutional adoption'),C.gold],[T('Конкуренция за капитал с ИИ','Competition for capital with AI'),C.gold],[T('Политические решения','Political decisions'),C.gold],[T('Международное движение USDT','International USDT flows'),C.gold],[T('Криптографическая модернизация','Cryptographic modernisation'),C.teal]];
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(T('Шесть сил','Six forces'))+'"><defs><marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="'+C.gold+'"/></marker><marker id="fb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="'+C.teal+'"/></marker></defs>';
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="56" fill="none" stroke="'+C.gold+'"/><circle cx="'+cx+'" cy="'+cy+'" r="64" fill="none" stroke="'+C.rule+'" stroke-dasharray="2 4"/>';
+    s+='<text x="'+cx+'" y="'+(cy-6)+'" text-anchor="middle" fill="'+C.ink+'" font-size="12" font-weight="600">'+esc(T('СТРУКТУРА','STRUCTURE'))+'</text><text x="'+cx+'" y="'+(cy+12)+'" text-anchor="middle" fill="'+C.ink+'" font-size="12" font-weight="600">'+esc(T('ЦИКЛА','OF THE CYCLE'))+'</text>';
+    F.forEach(function(f,i){var a=(-90+i*60)*Math.PI/180, x=cx+R*1.25*Math.cos(a), y=cy+R*0.95*Math.sin(a), x2=cx+70*Math.cos(a)*1.05, y2=cy+70*Math.sin(a)*0.95;
+      var last=i===5; s+='<line x1="'+(cx+R*1.0*Math.cos(a))+'" y1="'+(cy+R*0.74*Math.sin(a))+'" x2="'+x2+'" y2="'+y2+'" stroke="'+f[1]+'" stroke-width="1.3" '+(last?'stroke-dasharray="5 4" marker-end="url(#fb)"':'marker-end="url(#fa)"')+'/>';
+      var anc=Math.abs(Math.cos(a))<0.2?'middle':(Math.cos(a)>0?'start':'end');
+      s+='<text x="'+x+'" y="'+(y+4)+'" text-anchor="'+anc+'" fill="'+(last?C.teal:C.ink)+'" font-size="14" font-weight="600">'+esc(f[0])+'</text>';
+      if(last) s+='<text x="'+x+'" y="'+(y+22)+'" text-anchor="'+anc+'" fill="'+C.teal+'" font-size="12">± '+esc(T('знак не установлен','sign not established'))+'</text>';});
+    s+='</svg>'; el('fig-forces').innerHTML=s;
+  }
+
+  function countdown(){var d=Math.ceil((Date.UTC(2031,11,4)-Date.now())/864e5); el('countdown').textContent=d>0?T('до вскрытия: ','until opening: ')+num(d,0)+T(' дн.',' days'):T('капсула открыта','capsule open')}
+
+  function renderAll(){figHist();figThree();renderS();figTraj();figForces();countdown()}
+  setLang(L); hero();
+  var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(hero,200)});
+
+  var pr=el('progress');
+  window.addEventListener('scroll',function(){var h=document.documentElement;pr.style.width=(100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+'%'},{passive:true});
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.05});document.querySelectorAll('.reveal').forEach(function(x){io.observe(x)})}
+  else document.querySelectorAll('.reveal').forEach(function(x){x.classList.add('on')});
+})();
+</script>
+</body>
+</html>
