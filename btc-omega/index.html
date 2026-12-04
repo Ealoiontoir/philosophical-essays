@@ -558,8 +558,8 @@ details.reg .rows span em{font-style:normal;color:var(--grey);float:right}
 <section class="reveal" id="u1">
   <div class="sec-head"><div class="num">U1</div><h2><small class="ru">Обновление 001 · 4 декабря 2026 · отдельный слой</small><small class="en">Update 001 · 4 December 2026 · separate layer</small><span class="ru">Фундамент данных и нулевые модели</span><span class="en">Data foundation and null models</span></h2></div>
   <div class="prose">
-    <p class="ru">Капсула выше не изменена. Этот слой отвечает на один вопрос, который обе внешние рецензии поставили первым: <b>меняется ли геометрия Bitcoin статистически значимо — или четыре наблюдения совместимы с более простой моделью?</b> Для ответа взят один дневной ряд, одно правило экстремумов, зафиксированное до расчёта, и три нулевые модели.</p>
-    <p class="en">The capsule above is unchanged. This layer answers the one question both external reviews put first: <b>does Bitcoin's geometry change in a statistically meaningful way — or are four observations compatible with a simpler model?</b> The answer uses one daily series, one extreme rule fixed before computing, and three null models.</p>
+    <p class="ru">Капсула выше не изменена. Этот слой отвечает на первый вопрос, с которого должна начинаться вычислительная часть: <b>меняется ли геометрия Bitcoin статистически значимо — или четыре наблюдения совместимы с более простой моделью?</b> Для ответа взят один дневной ряд, одно правило экстремумов, зафиксированное до расчёта, и три нулевые модели.</p>
+    <p class="en">The capsule above is unchanged. This layer answers the first question the computational part has to start with: <b>does Bitcoin's geometry change in a statistically meaningful way — or are four observations compatible with a simpler model?</b> The answer uses one daily series, one extreme rule fixed before computing, and three null models.</p>
   </div>
 
   <h3 class="wide"><span class="ru">Снапшот данных</span><span class="en">Data snapshot</span></h3>
@@ -594,7 +594,7 @@ details.reg .rows span em{font-style:normal;color:var(--grey);float:right}
     <div class="chart" id="u1-ruleA"></div>
   </figure>
   <div class="tblwrap"><table class="tbl" id="u1-trend"></table></div>
-  <p class="pull wide"><span class="ru">Монотонное затухание видно только при правиле «одна просадка на эпоху» и только по закрытиям. При всех эпизодах от 50% тренда нет, при сглаживании монотонность ломается. Сомнение рецензентов подтверждается: ряд четырёх точек отчасти создан правилом выбора.</span><span class="en">Monotonic dampening appears only under the "one drawdown per epoch" rule and only on closes. With all episodes of 50% or more there is no trend; with smoothing the monotonicity breaks. The reviewers' doubt is confirmed: the four-point series is partly created by the selection rule.</span></p>
+  <p class="pull wide"><span class="ru">Монотонное затухание видно только при правиле «одна просадка на эпоху» и только по закрытиям. При всех эпизодах от 50% тренда нет, при сглаживании монотонность ломается. Ряд четырёх точек отчасти создан правилом выбора.</span><span class="en">Monotonic dampening appears only under the "one drawdown per epoch" rule and only on closes. With all episodes of 50% or more there is no trend; with smoothing the monotonicity breaks. The four-point series is partly created by the selection rule.</span></p>
 
   <h3 class="wide"><span class="ru">Проверка 2 · Нулевые модели</span><span class="en">Test 2 · Null models</span></h3>
   <div class="prose">
@@ -650,8 +650,8 @@ details.reg .rows span em{font-style:normal;color:var(--grey);float:right}
 
   <h3 class="wide"><span class="ru">Реестр признаков после Обновления 001</span><span class="en">Feature register after Update 001</span></h3>
   <div class="prose">
-    <p class="ru">Из 50 строк реестра, переданных в работе, 22 уже доступны в снапшоте: 13 рядов напрямую и 9 производных от цены. Остальные остаются кандидатами. По совету рецензентов реестр делится на три уровня, и в базовую модель попадает только ядро — иначе возникает проблема множественных сравнений.</p>
-    <p class="en">Of the 50 register rows included in the work, 22 are already available in the snapshot: 13 series directly and 9 derived from price. The rest remain candidates. Following the reviewers, the register is split into three tiers, and only the core enters the base model — otherwise multiple-testing becomes a problem.</p>
+    <p class="ru">Из 50 строк реестра, переданных в работе, 22 уже доступны в снапшоте: 13 рядов напрямую и 9 производных от цены. Остальные остаются кандидатами. Реестр делится на три уровня, и в базовую модель попадает только ядро — иначе возникает проблема множественных сравнений.</p>
+    <p class="en">Of the 50 register rows included in the work, 22 are already available in the snapshot: 13 series directly and 9 derived from price. The rest remain candidates. The register is split into three tiers, and only the core enters the base model — otherwise multiple-testing becomes a problem.</p>
   </div>
   <div class="acc">
     <div><b>Core</b><p class="ru">Цена, объём, доходности, волатильность, просадка, время под водой, хешрейт, MVRV, биржевые балансы и потоки, предложение стейблкоинов, макро (DXY, реальные ставки, M2, VIX), метки событий.</p><p class="en">Price, volume, returns, volatility, drawdown, time under water, hash rate, MVRV, exchange balances and flows, stablecoin supply, macro (DXY, real rates, M2, VIX), event labels.</p><span class="s t-ok"><span class="ru">собирается первым</span><span class="en">collected first</span></span></div>
@@ -668,21 +668,6 @@ details.reg .rows span em{font-style:normal;color:var(--grey);float:right}
     <p class="ru">Скользящие DFA и MF-DFA с суррогатами, поиск точек разрыва, вероятностные коридоры Монте-Карло до 2031 года, исторический бэктест правил пяти счетов и ряд за 24.05–04.12.2026 из независимого источника. Каждое — отдельным обновлением, без правки капсулы.</p>
     <p class="en">Rolling DFA and MF-DFA with surrogates, change-point detection, Monte Carlo probability corridors to 2031, a historical backtest of the five accounts' rules, and the 24.05–04.12.2026 series from an independent source. Each as a separate update, without editing the capsule.</p>
   </div>
-</section>
-
-<!-- Reviews -->
-<section class="reveal">
-  <div class="sec-head"><div class="num">R</div><h2><small class="ru">Архив</small><small class="en">Archive</small><span class="ru">Внешние рецензии</span><span class="en">External reviews</span></h2></div>
-  <div class="tblwrap"><table class="tbl">
-    <thead><tr><th><span class="ru">Документ</span><span class="en">Document</span></th><th><span class="ru">Статус</span><span class="en">Status</span></th><th><span class="ru">Что учтено</span><span class="en">What was adopted</span></th></tr></thead>
-    <tbody>
-      <tr><td>Capsule 2026 · <span class="ru">редакция 1.1</span><span class="en">edition 1.1</span></td><td><span class="tag t-ok"><span class="ru">публичная капсула</span><span class="en">public capsule</span></span></td><td><span class="ru">Неизменна. Разделы ◆–VII.</span><span class="en">Immutable. Sections ◆–VII.</span></td></tr>
-      <tr><td>DeepSeek · 04.12.2026</td><td><span class="tag t-hyp"><span class="ru">внешняя критика</span><span class="en">external critique</span></span></td><td><span class="ru">Правило экстремумов, явная слабость теста тренда, округление таблиц, глоссарий Q/M/A, раздельное хранение документов.</span><span class="en">Extreme rule, explicit weakness of the trend test, rounded tables, Q/M/A glossary, separate storage of documents.</span></td></tr>
-      <tr><td>Perplexity · External Review 002 · 04.12.2026</td><td><span class="tag t-hyp"><span class="ru">внешняя критика</span><span class="en">external critique</span></span></td><td><span class="ru">Единый снапшот с SHA256, разделение ATH, переименование калькулятора, «уровни-ориентиры», федеральные сроки США, дата среза Glassnode, уровни реестра, предрегистрация исходов, нулевые модели.</span><span class="en">Single snapshot with SHA256, separate ATH labels, renamed calculator, "reference levels", US federal deadlines, Glassnode snapshot date, register tiers, pre-registered outcomes, null models.</span></td></tr>
-      <tr><td>Update 001 · 04.12.2026</td><td><span class="tag t-ok"><span class="ru">вычислительный слой</span><span class="en">computation layer</span></span></td><td><span class="ru">Раздел U1.</span><span class="en">Section U1.</span></td></tr>
-    </tbody>
-  </table></div>
-  <p class="note wide"><span class="ru">Рецензии — методологическая критика, а не подтверждение гипотезы. Одно уточнение к ним: пять виртуальных счетов проспективны и начинаются 04.12.2026, поэтому никакой исторический ряд их не исполнит; исторический бэктест тех же правил — отдельная будущая задача.</span><span class="en">The reviews are methodological critique, not confirmation of the hypothesis. One clarification: the five virtual accounts are prospective and start on 04.12.2026, so no historical series can execute them; a historical backtest of the same rules is a separate future task.</span></p>
 </section>
 
 <!-- Sources -->
