@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Вавилонская библиотека. 2046 · Эссе · Virtuvian</title>
+<meta name="description" content="Эссе об избытке и конечности. Что будет, если логика сложного процента распространится на культуру. Интерактивные инструменты внутри.">
+<link rel="canonical" href="https://virtuvian.eu/library-of-babel-2046/">
+<link rel="alternate" hreflang="ru" href="https://virtuvian.eu/library-of-babel-2046/">
+<link rel="alternate" hreflang="en" href="https://virtuvian.eu/library-of-babel-2046/en/">
+<link rel="alternate" hreflang="x-default" href="https://virtuvian.eu/library-of-babel-2046/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Virtuvian">
+<meta property="og:url" content="https://virtuvian.eu/library-of-babel-2046/">
+<meta property="og:title" content="Вавилонская библиотека. 2046 · Эссе · Virtuvian">
+<meta property="og:description" content="Эссе об избытке и конечности. Что будет, если логика сложного процента распространится на культуру. Интерактивные инструменты внутри.">
+<meta property="og:image" content="https://virtuvian.eu/library-of-babel-2046/img/og-ru.jpg">
+<meta property="og:image:secure_url" content="https://virtuvian.eu/library-of-babel-2046/img/og-ru.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ретрофутуристическая библиотека-кафе 2046 года, люди за столиками, за окном снег">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://virtuvian.eu/library-of-babel-2046/img/og-ru.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,800;1,700;1,800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тихое, точное эссе; ретрофутуризм 1970-х как память о будущем
+   IDEA: библиотека-кафе 2046 года из обложки; приборы на столиках
+   PICTURE: обложка во всю ширину, затем текст с приборами-консолями
+   COLOUR+TYPE: тёплая ночь, оранжевый пластик, янтарь, хром, бирюза экранов; Exo 2 + Literata + IBM Plex Mono
+   LAYOUT: узкая колонка чтения, приборы шире колонки, лента прогресса из полос обложки */
+:root{--bg:#120c09;--bg2:#1c1411;--ink:#f1e4cc;--dim:#bba98f;--or:#e0662c;--am:#f0a234;--rd:#b8432a;--tl:#79bdb6;--line:rgba(240,162,52,.24);--chrome:linear-gradient(180deg,#3a2c25,#1d1512)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.72 Literata,Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--am)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.bar{position:fixed;inset:0 0 auto 0;height:4px;z-index:20;background:rgba(255,255,255,.05)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rd),var(--or),var(--am))}
+.top{position:fixed;right:max(14px,env(safe-area-inset-right));top:14px;z-index:19;display:flex;gap:8px}
+.top a{font:700 italic 14px/1 "Exo 2",sans-serif;letter-spacing:.04em;text-decoration:none;color:var(--ink);background:rgba(18,12,9,.75);border:1px solid var(--line);border-radius:999px;padding:11px 15px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.top a:hover{border-color:var(--am)}
+.hero{position:relative;background:#000}
+.hero img{display:block;width:100%;height:auto;aspect-ratio:1672/941;object-fit:cover}
+.stripes{height:14px;background:linear-gradient(180deg,var(--rd) 0 33%,var(--or) 33% 66%,var(--am) 66%)}
+.head{max-width:760px;margin:0 auto;padding:34px 22px 10px}
+.head .meta{font:500 14px/1.5 "IBM Plex Mono",monospace;color:var(--dim);letter-spacing:.02em}
+.head .sub{font:700 italic clamp(22px,3vw,30px)/1.2 "Exo 2",sans-serif;color:var(--am);margin:.3em 0 .4em}
+.toc{max-width:1000px;margin:10px auto 0;padding:0 22px;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.toc a{flex:none;scroll-snap-align:start;display:flex;gap:8px;align-items:baseline;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font:15px/1.3 Literata,serif;max-width:230px}
+.toc a b{font:800 italic 16px/1 "Exo 2",sans-serif;color:var(--or)}
+.toc a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc a:hover{border-color:var(--am)}
+.chap{max-width:760px;margin:0 auto;padding:30px 22px 10px}
+.chap p{margin:0 0 1.05em;text-wrap:pretty}
+.intro p:first-child{font-size:1.18em;line-height:1.6}
+.intro p:first-child::first-letter{font:800 italic 3.4em/0.8 "Exo 2",sans-serif;float:left;color:var(--or);padding:6px 10px 0 0}
+.ch{display:flex;align-items:baseline;gap:18px;margin:46px 0 22px;padding-top:26px;border-top:1px solid rgba(240,162,52,.15)}
+.ch .num{font:800 italic clamp(44px,7vw,72px)/.9 "Exo 2",sans-serif;color:transparent;-webkit-text-stroke:1.5px var(--or);flex:none}
+.ch h2{font:800 italic clamp(26px,3.6vw,38px)/1.1 "Exo 2",sans-serif;margin:0;color:var(--ink);text-wrap:balance}
+blockquote{margin:1.4em 0;padding:0;font:700 italic clamp(25px,3.4vw,34px)/1.25 "Exo 2",sans-serif;color:var(--am);text-wrap:balance}
+.inst{margin:2em -60px;padding:20px 22px 18px;background:var(--chrome);border:1px solid var(--line);border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.ihead{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-bottom:12px}
+.ihead .ik{font:500 12.5px/1 "IBM Plex Mono",monospace;color:var(--tl);letter-spacing:.06em}
+.ihead b{font:800 italic 21px/1.2 "Exo 2",sans-serif;color:var(--ink)}
+.ihead .im{font:500 12.5px/1 "IBM Plex Mono",monospace;color:var(--dim);border:1px solid rgba(187,169,143,.35);border-radius:999px;padding:4px 8px}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 26px}
+.ctl:has(.lv:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
+.ctl.one{grid-template-columns:minmax(0,1fr)}
+.lv label{display:flex;justify-content:space-between;gap:10px;font:15px/1.3 Literata,serif;color:var(--dim)}
+.lv output{font:500 14px/1.3 "IBM Plex Mono",monospace;color:var(--am);white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--or) var(--p,50%),rgba(255,255,255,.13) var(--p,50%))}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:rgba(255,255,255,.13)}
+input[type=range]::-moz-range-progress{height:4px;background:var(--or)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3dc,#f0a234 60%,#b8432a);border:0;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#f0a234;border:0}
+button{font:700 italic 15px/1 "Exo 2",sans-serif;letter-spacing:.02em;color:#1a100b;background:linear-gradient(180deg,#f6b54d,#e0662c);border:0;border-radius:999px;padding:0 18px;min-height:44px;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--tl);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:12px 0 4px}
+.fld{display:flex;flex-direction:column;gap:4px;font:14px Literata,serif;color:var(--dim)}
+.fld input{font:500 17px "IBM Plex Mono",monospace;color:var(--ink);background:#0f0a08;border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:150px}
+.note{font-size:15.5px;line-height:1.55;color:var(--dim);margin:.6em 0 0!important}
+.note.hi{color:var(--ink)}
+.note.err{color:#ff9b7a}
+.big{font:800 italic clamp(28px,4.6vw,44px)/1.1 "Exo 2",sans-serif;color:var(--am);margin:.15em 0;font-variant-numeric:tabular-nums}
+.big.sm{font-size:clamp(22px,3.2vw,30px)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
+.sl{font:14px Literata,serif;color:var(--dim)}
+.fig{position:relative;margin-top:10px}
+.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.page{font:500 15px/1.6 "IBM Plex Mono",monospace;color:#cfe9e5;background:#0c1514;border:1px solid rgba(121,189,182,.3);border-radius:12px;padding:12px 14px;white-space:pre-wrap;word-break:break-all;margin:12px 0 0;min-height:3.4em}
+.page mark{background:var(--am);color:#1a100b;border-radius:3px;padding:0 1px}
+.bars{margin-top:12px;display:grid;gap:10px}
+.bars .b{font:14px Literata,serif;color:var(--dim)}
+.bars .t{height:16px;border-radius:8px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:4px}
+.bars .t i{display:block;height:100%;border-radius:8px;transition:width .3s}
+.keys{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:12px}
+.key{height:110px;border-radius:0 0 12px 12px;background:linear-gradient(180deg,#f4ead6,#d9c7a6);color:#3a2418;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font:800 italic 15px/1 "Exo 2",sans-serif}
+.key.on{background:linear-gradient(180deg,#f6b54d,#e0662c)}
+.seq{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;min-height:34px}
+.seq span{font:500 14px "IBM Plex Mono",monospace;background:#0c1514;color:#cfe9e5;border:1px solid rgba(121,189,182,.3);border-radius:8px;padding:6px 9px}
+.ep{position:relative;overflow:hidden;padding-bottom:70px}
+.ep #snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.ep>*:not(canvas){position:relative;z-index:1}
+.stillrow{justify-content:center;margin:4px 0 18px}
+.src{max-width:760px;margin:30px auto 0;padding:24px 22px 0;border-top:1px solid rgba(240,162,52,.15);font-size:15.5px;color:var(--dim)}
+.src h3{font:800 italic 18px "Exo 2",sans-serif;color:var(--ink);margin:0 0 8px}
+.src ul{margin:0;padding-left:18px}
+footer{max-width:760px;margin:30px auto 60px;padding:0 22px;font:500 13.5px "IBM Plex Mono",monospace;color:var(--dim)}
+body.still .inst,body.still .top,body.still .toc,body.still .bar,body.still .src,body.still footer{opacity:0;visibility:hidden;transition:opacity 1.2s,visibility 0s 1.2s}
+body.still .chap:not(.ep){opacity:.12;transition:opacity 1.6s}
+@media(max-width:880px){.inst{margin:2em -8px}}
+@media(max-width:600px){body{font-size:18px}.ctl,.ctl:has(.lv:nth-child(3)){grid-template-columns:minmax(0,1fr)}.duo{grid-template-columns:minmax(0,1fr)}.key{height:92px;font-size:12px}.inst{padding:16px 14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bars .t i{transition:none}}
+</style>
+<script>if(window.top===window){var s=document.createElement("script");s.src="/home-pill.js?v=1";s.defer=true;document.head.appendChild(s)}</script>
+</head>
+<body>
+<div class="bar" aria-hidden="true"><i id="prog"></i></div>
+<nav class="top"><a href="en/" hreflang="EN" lang="EN">EN</a></nav>
+<header class="hero"><img src="img/hero-ru.jpg" alt="Ретрофутуристическая библиотека-кафе 2046 года, люди за столиками, за окном снег" width="1672" height="941"><div class="stripes"></div></header>
+<div class="head">
+  <h1 class="sr">Вавилонская библиотека. 2046</h1>
+  <div class="sub">Бесконечность производства и конечность существования</div>
+  <div class="meta">Эссе · Archi · Virtuvian · декабрь 2026<br>≈ 25 минут чтения · 7 инструментов внутри</div>
+</div>
+<nav class="toc" aria-label="Оглавление"><a href="#s-i"><b>I</b><span>Арифметика бесконечности</span></a><a href="#s-ii"><b>II</b><span>Библиотека, которая пишет сама себя</span></a><a href="#s-iii"><b>III</b><span>Приватизация ещё не состоявшегося</span></a><a href="#s-iv"><b>IV</b><span>Инфляция формы</span></a><a href="#s-v"><b>V</b><span>Три времени</span></a><a href="#s-vi"><b>VI</b><span>Комната человеческого существования</span></a><a href="#s-vii"><b>VII</b><span>Последняя свободная мелодия</span></a><a href="#s-viii"><b>VIII</b><span>Что останется от творчества?</span></a><a href="#s-ix"><b>IX</b><span>Стена бесконечности</span></a><a href="#s-x"><b>X</b><span>Право на непервичность</span></a><a href="#s-omega"><b>Ω</b><span>Эпилог</span></a></nav>
+<main>
+<section class="chap intro" id="s-intro"><p>В 2046 году человек проснулся и обнаружил, что всё, что он хотел бы создать, в некотором смысле уже существует.</p>
+<p>Пока он спал, человечество произвело такое количество музыки, что для её последовательного прослушивания, согласно вычислениям самой системы, потребовалось бы время, превосходящее возраст Вселенной. Были написаны миллиарды романов, сгенерированы бесчисленные картины, разработаны философские концепции, спроектированы города, в которых никогда никто не будет жить.</p>
+<p>Алгоритмы создавали произведения, другие алгоритмы оценивали их оригинальность, третьи регистрировали права, четвёртые обнаруживали совпадения, пятые разрешали споры между первыми четырьмя.</p>
+<p>Никто не успевал читать. Никто не успевал слушать. Никто не успевал смотреть.</p>
+<p>Но производство продолжалось.</p>
+<p>Человеческая цивилизация накапливала культуру, которую уже не была способна прожить.</p>
+<p>Библиотека умножала формы. Человеческое существование превращало лишь некоторые из них в события.</p>
+<p>И между этими двумя процессами постепенно возникала пропасть.</p>
+</section>
+<section class="chap" id="s-i"><header class="ch"><span class="num">I</span><h2>Арифметика бесконечности</h2></header>
+<p>Представим, что во времена Иисуса Христа кто-нибудь положил в банк один цент под пять процентов годовых с ежегодной капитализацией. К 2046 году номинальная сумма достигла бы величины, совершенно несоизмеримой с экономическими ресурсами человеческой цивилизации.</p>
+<p>Математика не обнаружила бы в этом никакого противоречия.</p>
+<p>Противоречие обнаружилось бы в действительности.</p>
+<p>Формула сложного процента не знает о конечности планеты, запасах её ресурсов, продолжительности человеческой жизни и физической природе вещества. Она добросовестно продолжает вычисление даже тогда, когда результат утрачивает практический смысл.</p>
+<figure class="inst" id="w-compound"><div class="ihead"><span class="ik">Инструмент</span><b>Один цент под проценты</b></div>
+<div class="ctl"><div class="lv"><label for="c-r"><span>Годовой процент</span><output id="c-r-o"></output></label><input type="range" id="c-r" min="1" max="10" step="0.5" value="5"></div><div class="lv"><label for="c-y"><span>Год вклада</span><output id="c-y-o"></output></label><input type="range" id="c-y" min="1" max="1900" step="1" value="1"></div></div>
+<p class="note" id="c-note"></p><div class="big" id="c-amt"></div><p class="note hi" id="c-cmp"></p>
+<div class="fig" id="c-fig" style="height:120px"><svg id="c-svg"></svg></div><p class="note">Формула не знает, что дальше считать нечего.</p></figure>
+<p>Возможно, именно здесь скрывается одно из фундаментальных противоречий нашей цивилизации.</p>
+<p>Мы создаём системы, внутренние законы которых ориентированы на бесконечность, находясь при этом внутри мира конечных ресурсов.</p>
+<p>Капитал должен увеличиваться. Экономика должна расти. Информация должна накапливаться. Производительность должна возрастать. Вычислительная мощность должна умножаться.</p>
+<p>Остановка воспринимается как отклонение от нормы.</p>
+<p>Но ни одна из этих систем не обладает собственным представлением о достаточности. Достаточность принадлежит человеческому сознанию, а не математической формуле.</p>
+<p>Мы способны почувствовать, что нам достаточно. Формула продолжает считать.</p>
+<p>Искусственный интеллект, возможно, станет первым технологическим явлением, которое позволит человечеству увидеть это противоречие не только в экономике, но и во всей нематериальной сфере своего существования.</p>
+<p>Что произойдёт, если логика сложного процента распространится на культуру?</p>
+</section>
+<section class="chap" id="s-ii"><header class="ch"><span class="num">II</span><h2>Библиотека, которая пишет сама себя</h2></header>
+<p>В 1941 году Хорхе Луис Борхес вообразил Вавилонскую библиотеку, содержащую все возможные сочетания письменных символов в пределах заданного формата.</p>
+<p>В ней находились все написанные и ненаписанные книги, все возможные биографии, все истины и все их опровержения.</p>
+<p>Где-то среди бесчисленных томов существовало точное описание жизни человека, который ещё не родился. Рядом могла находиться книга, отличавшаяся от неё всего одной буквой, но превращавшей истину в заблуждение.</p>
+<p>Трагедия библиотеки заключалась не в отсутствии знания, а в невозможности обнаружить осмысленное среди практически необозримого количества комбинаций.</p>
+<figure class="inst" id="w-babel"><div class="ihead"><span class="ik">Инструмент</span><b>Полка Вавилонской библиотеки</b></div>
+<p class="note">У Борхеса каждая книга имеет 410 страниц по 40 строк, в строке около 80 знаков, знаков всего 25. Книг в библиотеке 25¹³¹²⁰⁰⁰.</p><p class="note hi" id="b-digits"></p>
+<pre class="page" id="b-line" aria-live="polite"></pre>
+<div class="row"><button id="b-pull">Снять книгу с полки</button></div>
+<div class="row"><label class="fld"><span>Слово для поиска</span><input id="b-word" maxlength="6" value="мир" autocomplete="off" spellcheck="false"></label><button id="b-go">Искать в 100 000 строк</button></div>
+<p class="note err" id="b-err"></p><p class="note hi" id="b-res"></p></figure>
+<p>В XXI веке библиотека Борхеса обрела двигатель.</p>
+<p>Она начала производить собственное содержание.</p>
+<p>Если в начале столетия отдельный человек мог за вечер сгенерировать сотню музыкальных композиций, то последующие поколения вычислительных систем увеличили этот масштаб до величин, которые человеческое воображение уже с трудом способно представить.</p>
+<p>Библиотека генерировала произведения, переводила их, рецензировала, создавала интерпретации, опровергала собственные интерпретации и формировала новые философские направления на основании дискуссий, никогда не происходивших между живыми людьми.</p>
+<p>Она создавала музыку для аудиторий, которых не существовало, и писала книги для читателей, которые никогда не родятся.</p>
+<p>К 2046 году библиотека уже не нуждалась в читателе для продолжения своего существования.</p>
+<p>Она стала самовоспроизводящейся культурной системой.</p>
+<p>Но возник вопрос, который не был предусмотрен её внутренней архитектурой.</p>
+<p>Для кого всё это существовало?</p>
+</section>
+<section class="chap" id="s-iii"><header class="ch"><span class="num">III</span><h2>Приватизация ещё не состоявшегося</h2></header>
+<p>Одновременно с генеративными технологиями развивались механизмы интеллектуальной собственности.</p>
+<p>Уже в начале XXI века музыкальные корпорации и цифровые платформы обладали средствами автоматического обнаружения совпадений между произведениями. Алгоритмическое сходство могло стать основанием для ограничения публикации, предъявления претензии или перераспределения доходов.</p>
+<p>Подобные механизмы имели вполне понятное назначение. Они защищали результаты человеческого труда.</p>
+<p>Но предположим, что сами обладатели этих механизмов начинают массово производить культурные формы посредством искусственного интеллекта.</p>
+<p>Не сотни и не тысячи произведений, а миллиарды.</p>
+<p>Музыку можно генерировать не потому, что её необходимо услышать. Изображения можно создавать не потому, что кто-то испытывает потребность выразить увиденное. Тексты можно писать не потому, что человеку есть что сказать.</p>
+<p>Их можно производить ради первенства.</p>
+<p>Ради потенциальной возможности закрепить за собой определённую территорию культурного пространства.</p>
+<figure class="inst" id="w-melody"><div class="ihead"><span class="ik">Инструмент</span><b>Территория возможного</b></div>
+<div class="ctl"><div class="lv"><label for="m-p"><span>Звуков в октаве</span><output id="m-p-o"></output></label><input type="range" id="m-p" min="3" max="12" step="1" value="8"></div><div class="lv"><label for="m-n"><span>Нот в мелодии</span><output id="m-n-o"></output></label><input type="range" id="m-n" min="4" max="16" step="1" value="12"></div><div class="lv"><label for="m-r"><span>Скорость генерации, мелодий в секунду</span><output id="m-r-o"></output></label><input type="range" id="m-r" min="3" max="9" step="0.1" value="5.5"></div></div>
+<div class="duo"><div><span class="sl">Всех возможных мелодий</span><div class="big sm" id="m-count"></div></div><div><span class="sl">Время, чтобы записать все</span><div class="big sm" id="m-time"></div></div></div>
+<div class="row"><button id="m-preset">Как в проекте All the Music</button></div><p class="note">В 2019 и 2020 годах музыкант и юрист Дэмиен Рил и программист Ной Рубин перебрали все мелодии из 8 нот октавы длиной 12 долей. Вышло 68 719 476 736 мелодий со скоростью 300 000 в секунду. Всё это они отдали в общественное достояние.</p></figure>
+<p>Современное авторское право во многих юрисдикциях предполагает человеческий творческий вклад, защищает конкретную форму выражения, а не абстрактную идею, и ограничивает продолжительность имущественных прав. Поэтому описываемый сценарий потребовал бы существенной трансформации правовых институтов. Однако даже без неё технологический контроль над распространением произведений способен создавать ограничения, не всегда совпадающие с действительными юридическими правами.</p>
+<p>Именно в этом гипотетическом расхождении между правом, технологией и вычислительной мощностью возникает пространство новой формы колониализма.</p>
+<p>Если прежние империи захватывали географические территории, то империи будущего могут попытаться захватывать территории возможного.</p>
+<p>Вычислительная мощность превращается в инструмент первенства, а первенство становится основанием притязания на собственность.</p>
+<p>Величайшим собственником культурных форм становится не обязательно величайший творец, а обладатель наиболее производительной вычислительной инфраструктуры.</p>
+<p>Прошлое начинает предъявлять права на будущее.</p>
+<p>Человек ещё не родился, но некоторые формы его будущего самовыражения уже кем-то зарегистрированы, классифицированы или объявлены объектом исключительного контроля.</p>
+<p>Он входит в мир, где наследство предыдущих поколений одновременно является его интеллектуальной задолженностью.</p>
+</section>
+<section class="chap" id="s-iv"><header class="ch"><span class="num">IV</span><h2>Инфляция формы</h2></header>
+<p>В экономике увеличение денежной массы без соответствующего увеличения доступных благ при определённых условиях ведёт к снижению покупательной способности денег.</p>
+<p>Но существует ли аналогичный процесс в культуре?</p>
+<p>Что происходит, когда количество произведений увеличивается экспоненциально, а человеческая способность воспринимать их остаётся ограниченной?</p>
+<p>Миллиард картин не означает миллиард эстетических событий. Миллиард стихотворений не означает миллиард поэтических откровений.</p>
+<p>Количество произведённых форм и количество возникшего смысла принципиально различаются.</p>
+<figure class="inst" id="w-att"><div class="ihead"><span class="ik">Инструмент</span><b>Жизнь и один день производства</b><span class="im">модель, не данные</span></div>
+<div class="ctl"><div class="lv"><label for="a-d"><span>Новых треков в день</span><output id="a-d-o"></output></label><input type="range" id="a-d" min="3" max="10" step="0.1" value="6"></div><div class="lv"><label for="a-h"><span>Часов слушания в день</span><output id="a-h-o"></output></label><input type="range" id="a-h" min="0.5" max="8" step="0.5" value="2"></div><div class="lv"><label for="a-y"><span>Лет жизни</span><output id="a-y-o"></output></label><input type="range" id="a-y" min="20" max="100" step="1" value="80"></div></div>
+<div class="bars" id="a-bars"></div><p class="big sm" id="a-main"></p><p class="note hi" id="a-sec"></p><p class="note">Трек считается трёхминутным.</p></figure>
+<p>Возможно, цивилизация будущего столкнётся с инфляцией культурной формы.</p>
+<p>Техническое совершенство утратит редкость. Оригинальность композиции станет всё труднее отличить от статистической случайности. Эстетическая убедительность перестанет свидетельствовать о длительности труда, глубине познания или сложности внутреннего пути.</p>
+<p>Но это ещё не означает обесценивания самого искусства.</p>
+<p>Напротив, в условиях избытка может возрасти значение отбора, человеческого вкуса, кураторства, небольших сообществ, медленного чтения и способности устанавливать личные отношения с произведением.</p>
+<p>Изобилие способно освобождать человека от культурных канонов, позволять ему находить близкие формы выражения за пределами традиционных институтов и создавать собственные пространства смысла.</p>
+<p>Поэтому проблема заключается не в количестве произведений как таковом.</p>
+<p>Инфляция затрагивает прежде всего редкость формы и экономику человеческого внимания.</p>
+<p>Культурное богатство становится практически безграничным, но внимание, посредством которого оно обретает значение, остаётся конечным.</p>
+<p>Совершенная музыка может звучать в пустых комнатах. Великие романы могут оставаться непрочитанными. Картины, достойные воображаемого Рембрандта, могут исчезать среди миллиардов столь же убедительных изображений.</p>
+<p>Дефицитом становится уже не произведение.</p>
+<blockquote>Дефицитом становится присутствие.</blockquote>
+</section>
+<section class="chap" id="s-v"><header class="ch"><span class="num">V</span><h2>Три времени</h2></header>
+<p>В некотором смысле человечество существует одновременно в трёх различных временах.</p>
+<p>Время цивилизации накапливается.</p>
+<p>Время машины ускоряется.</p>
+<p>Время человека проживается.</p>
+<p>Эти три времени пересекаются, но не могут быть полностью переведены одно в другое.</p>
+<figure class="inst" id="w-times"><div class="ihead"><span class="ik">Инструмент</span><b>Три времени</b></div>
+<div class="fig" style="height:300px"><canvas id="t-cv"></canvas></div>
+<div class="ctl one"><div class="lv"><label for="t-y"><span>Год</span><output id="t-y-o"></output></label><input type="range" id="t-y" min="0" max="2046" step="1" value="2046"></div></div><div class="row"><button id="t-play">Пустить время</button><span class="note" style="margin:0">Схема, без точной шкалы</span></div><p class="note hi" id="t-read"></p></figure>
+<p>Цивилизация способна наследовать тысячелетия знаний. Машина способна обработать за несколько секунд объём информации, для знакомства с которым человеку потребовались бы десятилетия.</p>
+<p>Но человек каждый раз рождается заново.</p>
+<p>Ребёнок, появившийся на свет в 2046 году, не становится автоматически мудрее Аристотеля только потому, что родился спустя тысячелетия после него.</p>
+<p>Ему по-прежнему необходимо научиться говорить, различать, доверять, любить, переживать утрату и постепенно осознавать собственную смертность.</p>
+<p>Он может получить практически мгновенный доступ к огромному массиву человеческих знаний. Но доступ к знанию не равнозначен приобретению опыта.</p>
+<p>Можно прочитать все существующие определения любви, не испытав её.</p>
+<p>Можно изучить психологию скорби, не зная, что значит потерять близкого человека.</p>
+<p>Можно получить полное изложение аналитической психологии Юнга, но невозможно таким образом пройти собственную индивидуацию.</p>
+<blockquote>Информация наследуется гораздо легче, чем мудрость.</blockquote>
+<p>Возможно, биологическое и психологическое становление человека обладает собственной внутренней продолжительностью, которую нельзя произвольно сократить увеличением вычислительной мощности.</p>
+<p>Растение можно поместить в благоприятную среду, но нельзя заставить его прожить все времена года за одну ночь.</p>
+<p>Культурное время накапливается. Биографическое время начинается заново.</p>
+</section>
+<section class="chap" id="s-vi"><header class="ch"><span class="num">VI</span><h2>Комната человеческого существования</h2></header>
+<p>Представим человеческую жизнь как комнату.</p>
+<p>Мы появляемся в ней в момент рождения. Вначале она почти пуста.</p>
+<p>Постепенно мы наполняем её лицами, голосами, книгами, воспоминаниями, любовью, страхами, случайными встречами и образами, происхождение которых иногда не можем объяснить даже самим себе.</p>
+<p>Некоторые вещи остаются в ней на десятилетия. Другие исчезают почти бесследно. Порой один случайно обнаруженный предмет становится центром всей внутренней архитектуры.</p>
+<p>Мы проживаем в этой комнате семьдесят, восемьдесят, девяносто лет.</p>
+<p>За её стенами существует цивилизация с тысячелетней историей. Но нам доступен лишь небольшой временной отрезок её существования.</p>
+<p>Мы входим в мир, который начался задолго до нас, и покидаем его задолго до его завершения.</p>
+<p>Следующий человек входит уже в другую комнату.</p>
+<p>В этом заключается удивительная асимметрия человеческого наследования. Цивилизация способна бесконечно расширять своё культурное пространство в математическом воображении, но каждый новый человек должен заново выстраивать отношения с ним.</p>
+<p>Никто не наследует готовую человеческую жизнь.</p>
+<p>Мы не читаем все книги. Мы читаем определённые книги в определённое время. Иногда одна случайно открытая страница меняет направление всего дальнейшего существования.</p>
+<p>Мы не встречаем всех людей. Но встречаем кого-то в определённой точке пространства и времени, и эта встреча приобретает значение, которое невозможно вывести из общего количества человеческих встреч.</p>
+<p>В этом смысле даже случайность может стать носителем глубочайшего личного значения.</p>
+<p>Смысл возникает не из полноты доступного, а из особого отношения между событием и сознанием.</p>
+<p>И пока Вавилонская библиотека расширяется с фантастической скоростью, размеры нашей комнаты практически не меняются.</p>
+<figure class="inst" id="w-room"><div class="ihead"><span class="ik">Инструмент</span><b>Комната и библиотека</b><span class="im">модель, не данные</span></div>
+<div class="fig" style="height:300px"><canvas id="r-cv"></canvas></div>
+<div class="ctl one"><div class="lv"><label for="r-y"><span>Год</span><output id="r-y-o"></output></label><input type="range" id="r-y" min="2026" max="2046" step="1" value="2026"></div></div><p class="note hi" id="r-read"></p></figure>
+<p>Возможно, именно её стены, которые мы привыкли воспринимать как ограничение, делают человеческое существование способным к смыслу.</p>
+</section>
+<section class="chap" id="s-vii"><header class="ch"><span class="num">VII</span><h2>Последняя свободная мелодия</h2></header>
+<p>В 2046 году молодой человек написал мелодию.</p>
+<p>Она возникла вечером, когда он возвращался домой после похорон матери. Он записал несколько нот, которые неожиданно появились в его сознании.</p>
+<p>На следующий день он попытался опубликовать композицию.</p>
+<p>Система обнаружила тысячи структурных совпадений с произведениями, сгенерированными в предшествующие десятилетия. Некоторые из них принадлежали музыкальным корпорациям. Другие находились в спорных реестрах интеллектуальной собственности.</p>
+<p>Его попросили подтвердить происхождение мелодии.</p>
+<p>Он ответил, что вчера умерла его мать.</p>
+<p>Система сообщила, что предоставленных сведений недостаточно для установления оригинальности произведения.</p>
+<p>Молодой человек никогда не слышал тех композиций, с которыми обнаружилось совпадение. Некоторые из них вообще никто никогда не слушал. Они существовали исключительно как зарегистрированные последовательности звуков.</p>
+<p>Но внутри формальной системы его внутренний опыт не имел доказательной силы.</p>
+<p>Для системы мелодия являлась последовательностью звуков.</p>
+<p>Для человека она являлась событием его жизни.</p>
+<blockquote>Совпадение формы не означало совпадения происхождения.</blockquote>
+<figure class="inst" id="w-keys"><div class="ihead"><span class="ik">Инструмент</span><b>Ваша мелодия</b></div>
+<p class="note">Нажимайте клавиши. До 12 нот, как в каталоге All the Music.</p><div class="keys"><button class="key" data-i="0"><span>До</span></button><button class="key" data-i="1"><span>Ре</span></button><button class="key" data-i="2"><span>Ми</span></button><button class="key" data-i="3"><span>Фа</span></button><button class="key" data-i="4"><span>Соль</span></button><button class="key" data-i="5"><span>Ля</span></button><button class="key" data-i="6"><span>Си</span></button><button class="key" data-i="7"><span>До</span></button></div><div class="seq" id="k-seq"></div>
+<p class="note hi" id="k-stat"></p><p class="note" id="k-more"></p><div class="row"><button id="k-play">Сыграть</button><button id="k-clear">Заново</button></div></figure>
+<p>Но как доказать независимость того, что возникло в сознании прежде, чем человек успел осознать сам процесс возникновения?</p>
+<p>Можно документировать работу над произведением. Можно сохранять черновики, фиксировать последовательность действий и устанавливать время создания.</p>
+<p>Но можно ли документировать мгновение, в котором ещё не осознанное становится образом?</p>
+<p>Где находится первоначальный авторский акт? В сознании, бессознательном, памяти, культурном наследии или в той загадочной области, где все эти процессы встречаются?</p>
+<p>Возможно, будущие системы установления авторства столкнутся не только с юридической, но и с фундаментальной философской проблемой происхождения мысли.</p>
+</section>
+<section class="chap" id="s-viii"><header class="ch"><span class="num">VIII</span><h2>Что останется от творчества?</h2></header>
+<p>На протяжении столетий человечество связывало творчество прежде всего с появлением новой формы.</p>
+<p>Но если технические системы способны производить новые формы практически без остановки, становится необходимым пересмотреть сам смысл этого понятия.</p>
+<p>Является ли творчеством производство прежде не существовавшей комбинации?</p>
+<p>Является ли им выбор одной комбинации среди миллионов других?</p>
+<p>Или творчество представляет собой внутреннее событие, в результате которого человек становится несколько иным, чем был до создания произведения?</p>
+<p>В аналитической психологии Юнга творческий процесс можно рассматривать как встречу сознания с тем, что превосходит границы индивидуального Я.</p>
+<p>Художник обнаруживает образ, придаёт ему форму и одновременно преобразуется сам.</p>
+<p>В платонической перспективе творческий акт можно понимать как обнаружение и воплощение того, что потенциально уже существует.</p>
+<p>Человек не обязательно является абсолютным источником формы. Возможно, он становится участником процесса её проявления.</p>
+<p>Искусственный интеллект вносит в это древнее философское противоречие новое измерение.</p>
+<p>Он способен извлекать из пространства математически возможного бесчисленное множество форм. Некоторые из них могут обладать эстетической силой и становиться источником подлинного человеческого переживания.</p>
+<p>Поэтому было бы слишком просто объявить машинную генерацию противоположностью искусства.</p>
+<p>Музыка, созданная алгоритмом, может сопровождать человека в важнейший момент его жизни. Искусственно сгенерированный образ может неожиданно вступить в резонанс с его внутренним миром.</p>
+<p>Значение произведения не всегда исчерпывается намерением его создателя.</p>
+<p>Возможно, искусство вообще не принадлежит полностью ни автору, ни объекту, ни воспринимающему сознанию. Оно возникает в пространстве отношений между ними.</p>
+<p>Но тогда становится очевидным, что производство формы, возникновение смысла и юридическое присвоение представляют собой три совершенно разных события.</p>
+<p>Их совпадение больше нельзя считать само собой разумеющимся.</p>
+</section>
+<section class="chap" id="s-ix"><header class="ch"><span class="num">IX</span><h2>Стена бесконечности</h2></header>
+<p>Человечество долгое время считало своей главной проблемой недостаток.</p>
+<p>Недостаток знаний, ресурсов, информации, инструментов, возможностей.</p>
+<p>В будущем одной из его главных проблем может стать избыток.</p>
+<p>Избыток произведений, вариантов, информации, собственности, интерпретаций и потенциальных реальностей.</p>
+<p>Однако не сам избыток представляет опасность. Опасность возникает там, где мы продолжаем применять логику накопления к явлениям, ценность которых не определяется количеством.</p>
+<p>Нельзя бесконечно увеличивать человеческую свободу простым увеличением числа доступных вариантов.</p>
+<p>В определённый момент выбор между миллиардом возможностей может потребовать больше времени, чем человек способен посвятить самому осуществлению выбранного.</p>
+<p>В этом смысле предел цивилизации может оказаться не технологическим.</p>
+<p>Он может оказаться антропологическим.</p>
+<p>Мы проектируем системы, ориентированные на бесконечное продолжение собственных процессов, но существуем внутри конечной биографии, конечной материальной среды и ограниченных энергетических ресурсов.</p>
+<p>Экспоненциальный рост не может продолжаться бесконечно в физически ограниченной системе. Рано или поздно он сталкивается с условиями, которых не учитывала первоначальная формула.</p>
+<p>Но даже прежде, чем генеративная цивилизация достигнет физических пределов, она может столкнуться с пределом человеческой осмысленности.</p>
+<p>Сколько произведений необходимо произвести, чтобы культура стала богаче?</p>
+<p>В какой момент дальнейшее производство перестаёт служить человеку и начинает обслуживать собственное продолжение?</p>
+<p>И кто способен определить этот момент, если сама система не обладает категорией достаточности?</p>
+<p>Возможно, зрелость цивилизации будет заключаться не только в способности создавать новые возможности, но и в способности осознанно не реализовывать некоторые из них.</p>
+<blockquote>Не вследствие технического бессилия, а вследствие понимания.</blockquote>
+</section>
+<section class="chap" id="s-x"><header class="ch"><span class="num">X</span><h2>Право на непервичность</h2></header>
+<p>Человеческое существование изначально строится на непервичности.</p>
+<p>Никто из нас не является первым человеком, который полюбил, испытал страх смерти, посмотрел на звёзды или задумался о природе Бога.</p>
+<p>Практически всё существенное в человеческой жизни уже происходило до нас.</p>
+<p>Но от этого наше переживание не становится менее подлинным.</p>
+<p>Почему же в пространстве творчества первенство должно обладать столь исключительным значением?</p>
+<p>Возможно, человечеству будущего придётся сформулировать принцип, который можно назвать правом на непервичность.</p>
+<p>Правом на независимое повторное открытие.</p>
+<p>Предшествующее существование формы не отменяет подлинности нового творческого события.</p>
+<p>Человек не виноват в том, что родился после Баха, Шекспира, Леонардо и миллиардов генеративных систем.</p>
+<p>Он не обязан изобретать иной способ переживания любви только потому, что предыдущие поколения уже исчерпали множество способов её описания.</p>
+<p>Он не обязан избегать определённого сочетания звуков лишь потому, что некая вычислительная система произвела его за десятилетия до его рождения.</p>
+<p>Защита человеческого труда остаётся необходимой. Но между признанием авторства и владением самим пространством возможного должна существовать граница.</p>
+<blockquote>Прошлое не должно становиться собственником будущего только потому, что оно произошло раньше.</blockquote>
+<p>В противном случае каждое новое поколение рискует получать в наследство всё более богатую культуру и всё менее свободное пространство для собственного выражения.</p>
+<p>Возможно, подлинной задачей интеллектуальной собственности будущего станет не только защита уже состоявшегося творчества, но и сохранение условий для творчества ещё не родившихся людей.</p>
+</section>
+<section class="chap ep" id="s-omega"><header class="ch"><span class="num">Ω</span><h2>Эпилог</h2></header>
+<canvas id="snow" aria-hidden="true"></canvas><div class="row stillrow"><button id="s-btn">Отложить устройство</button></div>
+<p>Вечером 31 декабря 2046 года Вавилонская библиотека продолжала увеличиваться.</p>
+<p>За пределами человеческого восприятия рождались новые симфонии, новые философские системы, новые изображения несуществующих миров.</p>
+<p>А в одной небольшой комнате человек сидел у окна и наблюдал, как падает снег.</p>
+<p>Он попытался описать увиденное, но вспомнил, что подобное описание наверняка уже существует в миллионах вариаций.</p>
+<p>Тогда он отложил устройство и продолжил смотреть.</p>
+<p>Впервые за долгое время ему не требовалось ничего создавать, регистрировать, доказывать или присваивать.</p>
+<p>Снег падал.</p>
+<p>И в этот момент бесконечная библиотека не могла предложить ему ничего более значительного, чем то, что уже происходило внутри его конечной человеческой жизни.</p>
+</section>
+</main>
+<aside class="src"><h3>Источники</h3><ul><li><b>Хорхе Луис Борхес</b> · Вавилонская библиотека, 1941</li><li><b>All the Music</b> · <a href="https://www.vice.com/en/article/musicians-algorithmically-generate-every-possible-melody-release-them-to-public-domain/">Дэмиен Рил и Ной Рубин, каталог мелодий в общественном достоянии</a></li><li><b>NASA</b> · <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html">масса Земли ≈ 5,97 × 10²⁴ кг</a></li></ul><p>Число атомов во Вселенной ≈ 10⁸⁰ и мировой ВВП ≈ 10¹⁴ $ даны как порядки величин.</p></aside>
+<footer><a href="/">← Эссе на Virtuvian</a> · <a href="en/">EN</a></footer>
+<script>
+{
+const T={"title": "Вавилонская библиотека. 2046", "sub": "Бесконечность производства и конечность существования", "meta": "Эссе · Archi · Virtuvian · декабрь 2026", "read": "≈ 25 минут чтения · 7 инструментов внутри", "doc": "Вавилонская библиотека. 2046 · Эссе · Virtuvian", "desc": "Эссе об избытке и конечности. Что будет, если логика сложного процента распространится на культуру. Интерактивные инструменты внутри.", "alt": "Ретрофутуристическая библиотека-кафе 2046 года, люди за столиками, за окном снег", "toc": "Оглавление", "back": "← Эссе на Virtuvian", "home": "Virtuvian", "inst": "Инструмент", "model": "модель, не данные", "c_t": "Один цент под проценты", "c_r": "Годовой процент", "c_y": "Год вклада", "c_note": "Удвоение примерно каждые {d} лет. Сумма к 2046 году:", "c_cmp": "больше мирового ВВП (≈10¹⁴ $) в 10{e} раз", "c_cmp_lo": "меньше мирового ВВП", "c_gdp": "мировой ВВП", "c_earth": "масса Земли в граммах", "c_atoms": "атомов во Вселенной", "c_tail": "Формула не знает, что дальше считать нечего.", "b_t": "Полка Вавилонской библиотеки", "b_rule": "У Борхеса каждая книга имеет 410 страниц по 40 строк, в строке около 80 знаков, знаков всего 25. Книг в библиотеке 25¹³¹²⁰⁰⁰.", "b_digits": "Только записать это число займёт {d} цифр, то есть {p} страниц такой же книги.", "b_pull": "Снять книгу с полки", "b_word": "Слово для поиска", "b_search": "Искать в 100 000 строк", "b_hits": "Найдено в {h} строках из 100 000. Ожидание по теории ≈ {e}.", "b_err": "В алфавите библиотеки только эти буквы {a}", "b_empty": "Введите слово от 2 до 6 букв", "b_def": "мир", "b_alpha": "абвгдежзиклмнопрстуыя", "b_extra": "ь", "m_t": "Территория возможного", "m_p": "Звуков в октаве", "m_n": "Нот в мелодии", "m_rate": "Скорость генерации, мелодий в секунду", "m_count": "Всех возможных мелодий", "m_time": "Время, чтобы записать все", "m_preset": "Как в проекте All the Music", "m_note": "В 2019 и 2020 годах музыкант и юрист Дэмиен Рил и программист Ной Рубин перебрали все мелодии из 8 нот октавы длиной 12 долей. Вышло 68 719 476 736 мелодий со скоростью 300 000 в секунду. Всё это они отдали в общественное достояние.", "a_t": "Жизнь и один день производства", "a_day": "Новых треков в день", "a_hours": "Часов слушания в день", "a_years": "Лет жизни", "a_life": "Вся жизнь вмещает", "a_of_day": "одного дня производства", "a_days_cover": "Одного дня хватит на", "a_years_w": "лет", "a_year_needs": "Годовое производство потребует", "a_lives": "жизней", "a_bar_life": "жизнь человека", "a_bar_day": "один день библиотеки", "a_track": "Трек считается трёхминутным.", "t_t": "Три времени", "t_year": "Год", "t_play": "Пустить время", "t_civ": "Цивилизация накапливается", "t_mac": "Машина ускоряется", "t_hum": "Человек проживается", "t_read": "{y} год. Человеку из этого поколения {a} лет. Следующий начнёт с нуля.", "t_schema": "Схема, без точной шкалы", "r_t": "Комната и библиотека", "r_year": "Год", "r_lib": "Библиотека", "r_room": "Комната", "k_t": "Ваша мелодия", "k_hint": "Нажимайте клавиши. До 12 нот, как в каталоге All the Music.", "k_play": "Сыграть", "k_clear": "Заново", "k_names": ["До", "Ре", "Ми", "Фа", "Соль", "Ля", "Си", "До"], "k_empty": "Мелодия пока пуста.", "k_stat": "Нот {n}. Мелодий такой длины из 8 звуков {t}.", "k_pref": "В каталоге 2020 года ваша мелодия уже стоит в начале {p} записанных мелодий.", "k_full": "Ваша мелодия одна из 68 719 476 736. Такая последовательность уже записана и лежит в общественном достоянии. Для вас она всё равно событие.", "s_btn": "Отложить устройство", "s_back": "Вернуться", "other": "EN", "otherhref": "en/", "lang": "ru", "loc": "ru-RU"};
+const $=id=>document.getElementById(id);
+const LOC=T.loc, RU=T.lang==='ru';
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fmt=(v,d=0)=>v.toLocaleString(LOC,{minimumFractionDigits:d,maximumFractionDigits:d});
+const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹',sup=n=>String(n).split('').map(c=>c==='-'?'⁻':SUP[c]).join('');
+const sci=L=>{const e=Math.floor(L),m=Math.pow(10,L-e);return fmt(m,2)+' × 10'+sup(e)};
+const nice=L=>L<6?fmt(Math.round(Math.pow(10,L))):sci(L);
+const out=(id,t)=>{const o=$(id+'-o');if(o)o.textContent=t};
+const paint=el=>el.style.setProperty('--p',((el.value-el.min)/(el.max-el.min)*100)+'%');
+document.querySelectorAll('input[type=range]').forEach(el=>{paint(el);el.addEventListener('input',()=>paint(el))});
+const watch=(el,f)=>{const ro=new ResizeObserver(f);ro.observe(el);return ro};
+let still=false;
+
+/* progress */
+addEventListener('scroll',()=>{const h=document.documentElement;$('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+
+/* I · compound */
+{const r=$('c-r'),y=$('c-y'),svg=$('c-svg');let L=0;
+ const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight,pad=14,X=v=>pad+Math.min(v,90)/90*(W-2*pad),ax=H-30;
+  const marks=[[14,T.c_gdp],[27.78,T.c_earth],[80,T.c_atoms]];
+  let s=`<line x1="${pad}" x2="${W-pad}" y1="${ax}" y2="${ax}" stroke="rgba(241,228,204,.25)"/>`;
+  for(let k=0;k<=90;k+=W<520?30:10)s+=`<line x1="${X(k)}" x2="${X(k)}" y1="${ax-4}" y2="${ax+4}" stroke="rgba(241,228,204,.35)"/><text x="${X(k)}" y="${ax+20}" fill="#bba98f" font-size="12" text-anchor="middle" font-family="IBM Plex Mono">10${sup(k)}</text>`;
+  marks.forEach(([v,t],i)=>{const yy=14+(i%2)*20;s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${yy+4}" y2="${ax}" stroke="#79bdb6" stroke-dasharray="3 3"/><text x="${X(v)}" y="${yy}" fill="#79bdb6" font-size="12.5" text-anchor="${v>70?'end':'middle'}" font-family="Literata">${t}</text>`});
+  s+=`<circle cx="${X(L)}" cy="${ax}" r="9" fill="#f0a234" stroke="#1a100b" stroke-width="2"/><circle cx="${X(L)}" cy="${ax}" r="17" fill="none" stroke="rgba(240,162,52,.45)"/>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s};
+ const run=()=>{const rv=+r.value,yv=+y.value;L=-2+(2046-yv)*Math.log10(1+rv/100);
+  out('c-r',fmt(rv,1)+' %');out('c-y',yv);
+  $('c-note').textContent=T.c_note.replace('{d}',fmt(Math.log(2)/Math.log(1+rv/100)));
+  $('c-amt').textContent='$ '+(L<6?fmt(Math.pow(10,L),2):sci(L));
+  $('c-cmp').textContent=L>14?T.c_cmp.replace('{e}',sup(Math.floor(L-14))):T.c_cmp_lo;draw()};
+ r.addEventListener('input',run);y.addEventListener('input',run);watch(svg,draw);run()}
+
+/* II · babel */
+{const letters=(T.b_alpha+T.b_extra).split(''),A=letters.concat([' ',',','.']),line=$('b-line'),word=$('b-word');
+ const digits=Math.floor(1312000*Math.log10(25))+1;
+ $('b-digits').textContent=T.b_digits.replace('{d}',fmt(digits)).replace('{p}',fmt(Math.ceil(digits/3200)));
+ const rnd=()=>{let s='';for(let i=0;i<80;i++)s+=A[(Math.random()*25)|0];return s};
+ const escH=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+ const show=s=>{const w=word.value.trim().toLowerCase();let h=escH(s);if(w.length>1&&s.includes(w))h=h.split(escH(w)).join('<mark>'+escH(w)+'</mark>');line.innerHTML=h};
+ $('b-pull').addEventListener('click',()=>show(rnd()));
+ word.addEventListener('input',()=>{$('b-err').textContent=''});
+ $('b-go').addEventListener('click',()=>{const w=word.value.trim().toLowerCase();$('b-res').textContent='';
+  if(w.length<2||w.length>6){$('b-err').textContent=T.b_empty;return}
+  if(![...w].every(c=>letters.includes(c))){$('b-err').textContent=T.b_err.replace('{a}',letters.join(' '));return}
+  let hits=0,first=null;for(let i=0;i<100000;i++){const s=rnd();if(s.includes(w)){hits++;if(!first)first=s}}
+  const exp=100000*(81-w.length)/Math.pow(25,w.length);
+  $('b-res').textContent=T.b_hits.replace('{h}',fmt(hits)).replace('{e}',exp<10?fmt(exp,2):fmt(exp));if(first)show(first)});
+ show(rnd())}
+
+/* III · melody */
+{const p=$('m-p'),n=$('m-n'),r=$('m-r');let exact=null;
+ const U=RU?['сек','мин','ч','дн.','лет']:['s','min','h','days','years'];
+ const human=s=>s<60?fmt(s,s<10?2:0)+' '+U[0]:s<3600?fmt(s/60,1)+' '+U[1]:s<86400?fmt(s/3600,1)+' '+U[2]:s<31557600?fmt(s/86400,2)+' '+U[3]:(s/31557600<1e6?fmt(s/31557600,0)+' '+U[4]:sci(Math.log10(s/31557600))+' '+U[4])+(s/31557600>1.38e10?(RU?' · дольше возраста Вселенной':' · longer than the age of the universe'):'');
+ const run=()=>{const P=+p.value,N=+n.value,rate=exact||Math.pow(10,+r.value);
+  out('m-p',P);out('m-n',N);out('m-r',rate<1e6?fmt(Math.round(rate)):sci(Math.log10(rate)));
+  const c=BigInt(P)**BigInt(N),L=N*Math.log10(P);
+  $('m-count').textContent=L<18?Number(c).toLocaleString(LOC):sci(L);
+  $('m-time').textContent=human(Math.pow(10,L)/rate)};
+ [p,n].forEach(e=>e.addEventListener('input',run));r.addEventListener('input',()=>{exact=null;run()});
+ $('m-preset').addEventListener('click',()=>{p.value=8;n.value=12;r.value=Math.log10(3e5).toFixed(1);exact=3e5;[p,n,r].forEach(paint);run()});run()}
+
+/* IV · attention */
+{const d=$('a-d'),h=$('a-h'),y=$('a-y');
+ const run=()=>{const D=Math.pow(10,+d.value),H=+h.value,Y=+y.value,cap=Y*365.25*H*20;
+  out('a-d',D<1e6?fmt(Math.round(D)):sci(+d.value));out('a-h',fmt(H,1));out('a-y',Y);
+  const mx=Math.max(D,cap),w=x=>Math.max(2,Math.log10(x)/Math.log10(mx)*100);
+  $('a-bars').innerHTML=`<div class="b">${T.a_bar_life} · ${nice(Math.log10(cap))}<div class="t"><i style="width:${w(cap)}%;background:#79bdb6"></i></div></div><div class="b">${T.a_bar_day} · ${nice(Math.log10(D))}<div class="t"><i style="width:${w(D)}%;background:linear-gradient(90deg,#b8432a,#e0662c,#f0a234)"></i></div></div>`;
+  const ratio=cap/D;
+  if(ratio<1){const pc=ratio*100;$('a-main').textContent=`${T.a_life} ${pc>=1?fmt(pc,1):pc>=.01?fmt(pc,2):fmt(pc,4)} % ${T.a_of_day}`}
+  else $('a-main').textContent=`${T.a_days_cover} ${fmt(D/(H*20*365.25),1)} ${T.a_years_w}`;
+  const lives=D*365.25/cap;$('a-sec').textContent=`${T.a_year_needs} ${lives<1e6?fmt(lives,lives<10?1:0):sci(Math.log10(lives))} ${T.a_lives}`};
+ [d,h,y].forEach(e=>e.addEventListener('input',run));run()}
+
+/* V · three times */
+{const cv=$('t-cv'),ctx=cv.getContext('2d'),yr=$('t-y');let raf=0;
+ const civ=t=>(Math.exp(t/330)-1)/(Math.exp(2046/330)-1),mac=t=>t<1940?0:Math.pow((t-1940)/106,3);
+ const draw=()=>{const d=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,W,H);
+  const Y=+yr.value,pad=10,X=t=>pad+t/2046*(W-2*pad),lane=H/3;
+  const labs=[[T.t_civ,'#e0662c'],[T.t_mac,'#79bdb6'],[T.t_hum,'#f0a234']];
+  labs.forEach(([t,c],i)=>{ctx.fillStyle='rgba(241,228,204,.04)';ctx.fillRect(pad,i*lane+4,W-2*pad,lane-8);ctx.fillStyle=c;ctx.font='italic 700 14px "Exo 2",sans-serif';ctx.fillText(t,pad+8,i*lane+22)});
+  const plot=(f,i,c,fill)=>{const b=(i+1)*lane-10,top=i*lane+30;for(const past of [false,true]){ctx.beginPath();const end=past?Y:2046;ctx.moveTo(X(past?0:Y),b);for(let t=past?0:Y;t<=end;t+=4)ctx.lineTo(X(t),b-f(t)*(b-top));if(fill){ctx.lineTo(X(end),b);ctx.closePath();ctx.fillStyle=past?c:'rgba(255,255,255,.04)';ctx.fill()}else{ctx.strokeStyle=past?c:'rgba(255,255,255,.12)';ctx.lineWidth=2.2;ctx.stroke()}}};
+  plot(civ,0,'rgba(224,102,44,.75)',true);plot(mac,1,'#79bdb6',false);
+  const b=3*lane-10,top=2*lane+30;ctx.lineWidth=1.8;
+  for(let s=0;s<2046;s+=80){const e=Math.min(s+80,2046);ctx.beginPath();ctx.moveTo(X(s),b);ctx.lineTo(X(e),b-(e-s)/80*(b-top));ctx.strokeStyle=s<=Y?'#f0a234':'rgba(255,255,255,.1)';ctx.stroke();ctx.beginPath();ctx.arc(X(s),b,2.6,0,6.3);ctx.fillStyle=s<=Y?'#f0a234':'rgba(255,255,255,.15)';ctx.fill()}
+  ctx.strokeStyle='rgba(255,243,220,.75)';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(X(Y),4);ctx.lineTo(X(Y),H-4);ctx.stroke();ctx.setLineDash([]);
+  out('t-y',Y);$('t-read').textContent=T.t_read.replace('{y}',Y).replace('{a}',Y%80)};
+ yr.addEventListener('input',draw);watch(cv,draw);
+ $('t-play').addEventListener('click',()=>{cancelAnimationFrame(raf);let t0=performance.now();const go=now=>{if(still)return;const v=Math.min(2046,Math.round((now-t0)/12000*2046));yr.value=v;paint(yr);draw();if(v<2046)raf=requestAnimationFrame(go)};raf=requestAnimationFrame(go)})}
+
+/* VI · room */
+{const cv=$('r-cv'),ctx=cv.getContext('2d'),yr=$('r-y'),P=[];for(let i=0;i<9000;i++)P.push([Math.random(),Math.random(),Math.random()]);
+ const draw=()=>{const d=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,W,H);
+  const Y=+yr.value,g=Math.pow(2,(Y-2026)/1.5),n=Math.min(9000,Math.round(120*g)),cx=W/2,cy=H/2,rs=30;
+  for(let i=0;i<n;i++){const [a,b,c]=P[i],x=a*W,y=b*H;if(Math.abs(x-cx)<rs+10&&Math.abs(y-cy)<rs+10)continue;ctx.fillStyle=c<.33?'rgba(224,102,44,.75)':c<.66?'rgba(240,162,52,.6)':'rgba(121,189,182,.6)';ctx.fillRect(x,y,2,2)}
+  const gr=ctx.createRadialGradient(cx,cy,4,cx,cy,rs*2.2);gr.addColorStop(0,'rgba(255,214,150,.55)');gr.addColorStop(1,'rgba(255,214,150,0)');ctx.fillStyle=gr;ctx.fillRect(cx-rs*2.2,cy-rs*2.2,rs*4.4,rs*4.4);
+  ctx.fillStyle='#1c1411';ctx.strokeStyle='#f0a234';ctx.lineWidth=2;ctx.fillRect(cx-rs,cy-rs,rs*2,rs*2);ctx.strokeRect(cx-rs,cy-rs,rs*2,rs*2);
+  ctx.fillStyle='rgba(255,226,170,.9)';ctx.fillRect(cx-9,cy-12,18,16);ctx.fillStyle='#1c1411';ctx.fillRect(cx-1,cy-12,2,16);ctx.fillRect(cx-9,cy-5,18,2);
+  out('r-y',Y);$('r-read').textContent=`${T.r_lib} ×${g<1000?fmt(g,g<10?1:0):fmt(Math.round(g))} · ${T.r_room} ×1`};
+ yr.addEventListener('input',draw);watch(cv,draw)}
+
+/* VII · keys */
+{const F=[261.63,293.66,329.63,349.23,392,440,493.88,523.25];let ac=null,seq=[];
+ const tone=(i,t0=0)=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime+t0,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=F[i];g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.9);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+1)}catch(e){}};
+ const keys=[...document.querySelectorAll('.key')];
+ const run=()=>{$('k-seq').innerHTML=seq.map(i=>`<span>${T.k_names[i]}</span>`).join('');const n=seq.length;
+  if(!n){$('k-stat').textContent=T.k_empty;$('k-more').textContent='';return}
+  $('k-stat').textContent=T.k_stat.replace('{n}',n).replace('{t}',(8n**BigInt(n)).toLocaleString(LOC));
+  $('k-more').textContent=n<12?T.k_pref.replace('{p}',(8n**BigInt(12-n)).toLocaleString(LOC)):T.k_full};
+ keys.forEach(k=>k.addEventListener('click',()=>{const i=+k.dataset.i;tone(i);k.classList.add('on');setTimeout(()=>k.classList.remove('on'),180);if(seq.length<12)seq.push(i);run()}));
+ $('k-play').addEventListener('click',()=>seq.forEach((i,j)=>{tone(i,j*.38);setTimeout(()=>{keys[i].classList.add('on');setTimeout(()=>keys[i].classList.remove('on'),220)},j*380)}));
+ $('k-clear').addEventListener('click',()=>{seq=[];run()});run()}
+
+/* Ω · snow */
+{const cv=$('snow'),ctx=cv.getContext('2d'),sec=cv.parentElement;let on=false,fl=[],raf=0;
+ const N=reduce?40:innerWidth<600?70:140;
+ const size=()=>{const d=Math.min(devicePixelRatio||1,2);cv.width=sec.clientWidth*d;cv.height=sec.clientHeight*d;ctx.setTransform(d,0,0,d,0,0);fl=Array.from({length:N},()=>({x:Math.random()*sec.clientWidth,y:Math.random()*sec.clientHeight,r:.6+Math.random()*2.2,v:.2+Math.random()*.7,w:Math.random()*6.3}))};
+ const tick=()=>{if(!on)return;const W=sec.clientWidth,H=sec.clientHeight;ctx.clearRect(0,0,W,H);for(const f of fl){f.y+=f.v*(reduce?.4:1);f.w+=.01;f.x+=Math.sin(f.w)*.3;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.3);ctx.fillStyle=`rgba(255,250,240,${.35+f.r/4})`;ctx.fill()}raf=requestAnimationFrame(tick)};
+ watch(sec,size);new IntersectionObserver(es=>{on=es[0].isIntersecting;cancelAnimationFrame(raf);if(on)tick()}).observe(sec);
+ const b=$('s-btn');b.addEventListener('click',()=>{still=!still;document.body.classList.toggle('still',still);b.textContent=still?T.s_back:T.s_btn;if(still)sec.scrollIntoView({behavior:reduce?'auto':'smooth'})})}
+}
+</script>
+</body>
+</html>

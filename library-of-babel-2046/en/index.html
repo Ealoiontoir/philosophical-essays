@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Library of Babel. 2046 · Essay · Virtuvian</title>
+<meta name="description" content="An essay on abundance and finitude. What happens if the logic of compound interest spreads to culture. Interactive instruments inside.">
+<link rel="canonical" href="https://virtuvian.eu/library-of-babel-2046/en/">
+<link rel="alternate" hreflang="ru" href="https://virtuvian.eu/library-of-babel-2046/">
+<link rel="alternate" hreflang="en" href="https://virtuvian.eu/library-of-babel-2046/en/">
+<link rel="alternate" hreflang="x-default" href="https://virtuvian.eu/library-of-babel-2046/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Virtuvian">
+<meta property="og:url" content="https://virtuvian.eu/library-of-babel-2046/en/">
+<meta property="og:title" content="The Library of Babel. 2046 · Essay · Virtuvian">
+<meta property="og:description" content="An essay on abundance and finitude. What happens if the logic of compound interest spreads to culture. Interactive instruments inside.">
+<meta property="og:image" content="https://virtuvian.eu/library-of-babel-2046/img/og-en.jpg">
+<meta property="og:image:secure_url" content="https://virtuvian.eu/library-of-babel-2046/img/og-en.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A retro-futurist library café in 2046, people at tables, snow beyond the window">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://virtuvian.eu/library-of-babel-2046/img/og-en.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,800;1,700;1,800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тихое, точное эссе; ретрофутуризм 1970-х как память о будущем
+   IDEA: библиотека-кафе 2046 года из обложки; приборы на столиках
+   PICTURE: обложка во всю ширину, затем текст с приборами-консолями
+   COLOUR+TYPE: тёплая ночь, оранжевый пластик, янтарь, хром, бирюза экранов; Exo 2 + Literata + IBM Plex Mono
+   LAYOUT: узкая колонка чтения, приборы шире колонки, лента прогресса из полос обложки */
+:root{--bg:#120c09;--bg2:#1c1411;--ink:#f1e4cc;--dim:#bba98f;--or:#e0662c;--am:#f0a234;--rd:#b8432a;--tl:#79bdb6;--line:rgba(240,162,52,.24);--chrome:linear-gradient(180deg,#3a2c25,#1d1512)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.72 Literata,Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--am)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.bar{position:fixed;inset:0 0 auto 0;height:4px;z-index:20;background:rgba(255,255,255,.05)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rd),var(--or),var(--am))}
+.top{position:fixed;right:max(14px,env(safe-area-inset-right));top:14px;z-index:19;display:flex;gap:8px}
+.top a{font:700 italic 14px/1 "Exo 2",sans-serif;letter-spacing:.04em;text-decoration:none;color:var(--ink);background:rgba(18,12,9,.75);border:1px solid var(--line);border-radius:999px;padding:11px 15px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.top a:hover{border-color:var(--am)}
+.hero{position:relative;background:#000}
+.hero img{display:block;width:100%;height:auto;aspect-ratio:1672/941;object-fit:cover}
+.stripes{height:14px;background:linear-gradient(180deg,var(--rd) 0 33%,var(--or) 33% 66%,var(--am) 66%)}
+.head{max-width:760px;margin:0 auto;padding:34px 22px 10px}
+.head .meta{font:500 14px/1.5 "IBM Plex Mono",monospace;color:var(--dim);letter-spacing:.02em}
+.head .sub{font:700 italic clamp(22px,3vw,30px)/1.2 "Exo 2",sans-serif;color:var(--am);margin:.3em 0 .4em}
+.toc{max-width:1000px;margin:10px auto 0;padding:0 22px;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.toc a{flex:none;scroll-snap-align:start;display:flex;gap:8px;align-items:baseline;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font:15px/1.3 Literata,serif;max-width:230px}
+.toc a b{font:800 italic 16px/1 "Exo 2",sans-serif;color:var(--or)}
+.toc a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc a:hover{border-color:var(--am)}
+.chap{max-width:760px;margin:0 auto;padding:30px 22px 10px}
+.chap p{margin:0 0 1.05em;text-wrap:pretty}
+.intro p:first-child{font-size:1.18em;line-height:1.6}
+.intro p:first-child::first-letter{font:800 italic 3.4em/0.8 "Exo 2",sans-serif;float:left;color:var(--or);padding:6px 10px 0 0}
+.ch{display:flex;align-items:baseline;gap:18px;margin:46px 0 22px;padding-top:26px;border-top:1px solid rgba(240,162,52,.15)}
+.ch .num{font:800 italic clamp(44px,7vw,72px)/.9 "Exo 2",sans-serif;color:transparent;-webkit-text-stroke:1.5px var(--or);flex:none}
+.ch h2{font:800 italic clamp(26px,3.6vw,38px)/1.1 "Exo 2",sans-serif;margin:0;color:var(--ink);text-wrap:balance}
+blockquote{margin:1.4em 0;padding:0;font:700 italic clamp(25px,3.4vw,34px)/1.25 "Exo 2",sans-serif;color:var(--am);text-wrap:balance}
+.inst{margin:2em -60px;padding:20px 22px 18px;background:var(--chrome);border:1px solid var(--line);border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.ihead{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-bottom:12px}
+.ihead .ik{font:500 12.5px/1 "IBM Plex Mono",monospace;color:var(--tl);letter-spacing:.06em}
+.ihead b{font:800 italic 21px/1.2 "Exo 2",sans-serif;color:var(--ink)}
+.ihead .im{font:500 12.5px/1 "IBM Plex Mono",monospace;color:var(--dim);border:1px solid rgba(187,169,143,.35);border-radius:999px;padding:4px 8px}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 26px}
+.ctl:has(.lv:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
+.ctl.one{grid-template-columns:minmax(0,1fr)}
+.lv label{display:flex;justify-content:space-between;gap:10px;font:15px/1.3 Literata,serif;color:var(--dim)}
+.lv output{font:500 14px/1.3 "IBM Plex Mono",monospace;color:var(--am);white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--or) var(--p,50%),rgba(255,255,255,.13) var(--p,50%))}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:rgba(255,255,255,.13)}
+input[type=range]::-moz-range-progress{height:4px;background:var(--or)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3dc,#f0a234 60%,#b8432a);border:0;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#f0a234;border:0}
+button{font:700 italic 15px/1 "Exo 2",sans-serif;letter-spacing:.02em;color:#1a100b;background:linear-gradient(180deg,#f6b54d,#e0662c);border:0;border-radius:999px;padding:0 18px;min-height:44px;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--tl);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:12px 0 4px}
+.fld{display:flex;flex-direction:column;gap:4px;font:14px Literata,serif;color:var(--dim)}
+.fld input{font:500 17px "IBM Plex Mono",monospace;color:var(--ink);background:#0f0a08;border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:150px}
+.note{font-size:15.5px;line-height:1.55;color:var(--dim);margin:.6em 0 0!important}
+.note.hi{color:var(--ink)}
+.note.err{color:#ff9b7a}
+.big{font:800 italic clamp(28px,4.6vw,44px)/1.1 "Exo 2",sans-serif;color:var(--am);margin:.15em 0;font-variant-numeric:tabular-nums}
+.big.sm{font-size:clamp(22px,3.2vw,30px)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
+.sl{font:14px Literata,serif;color:var(--dim)}
+.fig{position:relative;margin-top:10px}
+.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.page{font:500 15px/1.6 "IBM Plex Mono",monospace;color:#cfe9e5;background:#0c1514;border:1px solid rgba(121,189,182,.3);border-radius:12px;padding:12px 14px;white-space:pre-wrap;word-break:break-all;margin:12px 0 0;min-height:3.4em}
+.page mark{background:var(--am);color:#1a100b;border-radius:3px;padding:0 1px}
+.bars{margin-top:12px;display:grid;gap:10px}
+.bars .b{font:14px Literata,serif;color:var(--dim)}
+.bars .t{height:16px;border-radius:8px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:4px}
+.bars .t i{display:block;height:100%;border-radius:8px;transition:width .3s}
+.keys{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:12px}
+.key{height:110px;border-radius:0 0 12px 12px;background:linear-gradient(180deg,#f4ead6,#d9c7a6);color:#3a2418;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font:800 italic 15px/1 "Exo 2",sans-serif}
+.key.on{background:linear-gradient(180deg,#f6b54d,#e0662c)}
+.seq{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;min-height:34px}
+.seq span{font:500 14px "IBM Plex Mono",monospace;background:#0c1514;color:#cfe9e5;border:1px solid rgba(121,189,182,.3);border-radius:8px;padding:6px 9px}
+.ep{position:relative;overflow:hidden;padding-bottom:70px}
+.ep #snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.ep>*:not(canvas){position:relative;z-index:1}
+.stillrow{justify-content:center;margin:4px 0 18px}
+.src{max-width:760px;margin:30px auto 0;padding:24px 22px 0;border-top:1px solid rgba(240,162,52,.15);font-size:15.5px;color:var(--dim)}
+.src h3{font:800 italic 18px "Exo 2",sans-serif;color:var(--ink);margin:0 0 8px}
+.src ul{margin:0;padding-left:18px}
+footer{max-width:760px;margin:30px auto 60px;padding:0 22px;font:500 13.5px "IBM Plex Mono",monospace;color:var(--dim)}
+body.still .inst,body.still .top,body.still .toc,body.still .bar,body.still .src,body.still footer{opacity:0;visibility:hidden;transition:opacity 1.2s,visibility 0s 1.2s}
+body.still .chap:not(.ep){opacity:.12;transition:opacity 1.6s}
+@media(max-width:880px){.inst{margin:2em -8px}}
+@media(max-width:600px){body{font-size:18px}.ctl,.ctl:has(.lv:nth-child(3)){grid-template-columns:minmax(0,1fr)}.duo{grid-template-columns:minmax(0,1fr)}.key{height:92px;font-size:12px}.inst{padding:16px 14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bars .t i{transition:none}}
+</style>
+<script>if(window.top===window){var s=document.createElement("script");s.src="/home-pill.js?v=1";s.defer=true;document.head.appendChild(s)}</script>
+</head>
+<body>
+<div class="bar" aria-hidden="true"><i id="prog"></i></div>
+<nav class="top"><a href="../" hreflang="RU" lang="RU">RU</a></nav>
+<header class="hero"><img src="../img/hero-en.jpg" alt="A retro-futurist library café in 2046, people at tables, snow beyond the window" width="1672" height="941"><div class="stripes"></div></header>
+<div class="head">
+  <h1 class="sr">The Library of Babel. 2046</h1>
+  <div class="sub">The infinity of production and the finiteness of existence</div>
+  <div class="meta">Essay · Archi · Virtuvian · December 2026<br>≈ 25 min read · 7 instruments inside</div>
+</div>
+<nav class="toc" aria-label="Contents"><a href="#s-i"><b>I</b><span>The arithmetic of infinity</span></a><a href="#s-ii"><b>II</b><span>The library that writes itself</span></a><a href="#s-iii"><b>III</b><span>The privatisation of what has not yet happened</span></a><a href="#s-iv"><b>IV</b><span>The inflation of form</span></a><a href="#s-v"><b>V</b><span>Three times</span></a><a href="#s-vi"><b>VI</b><span>The room of human existence</span></a><a href="#s-vii"><b>VII</b><span>The last free melody</span></a><a href="#s-viii"><b>VIII</b><span>What will remain of creativity?</span></a><a href="#s-ix"><b>IX</b><span>The wall of infinity</span></a><a href="#s-x"><b>X</b><span>The right to not be first</span></a><a href="#s-omega"><b>Ω</b><span>Epilogue</span></a></nav>
+<main>
+<section class="chap intro" id="s-intro"><p>In 2046 a man woke up and found that everything he might have wanted to create already existed, in a certain sense.</p>
+<p>While he slept, humanity had produced so much music that listening to all of it in sequence would, by the system's own calculation, take longer than the age of the universe. Billions of novels had been written, countless paintings generated, philosophical systems devised, cities designed in which no one would ever live.</p>
+<p>Algorithms created works, other algorithms judged their originality, a third kind registered the rights, a fourth detected coincidences, and a fifth settled disputes between the first four.</p>
+<p>No one had time to read. No one had time to listen. No one had time to look.</p>
+<p>But production went on.</p>
+<p>Human civilisation was accumulating a culture it was no longer able to live through.</p>
+<p>The library multiplied forms. Human existence turned only a few of them into events.</p>
+<p>And between these two processes a gulf slowly opened.</p>
+</section>
+<section class="chap" id="s-i"><header class="ch"><span class="num">I</span><h2>The arithmetic of infinity</h2></header>
+<p>Imagine that in the time of Jesus Christ someone put one cent in a bank at five per cent a year, compounded annually. By 2046 the nominal sum would have reached a size wholly out of proportion to the economic resources of human civilisation.</p>
+<p>Mathematics would find no contradiction in this.</p>
+<p>The contradiction would appear in reality.</p>
+<p>The compound interest formula knows nothing of the finiteness of the planet, the limits of its resources, the length of a human life or the physical nature of matter. It goes on calculating faithfully even when the result has lost all practical meaning.</p>
+<figure class="inst" id="w-compound"><div class="ihead"><span class="ik">Instrument</span><b>One cent at interest</b></div>
+<div class="ctl"><div class="lv"><label for="c-r"><span>Annual rate</span><output id="c-r-o"></output></label><input type="range" id="c-r" min="1" max="10" step="0.5" value="5"></div><div class="lv"><label for="c-y"><span>Year of deposit</span><output id="c-y-o"></output></label><input type="range" id="c-y" min="1" max="1900" step="1" value="1"></div></div>
+<p class="note" id="c-note"></p><div class="big" id="c-amt"></div><p class="note hi" id="c-cmp"></p>
+<div class="fig" id="c-fig" style="height:120px"><svg id="c-svg"></svg></div><p class="note">The formula does not know there is nothing left to count.</p></figure>
+<p>Perhaps one of the fundamental contradictions of our civilisation is hidden here.</p>
+<p>We build systems whose inner laws are oriented towards infinity, while we live inside a world of finite resources.</p>
+<p>Capital must increase. The economy must grow. Information must accumulate. Productivity must rise. Computing power must multiply.</p>
+<p>Stopping is perceived as a deviation from the norm.</p>
+<p>Yet none of these systems has any idea of its own of sufficiency. Sufficiency belongs to human consciousness, not to a mathematical formula.</p>
+<p>We are able to feel that we have enough. The formula keeps counting.</p>
+<p>Artificial intelligence may become the first technology that lets humanity see this contradiction not only in the economy but across the whole immaterial sphere of its existence.</p>
+<p>What happens if the logic of compound interest spreads to culture?</p>
+</section>
+<section class="chap" id="s-ii"><header class="ch"><span class="num">II</span><h2>The library that writes itself</h2></header>
+<p>In 1941 Jorge Luis Borges imagined the Library of Babel, which held every possible combination of written symbols within a given format.</p>
+<p>It contained every written and unwritten book, every possible biography, every truth and every refutation of it.</p>
+<p>Somewhere among the countless volumes lay an exact account of the life of a person not yet born. Next to it might stand a book that differed from it by a single letter, a letter that turned the truth into error.</p>
+<p>The tragedy of the library was not a lack of knowledge but the impossibility of finding the meaningful among a practically boundless number of combinations.</p>
+<figure class="inst" id="w-babel"><div class="ihead"><span class="ik">Instrument</span><b>A shelf of the Library of Babel</b></div>
+<p class="note">In Borges each book has 410 pages of 40 lines, about 80 characters a line, from 25 symbols. The library holds 25¹³¹²⁰⁰⁰ books.</p><p class="note hi" id="b-digits"></p>
+<pre class="page" id="b-line" aria-live="polite"></pre>
+<div class="row"><button id="b-pull">Take a book from the shelf</button></div>
+<div class="row"><label class="fld"><span>Word to search for</span><input id="b-word" maxlength="6" value="home" autocomplete="off" spellcheck="false"></label><button id="b-go">Search 100,000 lines</button></div>
+<p class="note err" id="b-err"></p><p class="note hi" id="b-res"></p></figure>
+<p>In the twenty-first century the library of Borges acquired an engine.</p>
+<p>It began to produce its own content.</p>
+<p>If at the start of the century one person could generate a hundred pieces of music in an evening, later generations of computing systems raised that scale to magnitudes the human imagination can barely picture.</p>
+<p>The library generated works, translated them, reviewed them, wrote interpretations, refuted its own interpretations and founded new schools of philosophy on debates that had never taken place between living people.</p>
+<p>It made music for audiences that did not exist and wrote books for readers who would never be born.</p>
+<p>By 2046 the library no longer needed a reader in order to go on existing.</p>
+<p>It had become a self-reproducing cultural system.</p>
+<p>But a question arose that its inner architecture had not foreseen.</p>
+<p>For whom did all of this exist?</p>
+</section>
+<section class="chap" id="s-iii"><header class="ch"><span class="num">III</span><h2>The privatisation of what has not yet happened</h2></header>
+<p>Alongside generative technology, the machinery of intellectual property was developing too.</p>
+<p>Already at the start of the twenty-first century music corporations and digital platforms had tools to detect similarities between works automatically. Algorithmic resemblance could become grounds for blocking a release, filing a claim or redistributing income.</p>
+<p>Such tools had an understandable purpose. They protected the results of human labour.</p>
+<p>But suppose the owners of these tools begin to mass-produce cultural forms by means of artificial intelligence.</p>
+<p>Not hundreds or thousands of works, but billions.</p>
+<p>Music can be generated not because it needs to be heard. Images can be made not because someone feels the need to express what they have seen. Texts can be written not because a person has something to say.</p>
+<p>They can be produced for the sake of priority.</p>
+<p>For the sake of a potential claim to a particular territory of cultural space.</p>
+<figure class="inst" id="w-melody"><div class="ihead"><span class="ik">Instrument</span><b>The territory of the possible</b></div>
+<div class="ctl"><div class="lv"><label for="m-p"><span>Pitches in the octave</span><output id="m-p-o"></output></label><input type="range" id="m-p" min="3" max="12" step="1" value="8"></div><div class="lv"><label for="m-n"><span>Notes in a melody</span><output id="m-n-o"></output></label><input type="range" id="m-n" min="4" max="16" step="1" value="12"></div><div class="lv"><label for="m-r"><span>Generation speed, melodies per second</span><output id="m-r-o"></output></label><input type="range" id="m-r" min="3" max="9" step="0.1" value="5.5"></div></div>
+<div class="duo"><div><span class="sl">All possible melodies</span><div class="big sm" id="m-count"></div></div><div><span class="sl">Time to record them all</span><div class="big sm" id="m-time"></div></div></div>
+<div class="row"><button id="m-preset">As in the All the Music project</button></div><p class="note">In 2019 and 2020 musician and lawyer Damien Riehl and programmer Noah Rubin enumerated every melody of 12 beats over the 8 notes of an octave. That came to 68,719,476,736 melodies at 300,000 per second. They released all of them into the public domain.</p></figure>
+<p>In many jurisdictions copyright law today requires a human creative contribution, protects a specific form of expression rather than an abstract idea, and limits the duration of economic rights. The scenario described here would therefore require a profound transformation of legal institutions. Yet even without one, technological control over how works are distributed can create restrictions that do not always match actual legal rights.</p>
+<p>It is precisely in this hypothetical gap between law, technology and computing power that room opens for a new form of colonialism.</p>
+<p>If the empires of the past seized geographical territories, the empires of the future may try to seize territories of the possible.</p>
+<p>Computing power becomes an instrument of priority, and priority becomes the basis of a claim to ownership.</p>
+<p>The greatest owner of cultural forms is not necessarily the greatest creator but whoever holds the most productive computing infrastructure.</p>
+<p>The past begins to lay claim to the future.</p>
+<p>A person is not yet born, yet some forms of their future self-expression are already registered, classified or declared subject to exclusive control by someone.</p>
+<p>They enter a world in which the inheritance of earlier generations is at the same time their intellectual debt.</p>
+</section>
+<section class="chap" id="s-iv"><header class="ch"><span class="num">IV</span><h2>The inflation of form</h2></header>
+<p>In economics, growth of the money supply without a matching growth in available goods leads, under certain conditions, to a fall in the purchasing power of money.</p>
+<p>But is there a similar process in culture?</p>
+<p>What happens when the number of works grows exponentially while the human capacity to take them in stays limited?</p>
+<p>A billion paintings do not mean a billion aesthetic events. A billion poems do not mean a billion poetic revelations.</p>
+<p>The amount of form produced and the amount of meaning that arises are fundamentally different things.</p>
+<figure class="inst" id="w-att"><div class="ihead"><span class="ik">Instrument</span><b>A life and one day of production</b><span class="im">a model, not data</span></div>
+<div class="ctl"><div class="lv"><label for="a-d"><span>New tracks per day</span><output id="a-d-o"></output></label><input type="range" id="a-d" min="3" max="10" step="0.1" value="6"></div><div class="lv"><label for="a-h"><span>Hours of listening a day</span><output id="a-h-o"></output></label><input type="range" id="a-h" min="0.5" max="8" step="0.5" value="2"></div><div class="lv"><label for="a-y"><span>Years of life</span><output id="a-y-o"></output></label><input type="range" id="a-y" min="20" max="100" step="1" value="80"></div></div>
+<div class="bars" id="a-bars"></div><p class="big sm" id="a-main"></p><p class="note hi" id="a-sec"></p><p class="note">A track counts as three minutes.</p></figure>
+<p>Perhaps the civilisation of the future will face an inflation of cultural form.</p>
+<p>Technical perfection will lose its rarity. The originality of a composition will become ever harder to tell from statistical chance. Aesthetic persuasiveness will no longer testify to long labour, depth of knowledge or the difficulty of an inner journey.</p>
+<p>But this does not yet mean that art itself loses its value.</p>
+<p>On the contrary, amid abundance the value of selection, of human taste, of curating, of small communities, of slow reading and of the ability to form a personal relationship with a work may grow.</p>
+<p>Abundance can free a person from cultural canons, let them find kindred forms of expression outside traditional institutions and create spaces of meaning of their own.</p>
+<p>So the problem is not the number of works as such.</p>
+<p>Inflation affects above all the rarity of form and the economy of human attention.</p>
+<p>Cultural wealth becomes practically limitless, but the attention through which it acquires meaning remains finite.</p>
+<p>Perfect music may play in empty rooms. Great novels may remain unread. Paintings worthy of an imagined Rembrandt may vanish among billions of equally convincing images.</p>
+<p>What becomes scarce is no longer the work.</p>
+<blockquote>What becomes scarce is presence.</blockquote>
+</section>
+<section class="chap" id="s-v"><header class="ch"><span class="num">V</span><h2>Three times</h2></header>
+<p>In a certain sense humanity lives in three different times at once.</p>
+<p>The time of civilisation accumulates.</p>
+<p>The time of the machine accelerates.</p>
+<p>The time of a person is lived.</p>
+<p>These three times intersect, but none can be fully translated into another.</p>
+<figure class="inst" id="w-times"><div class="ihead"><span class="ik">Instrument</span><b>Three times</b></div>
+<div class="fig" style="height:300px"><canvas id="t-cv"></canvas></div>
+<div class="ctl one"><div class="lv"><label for="t-y"><span>Year</span><output id="t-y-o"></output></label><input type="range" id="t-y" min="0" max="2046" step="1" value="2046"></div></div><div class="row"><button id="t-play">Let time run</button><span class="note" style="margin:0">A schema, not to scale</span></div><p class="note hi" id="t-read"></p></figure>
+<p>Civilisation can inherit millennia of knowledge. A machine can process in a few seconds an amount of information that would take a person decades to get to know.</p>
+<p>But each person is born anew.</p>
+<p>A child born in 2046 is not automatically wiser than Aristotle simply because they were born millennia after him.</p>
+<p>They still have to learn to speak, to tell things apart, to trust, to love, to live through loss and slowly to grasp their own mortality.</p>
+<p>They may have almost instant access to an immense body of human knowledge. But access to knowledge is not the same as gaining experience.</p>
+<p>One can read every definition of love that exists without ever feeling it.</p>
+<p>One can study the psychology of grief without knowing what it means to lose someone close.</p>
+<p>One can obtain a complete account of Jung's analytical psychology, but one cannot pass through one's own individuation that way.</p>
+<blockquote>Information is inherited far more easily than wisdom.</blockquote>
+<p>Perhaps the biological and psychological growth of a person has an inner duration of its own that cannot be shortened at will by adding computing power.</p>
+<p>A plant can be placed in favourable conditions, but it cannot be made to live through all the seasons in a single night.</p>
+<p>Cultural time accumulates. Biographical time begins again.</p>
+</section>
+<section class="chap" id="s-vi"><header class="ch"><span class="num">VI</span><h2>The room of human existence</h2></header>
+<p>Let us imagine a human life as a room.</p>
+<p>We appear in it at the moment of birth. At first it is almost empty.</p>
+<p>Gradually we fill it with faces, voices, books, memories, love, fears, chance meetings and images whose origin we sometimes cannot explain even to ourselves.</p>
+<p>Some things stay in it for decades. Others vanish almost without trace. Sometimes a single object found by chance becomes the centre of the whole inner architecture.</p>
+<p>We live in this room for seventy, eighty, ninety years.</p>
+<p>Beyond its walls lies a civilisation with a history of millennia. But only a short stretch of its existence is open to us.</p>
+<p>We enter a world that began long before us and leave it long before it ends.</p>
+<p>The next person enters a different room.</p>
+<p>Here lies the remarkable asymmetry of human inheritance. Civilisation can expand its cultural space endlessly in the mathematical imagination, but each new person has to build a relationship with it from the beginning.</p>
+<p>No one inherits a ready-made human life.</p>
+<p>We do not read all the books. We read certain books at certain times. Sometimes a single page opened by chance changes the direction of everything that follows.</p>
+<p>We do not meet everyone. But we meet someone at a particular point in space and time, and that meeting takes on a significance that cannot be derived from the total number of human encounters.</p>
+<p>In this sense even chance can carry the deepest personal meaning.</p>
+<p>Meaning arises not from the fullness of what is available but from a particular relationship between an event and a consciousness.</p>
+<p>And while the Library of Babel expands at a fantastic speed, the size of our room hardly changes.</p>
+<figure class="inst" id="w-room"><div class="ihead"><span class="ik">Instrument</span><b>The room and the library</b><span class="im">a model, not data</span></div>
+<div class="fig" style="height:300px"><canvas id="r-cv"></canvas></div>
+<div class="ctl one"><div class="lv"><label for="r-y"><span>Year</span><output id="r-y-o"></output></label><input type="range" id="r-y" min="2026" max="2046" step="1" value="2026"></div></div><p class="note hi" id="r-read"></p></figure>
+<p>Perhaps it is precisely its walls, which we are used to seeing as a limitation, that make human existence capable of meaning.</p>
+</section>
+<section class="chap" id="s-vii"><header class="ch"><span class="num">VII</span><h2>The last free melody</h2></header>
+<p>In 2046 a young man wrote a melody.</p>
+<p>It came to him one evening as he was walking home from his mother's funeral. He wrote down a few notes that had appeared unexpectedly in his mind.</p>
+<p>The next day he tried to publish the piece.</p>
+<p>The system found thousands of structural matches with works generated in the preceding decades. Some belonged to music corporations. Others sat in disputed registries of intellectual property.</p>
+<p>He was asked to confirm the origin of the melody.</p>
+<p>He replied that his mother had died the day before.</p>
+<p>The system reported that the information provided was insufficient to establish the originality of the work.</p>
+<p>The young man had never heard the pieces it matched. Some of them had never been listened to by anyone at all. They existed solely as registered sequences of sounds.</p>
+<p>But inside the formal system his inner experience carried no evidential weight.</p>
+<p>For the system the melody was a sequence of sounds.</p>
+<p>For the man it was an event of his life.</p>
+<blockquote>A coincidence of form did not mean a coincidence of origin.</blockquote>
+<figure class="inst" id="w-keys"><div class="ihead"><span class="ik">Instrument</span><b>Your melody</b></div>
+<p class="note">Press the keys. Up to 12 notes, as in the All the Music catalogue.</p><div class="keys"><button class="key" data-i="0"><span>C</span></button><button class="key" data-i="1"><span>D</span></button><button class="key" data-i="2"><span>E</span></button><button class="key" data-i="3"><span>F</span></button><button class="key" data-i="4"><span>G</span></button><button class="key" data-i="5"><span>A</span></button><button class="key" data-i="6"><span>B</span></button><button class="key" data-i="7"><span>C</span></button></div><div class="seq" id="k-seq"></div>
+<p class="note hi" id="k-stat"></p><p class="note" id="k-more"></p><div class="row"><button id="k-play">Play</button><button id="k-clear">Start again</button></div></figure>
+<p>But how can one prove the independence of something that arose in the mind before the person had even become aware of the process of its arising?</p>
+<p>One can document the work on a piece. One can keep drafts, record the sequence of actions and establish the time of creation.</p>
+<p>But can one document the instant in which what is not yet conscious becomes an image?</p>
+<p>Where does the original act of authorship take place? In consciousness, in the unconscious, in memory, in cultural inheritance, or in that mysterious region where all these processes meet?</p>
+<p>Perhaps the systems that establish authorship in the future will face not only a legal problem but a fundamental philosophical one, the problem of where thought comes from.</p>
+</section>
+<section class="chap" id="s-viii"><header class="ch"><span class="num">VIII</span><h2>What will remain of creativity?</h2></header>
+<p>For centuries humanity linked creativity above all with the appearance of a new form.</p>
+<p>But if technical systems can produce new forms almost without pause, the very meaning of the concept has to be reconsidered.</p>
+<p>Is creativity the production of a combination that did not exist before?</p>
+<p>Is it the choice of one combination among millions of others?</p>
+<p>Or is creativity an inner event, as a result of which a person becomes somewhat different from who they were before making the work?</p>
+<p>In Jung's analytical psychology the creative process can be seen as a meeting of consciousness with something that exceeds the bounds of the individual self.</p>
+<p>The artist discovers an image, gives it form and is transformed in the process.</p>
+<p>From a Platonic perspective the creative act can be understood as the discovery and embodiment of what already exists in potential.</p>
+<p>A person is not necessarily the absolute source of form. Perhaps they become a participant in the process of its manifestation.</p>
+<p>Artificial intelligence adds a new dimension to this ancient philosophical tension.</p>
+<p>It can draw countless forms out of the space of the mathematically possible. Some of them may have aesthetic power and become a source of genuine human experience.</p>
+<p>So it would be too simple to declare machine generation the opposite of art.</p>
+<p>Music created by an algorithm can accompany a person through the most important moment of their life. An artificially generated image can unexpectedly resonate with their inner world.</p>
+<p>The meaning of a work is not always exhausted by the intention of its maker.</p>
+<p>Perhaps art does not belong entirely to the author, the object or the perceiving mind. It arises in the space of relations between them.</p>
+<p>But then it becomes clear that the production of form, the arising of meaning and legal appropriation are three entirely different events.</p>
+<p>Their coincidence can no longer be taken for granted.</p>
+</section>
+<section class="chap" id="s-ix"><header class="ch"><span class="num">IX</span><h2>The wall of infinity</h2></header>
+<p>For a long time humanity considered scarcity its main problem.</p>
+<p>Scarcity of knowledge, resources, information, tools, opportunities.</p>
+<p>In the future one of its main problems may become excess.</p>
+<p>An excess of works, options, information, property, interpretations and potential realities.</p>
+<p>Yet excess itself is not the danger. The danger arises where we go on applying the logic of accumulation to things whose value is not determined by quantity.</p>
+<p>Human freedom cannot be increased endlessly by simply increasing the number of available options.</p>
+<p>At a certain point choosing among a billion possibilities may take more time than a person can devote to living out what they have chosen.</p>
+<p>In this sense the limit of civilisation may turn out not to be technological.</p>
+<p>It may turn out to be anthropological.</p>
+<p>We design systems oriented towards the endless continuation of their own processes, but we exist inside a finite biography, a finite material environment and limited energy resources.</p>
+<p>Exponential growth cannot continue forever in a physically bounded system. Sooner or later it meets conditions the original formula did not take into account.</p>
+<p>But even before a generative civilisation reaches its physical limits, it may meet the limit of human meaning.</p>
+<p>How many works must be produced for culture to become richer?</p>
+<p>At what point does further production stop serving people and begin to serve its own continuation?</p>
+<p>And who can determine that point, if the system itself has no category of sufficiency?</p>
+<p>Perhaps the maturity of a civilisation will lie not only in the ability to create new possibilities but also in the ability to consciously leave some of them unrealised.</p>
+<blockquote>Not out of technical impotence, but out of understanding.</blockquote>
+</section>
+<section class="chap" id="s-x"><header class="ch"><span class="num">X</span><h2>The right to not be first</h2></header>
+<p>Human existence is built from the start on not being first.</p>
+<p>None of us is the first person to have loved, to have feared death, to have looked at the stars or to have wondered about the nature of God.</p>
+<p>Almost everything essential in human life has happened before us.</p>
+<p>Yet this does not make our experience any less genuine.</p>
+<p>Why then, in the space of creativity, should being first carry such exceptional weight?</p>
+<p>Perhaps the humanity of the future will have to formulate a principle that could be called the right to not be first.</p>
+<p>The right to independent rediscovery.</p>
+<p>The prior existence of a form does not cancel the authenticity of a new creative event.</p>
+<p>A person is not to blame for being born after Bach, Shakespeare, Leonardo and billions of generative systems.</p>
+<p>They are not obliged to invent another way of experiencing love just because earlier generations have already used up many ways of describing it.</p>
+<p>They are not obliged to avoid a certain combination of sounds just because some computing system produced it decades before they were born.</p>
+<p>Protecting human labour remains necessary. But there must be a boundary between recognising authorship and owning the space of the possible itself.</p>
+<blockquote>The past must not become the owner of the future merely because it happened earlier.</blockquote>
+<p>Otherwise each new generation risks inheriting an ever richer culture and an ever less free space for its own expression.</p>
+<p>Perhaps the true task of the intellectual property of the future will be not only to protect creativity that has already happened, but also to preserve the conditions for the creativity of people not yet born.</p>
+</section>
+<section class="chap ep" id="s-omega"><header class="ch"><span class="num">Ω</span><h2>Epilogue</h2></header>
+<canvas id="snow" aria-hidden="true"></canvas><div class="row stillrow"><button id="s-btn">Put the device aside</button></div>
+<p>On the evening of 31 December 2046 the Library of Babel went on growing.</p>
+<p>Beyond the reach of human perception new symphonies were being born, new philosophical systems, new images of worlds that do not exist.</p>
+<p>And in one small room a man sat by the window and watched the snow fall.</p>
+<p>He tried to describe what he saw, but remembered that such a description surely already existed in millions of variations.</p>
+<p>So he put the device aside and went on watching.</p>
+<p>For the first time in a long while he did not need to create, register, prove or appropriate anything.</p>
+<p>The snow was falling.</p>
+<p>And in that moment the infinite library could offer him nothing more significant than what was already happening within his finite human life.</p>
+</section>
+</main>
+<aside class="src"><h3>Sources</h3><ul><li><b>Jorge Luis Borges</b> · The Library of Babel, 1941</li><li><b>All the Music</b> · <a href="https://www.vice.com/en/article/musicians-algorithmically-generate-every-possible-melody-release-them-to-public-domain/">Damien Riehl and Noah Rubin, a public-domain catalogue of melodies</a></li><li><b>NASA</b> · <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html">Earth’s mass ≈ 5.97 × 10²⁴ kg</a></li></ul><p>About 10⁸⁰ atoms in the universe and a world GDP of about 10¹⁴ $ are given as orders of magnitude.</p></aside>
+<footer><a href="/">← Essays on Virtuvian</a> · <a href="../">RU</a></footer>
+<script>
+{
+const T={"title": "The Library of Babel. 2046", "sub": "The infinity of production and the finiteness of existence", "meta": "Essay · Archi · Virtuvian · December 2026", "read": "≈ 25 min read · 7 instruments inside", "doc": "The Library of Babel. 2046 · Essay · Virtuvian", "desc": "An essay on abundance and finitude. What happens if the logic of compound interest spreads to culture. Interactive instruments inside.", "alt": "A retro-futurist library café in 2046, people at tables, snow beyond the window", "toc": "Contents", "back": "← Essays on Virtuvian", "home": "Virtuvian", "inst": "Instrument", "model": "a model, not data", "c_t": "One cent at interest", "c_r": "Annual rate", "c_y": "Year of deposit", "c_note": "Doubling roughly every {d} years. The sum by 2046:", "c_cmp": "10{e} times the world’s GDP (≈10¹⁴ $)", "c_cmp_lo": "less than the world’s GDP", "c_gdp": "world GDP", "c_earth": "Earth’s mass in grams", "c_atoms": "atoms in the universe", "c_tail": "The formula does not know there is nothing left to count.", "b_t": "A shelf of the Library of Babel", "b_rule": "In Borges each book has 410 pages of 40 lines, about 80 characters a line, from 25 symbols. The library holds 25¹³¹²⁰⁰⁰ books.", "b_digits": "Merely writing that number down takes {d} digits, which is {p} pages of such a book.", "b_pull": "Take a book from the shelf", "b_word": "Word to search for", "b_search": "Search 100,000 lines", "b_hits": "Found in {h} lines out of 100,000. Theory expects ≈ {e}.", "b_err": "The library’s alphabet has only these letters {a}", "b_empty": "Enter a word of 2 to 6 letters", "b_def": "home", "b_alpha": "abcdefghijklmnoprstuwy", "b_extra": "", "m_t": "The territory of the possible", "m_p": "Pitches in the octave", "m_n": "Notes in a melody", "m_rate": "Generation speed, melodies per second", "m_count": "All possible melodies", "m_time": "Time to record them all", "m_preset": "As in the All the Music project", "m_note": "In 2019 and 2020 musician and lawyer Damien Riehl and programmer Noah Rubin enumerated every melody of 12 beats over the 8 notes of an octave. That came to 68,719,476,736 melodies at 300,000 per second. They released all of them into the public domain.", "a_t": "A life and one day of production", "a_day": "New tracks per day", "a_hours": "Hours of listening a day", "a_years": "Years of life", "a_life": "A whole life holds", "a_of_day": "of one day’s production", "a_days_cover": "One day would last", "a_years_w": "years", "a_year_needs": "One year’s production would need", "a_lives": "lifetimes", "a_bar_life": "one human life", "a_bar_day": "one day of the library", "a_track": "A track counts as three minutes.", "t_t": "Three times", "t_year": "Year", "t_play": "Let time run", "t_civ": "Civilisation accumulates", "t_mac": "The machine accelerates", "t_hum": "A person lives", "t_read": "{y}. A person of this generation is {a}. The next one starts from zero.", "t_schema": "A schema, not to scale", "r_t": "The room and the library", "r_year": "Year", "r_lib": "Library", "r_room": "Room", "k_t": "Your melody", "k_hint": "Press the keys. Up to 12 notes, as in the All the Music catalogue.", "k_play": "Play", "k_clear": "Start again", "k_names": ["C", "D", "E", "F", "G", "A", "B", "C"], "k_empty": "The melody is still empty.", "k_stat": "Notes {n}. Melodies of this length from 8 pitches {t}.", "k_pref": "In the 2020 catalogue your melody already opens {p} recorded melodies.", "k_full": "Your melody is one of 68,719,476,736. This sequence has already been recorded and is in the public domain. For you it is an event all the same.", "s_btn": "Put the device aside", "s_back": "Come back", "other": "RU", "otherhref": "../", "lang": "en", "loc": "en-GB"};
+const $=id=>document.getElementById(id);
+const LOC=T.loc, RU=T.lang==='ru';
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fmt=(v,d=0)=>v.toLocaleString(LOC,{minimumFractionDigits:d,maximumFractionDigits:d});
+const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹',sup=n=>String(n).split('').map(c=>c==='-'?'⁻':SUP[c]).join('');
+const sci=L=>{const e=Math.floor(L),m=Math.pow(10,L-e);return fmt(m,2)+' × 10'+sup(e)};
+const nice=L=>L<6?fmt(Math.round(Math.pow(10,L))):sci(L);
+const out=(id,t)=>{const o=$(id+'-o');if(o)o.textContent=t};
+const paint=el=>el.style.setProperty('--p',((el.value-el.min)/(el.max-el.min)*100)+'%');
+document.querySelectorAll('input[type=range]').forEach(el=>{paint(el);el.addEventListener('input',()=>paint(el))});
+const watch=(el,f)=>{const ro=new ResizeObserver(f);ro.observe(el);return ro};
+let still=false;
+
+/* progress */
+addEventListener('scroll',()=>{const h=document.documentElement;$('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+
+/* I · compound */
+{const r=$('c-r'),y=$('c-y'),svg=$('c-svg');let L=0;
+ const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight,pad=14,X=v=>pad+Math.min(v,90)/90*(W-2*pad),ax=H-30;
+  const marks=[[14,T.c_gdp],[27.78,T.c_earth],[80,T.c_atoms]];
+  let s=`<line x1="${pad}" x2="${W-pad}" y1="${ax}" y2="${ax}" stroke="rgba(241,228,204,.25)"/>`;
+  for(let k=0;k<=90;k+=W<520?30:10)s+=`<line x1="${X(k)}" x2="${X(k)}" y1="${ax-4}" y2="${ax+4}" stroke="rgba(241,228,204,.35)"/><text x="${X(k)}" y="${ax+20}" fill="#bba98f" font-size="12" text-anchor="middle" font-family="IBM Plex Mono">10${sup(k)}</text>`;
+  marks.forEach(([v,t],i)=>{const yy=14+(i%2)*20;s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${yy+4}" y2="${ax}" stroke="#79bdb6" stroke-dasharray="3 3"/><text x="${X(v)}" y="${yy}" fill="#79bdb6" font-size="12.5" text-anchor="${v>70?'end':'middle'}" font-family="Literata">${t}</text>`});
+  s+=`<circle cx="${X(L)}" cy="${ax}" r="9" fill="#f0a234" stroke="#1a100b" stroke-width="2"/><circle cx="${X(L)}" cy="${ax}" r="17" fill="none" stroke="rgba(240,162,52,.45)"/>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s};
+ const run=()=>{const rv=+r.value,yv=+y.value;L=-2+(2046-yv)*Math.log10(1+rv/100);
+  out('c-r',fmt(rv,1)+' %');out('c-y',yv);
+  $('c-note').textContent=T.c_note.replace('{d}',fmt(Math.log(2)/Math.log(1+rv/100)));
+  $('c-amt').textContent='$ '+(L<6?fmt(Math.pow(10,L),2):sci(L));
+  $('c-cmp').textContent=L>14?T.c_cmp.replace('{e}',sup(Math.floor(L-14))):T.c_cmp_lo;draw()};
+ r.addEventListener('input',run);y.addEventListener('input',run);watch(svg,draw);run()}
+
+/* II · babel */
+{const letters=(T.b_alpha+T.b_extra).split(''),A=letters.concat([' ',',','.']),line=$('b-line'),word=$('b-word');
+ const digits=Math.floor(1312000*Math.log10(25))+1;
+ $('b-digits').textContent=T.b_digits.replace('{d}',fmt(digits)).replace('{p}',fmt(Math.ceil(digits/3200)));
+ const rnd=()=>{let s='';for(let i=0;i<80;i++)s+=A[(Math.random()*25)|0];return s};
+ const escH=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+ const show=s=>{const w=word.value.trim().toLowerCase();let h=escH(s);if(w.length>1&&s.includes(w))h=h.split(escH(w)).join('<mark>'+escH(w)+'</mark>');line.innerHTML=h};
+ $('b-pull').addEventListener('click',()=>show(rnd()));
+ word.addEventListener('input',()=>{$('b-err').textContent=''});
+ $('b-go').addEventListener('click',()=>{const w=word.value.trim().toLowerCase();$('b-res').textContent='';
+  if(w.length<2||w.length>6){$('b-err').textContent=T.b_empty;return}
+  if(![...w].every(c=>letters.includes(c))){$('b-err').textContent=T.b_err.replace('{a}',letters.join(' '));return}
+  let hits=0,first=null;for(let i=0;i<100000;i++){const s=rnd();if(s.includes(w)){hits++;if(!first)first=s}}
+  const exp=100000*(81-w.length)/Math.pow(25,w.length);
+  $('b-res').textContent=T.b_hits.replace('{h}',fmt(hits)).replace('{e}',exp<10?fmt(exp,2):fmt(exp));if(first)show(first)});
+ show(rnd())}
+
+/* III · melody */
+{const p=$('m-p'),n=$('m-n'),r=$('m-r');let exact=null;
+ const U=RU?['сек','мин','ч','дн.','лет']:['s','min','h','days','years'];
+ const human=s=>s<60?fmt(s,s<10?2:0)+' '+U[0]:s<3600?fmt(s/60,1)+' '+U[1]:s<86400?fmt(s/3600,1)+' '+U[2]:s<31557600?fmt(s/86400,2)+' '+U[3]:(s/31557600<1e6?fmt(s/31557600,0)+' '+U[4]:sci(Math.log10(s/31557600))+' '+U[4])+(s/31557600>1.38e10?(RU?' · дольше возраста Вселенной':' · longer than the age of the universe'):'');
+ const run=()=>{const P=+p.value,N=+n.value,rate=exact||Math.pow(10,+r.value);
+  out('m-p',P);out('m-n',N);out('m-r',rate<1e6?fmt(Math.round(rate)):sci(Math.log10(rate)));
+  const c=BigInt(P)**BigInt(N),L=N*Math.log10(P);
+  $('m-count').textContent=L<18?Number(c).toLocaleString(LOC):sci(L);
+  $('m-time').textContent=human(Math.pow(10,L)/rate)};
+ [p,n].forEach(e=>e.addEventListener('input',run));r.addEventListener('input',()=>{exact=null;run()});
+ $('m-preset').addEventListener('click',()=>{p.value=8;n.value=12;r.value=Math.log10(3e5).toFixed(1);exact=3e5;[p,n,r].forEach(paint);run()});run()}
+
+/* IV · attention */
+{const d=$('a-d'),h=$('a-h'),y=$('a-y');
+ const run=()=>{const D=Math.pow(10,+d.value),H=+h.value,Y=+y.value,cap=Y*365.25*H*20;
+  out('a-d',D<1e6?fmt(Math.round(D)):sci(+d.value));out('a-h',fmt(H,1));out('a-y',Y);
+  const mx=Math.max(D,cap),w=x=>Math.max(2,Math.log10(x)/Math.log10(mx)*100);
+  $('a-bars').innerHTML=`<div class="b">${T.a_bar_life} · ${nice(Math.log10(cap))}<div class="t"><i style="width:${w(cap)}%;background:#79bdb6"></i></div></div><div class="b">${T.a_bar_day} · ${nice(Math.log10(D))}<div class="t"><i style="width:${w(D)}%;background:linear-gradient(90deg,#b8432a,#e0662c,#f0a234)"></i></div></div>`;
+  const ratio=cap/D;
+  if(ratio<1){const pc=ratio*100;$('a-main').textContent=`${T.a_life} ${pc>=1?fmt(pc,1):pc>=.01?fmt(pc,2):fmt(pc,4)} % ${T.a_of_day}`}
+  else $('a-main').textContent=`${T.a_days_cover} ${fmt(D/(H*20*365.25),1)} ${T.a_years_w}`;
+  const lives=D*365.25/cap;$('a-sec').textContent=`${T.a_year_needs} ${lives<1e6?fmt(lives,lives<10?1:0):sci(Math.log10(lives))} ${T.a_lives}`};
+ [d,h,y].forEach(e=>e.addEventListener('input',run));run()}
+
+/* V · three times */
+{const cv=$('t-cv'),ctx=cv.getContext('2d'),yr=$('t-y');let raf=0;
+ const civ=t=>(Math.exp(t/330)-1)/(Math.exp(2046/330)-1),mac=t=>t<1940?0:Math.pow((t-1940)/106,3);
+ const draw=()=>{const d=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,W,H);
+  const Y=+yr.value,pad=10,X=t=>pad+t/2046*(W-2*pad),lane=H/3;
+  const labs=[[T.t_civ,'#e0662c'],[T.t_mac,'#79bdb6'],[T.t_hum,'#f0a234']];
+  labs.forEach(([t,c],i)=>{ctx.fillStyle='rgba(241,228,204,.04)';ctx.fillRect(pad,i*lane+4,W-2*pad,lane-8);ctx.fillStyle=c;ctx.font='italic 700 14px "Exo 2",sans-serif';ctx.fillText(t,pad+8,i*lane+22)});
+  const plot=(f,i,c,fill)=>{const b=(i+1)*lane-10,top=i*lane+30;for(const past of [false,true]){ctx.beginPath();const end=past?Y:2046;ctx.moveTo(X(past?0:Y),b);for(let t=past?0:Y;t<=end;t+=4)ctx.lineTo(X(t),b-f(t)*(b-top));if(fill){ctx.lineTo(X(end),b);ctx.closePath();ctx.fillStyle=past?c:'rgba(255,255,255,.04)';ctx.fill()}else{ctx.strokeStyle=past?c:'rgba(255,255,255,.12)';ctx.lineWidth=2.2;ctx.stroke()}}};
+  plot(civ,0,'rgba(224,102,44,.75)',true);plot(mac,1,'#79bdb6',false);
+  const b=3*lane-10,top=2*lane+30;ctx.lineWidth=1.8;
+  for(let s=0;s<2046;s+=80){const e=Math.min(s+80,2046);ctx.beginPath();ctx.moveTo(X(s),b);ctx.lineTo(X(e),b-(e-s)/80*(b-top));ctx.strokeStyle=s<=Y?'#f0a234':'rgba(255,255,255,.1)';ctx.stroke();ctx.beginPath();ctx.arc(X(s),b,2.6,0,6.3);ctx.fillStyle=s<=Y?'#f0a234':'rgba(255,255,255,.15)';ctx.fill()}
+  ctx.strokeStyle='rgba(255,243,220,.75)';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(X(Y),4);ctx.lineTo(X(Y),H-4);ctx.stroke();ctx.setLineDash([]);
+  out('t-y',Y);$('t-read').textContent=T.t_read.replace('{y}',Y).replace('{a}',Y%80)};
+ yr.addEventListener('input',draw);watch(cv,draw);
+ $('t-play').addEventListener('click',()=>{cancelAnimationFrame(raf);let t0=performance.now();const go=now=>{if(still)return;const v=Math.min(2046,Math.round((now-t0)/12000*2046));yr.value=v;paint(yr);draw();if(v<2046)raf=requestAnimationFrame(go)};raf=requestAnimationFrame(go)})}
+
+/* VI · room */
+{const cv=$('r-cv'),ctx=cv.getContext('2d'),yr=$('r-y'),P=[];for(let i=0;i<9000;i++)P.push([Math.random(),Math.random(),Math.random()]);
+ const draw=()=>{const d=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,W,H);
+  const Y=+yr.value,g=Math.pow(2,(Y-2026)/1.5),n=Math.min(9000,Math.round(120*g)),cx=W/2,cy=H/2,rs=30;
+  for(let i=0;i<n;i++){const [a,b,c]=P[i],x=a*W,y=b*H;if(Math.abs(x-cx)<rs+10&&Math.abs(y-cy)<rs+10)continue;ctx.fillStyle=c<.33?'rgba(224,102,44,.75)':c<.66?'rgba(240,162,52,.6)':'rgba(121,189,182,.6)';ctx.fillRect(x,y,2,2)}
+  const gr=ctx.createRadialGradient(cx,cy,4,cx,cy,rs*2.2);gr.addColorStop(0,'rgba(255,214,150,.55)');gr.addColorStop(1,'rgba(255,214,150,0)');ctx.fillStyle=gr;ctx.fillRect(cx-rs*2.2,cy-rs*2.2,rs*4.4,rs*4.4);
+  ctx.fillStyle='#1c1411';ctx.strokeStyle='#f0a234';ctx.lineWidth=2;ctx.fillRect(cx-rs,cy-rs,rs*2,rs*2);ctx.strokeRect(cx-rs,cy-rs,rs*2,rs*2);
+  ctx.fillStyle='rgba(255,226,170,.9)';ctx.fillRect(cx-9,cy-12,18,16);ctx.fillStyle='#1c1411';ctx.fillRect(cx-1,cy-12,2,16);ctx.fillRect(cx-9,cy-5,18,2);
+  out('r-y',Y);$('r-read').textContent=`${T.r_lib} ×${g<1000?fmt(g,g<10?1:0):fmt(Math.round(g))} · ${T.r_room} ×1`};
+ yr.addEventListener('input',draw);watch(cv,draw)}
+
+/* VII · keys */
+{const F=[261.63,293.66,329.63,349.23,392,440,493.88,523.25];let ac=null,seq=[];
+ const tone=(i,t0=0)=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime+t0,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=F[i];g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.9);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+1)}catch(e){}};
+ const keys=[...document.querySelectorAll('.key')];
+ const run=()=>{$('k-seq').innerHTML=seq.map(i=>`<span>${T.k_names[i]}</span>`).join('');const n=seq.length;
+  if(!n){$('k-stat').textContent=T.k_empty;$('k-more').textContent='';return}
+  $('k-stat').textContent=T.k_stat.replace('{n}',n).replace('{t}',(8n**BigInt(n)).toLocaleString(LOC));
+  $('k-more').textContent=n<12?T.k_pref.replace('{p}',(8n**BigInt(12-n)).toLocaleString(LOC)):T.k_full};
+ keys.forEach(k=>k.addEventListener('click',()=>{const i=+k.dataset.i;tone(i);k.classList.add('on');setTimeout(()=>k.classList.remove('on'),180);if(seq.length<12)seq.push(i);run()}));
+ $('k-play').addEventListener('click',()=>seq.forEach((i,j)=>{tone(i,j*.38);setTimeout(()=>{keys[i].classList.add('on');setTimeout(()=>keys[i].classList.remove('on'),220)},j*380)}));
+ $('k-clear').addEventListener('click',()=>{seq=[];run()});run()}
+
+/* Ω · snow */
+{const cv=$('snow'),ctx=cv.getContext('2d'),sec=cv.parentElement;let on=false,fl=[],raf=0;
+ const N=reduce?40:innerWidth<600?70:140;
+ const size=()=>{const d=Math.min(devicePixelRatio||1,2);cv.width=sec.clientWidth*d;cv.height=sec.clientHeight*d;ctx.setTransform(d,0,0,d,0,0);fl=Array.from({length:N},()=>({x:Math.random()*sec.clientWidth,y:Math.random()*sec.clientHeight,r:.6+Math.random()*2.2,v:.2+Math.random()*.7,w:Math.random()*6.3}))};
+ const tick=()=>{if(!on)return;const W=sec.clientWidth,H=sec.clientHeight;ctx.clearRect(0,0,W,H);for(const f of fl){f.y+=f.v*(reduce?.4:1);f.w+=.01;f.x+=Math.sin(f.w)*.3;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.3);ctx.fillStyle=`rgba(255,250,240,${.35+f.r/4})`;ctx.fill()}raf=requestAnimationFrame(tick)};
+ watch(sec,size);new IntersectionObserver(es=>{on=es[0].isIntersecting;cancelAnimationFrame(raf);if(on)tick()}).observe(sec);
+ const b=$('s-btn');b.addEventListener('click',()=>{still=!still;document.body.classList.toggle('still',still);b.textContent=still?T.s_back:T.s_btn;if(still)sec.scrollIntoView({behavior:reduce?'auto':'smooth'})})}
+}
+</script>
+</body>
+</html>
