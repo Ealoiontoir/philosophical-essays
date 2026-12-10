@@ -543,7 +543,9 @@ body{background:var(--ink);color:var(--t2);font-family:'Cormorant Garamond',Geor
 #sky{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;}
 
 /* ── NAV ── */
-nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:1rem 3rem;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(to bottom,rgba(12,20,32,.97),transparent);}
+@media (max-width:900px){.banner-wrap .wsite-section-wrap,.banner-wrap .wsite-section,.banner-wrap .wsite-section-content,.banner-wrap .container{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important}.banner-wrap .wcustomhtml{overflow-wrap:break-word}.banner-wrap h1,.banner-wrap h2{overflow-wrap:break-word}.banner-wrap .banner h2.st{font-size:clamp(1.55rem,7.4vw,2.3rem);line-height:1.25}}
+.flow-outer{width:0;min-width:100%;box-sizing:border-box}
+nav.pg-top{position:fixed;top:0;left:0;right:0;z-index:200;padding:1rem 3rem;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(to bottom,rgba(12,20,32,.97),transparent);}
 .nav-a{color:var(--gold);text-decoration:none;font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;opacity:.8;transition:opacity .3s;}
 .nav-a:hover{opacity:1;}
 .nav-d{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.22em;color:var(--t3);}
@@ -710,7 +712,8 @@ footer{padding:3rem;text-align:center;border-top:1px solid rgba(212,173,82,.1);}
 
 /* ── RESPONSE ── */
 @media(max-width:768px){
-  nav{padding:1rem 1.5rem;}
+  nav.pg-top{padding:1rem 1.5rem;}
+  nav.pg-top .nav-a{display:none}nav.pg-top{justify-content:flex-end;padding-top:1.6rem}
   .w,.ww{padding:0 1.2rem;}
   .paint-grid,.grid2,.tc,.c-grid{grid-template-columns:1fr;}
   .ph-grid{grid-template-columns:1fr 1fr;}
@@ -725,7 +728,7 @@ footer{padding:3rem;text-align:center;border-top:1px solid rgba(212,173,82,.1);}
 <body>
 <canvas id="sky"></canvas>
 
-<nav>
+<nav class="pg-top">
   <a href="/beacons-of-thought.html" class="nav-a">← Spirit of Time</a>
   <span class="nav-d">MAY 29, 2026</span>
 </nav>
