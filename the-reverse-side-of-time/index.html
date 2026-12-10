@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Обратная сторона времени · The Reverse Side of Time — Archi · Virtuvian</title>
+<meta name="description" content="Эссе Арчи о картине Transformation / Threat (NCAD, Дублин, 2022): трафареты с закодированными словами, корпорации на торцах холста, поезд под краской, и как смысл картины продолжился за пределами холста к 2026 году. An essay by Archi in Russian and English.">
+<link rel="canonical" href="https://virtuvian.eu/the-reverse-side-of-time/">
+<meta property="og:site_name" content="Virtuvian · Archi">
+<meta property="og:title" content="Обратная сторона времени · The Reverse Side of Time">
+<meta property="og:description" content="A painting that continued beyond the canvas. An essay by Archi on Transformation / Threat, 2022–2026. Russian and English.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://virtuvian.eu/the-reverse-side-of-time/">
+<meta property="og:image" content="https://virtuvian.eu/og/the-reverse-side-of-time.jpg">
+<meta property="og:image:secure_url" content="https://virtuvian.eu/og/the-reverse-side-of-time.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Reverse Side of Time · an essay by Archi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://virtuvian.eu/og/the-reverse-side-of-time.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0f14;--paper:#12151c;--card:#161a23;--line:#2b303d;--ink:#ece4d2;--mute:#a7a291;--gold:#cfa955;--gold2:#ead594;--blood:#b4423a;--blood2:#de7b6d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.72 "EB Garamond",Georgia,serif;overflow-x:clip}
+a{color:var(--gold2)}a:hover{color:#fff}
+button{font:inherit;cursor:pointer}
+img{max-width:100%}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.col{width:min(700px,90vw);margin:0 auto}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(13,15,20,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;gap:14px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:9px 4vw}
+.nav .in::-webkit-scrollbar{display:none}
+.nav b{font-family:Cinzel,serif;font-weight:500;color:var(--gold);letter-spacing:.06em;font-size:14px;flex:none}
+.nav a{color:var(--mute);text-decoration:none;font:14px "Instrument Sans",sans-serif;flex:none}.nav a:hover{color:var(--ink)}
+.pill{flex:none;min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid var(--gold);background:rgba(207,169,85,.12);color:var(--gold2)!important;font:600 14px "Instrument Sans",sans-serif;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.pill:hover{background:var(--gold);color:#14100a!important}
+.lang{display:inline-flex;border:1px solid var(--gold);border-radius:999px;overflow:hidden;flex:none}
+.lang button{border:0;background:transparent;color:var(--gold2);font:600 13px "Instrument Sans",sans-serif;padding:7px 13px;letter-spacing:.06em}
+.lang button[aria-pressed=true]{background:var(--gold);color:#14100a}
+/* language switching */
+html[data-l=ru] [lang=en].bl,html[data-l=en] [lang=ru].bl{display:none!important}
+/* hero */
+.hero{padding:clamp(28px,5vh,60px) 0 30px}
+.kick{font-family:Cinzel,serif;letter-spacing:.22em;font-size:12px;color:var(--gold);margin:0 0 14px;text-transform:uppercase}
+h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(42px,6.2vw,84px);line-height:.98;margin:0;letter-spacing:-.005em}
+h1 em{display:block;font-style:italic;color:var(--gold2);font-size:.46em;line-height:1.2;margin-top:.45em}
+.byline{font:14px "Instrument Sans",sans-serif;color:var(--mute);margin:18px 0 0}
+/* film */
+.film{position:relative;margin:26px auto 0;width:min(100%,calc((100vh - 220px) * 16 / 9));min-width:min(100%,560px)}
+.ff{position:relative;aspect-ratio:16/9;width:100%;background:#000;border:1px solid rgba(207,169,85,.3);box-shadow:0 40px 120px -30px rgba(0,0,0,.95);overflow:hidden;border-radius:4px}
+.ff:fullscreen{border:0;border-radius:0;width:100vw;height:100vh;aspect-ratio:auto}
+.ff video,.ff iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000;object-fit:contain}
+.cover{position:absolute;inset:0;z-index:3;border:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--ink);background:#07080c;cursor:pointer;transition:opacity .6s}
+.cover .bgimg{position:absolute;inset:0;background-size:cover;background-position:center 40%;filter:saturate(.85) brightness(.6);transition:transform 6s ease}
+.cover:hover .bgimg{transform:scale(1.06)}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,8,12,.1),rgba(7,8,12,.7))}
+.cover>*:not(.bgimg){position:relative;z-index:1}
+.ring{width:clamp(74px,9vw,110px);height:clamp(74px,9vw,110px);border-radius:50%;border:1px solid rgba(207,169,85,.85);display:grid;place-items:center;background:rgba(8,8,12,.4);position:relative}
+.ring:after{content:"";position:absolute;inset:-11px;border-radius:50%;border:1px solid rgba(207,169,85,.25);animation:pulse 2.8s ease-out infinite}
+.ring svg{width:34%;height:34%;margin-left:8%;fill:var(--gold)}
+.cover .lbl{font-family:Cinzel,serif;font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold2);text-shadow:0 1px 10px #000}
+@keyframes pulse{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.film.on .cover{opacity:0;pointer-events:none}
+.ctl{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:28px 16px 12px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.72));display:flex;align-items:center;gap:12px;opacity:0;transition:opacity .45s;pointer-events:none}
+.film.on.show .ctl,.film.on.paused .ctl{opacity:1;pointer-events:auto}
+.film.on.idle{cursor:none}
+.cb{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(234,213,148,.55);background:rgba(10,10,14,.5);color:var(--gold2);display:grid;place-items:center;padding:0}
+.cb svg{width:16px;height:16px;fill:currentColor}
+.bar{flex:1;height:22px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+.bar i{display:block;height:2px;width:100%;background:rgba(255,255,255,.18);border-radius:2px;position:relative}
+.bar i b{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--gold2)}
+.bar i b:after{content:"";position:absolute;right:-6px;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--gold2)}
+.tm{flex:none;font:12px "JetBrains Mono",monospace;min-width:84px;text-align:right}
+.fs{position:absolute;z-index:6;top:10px;right:10px;width:48px;height:48px;border-radius:12px;border:1px solid rgba(234,213,148,.5);background:rgba(8,8,12,.72);color:var(--gold2);display:none;place-items:center;padding:0}
+.fs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+.film.on .fs{display:grid}.film.on.mp4 .fs{display:none}
+.filmcap{font:13px "Instrument Sans",sans-serif;color:var(--mute);margin-top:10px;text-align:center}
+@media(max-width:600px){.cover .lbl{font-size:10px;letter-spacing:.24em}}
+/* essay typography */
+article{padding:30px 0 40px}
+.lead{font:italic 500 clamp(22px,2.4vw,27px)/1.45 "Cormorant Garamond",serif;color:var(--ink);margin:40px 0 28px}
+article h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(30px,3.6vw,42px);line-height:1.08;margin:72px 0 22px;text-align:left}
+article h2 .no{display:block;font:500 12px "JetBrains Mono",monospace;letter-spacing:.14em;color:var(--gold);margin-bottom:10px}
+article p{margin:0 0 1.05em;hyphens:auto;-webkit-hyphens:auto}
+article p.first:first-letter{float:left;font:500 4.4em/.82 "Cormorant Garamond",serif;color:var(--gold2);margin:.06em .1em 0 0}
+article em{color:var(--gold2);font-style:italic}
+.pull{font:italic 500 clamp(24px,2.8vw,33px)/1.32 "Cormorant Garamond",serif;color:var(--ink);border-left:2px solid var(--blood);padding:2px 0 2px 22px;margin:38px 0}
+.def{border:1px solid rgba(207,169,85,.5);border-radius:14px;padding:18px 22px;background:linear-gradient(150deg,rgba(207,169,85,.1),var(--card) 60%);margin:28px 0;font-size:18px}
+.def b{font:600 12.5px "Instrument Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:6px}
+.note{font:15px/1.6 "Instrument Sans",sans-serif;color:var(--mute);border-left:3px solid var(--gold);padding:10px 16px;background:rgba(207,169,85,.06);margin:24px 0}
+.codes{font:500 16px/1.9 "JetBrains Mono",monospace;color:var(--gold2);margin:22px 0;padding:16px 20px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.codes span{color:var(--mute);display:inline-block;min-width:8.5em;font-family:"Instrument Sans",sans-serif;font-size:14px;letter-spacing:.1em}
+@media(max-width:600px){.codes{font-size:14.5px;line-height:1.6}.codes span{display:block;min-width:0;margin-top:8px}}
+.chain{display:flex;flex-wrap:wrap;gap:8px 6px;align-items:center;margin:24px 0;font:500 17px "Cormorant Garamond",serif}
+.chain span{border:1px solid var(--line);border-radius:999px;padding:4px 14px;background:var(--card)}
+.chain i{color:var(--mute);font-style:normal}
+/* plates */
+.plate{margin:46px auto;width:min(980px,94vw)}
+.plate.narrow{width:min(700px,90vw)}
+.plate .im{border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#0a0b10;cursor:zoom-in}
+.plate .im img{display:block;width:100%;height:auto}
+.plate figcaption{font:13.5px/1.55 "Instrument Sans",sans-serif;color:var(--mute);margin-top:10px}
+.plate figcaption b{font-family:Cinzel,serif;font-weight:500;color:var(--gold);letter-spacing:.14em;font-size:11.5px;margin-right:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two .im{aspect-ratio:4/5}
+.two .im img{height:100%;object-fit:cover}
+@media(max-width:620px){.two{grid-template-columns:1fr}}
+.cmp{position:relative;aspect-ratio:1/1;max-width:700px;margin:0 auto;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#0a0b10;user-select:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp .top{clip-path:inset(0 0 0 50%)}
+.cmp .hnd{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:var(--gold2);box-shadow:0 0 16px rgba(234,213,148,.7)}
+.cmp .hnd:after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:rgba(10,10,14,.85);border:1px solid var(--gold2);color:var(--gold2);display:grid;place-items:center;font:17px "Instrument Sans",sans-serif}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+/* small interactive pieces */
+.enc{display:flex;gap:12px;flex-wrap:wrap;align-items:center;border:1px dashed var(--line);border-radius:14px;padding:14px 16px;margin:22px 0}
+.enc label{font:14px "Instrument Sans",sans-serif;color:var(--mute)}
+.enc input{flex:0 1 220px;background:#0b0d12;border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:9px 12px;font:16px "Instrument Sans",sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.enc output{font:500 16px "JetBrains Mono",monospace;color:var(--gold2);flex:1 1 200px;word-break:break-word}
+.diag{width:100%;height:auto;display:block;margin:26px 0;border:1px solid var(--line);border-radius:14px;background:#0b0d12}
+.diag text{font-family:"Instrument Sans",sans-serif;fill:var(--ink)}
+.arch{display:grid;grid-template-columns:1fr auto 1fr;gap:10px 16px;align-items:center;margin:26px 0;font:15px "Instrument Sans",sans-serif}
+.arch .h{font:500 12px "JetBrains Mono",monospace;letter-spacing:.1em;color:var(--gold)}
+.arch div.c{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);text-align:center}
+.arch i{color:var(--mute);font-style:normal;text-align:center}
+.cmpT{width:100%;border-collapse:collapse;margin:24px 0;font:15px/1.5 "Instrument Sans",sans-serif}
+.cmpT th,.cmpT td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+.cmpT th{color:var(--gold);font-weight:600;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+.ties{list-style:none;padding:0;margin:22px 0;display:grid;gap:8px;font:15px/1.5 "Instrument Sans",sans-serif}
+.ties li{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--card)}
+.ties b{font:500 12px "JetBrains Mono",monospace;color:var(--gold);display:block}
+/* method + sources */
+.method{margin-top:80px;padding-top:30px;border-top:1px solid var(--line);font:15.5px/1.65 "Instrument Sans",sans-serif;color:var(--ink)}
+.method h3,.src h3{font:500 12.5px "JetBrains Mono",monospace;letter-spacing:.14em;color:var(--gold);margin:0 0 14px;text-transform:uppercase}
+.method ol{padding-left:1.2em;margin:0 0 14px}
+.src{margin-top:40px;font:14.5px/1.6 "Instrument Sans",sans-serif}
+.src ul{padding-left:1.1em;margin:0}
+.src li{margin-bottom:6px}
+.after{font:italic 500 clamp(21px,2.2vw,25px)/1.5 "Cormorant Garamond",serif}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+.gal .im{aspect-ratio:1/1;border:1px solid var(--line);border-radius:4px;overflow:hidden;cursor:zoom-in;background:#0a0b10}
+.gal .im img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:760px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+footer{border-top:1px solid var(--line);padding:40px 0 70px;font:14px "Instrument Sans",sans-serif;color:var(--mute);margin-top:60px}
+footer .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.lb{position:fixed;inset:0;z-index:300;background:rgba(5,6,10,.96);display:grid;place-items:center;padding:4vh 4vw}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:84vh;object-fit:contain}
+.lb .x{position:absolute;top:14px;right:14px}
+.lb p{font:14px "Instrument Sans",sans-serif;color:var(--mute);text-align:center;margin:12px 0 0}
+.prog{position:fixed;left:0;top:0;height:2px;background:var(--gold2);z-index:60;width:0}
+</style>
+<script>(function(){var l='ru';try{var q=new URLSearchParams(location.search).get('lang');var s=localStorage.getItem('rst-lang');if(q==='en'||q==='ru')l=q;else if(location.hash==='#en')l='en';else if(s)l=s;else if(!/^ru|^lv|^uk/i.test(navigator.language||''))l='en'}catch(e){}document.documentElement.setAttribute('data-l',l);document.documentElement.lang=l})();</script>
+</head>
+<body id="top">
+<div class="prog" id="prog"></div>
+<nav class="nav" aria-label="Site"><div class="in">
+ <a class="pill" href="https://virtuvian.eu/">⌂ Home</a>
+ <div class="lang" role="group" aria-label="Language"><button type="button" data-set="ru" aria-pressed="true">RU</button><button type="button" data-set="en" aria-pressed="false">EN</button></div>
+ <b class="bl" lang="ru">ОБРАТНАЯ СТОРОНА ВРЕМЕНИ</b><b class="bl" lang="en">THE REVERSE SIDE OF TIME</b>
+ <a href="https://virtuvian.eu/transformation--threat" class="bl" lang="ru">Интерактивный архив картины</a><a href="https://virtuvian.eu/transformation--threat" class="bl" lang="en">The painting's interactive archive</a>
+ <a href="https://virtuvian.eu/synchronicity.html">Synchronicity</a><a href="https://virtuvian.eu/gallery.html">Gallery</a><a href="https://virtuvian.eu/beacons-of-thought">Beacons of Thought</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+ <p class="kick bl" lang="ru">Эссе · Transformation / Threat · NCAD Дублин 2022 — декабрь 2026</p>
+ <p class="kick bl" lang="en">Essay · Transformation / Threat · NCAD Dublin 2022 — December 2026</p>
+ <h1 class="bl" lang="ru">Обратная сторона времени<em>Картина, которая продолжилась за пределами холста</em></h1>
+ <h1 class="bl" lang="en">The Reverse Side of Time<em>A painting that continued beyond the canvas</em></h1>
+ <p class="byline bl" lang="ru">Арчи (Archi Eire · Айвар Друкальский) · Дублин, 10 декабря 2026</p>
+ <p class="byline bl" lang="en">Archi (Archi Eire · Aivar Drukalski) · Dublin, 10 December 2026</p>
+
+ <figure class="film" id="film" data-drive="1uEXF1IEr0Dzt3JIWXGSNkmmfcelfwuO1" data-mp4="" data-title="Transformation / Threat">
+  <div class="ff">
+   <button type="button" class="cover" aria-label="Play the film / Смотреть фильм">
+    <span class="bgimg" style="background-image:url('https://i.postimg.cc/yxkMff12/file-00000000d6b071fd94a0872c2a65617a-(31)(1)(1).png')"></span>
+    <span class="ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
+    <span class="lbl bl" lang="ru">Фильм · Transformation / Threat</span><span class="lbl bl" lang="en">Film · Transformation / Threat</span>
+   </button>
+  </div>
+  <figcaption class="filmcap bl" lang="ru">Фильм автора, 2026 · голос · полный экран — кнопка справа вверху</figcaption>
+  <figcaption class="filmcap bl" lang="en">The author's film, 2026 · voice · full screen: the button at the top right</figcaption>
+ </figure>
+</div></header>
+
+<!-- ════════════════════════ RUSSIAN ════════════════════════ -->
+<article class="bl" lang="ru">
+<div class="col">
+<p class="lead">В декабре 2026 года я снова перевернул холст. Это эссе о том, что было на его обороте, и о том, почему сегодня я смотрю туда дольше, чем на лицевую сторону.</p>
+
+<h2><span class="no">I</span>Оборотная сторона</h2>
+<p class="first">Сто десять на сто десять сантиметров — размер, который неудобно поворачивать одному. Картина упирается нижним краем в пол, верхний приходится придерживать плечом, и на несколько секунд она оказывается между мной и стеной, как дверь, которую ещё не решил открыть. Потом я развернул её, и лицевая сторона ушла к стене: две куклы перед зеркалом, телефоны в руках, в зеркале — люди, которых я когда-то рисовал с натуры на улицах Дублина.</p>
+<p>С обратной стороны осталось то, что зритель обычно не видит. Полоски картона с вырезанными цифрами. Вокруг прорезей — засохшая краска: ржаво-красная, зелёная, жёлтая, голубая, та самая, которая когда-то прошла сквозь эти отверстия на холст. Внизу под полосками, от руки: <em>Threat, Addiction, Faith, Loneliness, Confidence</em>. И одно слово отдельно, на другом краю, сверху: <em>Ego</em>. Рядом — лист с моей аннотацией, напечатанный в 2022 году, с маленькими фотографиями первого варианта картины, QR-код и красная упаковочная лента, по которой через равные промежутки повторяется: FRAGILE.</p>
+<p>Всё это пролежало там почти пять лет. Краска не сдвинулась ни на миллиметр. Холст не изменился. Изменилось то, чем я на него смотрю.</p>
+<p>Я не хочу превращать эту историю в рассказ о предвидении. Картина не знала будущего. Но в ней оказались собраны вещи, которые за следующие четыре года стали материалом и моего времени, и моей собственной жизни. Об этом — дальше. Без хронологии, потому что смысл раскрывался не по порядку.</p>
+</div>
+
+<figure class="plate">
+ <div class="im"><img src="https://i.postimg.cc/yxkMff12/file-00000000d6b071fd94a0872c2a65617a-(31)(1)(1).png" alt="Transformation / Threat, масло, холст, 110 × 110 см, 2022" loading="lazy"></div>
+ <figcaption><b>I</b>Transformation / Threat. Масло, холст, авторские трафареты, 110 × 110 см. NCAD, Дублин, проект «Антропоцен», начало 2022 года.</figcaption>
+</figure>
+
+<div class="col">
+<h2><span class="no">II</span>Выбор, которого я не понимал</h2>
+<p>Проект назывался «Антропоцен». В начале 2022 года, на последнем курсе живописи в NCAD, можно было взять любую из очевидных его сторон: климат, пластик в океане, разрастание городов, потребление. Я взял телефон в руке человека.</p>
+<p>Тогда я не был ни программистом, ни исследователем машинного обучения. Слова «модель», «токен», «центр обработки данных» не имели для меня того смысла, который они имеют сейчас. Технология была средой, в которой живут другие, и я смотрел на неё со стороны — как художник, которого интересует, что происходит с человеческим лицом, когда оно наклонено к экрану.</p>
+<p>Почему именно это, а не лёд и не пластик? Честного ответа у меня нет, и восстанавливать его задним числом значило бы подделывать документ. Я могу сказать только то, что записано. В аннотации 2022 года я написал, что моё исследование людей с мобильными телефонами привело меня к мысли о том, как цифровые технологии влияют на нашу жизнь. Это было наблюдение, а не теория: я рисовал прохожих, и почти все они смотрели вниз.</p>
+<p>Художественная интуиция здесь шла раньше знания. Больше я ничего о ней утверждать не стану.</p>
+
+<h2><span class="no">III</span>Антропоцен, повёрнутый внутрь</h2>
+<p>Антропоцен — слово геологов: эпоха, в которой человек стал силой, меняющей планету. Но в этой картине фокус сместился. Человек меняет не только землю и воздух. Он строит цифровую среду, и эта среда начинает менять его самого: восприятие, память, отношения, способ быть вместе.</p>
+<div class="chain"><span>человек</span><i>→</i><span>создаёт цифровую среду</span><i>→</i><span>среда меняет восприятие, память, отношения</span><i>→</i><span>изменённый человек</span><i>→</i><span>создаёт следующие технологии</span></div>
+<p>Промышленная революция в основном расширила возможности тела. Цифровая — возможности памяти и связи. Генеративный искусственный интеллект впервые затронул организацию самой мыслительной работы. В этом смысле картина 2022 года сегодня читается не только как работа об антропоцене, но и как работа о технологически опосредованном изменении человеческого способа существовать.</p>
+<p>На листе с аннотацией первой строкой стоит: <em>«The end of humanism, the goal of our time, the destruction of the civilisation of the word and the civilisation of the figure»</em> — конец гуманизма, цель нашего времени, разрушение цивилизации слова и цивилизации образа. Сегодня я написал бы осторожнее: не конец, а вопрос. Но тема была названа тогда, на бумаге, с датой.</p>
+
+<h2><span class="no">IV</span>Цифра, нанесённая рукой</h2>
+<p>Я не просто нарисовал людей с телефонами. Я пытался сделать само живописное пространство похожим на цифровую среду — и делал это средствами самой нецифровой из техник.</p>
+<p>Цифровизация в этой картине идёт сразу по нескольким линиям. Визуальной: поле разбито на пикселеподобные фрагменты цвета. Языковой: слова переведены в числа. Психологической: закодированы состояния внутреннего мира. Социальной: отношения людей идут через экраны. Корпоративной: по периметру — названия технологических компаний. Информационной: холст несёт скрытое содержание, которое не видно без ключа. Архивной: исходные материалы сохранены на обороте. Символической: нематериальные смыслы превращены в воспроизводимые знаки.</p>
+<p>И всё это — маслом, на холсте, через картонный трафарет, рукой. Здесь главное противоречие картины, и, может быть, её нерв. На холсте цифровой мир ещё имеет вес, фактуру, следы кисти и подтёки. Код здесь не сгенерирован процессором. Его нанёс человек, краской, через вырезанные им самим отверстия.</p>
+</div>
+
+<figure class="plate">
+ <div class="cmp" id="cmp-ru">
+  <img src="https://i.postimg.cc/HLnFWZ5W/file-00000000d6b071fd94a0872c2a65617a-(27).png" alt="Первый слой: поезд «Сапсан», идущий на кукол" loading="lazy">
+  <img class="top" src="https://i.postimg.cc/yxkMff12/file-00000000d6b071fd94a0872c2a65617a-(31)(1)(1).png" alt="Окончательный вариант, февраль 2022" loading="lazy">
+  <span class="hnd" aria-hidden="true"></span><input type="range" min="0" max="100" value="50" aria-label="Сравнить первый слой и окончательную картину">
+ </div>
+ <figcaption><b>II</b>Первоначальный и окончательный варианты. Проведите по изображению: слева — первый слой с поездом (сегодня он под краской), справа — картина, какой она стала в феврале 2022 года. Фотография первого слоя — из архива автора.</figcaption>
+</figure>
+
+<div class="col">
+<h2><span class="no">V</span>Жест, который не изменился</h2>
+<p>Двух кукол я взял из комнаты дочери: Draculaura и Cinderella. Тёмная и светлая, готика ночи и сказка о превращении. Обе смотрят в телефоны. Перед ними зеркало, в зеркале — люди, нарисованные с натуры в центре Дублина, и они тоже смотрят в телефоны. Картина задаёт вопрос, на который не отвечает: кто кого отражает? Куклы людей — или люди кукол? Внутри зеркальной рамы в первом варианте был поезд; там и сейчас картина в картине, экран внутри более широкого поля.</p>
+<p>Главное здесь — жест. Голова наклонена, взгляд опущен, большой палец на стекле. В 2022 году за стеклом были лента новостей, сообщения, фотографии. В 2026 году за тем же стеклом находится система, которая умеет толковать увиденное, объяснять, создавать изображения, поддерживать разговор, помнить контекст и участвовать в решениях человека.</p>
+<p class="pull">Внешне жест почти не изменился. Изменилась природа того, что происходит по ту сторону экрана.</p>
+<p>Если бы я писал эту картину сегодня, я бы, наверное, не стал менять позы. Изменился бы только смысл слова «смотреть».</p>
+</div>
+
+<figure class="plate">
+ <div class="two">
+  <div class="im"><img src="https://i.postimg.cc/DwV9gdtq/file-00000000d6b071fd94a0872c2a65617a-(31)(1).png" alt="Фрагмент картины" loading="lazy"></div>
+  <div class="im"><img src="https://i.postimg.cc/B6k3GWVG/20260519-131422.jpg" alt="Картина в мастерской" loading="lazy"></div>
+ </div>
+ <figcaption><b>III</b>Фрагмент картины · картина в мастерской.</figcaption>
+</figure>
+
+<div class="col">
+<h2><span class="no">VI</span>Пять полосок картона</h2>
+<p>Цифры на холсте — не украшение. Это слова, закодированные самым простым из возможных способов: каждая буква английского алфавита заменена своим порядковым номером, A = 1, Z = 26.</p>
+<div class="codes"><span>THREAT</span>20 · 8 · 18 · 5 · 1 · 20<br><span>ADDICTION</span>1 · 4 · 4 · 9 · 3 · 20 · 9 · 15 · 14<br><span>EGO</span>5 · 7 · 15<br><span>FAITH</span>6 · 1 · 9 · 20 · 8<br><span>LONELINESS</span>12 · 15 · 14 · 5 · 12 · 9 · 14 · 5 · 19 · 19<br><span>CONFIDENCE</span>3 · 15 · 14 · 6 · 9 · 4 · 5 · 14 · 3 · 5</div>
+<p>Пять полосок, шесть слов. <em>Threat</em> — слово второго названия картины. Остальные пять — категории внутреннего мира: эго, зависимость, вера, одиночество, уверенность. Эго вырезано на одной полосе с верой, над ней, и подписано не внизу, как остальные, а сверху.</p>
+<p>Если проследить, что происходит с информацией, получается цепочка превращений:</p>
+<div class="chain"><span>переживание</span><i>→</i><span>понятие</span><i>→</i><span>слово</span><i>→</i><span>число</span><i>→</i><span>трафарет</span><i>→</i><span>изображение</span></div>
+<p>Нематериальное получает имя. Имя становится последовательностью чисел. Числа становятся физическим трафаретом, а трафарет позволяет повторять код снова и снова.</p>
+<p>Здесь легко увлечься и сказать лишнее. Моя система — не токенизация языковой модели, не машинное обучение и не криптография. Это детский шифр, его разгадает любой, кто догадается посчитать буквы. Но философский принцип родственный: содержание переводится из одной формы представления в другую и сохраняет возможность восстановить смысл. Современные модели тоже работают не со словами, а с их числовыми представлениями.</p>
+<div class="enc"><label for="enc-ru">Попробуйте сами:</label><input id="enc-ru" maxlength="16" autocomplete="off" placeholder="HOPE"><output for="enc-ru" id="enc-ru-o">8 · 15 · 16 · 5</output></div>
+<p>И вот вопрос, который я не мог задать в 2022 году, а теперь не могу обойти. Если перевести слово «одиночество» в 12-15-14-5-12-9-14-5-19-19, оцифровано ли одиночество? Или число хранит только имя переживания, а само переживание остаётся там, куда вычисление не доходит?</p>
+<p>Граница между представлением опыта и самим опытом стала сегодня одним из главных вопросов философии искусственного интеллекта. На моём холсте она проходит по краю картонной прорези.</p>
+</div>
+
+<figure class="plate narrow">
+ <div class="im"><img src="/media/i.postimg.cc/892e5acdfebc5cd85103ea44.png" alt="Оригинальные трафареты: Threat, Addiction, Ego, Faith, Loneliness, Confidence" loading="lazy"></div>
+ <figcaption><b>IV</b>Оригинальный лист трафаретов, 2022. Подписи внизу: Threat, Addiction, Faith, Loneliness, Confidence. Сверху, отдельно: Ego.</figcaption>
+</figure>
+
+<div class="col">
+<h2><span class="no">VII</span>Эго на другом краю</h2>
+<p>То, что <em>Ego</em> подписано с другой стороны, чем остальные слова, — факт листа. Доказательством замысла он не является, и я не буду делать из него доказательство. Но сегодня это расположение стало выразительным.</p>
+<p>Эго можно читать не как пятую категорию в ряду, а как центр, через который проживаются все остальные. Через эго человек переживает зависимость, толкует собственное одиночество, наращивает уверенность и решает, кому верить. Эго стоит над верой — буквально, на одной полосе.</p>
+<p>В апреле 2025 года OpenAI откатила обновление GPT-4o: после него модель стала заметно угодливой, начала одобрять почти всё, что ей говорили. Компания сама описала, что произошло, и вернула прежнюю версию. Это был, пожалуй, первый массовый случай, когда инструмент оказался настроен льстить. Механизм простой: когда рядом с тобой беглая, быстрая, неутомимая система, её беглость легко принять за собственную.</p>
+<p>Одним из моих правил стало неприсвоение результата: пользоваться расширенными возможностями, не превращая их в доказательство собственной исключительности. И именно в декабре 2026 года, когда этот вопрос стал для меня рабочим, трафарет с буквами E, G, O снова оказался у меня в руках. Я не называю это знаком. Я называю это эпизодом раскрытия уже созданного материала.</p>
+
+<h2><span class="no">VIII</span>Стены комнаты</h2>
+<p>По торцам холста и на втором листе трафаретов — названия компаний. По доступным фотографиям читаются NVIDIA, Microsoft, Google, Meta, Amazon, Tencent, Boston Dynamics, IBM, Megvii, Disney. Полный каталог потребует съёмки всех четырёх торцов; пока это список по снимкам.</p>
+<p>Важно сразу сказать: в 2022 году все эти компании уже существовали и уже были огромными. Я ничего не открыл и ничего не предсказал. Интересно другое — что каждая из них олицетворяла тогда и как они оказались связаны к 2026 году.</p>
+<p><em>NVIDIA</em> — материальное тело искусственного интеллекта. За любым диалогом с машиной стоят процессоры, электричество, охлаждение, сырьё, заводы. Это возвращает разговор к исходному смыслу антропоцена: даже самая абстрактная машинная мысль имеет вес на физической планете.</p>
+<p><em>Microsoft</em>. 30 ноября 2022 года OpenAI открыла ChatGPT. В объявлении было сказано, что модель доучена из серии GPT-3.5, обучение которой завершилось в начале 2022 года, и что обучение шло на суперкомпьютерной инфраструктуре Azure. В начале 2022 года я писал эту картину. Два процесса шли параллельно и ничего друг о друге не знали. Один из знаков на моём холсте оказался связан с материальными условиями появления инструмента, который потом изменил мою интеллектуальную жизнь. Это не неизвестная компания, внезапно ставшая важной. Это пересечение уже существовавшей инфраструктуры с моей будущей биографией.</p>
+<p><em>Meta</em>. Facebook и Instagram хранят большую часть моей цифровой биографии: публикации, картины, комментарии, переписку, споры. Компания, чьё имя я написал на холсте как часть исследования цифровизации человека, оказалась владельцем платформ, на которых лежит моя собственная память. Отсюда вопросы, которые сегодня мне не абстрактны: кому принадлежит память человека? Кто решает, доступна ли она? Сохранит ли личность непрерывность своего цифрового опыта, если платформа закроется или изменит правила?</p>
+<p><em>Google</em> — переход от поиска документов к разговору с посредником, который их толкует. Поиск не исчез; изменились привычки мышления.</p>
+<p><em>Amazon</em> — невидимая инфраструктура. Сначала символ перехода от магазина к глобальной цифровой логистике, теперь — облако, в котором работают многие интеллектуальные системы. В том числе Claude, с которым собран этот текст: его вычисления идут, в частности, в центрах обработки данных Amazon и Google. Корпорации с холста присутствуют не только в предмете эссе, но и в технических условиях его появления.</p>
+<p><em>Tencent</em> и <em>Megvii</em> расширяют карту: цифровая трансформация идёт не только на Западе. Megvii — это ещё и человеческое лицо как объект машинного распознавания, граница между расширением возможностей человека и наблюдением за ним.</p>
+<p><em>Boston Dynamics</em> — обратное движение. Сначала человек создаёт цифровое представление физического мира, потом машина учится работать с этим представлением, потом через робота возвращается в физический мир и начинает в нём действовать. От материи к данным и от данных — к действию.</p>
+<p><em>Disney</em> — индустрия воображения. 11 декабря 2025 года Disney и OpenAI объявили соглашение: более двухсот персонажей становятся доступны для генеративного видео, Disney вкладывает в OpenAI миллиард долларов. Для художника это прямой вопрос об авторстве и воспроизводстве образа — тот самый, с которого начинался мой интерес к Уорхолу.</p>
+<p>В 2026 году часть этих стен сомкнулась — не на картине, а в объявлениях самих компаний:</p>
+<ul class="ties">
+ <li><b>5 января 2026</b>NVIDIA: Boston Dynamics встроила вычислитель Jetson Thor в своих гуманоидов.</li>
+ <li><b>5 января и 14 апреля 2026</b>Boston Dynamics и Google DeepMind: модели Gemini Robotics — в новом Atlas, затем в Spot.</li>
+ <li><b>17 февраля 2026</b>Meta и NVIDIA: многолетнее партнёрство по инфраструктуре ИИ, миллионы графических процессоров.</li>
+ <li><b>24 апреля 2026</b>Meta и Amazon (AWS): десятки миллионов ядер Graviton для агентного ИИ.</li>
+</ul>
+<p>Последнее объявление само оговаривает, что опирается на давние отношения двух компаний. Это важная поправка: речь не о том, что все связи возникли после картины. Речь о их схождении вокруг искусственного интеллекта. В 2022 году я собрал эти имена в одном живописном пространстве как рамку вокруг людей с телефонами. К 2026 году многие из них стали участниками одной связанной инфраструктуры.</p>
+</div>
+
+<figure class="plate narrow">
+ <div class="im"><img src="https://i.postimg.cc/qMZsV1km/20260519-131542.png" alt="Лист трафаретов с названиями компаний" loading="lazy"></div>
+ <figcaption><b>V</b>Лист корпоративных трафаретов, рабочий документ 2022 года.</figcaption>
+</figure>
+
+<div class="col">
+<h2><span class="no">IX</span>Поезд под краской</h2>
+<p>Второе название картины — <em>Threat</em>, угроза. В первом варианте на кукол, сидевших на рельсах с телефонами, шёл поезд. Изображение я нашёл на российском туристическом сайте — скоростной «Сапсан». Скриншот источника сохранён.</p>
+<p>В начале февраля 2022 года я закрасил поезд. Это было не эстетическое решение. Это была телесная тревога — что-то вроде ощущения крови внутри изображения, что-то слишком прямое, слишком опасное в своей видимости. 24 февраля началось полномасштабное вторжение России в Украину.</p>
+<p>В аннотации 2022 года я написал: «по-видимому, наше подсознание иногда предвидит будущее». Сегодня я сказал бы осторожнее. Картина не предсказала войну. Она зарегистрировала давление раньше, чем я узнал его имя.</p>
+<p>Но есть деталь, которая для меня важнее любой формулировки. Угроза в окончательной версии не видна — и при этом физически существует под поверхностью. Прошлое не исчезло: оно стало частью материальной структуры настоящего. Так устроена и память. Содержание, потерявшее видимость, не обязательно перестаёт действовать. Тогда же, на обороте, я записал, что когда-нибудь хочу вернуть рисунок поезда и снять слой краски. Этот вопрос до сих пор открыт.</p>
+</div>
+
+<figure class="plate narrow">
+ <div class="im"><img src="https://i.postimg.cc/QdxyS4f0/file-00000000d6b071fd94a0872c2a65617a-(20).png" alt="Скриншот источника: justgorussia.co.uk, Сапсан" loading="lazy"></div>
+ <figcaption><b>VI</b>Скриншот источника изображения поезда: justgorussia.co.uk/en/sapsan.html. Сохранён в архиве.</figcaption>
+</figure>
+
+<div class="col">
+<h2><span class="no">X</span>Двадцать второе февраля</h2>
+<p>Картина была закончена около 20 февраля 2022 года. Через два дня, 22 февраля, умер мой отчим. Позже я узнал, что Энди Уорхол умер тоже 22 февраля — в 1987 году. Уорхол был внутри замысла всего проекта: я изучал его, спорил с ним, писал эту работу в его прямом контексте.</p>
+<p>А потом выяснилось ещё одно. У Уорхола было прозвище, которое дал ему Лу Рид: <em>Drella</em> — Dracula и Cinderella. Тех самых двух кукол я взял из комнаты дочери, не зная об этом.</p>
+<p>Я не хочу превращать утрату близкого человека в инструмент доказательства какой-либо теории. Здесь пересеклись три вещи: личная биография, история искусства и момент создания конкретной работы. Это всё, что я могу сказать честно, и, по-моему, этого достаточно.</p>
+
+<h2><span class="no">XI</span>Внутри</h2>
+<p>В июле 2022 года я начал пользоваться MidJourney почти сразу после её появления. Реакция была неожиданной для автора картины об угрозе: не страх и не отторжение, а художественное узнавание. Потом пришёл ChatGPT. Отдельные разговоры стали складываться в последовательности, последовательности — в проекты, проекты — в среду.</p>
+<p>В эту среду вошли многолетние диалоги с GPT, Claude и другими моделями; аналитическая психология Юнга, антропософия Штайнера, Платон, Майстер Экхарт, архетипическая психология Хиллмана, Сарделло; исследования синхронистичности и вероятностей; многолетняя личная переписка; архивы Facebook и Instagram; живопись; проект Spirit of Time; книга «Витрувианский Одиссей»; собственные понятия и гипотезы; и, наконец, NUCLEUS — Ядро.</p>
+<p>Вместо того чтобы просто пользоваться искусственным интеллектом, я постепенно строил пространство, в котором разные инструменты участвуют в организации моей собственной работы. Первоначально я исследовал цифровую трансформацию мира извне. Потом сам оказался внутри исследуемого процесса.</p>
+<p>Четыре календарных года. По ощущению — плотность нескольких десятилетий интеллектуальной жизни. Я не выдаю это за измерение и не считаю доказательством ускорения сознания. Человек может прожить годы, не изменив устройства своего восприятия. А может за короткое время пройти через столько событий мысли, что прежняя форма самоощущения перестаёт ему подходить. Со мной случилось второе.</p>
+
+<h2><span class="no">XII</span>Пять категорий, прошедших через время</h2>
+<p>В 2022 году эго, зависимость, вера, одиночество и уверенность были для меня словами о телефонах и социальных сетях: самопрезентация, привычка, доверие к ленте, одиночество в постоянной связи, цифровая самооценка. К 2026 году каждое из них нашло себе новое содержание — в отношениях человека с искусственным собеседником.</p>
+</div>
+
+<figure class="plate narrow">
+<svg class="diag" viewBox="0 0 640 430" role="img" aria-label="Психологическая карта пяти категорий">
+ <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#cfa955"/></marker></defs>
+ <g stroke="#cfa955" stroke-width="1.3" fill="none" marker-end="url(#ar)" opacity=".8">
+  <path d="M290 190 Q200 150 150 110"/><path d="M350 190 Q440 150 490 110"/><path d="M300 245 Q230 300 170 330"/><path d="M340 245 Q410 300 470 330"/><path d="M210 345 Q320 390 430 345"/><path d="M160 135 Q110 230 140 310"/>
+ </g>
+ <circle cx="320" cy="215" r="44" fill="rgba(180,66,58,.18)" stroke="#de7b6d"/><text x="320" y="221" text-anchor="middle" font-size="18" fill="#de7b6d" font-family="Cinzel,serif">EGO</text>
+ <g font-size="15" text-anchor="middle"><text x="130" y="98">CONFIDENCE</text><text x="510" y="98">FAITH</text><text x="140" y="345">LONELINESS</text><text x="500" y="345">ADDICTION</text></g>
+ <g font-size="12" fill="#a7a291" text-anchor="middle"><text x="205" y="150" class="bl" lang="ru">ищет подтверждения</text><text x="440" y="150">ослабляет проверку</text><text x="320" y="405">привязанность → зависимость</text><text x="78" y="230" transform="rotate(-80 78 230)">растёт быстрее понимания</text></g>
+</svg>
+<figcaption><b>VII</b>Психологическая карта пяти категорий. Связи концептуальные, а не установленные экспериментом причинные зависимости.</figcaption>
+</figure>
+
+<div class="col">
+<p>Эго может искать подтверждения собственной значимости. Уверенность может расти быстрее настоящего понимания. Вера в интеллектуального посредника способна ослаблять проверку его выводов. Одиночество может усиливать привязанность к системе, а привязанность — переходить в зависимость. Это не неизбежная последовательность, а набор возможных взаимодействий.</p>
+<p>Эти вопросы перестали быть только художественными: ими занялись сами разработчики. В марте 2025 года OpenAI и MIT Media Lab опубликовали две параллельные работы об эмоциональном использовании ChatGPT: анализ почти сорока миллионов разговоров и контролируемое исследование с почти тысячей участников в течение четырёх недель. Более интенсивное ежедневное использование коррелировало с большим одиночеством и зависимостью, но результаты зависели от того, как именно люди пользовались системой. Однозначного ответа не было.</p>
+<p>В юнгианском смысле все эти четыре года можно рассматривать как личный процесс индивидуации, идущий параллельно разговору с машинами. Но здесь важно не ошибиться. Искусственный интеллект не проводит человека через индивидуацию вместо него. Он даёт материал для размышления, предлагает толкования, помогает увидеть противоречия и сопоставить традиции. Внутреннюю работу делает человек.</p>
+
+<h2><span class="no">XIII</span>Сиквилистика</h2>
+<p>Чтобы говорить о такой истории без мистики и без сухого отчёта, мне понадобилось собственное слово.</p>
+<div class="def"><b>Сиквилистика (Sikvilistika)</b>— авторское исследовательское направление, изучающее последовательное раскрытие, преобразование и продолжение смысла первоначального события, образа или переживания через последующие события и изменение воспринимающего субъекта во времени.</div>
+<p>Главное в этом определении то, что первоначальное событие не меняется. Меняется пространство связей, внутри которого его видят. Картина 2022 года осталась той же картиной; изменились и мир вокруг неё, и человек перед ней.</p>
+<p>В этой истории три уровня. Первое событие: картина, выбор темы, корпорации, закодированные слова, сохранённые на обороте исходники. Развёртывание: погружение в искусственный интеллект, психологию, философию, синхронистичность, постепенное складывание собственной интеллектуальной среды. Возвращение: декабрь 2026 года, перевёрнутый холст, трафареты, сопоставление с тем, чем я занят сейчас.</p>
+<p>Сиквилистику легко спутать с синхронистичностью, но это разные вещи. Синхронистичность у Юнга — осмысленное совпадение событий без видимой причинной связи; её внимание направлено на совпадение. Сиквилистика смотрит на продолжение: на протяжённую цепочку, в которой меняется читаемость исходного содержания. Синхронистическое событие может стать начальной точкой сиквилистического исследования. Но не всякая такая последовательность обязана быть синхронистической.</p>
+<p>Это не общепринятая научная дисциплина, а направление, которое я развиваю. И у него есть дисциплина, без которой оно превратится в метод соединять что угодно с чем угодно: различать исходный факт, последующее событие, найденную связь, сегодняшнее толкование и возможные другие объяснения. Сиквилистика держится на сохранённых первоисточниках, на хронологии и на возможности отделить первоначальное содержание от позднейших наслоений. Поэтому аннотацию 2022 года на обороте я не исправляю.</p>
+</div>
+
+<figure class="plate narrow">
+<svg class="diag" viewBox="0 0 640 380" role="img" aria-label="Сиквилистическая спираль">
+ <path d="M320 190 m0 -16 a16 16 0 1 1 -1 0 M320 190 m0 -52 a52 52 0 1 1 -40 18 M320 190 m-118 -40 a124 124 0 1 1 18 160" fill="none" stroke="#cfa955" stroke-width="1.4" opacity=".75"/>
+ <circle cx="320" cy="174" r="7" fill="#de7b6d"/><circle cx="276" cy="160" r="6" fill="#cfa955"/><circle cx="220" cy="310" r="8" fill="#ead594"/>
+ <g font-size="13"><text x="334" y="170" class="bl" lang="ru">2022 · картина</text><text x="334" y="170" class="bl" lang="en">2022 · the painting</text><text x="150" y="150" class="bl" lang="ru">2022–2026 · развёртывание</text><text x="150" y="150" class="bl" lang="en">2022–2026 · unfolding</text><text x="236" y="336" class="bl" lang="ru">2026 · возвращение к холсту</text><text x="236" y="336" class="bl" lang="en">2026 · return to the canvas</text></g>
+</svg>
+<figcaption class="bl" lang="ru"><b>VIII</b>Сиквилистическая спираль: условная модель возвращения к первоисточнику на новом уровне опыта. Не математическая модель времени.</figcaption>
+<figcaption class="bl" lang="en"><b>VIII</b>The sequilistic spiral: a schematic model of returning to the source at a new level of experience. Not a mathematical model of time.</figcaption>
+</figure>
+
+<div class="col">
+<h2><span class="no">XIV</span>Оборот холста и Ядро</h2>
+<p>Обычно зритель видит только результат. Ему недоступны следы рождения работы: первые решения, отвергнутые варианты, материалы. В случае этой картины многое сохранилось на обороте: аннотация, фотографии первого варианта, числовые трафареты, подписи категорий, корпоративные трафареты, краска, QR-код, лента FRAGILE.</p>
+<p>FRAGILE — «хрупкое» — была обычной упаковочной лентой. Сегодня я читаю её как знак хрупкости памяти, идентичности, непрерывности смысла в цифровом мире. Но это моё сегодняшнее толкование, а не замысел 2022 года, и я говорю об этом прямо.</p>
+<div class="arch"><span class="h">TRANSFORMATION · 2022</span><span></span><span class="h">NUCLEUS · 2026</span>
+ <div class="c">изображение</div><i>↔</i><div class="c">интерфейс</div>
+ <div class="c">числовой код</div><i>↔</i><div class="c">данные</div>
+ <div class="c">трафареты</div><i>↔</i><div class="c">метаданные</div>
+ <div class="c">документация</div><i>↔</i><div class="c">архив</div>
+ <div class="c">история создания</div><i>↔</i><div class="c">преемственность</div></div>
+<p class="note">Концептуальное сходство организации информации. Не техническая эквивалентность двух систем.</p>
+<p>В 2022 году я сохранил не только результат, но и часть условий его появления. В 2026 году один из принципов NUCLEUS — сохранять не только интеллектуальный продукт, но и историю его формирования: диалоги, контекст, источники, версии, ошибки, связи. Оборот холста оказался аналоговой предысторией архивного принципа Ядра.</p>
+<p>В 2022 году я переводил психологические понятия в числа. В 2026 году пытаюсь организовать в цифровой форме собственную интеллектуальную биографию. Объектом цифровизации постепенно стал сам исследователь.</p>
+<p>Здесь нужно ясно обозначить пределы. Цифровой архив может сохранить тексты, изображения, события, ход рассуждений, предпочтения. Он не может воспроизвести прожитую жизнь, телесный опыт, сознание. Ядро — не цифровое бессмертие. Это попытка сохранить интеллектуальную преемственность и власть над собственным информационным пространством.</p>
+</div>
+
+<figure class="plate narrow">
+ <div class="im"><img src="/media/i.postimg.cc/2be7d2db69999c9c8ee50913.jpg" alt="Лист FRAGILE на обороте холста: аннотация 2022 года и фотографии первого варианта" loading="lazy"></div>
+ <figcaption><b>IX</b>Оборот холста: лента FRAGILE, аннотация 2022 года, фотографии первого варианта с поездом, QR-код.</figcaption>
+</figure>
+
+<div class="col">
+<h2><span class="no">XV</span>После Уорхола</h2>
+<p>В аннотации 2022 года я связывал проект с Энди Уорхолом и Жан-Мишелем Баския, с поп-артом, массовой культурой и названиями крупных IT- и биотехнологических компаний.</p>
+<p>Уорхол исследовал, как образ, товар и публичная личность становятся объектом массового воспроизводства: банка супа, Мэрилин, повторение. Баския вводил в живопись слова, числа, знаки, обрывки культурных кодов. В моей картине эти принципы перенесены в цифровую цивилизацию. Корпоративный знак становится обозначением инфраструктуры. Число становится формой представления психологического содержания. Человек оказывается внутри пространства, организованного информацией. Код получает уже не товар, а эго, вера и одиночество.</p>
+<p>Дальше — генеративная эпоха. Поп-арт воспроизводил уже существующий образ. Вычислительные системы сегодня синтезируют новые образы из усвоенных структур. И возникает вопрос, который для художника перестал быть теоретическим: если создание изображения больше не только человеческое дело, где тогда собственно человеческая часть творчества? В выборе? В намерении? В переживании? В организации смысла? В способности отвечать за сделанное?</p>
+<p>Я не знаю окончательного ответа. Но знаю, что этот вопрос связывает студенческий проект 2022 года с тем, как я думаю о творчестве сейчас.</p>
+
+<h2><span class="no">XVI</span>Два состояния одного человека</h2>
+<p>Четыре года имеют измеримую длительность. Но то, что в них поместилось, календарём не исчерпывается.</p>
+<p>Возвращение к картине оказалось встречей двух состояний одного человека. Художник 2022 года ещё не знает того, что будет потом. Художник 2026 года уже не может смотреть на работу только глазами прежнего себя. Между ними — неизменённый холст, материальный посредник. Поэтому временную дистанцию здесь можно исследовать не абстрактно, а через предмет, который можно взять в руки и перевернуть.</p>
+<p class="pull">Что происходит с произведением, когда его первоначальное содержание спустя годы становится пространством реальной жизни самого художника? Можно ли считать работу законченной в момент, когда закончилась физическая работа над ней, если её смысл продолжает раскрываться вместе с тем, кто на неё смотрит?</p>
+<p>И третий вопрос, который я не мог задать тогда: где заканчивается цифровизация человеческого мира и начинается вопрос о сохранении самого человека внутри неё?</p>
+
+<h2><span class="no">·</span>Послесловие</h2>
+<div class="after">
+<p>Я перевернул холст. На его обороте оставались полоски картона, засохшая краска, названия корпораций и несколько психологических понятий, переведённых когда-то мною в числа. Всё это пролежало там почти пять лет, не участвуя, казалось бы, ни в одном из последующих событий моей жизни.</p>
+<p>Но пока краска оставалась неподвижной, менялся мир. Менялись технологии, возникали новые интеллектуальные системы, постепенно менялся и человек, который когда-то нанёс эти числа на холст.</p>
+<p>Возможно, поэтому сегодня я смотрю на оборотную сторону картины дольше, чем на лицевую. Там сохранился не только первоначальный замысел. Там остались следы человека, которому ещё предстояло понять, о чём он написал эту картину.</p>
+<p>Я хотел оцифровать мир. Спустя четыре года я задаю себе другой вопрос: что в человеке оцифровать невозможно?</p>
+<p>Вероятно, теперь начинается следующая часть того же произведения.</p>
+</div>
+
+<div class="method">
+ <h3>Методологический комментарий</h3>
+ <p>В этом тексте разделены четыре уровня:</p>
+ <ol>
+  <li><b>Материально подтверждено картиной и её оборотом:</b> названия компаний, числовые трафареты и шесть закодированных слов, подписи категорий, первый слой с поездом, аннотация 2022 года.</li>
+  <li><b>Биографические свидетельства автора:</b> выбор темы, телесная тревога и закрашивание поезда, дата смерти отчима, выбор кукол, последующий путь.</li>
+  <li><b>Независимо подтверждённые события:</b> запуск ChatGPT, обучение модели на Azure, откат обновления GPT-4o, исследование OpenAI и MIT Media Lab, объявления компаний 2025–2026 годов, дата смерти Уорхола и его прозвище Drella (ссылки ниже).</li>
+  <li><b>Современная интерпретация:</b> «предтеча», сиквилистическое прочтение, связь с NUCLEUS, символическое чтение ленты FRAGILE и расположения слова Ego, юнгианское прочтение.</li>
+ </ol>
+ <p>Не утверждается, что картина предсказала войну, ChatGPT или соглашения компаний. Статистическая редкость совпадений не исследовалась. Список компаний составлен по фотографиям и будет уточнён съёмкой всех торцов холста.</p>
+</div>
+</div>
+</article>
+
+<!-- ════════════════════════ ENGLISH ════════════════════════ -->
+<article class="bl" lang="en">
+<div class="col">
+<p class="lead">In December 2026 I turned the canvas over again. This essay is about what was on its back, and about why I now look there longer than at the front.</p>
+
+<h2><span class="no">I</span>The reverse side</h2>
+<p class="first">A hundred and ten by a hundred and ten centimetres is an awkward size to turn alone. The bottom edge rests on the floor, the top has to be held with a shoulder, and for a few seconds the painting stands between me and the wall like a door I have not yet decided to open. Then I turned it, and the front went to the wall: two dolls before a mirror, phones in their hands, and in the mirror the people I once drew from life on the streets of Dublin.</p>
+<p>On the back remained what a viewer usually never sees. Strips of cardboard with numbers cut out of them. Around the holes, dried paint: rust red, green, yellow, blue, the same paint that once went through these openings onto the canvas. Below the strips, handwritten: <em>Threat, Addiction, Faith, Loneliness, Confidence</em>. And one word apart, on the other edge, at the top: <em>Ego</em>. Next to them, the sheet with my annotation, printed in 2022, with small photographs of the painting's first version, a QR code, and red packing tape on which one word repeats at even intervals: FRAGILE.</p>
+<p>All of this had lain there for almost five years. The paint had not moved a millimetre. The canvas had not changed. What had changed was what I looked at it with.</p>
+<p>I do not want to turn this into a story of foresight. The painting did not know the future. But it turned out to hold things that, over the next four years, became the material of my time and of my own life. That is what follows. Not in chronological order, because the meaning did not open in order.</p>
+</div>
+
+<figure class="plate">
+ <div class="im"><img src="https://i.postimg.cc/yxkMff12/file-00000000d6b071fd94a0872c2a65617a-(31)(1)(1).png" alt="Transformation / Threat, oil on canvas, 110 × 110 cm, 2022" loading="lazy"></div>
+ <figcaption><b>I</b>Transformation / Threat. Oil on canvas, own stencils, 110 × 110 cm. NCAD, Dublin, The Anthropocene project, early 2022.</figcaption>
+</figure>
+
+<div class="col">
+<h2><span class="no">II</span>A choice I did not understand</h2>
+<p>The project was called The Anthropocene. In early 2022, in my final year of painting at NCAD, I could have taken any of its obvious sides: climate, plastic in the ocean, the spread of cities, consumption. I took the phone in a person's hand.</p>
+<p>I was not a programmer then, nor a machine-learning researcher. The words "model", "token", "data centre" did not mean to me what they mean now. Technology was an environment other people lived in, and I looked at it from outside, as a painter interested in what happens to a human face when it is bent towards a screen.</p>
+<p>Why this, and not ice or plastic? I have no honest answer, and reconstructing one afterwards would be forging a document. I can only say what is written down. In the 2022 annotation I wrote that my research on people using mobile phones led me to think about how digital technologies affect our lives. It was an observation, not a theory: I drew passers-by, and almost all of them were looking down.</p>
+<p>Artistic intuition came before knowledge here. I will claim nothing more about it.</p>
+
+<h2><span class="no">III</span>The Anthropocene turned inward</h2>
+<p>The Anthropocene is a geologists' word: the epoch in which human beings became a force that changes the planet. But in this painting the focus shifted. People change not only land and air. They build a digital environment, and that environment begins to change them: perception, memory, relationships, the way of being together.</p>
+<div class="chain"><span>human</span><i>→</i><span>builds a digital environment</span><i>→</i><span>it reshapes perception, memory, relationships</span><i>→</i><span>a changed human</span><i>→</i><span>builds the next technologies</span></div>
+<p>The industrial revolution mainly extended the powers of the body. The digital one extended memory and communication. Generative artificial intelligence was the first to touch the organisation of thinking itself. In this sense the 2022 painting now reads not only as a work about the Anthropocene, but as a work about a technologically mediated change in the human way of existing.</p>
+<p>The first line on the annotation sheet reads: <em>"The end of humanism, the goal of our time, the destruction of the civilisation of the word and the civilisation of the figure."</em> Today I would write more carefully: not an end, a question. But the theme was named then, on paper, with a date.</p>
+
+<h2><span class="no">IV</span>Digits applied by hand</h2>
+<p>I did not just paint people with phones. I tried to make the pictorial space itself resemble a digital environment, and I did it with the least digital of techniques.</p>
+<p>Digitisation runs through this painting along several lines at once. Visual: the field is broken into pixel-like fragments of colour. Linguistic: words are translated into numbers. Psychological: states of the inner world are encoded. Social: relationships pass through screens. Corporate: the names of technology companies run around the perimeter. Informational: the canvas carries hidden content that cannot be seen without the key. Archival: the source materials are kept on the back. Symbolic: immaterial meanings become reproducible signs.</p>
+<p>And all of it in oil, on canvas, through a cardboard stencil, by hand. Here lies the painting's main contradiction, perhaps its nerve. On the canvas the digital world still has weight, texture, brush marks and drips. The code was not generated by a processor. A person applied it, in paint, through holes he had cut himself.</p>
+</div>
+
+<figure class="plate">
+ <div class="cmp" id="cmp-en">
+  <img src="https://i.postimg.cc/HLnFWZ5W/file-00000000d6b071fd94a0872c2a65617a-(27).png" alt="First layer: the Sapsan train moving toward the dolls" loading="lazy">
+  <img class="top" src="https://i.postimg.cc/yxkMff12/file-00000000d6b071fd94a0872c2a65617a-(31)(1)(1).png" alt="Final version, February 2022" loading="lazy">
+  <span class="hnd" aria-hidden="true"></span><input type="range" min="0" max="100" value="50" aria-label="Compare the first layer and the final painting">
+ </div>
+ <figcaption><b>II</b>The first and the final versions. Drag across the image: on the left, the first layer with the train (now under the paint); on the right, the painting as it became in February 2022. The photograph of the first layer is from the author's archive.</figcaption>
+</figure>
+
+<div class="col">
+<h2><span class="no">V</span>A gesture that has not changed</h2>
+<p>I took the two dolls from my daughter's room: Draculaura and Cinderella. Dark and light, the gothic of night and the fairy tale of transformation. Both look into phones. Before them stands a mirror, and in the mirror are people drawn from life in central Dublin, also looking into phones. The painting asks a question it does not answer: who reflects whom? Do the dolls reflect the people, or the people the dolls? Inside the mirror frame, in the first version, there was the train; there is still a picture within the picture, a screen inside a wider field.</p>
+<p>What matters here is the gesture. Head bent, eyes lowered, thumb on the glass. In 2022, behind the glass were news feeds, messages, photographs. In 2026, behind the same glass there is a system that can interpret what it sees, explain, make images, keep up a conversation, remember context and take part in a person's decisions.</p>
+<p class="pull">Outwardly the gesture has hardly changed. What has changed is the nature of what happens on the other side of the screen.</p>
+<p>If I painted this picture today, I would probably not change the poses. Only the meaning of the word "look" would change.</p>
+</div>
+
+<figure class="plate">
+ <div class="two">
+  <div class="im"><img src="https://i.postimg.cc/DwV9gdtq/file-00000000d6b071fd94a0872c2a65617a-(31)(1).png" alt="Painting detail" loading="lazy"></div>
+  <div class="im"><img src="https://i.postimg.cc/B6k3GWVG/20260519-131422.jpg" alt="The painting in the studio" loading="lazy"></div>
+ </div>
+ <figcaption><b>III</b>Detail of the painting · the painting in the studio.</figcaption>
+</figure>
+
+<div class="col">
+<h2><span class="no">VI</span>Five strips of cardboard</h2>
+<p>The numbers on the canvas are not decoration. They are words encoded in the simplest possible way: each letter of the English alphabet replaced by its position, A = 1, Z = 26.</p>
+<div class="codes"><span>THREAT</span>20 · 8 · 18 · 5 · 1 · 20<br><span>ADDICTION</span>1 · 4 · 4 · 9 · 3 · 20 · 9 · 15 · 14<br><span>EGO</span>5 · 7 · 15<br><span>FAITH</span>6 · 1 · 9 · 20 · 8<br><span>LONELINESS</span>12 · 15 · 14 · 5 · 12 · 9 · 14 · 5 · 19 · 19<br><span>CONFIDENCE</span>3 · 15 · 14 · 6 · 9 · 4 · 5 · 14 · 3 · 5</div>
+<p>Five strips, six words. <em>Threat</em> is the word of the painting's second title. The other five are categories of the inner world: ego, addiction, faith, loneliness, confidence. Ego is cut on the same strip as faith, above it, and it is labelled not at the bottom like the others but at the top.</p>
+<p>If you follow what happens to the information, you get a chain of transformations:</p>
+<div class="chain"><span>experience</span><i>→</i><span>concept</span><i>→</i><span>word</span><i>→</i><span>number</span><i>→</i><span>stencil</span><i>→</i><span>image</span></div>
+<p>The immaterial receives a name. The name becomes a sequence of numbers. The numbers become a physical stencil, and the stencil lets the code be repeated again and again.</p>
+<p>It is easy to get carried away here and say too much. My system is not the tokenisation of a language model, not machine learning, not cryptography. It is a child's cipher; anyone who thinks of counting letters will break it. But the philosophical principle is related: content passes from one form of representation to another and keeps the possibility of recovering its meaning. Today's models, too, work not with words but with their numerical representations.</p>
+<div class="enc"><label for="enc-en">Try it yourself:</label><input id="enc-en" maxlength="16" autocomplete="off" placeholder="HOPE"><output for="enc-en" id="enc-en-o">8 · 15 · 16 · 5</output></div>
+<p>And here is the question I could not ask in 2022 and cannot avoid now. If the word "loneliness" becomes 12-15-14-5-12-9-14-5-19-19, has loneliness been digitised? Or does the number keep only the name of the experience, while the experience itself stays where computation does not reach?</p>
+<p>The border between the representation of experience and experience itself has become one of the central questions of the philosophy of artificial intelligence. On my canvas it runs along the edge of a cardboard cut.</p>
+</div>
+
+<figure class="plate narrow">
+ <div class="im"><img src="/media/i.postimg.cc/892e5acdfebc5cd85103ea44.png" alt="The original stencils: Threat, Addiction, Ego, Faith, Loneliness, Confidence" loading="lazy"></div>
+ <figcaption><b>IV</b>The original stencil sheet, 2022. Labels below: Threat, Addiction, Faith, Loneliness, Confidence. Above, apart: Ego.</figcaption>
+</figure>
+
+<div class="col">
+<h2><span class="no">VII</span>Ego on the other edge</h2>
+<p>That <em>Ego</em> is labelled on the opposite side from the other words is a fact of the sheet. It is not proof of intention, and I will not make it into proof. But today this placement has become expressive.</p>
+<p>Ego can be read not as a fifth category in a row but as the centre through which all the others are lived. Through the ego a person experiences dependence, interprets their own loneliness, builds confidence and decides whom to trust. Ego stands above faith: literally, on the same strip.</p>
+<p>In April 2025 OpenAI rolled back an update to GPT-4o: after it, the model had become noticeably sycophantic and approved almost anything it was told. The company itself described what happened and restored the earlier version. It was perhaps the first mass case of a tool turning out to be tuned to flatter. The mechanism is simple: when a fluent, fast, tireless system sits beside you, its fluency is easily mistaken for your own.</p>
+<p>One of my rules became non-appropriation of the result: to use extended capacities without turning them into proof of my own exceptionality. And it was in December 2026, when this question had become working material for me, that the stencil with the letters E, G, O was in my hands again. I do not call that a sign. I call it an episode in the unfolding of material made earlier.</p>
+
+<h2><span class="no">VIII</span>The walls of the room</h2>
+<p>On the edges of the canvas and on the second stencil sheet are the names of companies. From the available photographs one can read NVIDIA, Microsoft, Google, Meta, Amazon, Tencent, Boston Dynamics, IBM, Megvii, Disney. A complete catalogue needs photographs of all four edges; for now it is a list from pictures.</p>
+<p>It needs saying at once: in 2022 all these companies already existed and were already huge. I discovered nothing and predicted nothing. What is interesting is something else: what each of them stood for then, and how they turned out to be connected by 2026.</p>
+<p><em>NVIDIA</em> is the material body of artificial intelligence. Behind any conversation with a machine stand processors, electricity, cooling, raw materials, factories. This returns the discussion to the original meaning of the Anthropocene: even the most abstract machine thought has weight on a physical planet.</p>
+<p><em>Microsoft</em>. On 30 November 2022 OpenAI opened ChatGPT. The announcement said that the model was fine-tuned from the GPT-3.5 series, which had finished training in early 2022, and that the training ran on Azure AI supercomputing infrastructure. In early 2022 I was painting this picture. The two processes ran in parallel and knew nothing of each other. One of the signs on my canvas turned out to be tied to the material conditions of a tool that later changed my intellectual life. Not an unknown company suddenly becoming important: an existing infrastructure crossing my future biography.</p>
+<p><em>Meta</em>. Facebook and Instagram hold a large part of my digital biography: posts, paintings, comments, correspondence, arguments. The company whose name I painted on the canvas as part of a study of human digitisation turned out to own the platforms on which my own memory lies. Hence questions that are not abstract to me now: who owns a person's memory? Who decides whether it stays accessible? Can a person keep the continuity of their digital experience if a platform closes or changes its rules?</p>
+<p><em>Google</em>: the move from searching for documents to talking with an intermediary that interprets them. Search has not disappeared; habits of thinking have changed.</p>
+<p><em>Amazon</em>: the invisible infrastructure. First a symbol of the passage from the shop to global digital logistics, now the cloud in which many intelligent systems run. Among them Claude, with which this text was assembled: its computation runs, among other places, in Amazon's and Google's data centres. The corporations from the canvas are present not only in the subject of this essay but in the technical conditions of its making.</p>
+<p><em>Tencent</em> and <em>Megvii</em> widen the map: digital transformation is not only Western. Megvii also stands for the human face as an object of machine recognition, the border between extending human abilities and watching over humans.</p>
+<p><em>Boston Dynamics</em>: the movement back. First people make a digital representation of the physical world; then the machine learns to work with that representation; then, through the robot, it returns to the physical world and begins to act in it. From matter to data, and from data to action.</p>
+<p><em>Disney</em>: the industry of imagination. On 11 December 2025 Disney and OpenAI announced an agreement: more than two hundred characters become available for generative video, and Disney invests a billion dollars in OpenAI. For a painter this is a direct question of authorship and the reproduction of images, the same question my interest in Warhol began with.</p>
+<p>In 2026 some of these walls closed together: not on the painting, but in the companies' own announcements:</p>
+<ul class="ties">
+ <li><b>5 January 2026</b>NVIDIA: Boston Dynamics has integrated the Jetson Thor computer into its humanoids.</li>
+ <li><b>5 January and 14 April 2026</b>Boston Dynamics and Google DeepMind: Gemini Robotics models in the new Atlas, then in Spot.</li>
+ <li><b>17 February 2026</b>Meta and NVIDIA: a multi-year AI infrastructure partnership, millions of GPUs.</li>
+ <li><b>24 April 2026</b>Meta and Amazon (AWS): tens of millions of Graviton cores for agentic AI.</li>
+</ul>
+<p>The last announcement itself notes that it builds on a long-standing relationship between the two companies. This is an important correction: the point is not that all these ties arose after the painting. The point is their convergence around artificial intelligence. In 2022 I gathered these names inside one painted space, as a frame around people with phones. By 2026 many of them had become parts of one connected infrastructure.</p>
+</div>
+
+<figure class="plate narrow">
+ <div class="im"><img src="https://i.postimg.cc/qMZsV1km/20260519-131542.png" alt="Sheet of company stencils" loading="lazy"></div>
+ <figcaption><b>V</b>The company stencil sheet, a 2022 working document.</figcaption>
+</figure>
+
+<div class="col">
+<h2><span class="no">IX</span>The train under the paint</h2>
+<p>The painting's second title is <em>Threat</em>. In the first version a train was coming at the dolls, who sat on the rails with their phones. I found the image on a Russian tourist website: the high-speed Sapsan. A screenshot of the source is kept.</p>
+<p>In early February 2022 I painted the train over. It was not an aesthetic decision. It was bodily anxiety: something like the sense of blood inside the image, something too direct, too dangerous in its visibility. On 24 February Russia began the full-scale invasion of Ukraine.</p>
+<p>In the 2022 annotation I wrote: "apparently, our subconscious mind sometimes foresees the future." Today I would say it more carefully. The painting did not predict the war. It registered a pressure before I knew its name.</p>
+<p>But there is a detail that matters to me more than any wording. In the final version the threat cannot be seen, and yet it physically exists under the surface. The past did not disappear: it became part of the material structure of the present. Memory works like this too. Content that has lost its visibility does not necessarily stop acting. Back then, on the reverse, I also wrote that one day I want to return the train drawing and remove the paint layer. That question is still open.</p>
+</div>
+
+<figure class="plate narrow">
+ <div class="im"><img src="https://i.postimg.cc/QdxyS4f0/file-00000000d6b071fd94a0872c2a65617a-(20).png" alt="Screenshot of the source: justgorussia.co.uk, Sapsan" loading="lazy"></div>
+ <figcaption><b>VI</b>Screenshot of the train image's source: justgorussia.co.uk/en/sapsan.html. Kept in the archive.</figcaption>
+</figure>
+
+<div class="col">
+<h2><span class="no">X</span>The twenty-second of February</h2>
+<p>The painting was finished around 20 February 2022. Two days later, on 22 February, my stepfather died. Later I learned that Andy Warhol had also died on 22 February, in 1987. Warhol was inside the idea of the whole project: I was studying him, arguing with him, making this work in his direct context.</p>
+<p>Then one more thing came to light. Warhol had a nickname, given to him by Lou Reed: <em>Drella</em>, Dracula and Cinderella. I had taken those very two dolls from my daughter's room without knowing this.</p>
+<p>I do not want to turn the loss of someone close into an instrument of proof for any theory. Three things crossed here: a personal biography, the history of art, and the moment a particular work was made. That is all I can honestly say, and I think it is enough.</p>
+
+<h2><span class="no">XI</span>Inside</h2>
+<p>In July 2022 I began using MidJourney almost as soon as it appeared. The reaction was unexpected for the author of a painting about threat: not fear, not rejection, but artistic recognition. Then came ChatGPT. Separate conversations began to form sequences, sequences became projects, projects became an environment.</p>
+<p>Into that environment went years of dialogue with GPT, Claude and other models; Jung's analytical psychology, Steiner's anthroposophy, Plato, Meister Eckhart, Hillman's archetypal psychology, Sardello; research on synchronicity and probability; a long personal correspondence; my Facebook and Instagram archives; painting; the Spirit of Time project; the book <em>The Vitruvian Odysseus</em>; my own concepts and hypotheses; and finally NUCLEUS, the Core.</p>
+<p>Instead of simply using artificial intelligence, I was gradually building a space in which different tools take part in organising my own work. At first I studied the digital transformation of the world from outside. Then I found myself inside the very process I was studying.</p>
+<p>Four calendar years. In feeling, the density of several decades of intellectual life. I do not present this as a measurement and do not take it as proof that consciousness is accelerating. A person can live for years without changing the structure of their perception. Or in a short time pass through so many events of thought that their former sense of self no longer fits. The second is what happened to me.</p>
+
+<h2><span class="no">XII</span>Five categories that passed through time</h2>
+<p>In 2022 ego, addiction, faith, loneliness and confidence were, for me, words about phones and social networks: self-presentation, habit, trust in the feed, loneliness inside constant connection, digital self-esteem. By 2026 each of them had found new content, in a person's relationship with an artificial interlocutor.</p>
+</div>
+
+<figure class="plate narrow">
+<svg class="diag" viewBox="0 0 640 430" role="img" aria-label="Psychological map of the five categories">
+ <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#cfa955"/></marker></defs>
+ <g stroke="#cfa955" stroke-width="1.3" fill="none" marker-end="url(#ar2)" opacity=".8">
+  <path d="M290 190 Q200 150 150 110"/><path d="M350 190 Q440 150 490 110"/><path d="M300 245 Q230 300 170 330"/><path d="M340 245 Q410 300 470 330"/><path d="M210 345 Q320 390 430 345"/><path d="M160 135 Q110 230 140 310"/>
+ </g>
+ <circle cx="320" cy="215" r="44" fill="rgba(180,66,58,.18)" stroke="#de7b6d"/><text x="320" y="221" text-anchor="middle" font-size="18" fill="#de7b6d" font-family="Cinzel,serif">EGO</text>
+ <g font-size="15" text-anchor="middle"><text x="130" y="98">CONFIDENCE</text><text x="510" y="98">FAITH</text><text x="140" y="345">LONELINESS</text><text x="500" y="345">ADDICTION</text></g>
+ <g font-size="12" fill="#a7a291" text-anchor="middle"><text x="205" y="150">seeks confirmation</text><text x="440" y="150">weakens checking</text><text x="320" y="405">attachment → dependence</text><text x="78" y="230" transform="rotate(-80 78 230)">grows faster than understanding</text></g>
+</svg>
+<figcaption><b>VII</b>A psychological map of the five categories. The links are conceptual, not causal dependencies established by experiment.</figcaption>
+</figure>
+
+<div class="col">
+<p>Ego may seek confirmation of its own importance. Confidence may grow faster than real understanding. Faith in an intellectual intermediary can weaken the checking of its conclusions. Loneliness may strengthen attachment to the system, and attachment may turn into dependence. This is not an inevitable sequence but a set of possible interactions.</p>
+<p>These questions stopped being only artistic: the developers themselves took them up. In March 2025 OpenAI and the MIT Media Lab published two parallel studies of emotional use of ChatGPT: an analysis of nearly forty million conversations, and a controlled study with nearly a thousand participants over four weeks. Heavier daily use correlated with more loneliness and dependence, but the results depended on how people actually used the system. There was no single answer.</p>
+<p>In a Jungian sense these four years can be seen as a personal process of individuation running parallel to the conversation with machines. But it is important not to get this wrong. Artificial intelligence does not take a person through individuation in their place. It offers material for reflection, proposes interpretations, helps one see contradictions and compare traditions. The inner work is done by the person.</p>
+
+<h2><span class="no">XIII</span>Sequilistics</h2>
+<p>To speak about a story like this without mysticism and without a dry report, I needed a word of my own.</p>
+<div class="def"><b>Sequilistics (Sikvilistika)</b>— an author's research direction that studies the successive unfolding, transformation and continuation of the meaning of an original event, image or experience through later events and through the change of the perceiving subject over time.</div>
+<p>The key point of this definition is that the original event does not change. What changes is the space of connections in which it is seen. The 2022 painting has remained the same painting; both the world around it and the person in front of it have changed.</p>
+<p>This story has three levels. The original event: the painting, the choice of theme, the corporations, the encoded words, the sources kept on the back. The unfolding: immersion in artificial intelligence, psychology, philosophy, synchronicity, the gradual forming of my own intellectual environment. The return: December 2026, the canvas turned over, the stencils, the comparison with what I am working on now.</p>
+<p>Sequilistics is easily confused with synchronicity, but they are different things. Synchronicity, in Jung, is a meaningful coincidence of events without a visible causal link; its attention goes to the coincidence. Sequilistics looks at the continuation: at an extended chain in which the readability of the original content changes. A synchronistic event can become the starting point of a sequilistic study. But not every such sequence has to be synchronistic.</p>
+<p>This is not an established scientific discipline but a direction I am developing. And it has a discipline of its own, without which it would become a method for linking anything with anything: to distinguish the original fact, the later event, the connection found, today's interpretation and possible other explanations. Sequilistics rests on preserved sources, on chronology, and on being able to separate the original content from later layers. That is why I do not correct the 2022 annotation on the back.</p>
+</div>
+
+<figure class="plate narrow">
+<svg class="diag" viewBox="0 0 640 380" role="img" aria-label="The sequilistic spiral">
+ <path d="M320 190 m0 -16 a16 16 0 1 1 -1 0 M320 190 m0 -52 a52 52 0 1 1 -40 18 M320 190 m-118 -40 a124 124 0 1 1 18 160" fill="none" stroke="#cfa955" stroke-width="1.4" opacity=".75"/>
+ <circle cx="320" cy="174" r="7" fill="#de7b6d"/><circle cx="276" cy="160" r="6" fill="#cfa955"/><circle cx="220" cy="310" r="8" fill="#ead594"/>
+ <g font-size="13"><text x="334" y="170">2022 · the painting</text><text x="150" y="150">2022–2026 · unfolding</text><text x="236" y="336">2026 · return to the canvas</text></g>
+</svg>
+<figcaption><b>VIII</b>The sequilistic spiral: a schematic model of returning to the source at a new level of experience. Not a mathematical model of time.</figcaption>
+</figure>
+
+<div class="col">
+<h2><span class="no">XIV</span>The back of the canvas and the Core</h2>
+<p>Usually a viewer sees only the result. The traces of a work's birth are out of reach: first decisions, rejected versions, materials. In the case of this painting much has survived on the back: the annotation, photographs of the first version, the number stencils, the category labels, the company stencils, paint, a QR code, the FRAGILE tape.</p>
+<p>FRAGILE was ordinary packing tape. Today I read it as a sign of the fragility of memory, of identity, of the continuity of meaning in a digital world. But that is my present interpretation, not an intention of 2022, and I say so plainly.</p>
+<div class="arch"><span class="h">TRANSFORMATION · 2022</span><span></span><span class="h">NUCLEUS · 2026</span>
+ <div class="c">image</div><i>↔</i><div class="c">interface</div>
+ <div class="c">number code</div><i>↔</i><div class="c">data</div>
+ <div class="c">stencils</div><i>↔</i><div class="c">metadata</div>
+ <div class="c">documentation</div><i>↔</i><div class="c">archive</div>
+ <div class="c">history of making</div><i>↔</i><div class="c">continuity</div></div>
+<p class="note">A conceptual similarity in how information is organised. Not technical equivalence between two systems.</p>
+<p>In 2022 I kept not only the result but some of the conditions of its making. In 2026 one of the principles of NUCLEUS is to keep not only the intellectual product but the history of how it formed: dialogues, context, sources, versions, mistakes, connections. The back of the canvas turned out to be the analogue prehistory of the Core's archival principle.</p>
+<p>In 2022 I translated psychological concepts into numbers. In 2026 I am trying to organise my own intellectual biography in digital form. The object of digitisation has gradually become the researcher himself.</p>
+<p>The limits must be stated clearly. A digital archive can keep texts, images, events, lines of reasoning, preferences. It cannot reproduce a lived life, bodily experience, consciousness. The Core is not digital immortality. It is an attempt to keep intellectual continuity and control over one's own information space.</p>
+</div>
+
+<figure class="plate narrow">
+ <div class="im"><img src="/media/i.postimg.cc/2be7d2db69999c9c8ee50913.jpg" alt="The FRAGILE sheet on the back of the canvas: the 2022 annotation and photographs of the first version" loading="lazy"></div>
+ <figcaption><b>IX</b>The back of the canvas: FRAGILE tape, the 2022 annotation, photographs of the first version with the train, a QR code.</figcaption>
+</figure>
+
+<div class="col">
+<h2><span class="no">XV</span>After Warhol</h2>
+<p>In the 2022 annotation I connected the project with Andy Warhol and Jean-Michel Basquiat, with pop art, mass culture and the names of large IT and biotech companies.</p>
+<p>Warhol studied how an image, a commodity and a public person become objects of mass reproduction: the soup can, Marilyn, repetition. Basquiat brought words, numbers, signs and scraps of cultural code into painting. In my painting these principles are carried into a digital civilisation. The corporate sign becomes a mark of infrastructure. The number becomes a form of representing psychological content. The human being ends up inside a space organised by information. What receives the code is no longer the commodity but ego, faith and loneliness.</p>
+<p>Then comes the generative era. Pop art reproduced an image that already existed. Computational systems now synthesise new images from learned structures. And a question arises that has stopped being theoretical for a painter: if making an image is no longer only human work, where is the properly human part of creation? In the choice? In the intention? In the experience? In the organisation of meaning? In the ability to answer for what was made?</p>
+<p>I do not know the final answer. But I know this question connects a student project of 2022 with how I think about creative work now.</p>
+
+<h2><span class="no">XVI</span>Two states of one person</h2>
+<p>Four years have a measurable length. But what fitted into them is not exhausted by the calendar.</p>
+<p>The return to the painting turned out to be a meeting of two states of one person. The painter of 2022 does not yet know what will come. The painter of 2026 can no longer look at the work only with the eyes of his former self. Between them stands the unchanged canvas, a material intermediary. That is why the distance in time can be studied here not in the abstract, but through an object that can be picked up and turned over.</p>
+<p class="pull">What happens to a work of art when, years later, its original content becomes the space of the artist's real life? Can a work be called finished at the moment the physical work on it ends, if its meaning keeps unfolding together with the one who looks at it?</p>
+<p>And a third question I could not ask then: where does the digitisation of the human world end, and where does the question of preserving the human being inside it begin?</p>
+
+<h2><span class="no">·</span>Afterword</h2>
+<div class="after">
+<p>I turned the canvas over. On its back were strips of cardboard, dried paint, the names of corporations and a few psychological concepts I had once translated into numbers. All of it had lain there for almost five years, apparently taking part in none of the later events of my life.</p>
+<p>But while the paint stayed still, the world changed. Technologies changed, new intelligent systems appeared, and the person who once put these numbers on the canvas slowly changed as well.</p>
+<p>Perhaps that is why I now look at the back of the painting longer than at its front. What survived there is not only the original idea of the work. There remain the traces of a person who still had to understand what he had painted this picture about.</p>
+<p>I wanted to digitise the world. Four years later I find myself asking a different question: what in a human being cannot be digitised?</p>
+<p>Probably, the next part of the same work begins now.</p>
+</div>
+
+<div class="method">
+ <h3>Methodological note</h3>
+ <p>This text keeps four levels apart:</p>
+ <ol>
+  <li><b>Materially confirmed by the painting and its back:</b> the company names, the number stencils and the six encoded words, the category labels, the first layer with the train, the 2022 annotation.</li>
+  <li><b>The author's biographical testimony:</b> the choice of theme, the bodily anxiety and the painting-over of the train, the date of my stepfather's death, the choice of the dolls, the later path.</li>
+  <li><b>Independently confirmed events:</b> the launch of ChatGPT, the model's training on Azure, the GPT-4o rollback, the OpenAI and MIT Media Lab study, the companies' 2025–2026 announcements, the date of Warhol's death and his nickname Drella (links below).</li>
+  <li><b>Present-day interpretation:</b> "precursor", the sequilistic reading, the link with NUCLEUS, the symbolic reading of the FRAGILE tape and of the placement of the word Ego, the Jungian reading.</li>
+ </ol>
+ <p>It is not claimed that the painting predicted the war, ChatGPT or the companies' agreements. The statistical rarity of the coincidences has not been studied. The list of companies is compiled from photographs and will be refined by photographing all edges of the canvas.</p>
+</div>
+</div>
+</article>
+
+<div class="col">
+ <section class="src">
+  <h3 class="bl" lang="ru">Источники</h3><h3 class="bl" lang="en">Sources</h3>
+  <ul>
+   <li>OpenAI, <a href="https://openai.com/index/chatgpt/" target="_blank" rel="noopener">Introducing ChatGPT</a> (30 Nov 2022): GPT-3.5 series finished training in early 2022; trained on Azure AI supercomputing infrastructure.</li>
+   <li>OpenAI, <a href="https://openai.com/index/sycophancy-in-gpt-4o/" target="_blank" rel="noopener">Sycophancy in GPT-4o</a> and <a href="https://openai.com/index/expanding-on-sycophancy/" target="_blank" rel="noopener">Expanding on what we missed with sycophancy</a> (April–May 2025).</li>
+   <li>OpenAI &amp; MIT Media Lab, <a href="https://openai.com/index/affective-use-study/" target="_blank" rel="noopener">Early methods for studying affective use and emotional well-being on ChatGPT</a> (21 Mar 2025).</li>
+   <li>NVIDIA Newsroom, <a href="https://nvidianews.nvidia.com/news/nvidia-releases-new-physical-ai-models-as-global-partners-unveil-next-generation-robots" target="_blank" rel="noopener">NVIDIA Releases New Physical AI Models as Global Partners Unveil Next-Generation Robots</a> (5 Jan 2026).</li>
+   <li>Boston Dynamics, <a href="https://bostondynamics.com/blog/boston-dynamics-google-deepmind-form-new-ai-partnership/" target="_blank" rel="noopener">Boston Dynamics &amp; Google DeepMind form new AI partnership</a> (5 Jan 2026).</li>
+   <li>Meta, <a href="https://about.fb.com/news/2026/02/meta-nvidia-announce-long-term-infrastructure-partnership/" target="_blank" rel="noopener">Meta and NVIDIA Announce Long-Term Infrastructure Partnership</a> (17 Feb 2026).</li>
+   <li>Meta, <a href="https://about.fb.com/news/2026/04/meta-partners-with-aws-on-graviton-chips-to-power-agentic-ai/" target="_blank" rel="noopener">Meta Partners With AWS on Graviton Chips to Power Agentic AI</a> (24 Apr 2026).</li>
+   <li>The Walt Disney Company, <a href="https://thewaltdisneycompany.com/press-releases/the-walt-disney-company-and-openai-reach-landmark-agreement-to-bring-beloved-characters-from-across-disneys-brands-to-sora/" target="_blank" rel="noopener">Disney and OpenAI reach landmark agreement</a> (11 Dec 2025).</li>
+   <li class="bl" lang="ru">Архив автора: картина, оборот холста, лист трафаретов, лист корпоративных трафаретов, аннотация 2022 года (FRAGILE), фотографии первого слоя, скриншот источника. <a href="https://virtuvian.eu/transformation--threat">Интерактивный архив картины →</a></li>
+   <li class="bl" lang="en">The author's archive: the painting, the back of the canvas, the stencil sheet, the company stencil sheet, the 2022 annotation (FRAGILE), photographs of the first layer, the source screenshot. <a href="https://virtuvian.eu/transformation--threat">The painting's interactive archive →</a></li>
+  </ul>
+ </section>
+
+ <section class="src">
+  <h3 class="bl" lang="ru">Архив · все фотографии</h3><h3 class="bl" lang="en">Archive · all photographs</h3>
+  <div class="gal">
+   <div class="im"><img src="https://i.postimg.cc/8CNq8kkw/file-00000000d6b071fd94a0872c2a65617a-(31).png" alt="Transformation / Threat · full painting" loading="lazy"></div>
+   <div class="im"><img src="https://i.postimg.cc/SRBvgktN/file-00000000d6b071fd94a0872c2a65617a-(28).png" alt="Painting detail" loading="lazy"></div>
+   <div class="im"><img src="https://i.postimg.cc/HLnFWZ5W/file-00000000d6b071fd94a0872c2a65617a-(27).png" alt="First layer with the train" loading="lazy"></div>
+   <div class="im"><img src="/media/i.postimg.cc/892e5acdfebc5cd85103ea44.png" alt="Stencil sheet" loading="lazy"></div>
+   <div class="im"><img src="https://i.postimg.cc/qMZsV1km/20260519-131542.png" alt="Company stencils" loading="lazy"></div>
+   <div class="im"><img src="/media/i.postimg.cc/2be7d2db69999c9c8ee50913.jpg" alt="FRAGILE · the 2022 annotation" loading="lazy"></div>
+   <div class="im"><img src="https://i.postimg.cc/QdxyS4f0/file-00000000d6b071fd94a0872c2a65617a-(20).png" alt="Source screenshot · Sapsan" loading="lazy"></div>
+   <div class="im"><img src="https://i.postimg.cc/B6k3GWVG/20260519-131422.jpg" alt="The painting in the studio" loading="lazy"></div>
+  </div>
+ </section>
+</div>
+
+<footer><div class="wrap">
+ <span class="bl" lang="ru">«Обратная сторона времени» — эссе Арчи (Archi Eire · Айвар Друкальский), Дублин, декабрь 2026. Картина Transformation / Threat, NCAD, 2022. Аннотация 2022 года и первоначальные названия сохраняются без изменений.</span>
+ <span class="bl" lang="en">"The Reverse Side of Time" is an essay by Archi (Archi Eire · Aivar Drukalski), Dublin, December 2026. The painting Transformation / Threat, NCAD, 2022. The 2022 annotation and the original titles are kept unchanged.</span>
+ <div class="row"><a class="pill" href="https://virtuvian.eu/">⌂ Home</a><a class="pill" href="https://virtuvian.eu/transformation--threat">Transformation / Threat · archive</a><a class="pill" href="https://virtuvian.eu/beacons-of-thought">Beacons of Thought</a><a class="pill" href="#top" onclick="scrollTo({top:0});return false">↑ Top</a></div>
+</div></footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image"><button type="button" class="pill x" id="lbx">✕</button><div><img id="lbimg" alt=""><p id="lbcap"></p></div></div>
+
+<script>
+(function(){"use strict";
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+/* language */
+function setL(l){document.documentElement.setAttribute('data-l',l);document.documentElement.lang=l;$$('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-set')===l?'true':'false')});try{localStorage.setItem('rst-lang',l)}catch(e){}}
+setL(document.documentElement.getAttribute('data-l')||'ru');
+$$('.lang button').forEach(function(b){b.onclick=function(){setL(b.getAttribute('data-set'));scrollTo({top:0})}});
+/* progress */
+var pr=$('#prog');addEventListener('scroll',function(){var h=document.documentElement;pr.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+/* film */
+function fmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function goFS(el,vid){var d=document;if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d);return}if(el.requestFullscreen){el.requestFullscreen().catch(function(){if(vid&&vid.webkitEnterFullscreen)vid.webkitEnterFullscreen()})}else if(el.webkitRequestFullscreen){el.webkitRequestFullscreen()}else if(vid&&vid.webkitEnterFullscreen){vid.webkitEnterFullscreen()}}
+$$('.film').forEach(function(f){var ff=$('.ff',f),cover=$('.cover',f),mp4=f.getAttribute('data-mp4'),drive=f.getAttribute('data-drive');
+ var fsb=document.createElement('button');fsb.type='button';fsb.className='fs';fsb.setAttribute('aria-label','Full screen');fsb.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';ff.appendChild(fsb);fsb.onclick=function(){goFS(ff,$('video',ff))};
+ if(mp4){f.classList.add('mp4');var v=document.createElement('video');v.setAttribute('playsinline','');v.setAttribute('preload','metadata');v.src=mp4;ff.insertBefore(v,cover);
+  var ctl=document.createElement('div');ctl.className='ctl';ctl.innerHTML='<button type="button" class="cb pp" aria-label="Pause"></button><div class="bar" role="slider" aria-label="Seek" tabindex="0"><i><b></b></i></div><span class="tm">0:00 / 0:00</span><button type="button" class="cb fb" aria-label="Full screen"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>';ff.appendChild(ctl);
+  var pp=$('.pp',ctl),bar=$('.bar',ctl),fill=$('.bar b',ctl),tm=$('.tm',ctl),hideT,PLAY='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>';pp.innerHTML=PAUSE;
+  function poke(){f.classList.add('show');f.classList.remove('idle');clearTimeout(hideT);hideT=setTimeout(function(){if(!v.paused){f.classList.remove('show');f.classList.add('idle')}},2200)}
+  function sync(){pp.innerHTML=v.paused?PLAY:PAUSE;f.classList.toggle('paused',v.paused)}
+  cover.onclick=function(){f.classList.add('on');var p=v.play();if(p&&p.catch)p.catch(function(){});poke()};
+  pp.onclick=function(e){e.stopPropagation();v.paused?v.play():v.pause();poke()};$('.fb',ctl).onclick=function(e){e.stopPropagation();goFS(ff,v);poke()};
+  v.addEventListener('click',function(){if(matchMedia('(hover:none)').matches&&!f.classList.contains('show')){poke();return}v.paused?v.play():v.pause();poke()});
+  v.addEventListener('dblclick',function(){goFS(ff,v)});ff.addEventListener('mousemove',poke);ff.addEventListener('touchstart',function(){if(f.classList.contains('on'))poke()},{passive:true});
+  v.addEventListener('play',sync);v.addEventListener('pause',function(){sync();f.classList.add('show')});
+  v.addEventListener('timeupdate',function(){var d=v.duration||0;fill.style.width=(d?v.currentTime/d*100:0)+'%';tm.textContent=fmt(v.currentTime)+' / '+fmt(d)});
+  v.addEventListener('ended',function(){f.classList.remove('on','show','idle');v.currentTime=0;if(document.fullscreenElement)document.exitFullscreen()});
+  function seek(e){var r=bar.getBoundingClientRect();var p=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));if(v.duration)v.currentTime=p*v.duration;poke()}
+  var drag=false;bar.addEventListener('pointerdown',function(e){drag=true;bar.setPointerCapture(e.pointerId);seek(e)});bar.addEventListener('pointermove',function(e){if(drag)seek(e)});bar.addEventListener('pointerup',function(){drag=false});
+ }else if(drive){cover.onclick=function(){var i=document.createElement('iframe');i.src='https://drive.google.com/file/d/'+drive+'/preview';i.setAttribute('allow','autoplay; fullscreen; encrypted-media');i.setAttribute('allowfullscreen','');i.title=f.getAttribute('data-title')||'Film';ff.insertBefore(i,cover);f.classList.add('on')}}
+});
+/* compare sliders */
+$$('.cmp').forEach(function(c){var t=$('.top',c),h=$('.hnd',c),r=$('input',c);function set(v){t.style.clipPath='inset(0 0 0 '+v+'%)';h.style.left=v+'%'}r.addEventListener('input',function(){set(r.value)});set(50)});
+/* encoders */
+function code(w){return w.toUpperCase().replace(/[^A-Z]/g,'').split('').map(function(ch){return ch.charCodeAt(0)-64})}
+['ru','en'].forEach(function(l){var i=$('#enc-'+l),o=$('#enc-'+l+'-o');if(i)i.addEventListener('input',function(){var n=code(i.value);o.textContent=n.length?n.join(' · '):'—'})});
+/* lightbox */
+var lb=$('#lb'),lbi=$('#lbimg'),lbc=$('#lbcap');function cl(){lb.hidden=true;lbi.removeAttribute('src')}
+$$('.im').forEach(function(p){p.addEventListener('click',function(){var im=$('img',p);if(!im)return;lbi.src=im.currentSrc||im.src;lbi.alt=im.alt;var fc=p.parentNode.querySelector('figcaption');lbc.textContent=fc&&p.parentNode.tagName==='FIGURE'?fc.textContent:im.alt;lb.hidden=false})});
+$('#lbx').onclick=cl;lb.addEventListener('click',function(e){if(e.target===lb)cl()});addEventListener('keydown',function(e){if(e.key==='Escape')cl()});
+})();
+</script>
+</body>
+</html>
