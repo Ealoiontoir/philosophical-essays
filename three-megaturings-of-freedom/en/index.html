@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three Megaturings of Freedom · Archi · Virtuvian</title>
+<meta name="description" content="An interactive essay on the privatisation of collective intelligence, the inertia of history and a civilisation beginning to make out its own future.">
+<link rel="canonical" href="https://virtuvian.eu/three-megaturings-of-freedom/en/">
+<link rel="alternate" hreflang="ru" href="https://virtuvian.eu/three-megaturings-of-freedom/">
+<link rel="alternate" hreflang="en" href="https://virtuvian.eu/three-megaturings-of-freedom/en/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Three Megaturings of Freedom">
+<meta property="og:description" content="An interactive essay on the privatisation of collective intelligence, the inertia of history and a civilisation beginning to make out its own future.">
+<meta property="og:url" content="https://virtuvian.eu/three-megaturings-of-freedom/en/">
+<meta property="og:image" content="https://virtuvian.eu/three-megaturings-of-freedom/img/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Three Megaturings of Freedom">
+<meta name="twitter:description" content="An interactive essay on the privatisation of collective intelligence, the inertia of history and a civilisation beginning to make out its own future.">
+<meta name="twitter:image" content="https://virtuvian.eu/three-megaturings-of-freedom/img/og-en.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>if(window.top===window){var s=document.createElement("script");s.src="/home-pill.js?v=1";s.defer=true;document.head.appendChild(s)}</script>
+<style>
+:root{--bg:#06070b;--bg2:#0c0e15;--ink:#e9e4d8;--dim:#9a968d;--mute:#5f5d58;--li:#f3c56b;--li2:#ffdf9e;--cy:#7fd0e0;--rd:#d65a43;--gr:#8fbf8a;--line:rgba(233,228,216,.12);--lux:0;
+--serif:'Cormorant Garamond',Georgia,serif;--body:'Literata',Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18.5px/1.72 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 90% 70% at 50% -10%,rgba(243,197,107,calc(.03 + var(--lux)*.16)),transparent 70%),radial-gradient(ellipse 60% 50% at 50% 120%,rgba(127,208,224,calc(var(--lux)*.06)),transparent 70%)}
+a{color:var(--li)}
+#prog{position:fixed;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,var(--li),var(--li2));z-index:60;box-shadow:0 0 12px var(--li)}
+#lang{position:fixed;top:14px;right:16px;z-index:55;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:8px 13px;border:1px solid var(--line);border-radius:99px;background:rgba(6,7,11,.6);backdrop-filter:blur(8px)}
+#luxm{position:fixed;left:16px;bottom:16px;z-index:50;font:400 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);display:flex;gap:8px;align-items:center;pointer-events:none}
+#luxm i{display:block;width:70px;height:3px;background:var(--line);border-radius:3px;overflow:hidden}#luxm i b{display:block;height:100%;width:0;background:var(--li)}
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;z-index:1}
+#hc{position:absolute;inset:0;width:100%;height:100%}
+.hero .hx{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:0 6vw 11vh;width:100%}
+.kick{font:500 11px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--li);margin-bottom:22px}
+.hero h1{font:500 clamp(46px,7.6vw,118px)/.94 var(--serif);margin:0 0 26px;max-width:66vw;letter-spacing:-.01em;text-shadow:0 0 60px rgba(243,197,107,.25)}
+.hero h1 em{font-style:italic;color:var(--li2)}
+.hero .sub{max-width:640px;font:400 clamp(17px,1.6vw,21px)/1.5 var(--body);color:#cfc9bb;margin:0 0 28px}
+.hero .meta{font:400 12px var(--mono);letter-spacing:.14em;color:var(--dim);text-transform:uppercase;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.hero .go{color:var(--bg);background:var(--li);padding:10px 18px;border-radius:99px;text-decoration:none;font-weight:500}
+main{position:relative;z-index:1}
+.toc{max-width:1100px;margin:0 auto;padding:70px 6vw 30px}
+.toc h3{font:500 11px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--dim);margin:0 0 18px}
+.toc nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.toc a{display:flex;gap:12px;align-items:baseline;text-decoration:none;color:var(--ink);padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-size:14px;line-height:1.35;transition:.25s}
+.toc a:hover{border-color:var(--li);background:rgba(243,197,107,.06)}
+.toc a b{font:500 12px var(--mono);color:var(--li);min-width:30px}
+.chap{max-width:740px;margin:0 auto;padding:60px 24px 30px}
+.ch{margin:40px 0 34px;position:relative}
+.ch .num{display:block;font:600 clamp(64px,11vw,120px)/1 var(--serif);color:transparent;-webkit-text-stroke:1px rgba(243,197,107,.5);margin-bottom:-6px}
+.ch h2{font:500 clamp(30px,4.4vw,46px)/1.08 var(--serif);margin:0;letter-spacing:-.005em}
+.chap p{margin:0 0 1.15em;color:#ddd7ca}
+.chap p em,blockquote em{color:var(--li2)}
+blockquote{margin:46px -4vw;padding:6px 0 6px 28px;border-left:2px solid var(--li);font:500 clamp(24px,3vw,33px)/1.28 var(--serif);color:var(--ink);font-style:italic}
+.refs{display:flex;flex-direction:column;gap:6px;margin:-4px 0 26px}
+.ref{display:inline-flex;gap:10px;align-items:baseline;font:400 12.5px/1.45 var(--mono);color:var(--cy);text-decoration:none;padding:7px 12px;border:1px solid rgba(127,208,224,.22);border-radius:8px;align-self:flex-start;background:rgba(127,208,224,.04)}
+.ref:hover{background:rgba(127,208,224,.1)}.ref span{opacity:.8}
+.inst{margin:44px -9vw;padding:0;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(18,20,30,.92),rgba(9,10,15,.96));overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+@media(min-width:1100px){.inst{margin-left:-160px;margin-right:-160px}}
+.inst figcaption{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:18px 22px 14px;border-bottom:1px solid var(--line)}
+.fk{font:500 10.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--li)}
+.inst figcaption b{font:600 23px/1.15 var(--serif)}
+.inst figcaption i{font:400 13px var(--body);color:var(--dim);flex-basis:100%}
+.wb{padding:18px 22px 22px;position:relative}
+.wb canvas,.wb svg{display:block;width:100%;height:auto;border-radius:12px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:14px;font:400 12px var(--mono);color:var(--dim)}
+.ctl label{display:flex;gap:10px;align-items:center;flex:1 1 220px}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:3px;background:var(--line);border-radius:3px;outline:none;min-width:120px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--li);box-shadow:0 0 0 4px rgba(243,197,107,.18),0 0 18px var(--li);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:var(--li);cursor:pointer}
+.btn{font:500 12px var(--mono);letter-spacing:.06em;color:var(--bg);background:var(--li);border:0;border-radius:99px;padding:9px 16px;cursor:pointer}
+.btn.o{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.on{background:var(--cy);color:var(--bg)}
+.stat{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.stat>div{flex:1 1 140px;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stat small{display:block;font:400 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.stat b{font:500 20px var(--mono);color:var(--li2);white-space:nowrap}
+.msg{margin-top:12px;font:italic 500 21px/1.3 var(--serif);color:var(--li2);min-height:1.3em}
+.note{font:400 12px/1.5 var(--mono);color:var(--mute);margin:12px 0 0}
+.mx{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;font:400 12px var(--mono)}
+.mx div{padding:10px;border-radius:9px;text-align:center}
+.mx .hd{color:var(--dim);align-self:center}
+.mx .c{border:1px solid var(--line);cursor:pointer;font-size:19px;color:var(--ink);transition:.25s}
+.mx .c.eq{border-color:var(--li);background:rgba(243,197,107,.12);box-shadow:0 0 22px rgba(243,197,107,.2)}
+.mx .c.sel{outline:2px solid var(--cy)}
+.mx .c small{display:block;font-size:10px;color:var(--dim)}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.gi{padding:0;border:1px solid var(--line);background:none;border-radius:12px;overflow:hidden;cursor:zoom-in;text-align:left;color:var(--ink)}
+.gi img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;transition:.4s}.gi:hover img{transform:scale(1.03)}
+.gi span{display:block;padding:9px 12px;font:400 12px/1.4 var(--mono);color:var(--dim)}
+#lb{position:fixed;inset:0;z-index:90;background:rgba(3,3,6,.94);display:none;align-items:center;justify-content:center;padding:3vw;cursor:zoom-out}
+#lb.on{display:flex}#lb img{max-width:100%;max-height:100%;border-radius:8px}
+.eyes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.eye{border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;background:none;color:var(--ink);text-align:left;transition:.3s}
+.eye.on{border-color:var(--li);background:rgba(243,197,107,.06)}
+.eye svg{width:100%;height:auto;margin-bottom:8px}
+.eye b{display:block;font:600 21px var(--serif)}.eye small{display:block;font:400 11px var(--mono);color:var(--li)}
+.eye p{font-size:13.5px;line-height:1.5;color:var(--dim);margin:8px 0 0;max-height:0;overflow:hidden;transition:max-height .5s}
+.eye.on p{max-height:200px}
+.chainl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:60px}
+.cn{border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:400 12.5px/1.35 var(--mono);animation:pop .4s}
+.cn b{display:block;color:var(--li2);font-weight:500}
+.cn.soc{border-color:var(--gr)}.cn.soc b{color:var(--gr)}
+.ar{color:var(--mute)}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eras{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.era{border:1px solid var(--line);border-radius:12px;padding:10px;background:none;color:var(--ink);text-align:left;cursor:pointer;font:400 11px/1.4 var(--mono)}
+.era b{display:block;font:600 19px var(--serif);color:var(--ink)}.era i{display:block;color:var(--li);font-style:normal;letter-spacing:.1em;text-transform:uppercase;font-size:9.5px}
+.era.on{border-color:var(--li);background:rgba(243,197,107,.08)}
+.tiers{display:flex;flex-direction:column;gap:7px}
+.tier{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;cursor:pointer;font:400 12px var(--mono);color:var(--dim);background:none;border:0;padding:0;text-align:left}
+.tier i{display:block;height:20px;border-radius:5px;background:rgba(233,228,216,.1);position:relative;overflow:hidden}
+.tier i b{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,rgba(243,197,107,.5),var(--li));border-radius:5px;transition:width .6s}
+.tier.on{color:var(--ink)}.tier.on i b{background:linear-gradient(90deg,var(--cy),#bdf1fb)}
+.rights{display:flex;flex-direction:column;gap:8px}
+.rt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;padding:11px 14px;cursor:pointer;background:none;color:#cfc9bb;text-align:left;font:400 14.5px/1.5 var(--body);transition:.3s}
+.rt em{font:500 12px var(--mono);color:var(--mute);font-style:normal;min-width:20px;padding-top:3px}
+.rt.on{border-color:var(--li);color:var(--ink);background:rgba(243,197,107,.06)}.rt.on em{color:var(--li)}
+.meter{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:14px}.meter b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--li),var(--cy));transition:width .6s}
+.tl{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tl button{flex:1 1 90px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--dim);padding:8px;cursor:pointer;font:500 12px var(--mono);text-align:left}
+.tl button small{display:block;font:400 10.5px/1.3 var(--mono);color:var(--mute);margin-top:3px}
+.tl button.on{border-color:var(--li);color:var(--li2)}
+.ptab{width:100%;border-collapse:collapse;font:400 12px var(--mono);margin-top:12px}
+.ptab td,.ptab th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;color:var(--dim)}
+.ptab th{font-weight:500;color:var(--ink)}.ptab .on{color:var(--li2);background:rgba(243,197,107,.06)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.seg button{background:none;border:0;color:var(--dim);font:500 12px var(--mono);padding:8px 14px;cursor:pointer}.seg button.on{background:var(--li);color:var(--bg)}
+.sign{max-width:740px;margin:60px auto 0;padding:0 24px;text-align:right;font:500 17px var(--mono);letter-spacing:.08em;color:var(--li)}
+footer{max-width:740px;margin:50px auto 0;padding:30px 24px 90px;border-top:1px solid var(--line);font:400 12px/1.6 var(--mono);color:var(--mute)}
+footer a{color:var(--dim)}
+@media(max-width:700px){.hero h1{max-width:none}body{font-size:17.5px}.inst{margin:36px -16px;border-radius:14px}.wb{padding:14px}.inst figcaption{padding:14px}blockquote{margin:36px 0}.eyes,.eras{grid-template-columns:1fr 1fr}.tier{grid-template-columns:110px 1fr}.ptab{font-size:10.5px}.ptab td,.ptab th{padding:6px 4px}.mx{font-size:11px}.mx .c{font-size:16px;padding:8px 4px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<a id="lang" href="https://virtuvian.eu/three-megaturings-of-freedom/">Русский</a>
+<div id="luxm">light in the room <i><b></b></i></div>
+<header class="hero">
+<canvas id="hc"></canvas>
+<div class="hx">
+<div class="kick">Essays on the threshold · 11 December 2026</div>
+<h1>Three Megaturings of Freedom</h1>
+<p class="sub">On the privatisation of collective intelligence, the inertia of history and a civilisation beginning to make out its own future</p>
+<div class="meta"><span>Essay · Archi · Virtuvian</span><a class="go" href="#s-i">Read ↓</a></div>
+</div>
+</header>
+<main>
+<div class="toc"><h3>Sixteen steps towards the light</h3><nav><a href="#s-i"><b>I</b><span>A room that is slowly growing lighter</span></a><a href="#s-ii"><b>II</b><span>Literature as a night vision device</span></a><a href="#s-iii"><b>III</b><span>November and December 2026. Several objects become visible</span></a><a href="#s-iv"><b>IV</b><span>Syntellect. How technology begins to produce its own future</span></a><a href="#s-v"><b>V</b><span>Miessler. The moment a double threat is recognised</span></a><a href="#s-vi"><b>VI</b><span>Historical inertia. Why a dystopia needs no conspiracy</span></a><a href="#s-vii"><b>VII</b><span>Political climate. Into what civilisation does superintelligence arrive</span></a><a href="#s-viii"><b>VIII</b><span>Three megaturings become a legal category</span></a><a href="#s-ix"><b>IX</b><span>The privatisation of the Akasha</span></a><a href="#s-x"><b>X</b><span>Cognitive enclosure</span></a><a href="#s-xi"><b>XI</b><span>Copyright after the arrival of syntellect</span></a><a href="#s-xii"><b>XII</b><span>When intelligence stops speaking in human terms</span></a><a href="#s-xiii"><b>XIII</b><span>A third possibility. Beyond monopoly and anarchy</span></a><a href="#s-xiv"><b>XIV</b><span>A movement for cognitive freedoms</span></a><a href="#s-xv"><b>XV</b><span>The sequelistics of the future</span></a><a href="#s-xvi"><b>XVI</b><span>The room</span></a></nav></div>
+<section class="chap" id="s-i"><header class="ch"><span class="num">I</span><h2>A room that is slowly growing lighter</h2></header>
+<p>Imagine that we are standing in a completely dark room. We do not know its size, we do not know who is next to us, we do not even know whether it has a way out. Sometimes, reaching out, we touch an object but cannot tell what it is for.</p>
+<p>Slowly our eyes adjust to the dark. Separate outlines emerge from the uncertainty. At first it seems there is a table in front of us. Then something like a door appears. In the corner we find a figure that a few minutes ago we took for part of the wall.</p>
+<figure class="inst" data-w="room" id="w-room"><figcaption><span class="fk">Map 01</span><b>The dark room</b><i>Move the light and see what was here before us</i></figcaption><div class="wb"></div></figure>
+<p>The objects did not appear in the room at the moment we began to see. Perhaps they had been here long before we came in. What changed was not so much the space as our ability to make it out.</p>
+<p>This is roughly how it feels today to watch the development of artificial intelligence.</p>
+<p>Not long ago we were discussing whether a machine could write a poem, draw a human hand with the right number of fingers or explain a school theorem. Today we discuss legal limits on cognitive power, recursive self-improvement of algorithms, national security, a possible loss of human control and the concentration of intelligence in the hands of a few organisations.</p>
+<p>Only a few years separate these two conversations.</p>
+<p>But perhaps the most significant change is happening not inside the technology, but in how we perceive its historical purpose.</p>
+<p>The outlines of the room begin to show.</p>
+<blockquote>And the first thing we find in it is that we are far from the only ones deciding how it will be arranged.</blockquote>
+</section>
+<section class="chap" id="s-ii"><header class="ch"><span class="num">II</span><h2>Literature as a night vision device</h2></header>
+<p>In 2021 Victor Pelevin publishes <em>Transhumanism Inc.</em>, the book that opens a cycle about a civilisation in which human consciousness becomes dependent on technological infrastructure.</p>
+<p>In 2023, in <em>Journey to Eleusis</em>, this universe acquires a historical detail that is especially curious for our time. Musk Night, an uprising of algorithms, after which a limit is placed on the cognitive power of artificial intelligence.</p>
+<p>Three megaturings.</p>
+<p>The exclusive right to go beyond the established limit belongs to the corporation itself.</p>
+<div class="refs"><a class="ref" href="https://www.litres.ru/book/viktor-pelevin/puteshestvie-v-elevsin-69586360/chitat-onlayn/" target="_blank" rel="noopener"><span>↗</span>Victor Pelevin. Journey to Eleusis, excerpt on Litres (Russian)</a></div>
+<p>What Pelevin discovers here is not so much a technological future as a recurring historical mechanism.</p>
+<figure class="inst" data-w="cycle" id="w-cycle"><figcaption><span class="fk">Map 02</span><b>The mechanism of delegation</b><i>Turn the cycle and watch where the right to define a threat flows</i></figcaption><div class="wb"></div></figure>
+<p>Humanity faces a danger. An emergency order is created to protect against it. The emergency order gradually becomes the ordinary one. The institution entrusted with removing the threat gains the ability to decide for itself what counts as a threat from now on.</p>
+<p>Society gives it part of its freedom in exchange for security.</p>
+<blockquote>But together with freedom it quietly hands over the right to define what freedom means.</blockquote>
+<p>This structure existed long before computers.</p>
+<p>Thomas Hobbes called sovereign power the Leviathan. Orwell examined the institutional production of truth. Huxley discovered that a person can be subdued by satisfying his desires. Pelevin moves these constructions inside an artificial reality, where power becomes not merely political but ontological.</p>
+<p>It defines the conditions under which human experience exists at all.</p>
+<p>Fiction works here as a night vision device. It does not prove that objects are in the room, but it lets us guess their shape before they become visible in ordinary light.</p>
+<p>This should not be confused with prophecy.</p>
+<p>An artist can see the direction of historical forces that have not yet taken final form. In the same way an architect looking at a foundation can imagine a building that does not yet exist.</p>
+<p>But the building can still be changed.</p>
+<p>That is why Pelevin interests us. Not because he necessarily predicted the future, but because he gave us a language in which some of its outlines can now be discussed.</p>
+</section>
+<section class="chap" id="s-iii"><header class="ch"><span class="num">III</span><h2>November and December 2026. Several objects become visible</h2></header>
+<p>On 30 November 2026 Anthropic chief executive Dario Amodei announces that pretraining of the company's next frontier model is postponed by at least six weeks, from November to January.</p>
+<p>At the same time the company introduces a fourteen day waiting period before a new frontier model may take part in research aimed at building future generations of AI. For legislation Amodei proposes 60 to 90 days and calls such a pause a control rod that limits the speed of the automation loop.</p>
+<div class="refs"><a class="ref" href="https://www.reuters.com/business/anthropic-adopt-waiting-period-before-using-frontier-ai-improve-future-ai-models-2026-11-30/" target="_blank" rel="noopener"><span>↗</span>Reuters, 30 November 2026. Anthropic outlines a plan to put a speed limit on AI improving itself</a></div>
+<p>Late on 6 December another significant fragment appears. Amodei writes on X that neither Anthropic nor the American AI industry should pause unilaterally. He would back a global verifiable pause that includes China, though he calls its chances very low.</p>
+<div class="refs"><a class="ref" href="https://www.reuters.com/world/china/anthropic-ceo-says-us-should-only-pause-ai-development-if-china-does-too-2026-12-07/" target="_blank" rel="noopener"><span>↗</span>Reuters, 7 December 2026. Anthropic CEO says US should only pause AI development if China does too</a></div>
+<p>On 10 December Anthropic publishes updated risk assessments. The catastrophic risk of automated AI research, rated low in August, is now rated uncertain. The same day Reuters reports Amodei's criticism of other technology leaders, including Jensen Huang and Mark Zuckerberg.</p>
+<div class="refs"><a class="ref" href="https://www.reuters.com/legal/legalindustry/anthropic-ceo-amodei-says-tech-leaders-misunderstand-ai-risks-2026-12-11/" target="_blank" rel="noopener"><span>↗</span>Reuters, 10 December 2026. Anthropic raises catastrophic AI risk assessment, CEO criticizes tech leaders</a></div>
+<p>Meanwhile many speculations circulate in public about secret models, autonomous creation of new AI generations, intervention by intelligence services and the possible appearance of machine consciousness.</p>
+<p>For now these speculations should not be taken as established events.</p>
+<p>But to understand the historical vector we do not even need the most sensational rumours to be true. It is enough that controlling the speed of AI development has already become a matter of official corporate policy, scientific research and international competition.</p>
+<p>And here the first fundamental contradiction of the era appears.</p>
+<p>Every participant in the race understands that acceleration can be dangerous. But each also understands that slowing down alone may hand a relative advantage to a competitor.</p>
+<figure class="inst" data-w="race" id="w-race"><figcaption><span class="fk">Map 03</span><b>The race dilemma</b><i>Choose strategies for two labs and change how verifiable the agreement is</i></figcaption><div class="wb"></div></figure>
+<blockquote>A system can move in a direction that none of its participants wants on their own.</blockquote>
+<p>This is no longer so much a question of the personal morality of corporate leaders as a question of the architecture of competition itself.</p>
+</section>
+<section class="chap" id="s-iv"><header class="ch"><span class="num">IV</span><h2>Syntellect. How technology begins to produce its own future</h2></header>
+<p>Throughout history humanity has created tools able to change the conditions of its existence.</p>
+<p>The telescope widened the space of the visible. The microscope revealed a world no one suspected. The printing press changed how knowledge spreads. The computer made it possible to handle volumes of information beyond any single mind.</p>
+<p>Yet artificial intelligence differs from most earlier tools in one significant respect. It can take part in designing its own next generation.</p>
+<p>Anthropic's study <em>When AI builds itself</em> describes the growing role of models in writing software, running experiments, reproducing scientific results and searching for solutions to research problems. According to the company, by the second quarter of 2026 more than 80 percent of the code merged in its development was written by Claude.</p>
+<div class="refs"><a class="ref" href="https://www.anthropic.com/institute/recursive-self-improvement" target="_blank" rel="noopener"><span>↗</span>Anthropic Institute. When AI builds itself</a></div>
+<p>We still have no public proof of a fully autonomous and unlimited cycle of self-improvement. But the gradual automation of separate parts of the research process is already under way.</p>
+<p>A new form of historical feedback appears. Accumulated human experience becomes the basis of machine intelligence, which in turn takes part in the further production of knowledge.</p>
+<p>Perhaps the phrase artificial intelligence is no longer enough to describe what is happening.</p>
+<p>Let us try another concept. Syntellect.</p>
+<p>Not as a claim that a new conscious being has been born, but as a philosophical name for a process in which individual human experience, collective cultural heritage and machine processing of information form a new circuit of knowing.</p>
+<figure class="inst" data-w="syn" id="w-syn"><figcaption><span class="fk">Map 04</span><b>Syntellect. New connections</b><i>Ask a question. The machine connects people who never met</i></figcaption><div class="wb"></div></figure>
+<p>Inside this circuit human thought stops being a purely local event. It becomes part of a system able to find relations between pieces of knowledge that their original authors could never have compared.</p>
+<p>A mathematician who died two hundred years ago, a Renaissance painter and a modern engineer are represented inside one computational environment.</p>
+<p>They never met. They did not know of each other. Yet elements of their intellectual heritage can today take part in shaping a single answer.</p>
+<blockquote>Syntellect in this sense is not a sum of knowledge but the possibility of new relations between its parts.</blockquote>
+<p>This is at once its immense potential and its fundamental problem of ownership.</p>
+<p>Who owns a new connection between two ideas if neither idea originally belonged to him?</p>
+<p>Who owns the space in which this connection was found?</p>
+<p>And who owns the result?</p>
+</section>
+<section class="chap" id="s-v"><header class="ch"><span class="num">V</span><h2>Miessler. The moment a double threat is recognised</h2></header>
+<p>A post by Daniel Miessler, a security researcher and longtime advocate of open source, appears in the December information stream.</p>
+<p>Miessler tries to hold two positions at once.</p>
+<p>First. Uncontrolled spread of artificial superintelligence is potentially dangerous.</p>
+<p>Second. Concentration of superintelligence in the hands of a few organisations or authoritarian states is potentially just as destructive for public freedom.</p>
+<div class="refs"><a class="ref" href="https://x.com/DanielMiessler" target="_blank" rel="noopener"><span>↗</span>Daniel Miessler on X</a></div>
+<p>The point of his statement is not a rejection of open source. On the contrary, he defends openness while admitting that the power of the technology may require special safety mechanisms.</p>
+<p>He also makes a crucial reservation. If restrictions on open models are used to eliminate competitors rather than to prevent public harm, they must be resisted.</p>
+<figure class="inst" data-w="twoq" id="w-twoq"><figcaption><span class="fk">Map 05</span><b>Two different questions</b><i>Drag the point. Openness and concentration are two different axes</i></figcaption><div class="wb"></div></figure>
+<p>His charge against Anthropic is conditional. But the way he frames the question matters a great deal.</p>
+<p>It means that the technology community is starting to grasp a simple thing. The struggle for AI safety can at the same time become a struggle for its ownership.</p>
+<p>These are two different processes that can use almost identical political language.</p>
+<p>This is where the possibility of what may be called a monopoly of precaution is born.</p>
+<p>An institution receives exclusive powers not because it openly demands power, but because it declares itself the most competent at preventing danger.</p>
+<p>And the danger may be entirely real.</p>
+<p>This is the hardest side of the problem.</p>
+<p>The corporation need not be deceiving society. Its leaders need not be pursuing purely commercial interests. Sincere concern for safety and interest in one's own economic position can exist at the same time.</p>
+<p>Pelevin's corporation does not have to be the villain of a primitive fairy tale. Perhaps it really did save the world from Musk Night.</p>
+<blockquote>But saving the world does not yet create a permanent right of ownership over it.</blockquote>
+<figure class="inst" data-w="gallery" id="w-gallery"><figcaption><span class="fk">Map 06</span><b>Images for Miessler's post</b><i>Tap to look closer</i></figcaption><div class="wb"><div class="gal"><button class="gi" data-src="../img/g-en-1.jpg"><img src="../img/g-en-1.jpg" alt="Not a contradiction. Two different questions" loading="lazy"><span>Not a contradiction. Two different questions</span></button><button class="gi" data-src="../img/g-en-2.jpg"><img src="../img/g-en-2.jpg" alt="AI evolution and taking action" loading="lazy"><span>AI evolution and taking action</span></button><button class="gi" data-src="../img/g-en-3.jpg"><img src="../img/g-en-3.jpg" alt="Open source and the control question" loading="lazy"><span>Open source and the control question</span></button></div><p class="note">Visual notes by Archi based on Daniel Miessler's post, December 2026</p></div></figure>
+</section>
+<section class="chap" id="s-vi"><header class="ch"><span class="num">VI</span><h2>Historical inertia. Why a dystopia needs no conspiracy</h2></header>
+<p>There is a temptation to explain complex historical processes by a single centre of control. Such an interpretation is psychologically convenient. It turns a chaotic multitude of events into a clear plot with an author, a design and a final goal.</p>
+<p>Yet history far more often resembles a self-organising system.</p>
+<p>Different actors pursue their own interests without suspecting that the sum of their actions shapes a result none of them consciously designed.</p>
+<p>The corporation wants a higher valuation. The state wants national security. The politician wants to keep power. The engineer wants to build a better system. The user wants a more convenient tool.</p>
+<p>Each of these aims may be perfectly rational on its own.</p>
+<p>But their interaction can produce an entirely irrational civilisational structure.</p>
+<p>Here the concept of historical inertia seems fitting to me.</p>
+<p>Inertia is not predestination. It is an accumulated direction of motion arising from the interaction of many forces.</p>
+<figure class="inst" data-w="forces" id="w-forces"><figcaption><span class="fk">Map 07</span><b>Historical inertia</b><i>Each pulls its own way. Look at the sum</i></figcaption><div class="wb"></div></figure>
+<p>At different scales of social life we find a similar structure. Accumulation of capabilities in one place and the emergence of dependence in another.</p>
+<p>This repetition can be called, metaphorically, a fractal of power.</p>
+<p>A fractal need not have an author. It arises from the repetition of a principle.</p>
+<figure class="inst" data-w="fractal" id="w-fractal"><figcaption><span class="fk">Map 08</span><b>The fractal of power</b><i>Raise technological power and the principle repeats at a new level</i></figcaption><div class="wb"></div></figure>
+<p>And if the principle stays the same, growing technological power can reproduce it at ever higher levels.</p>
+</section>
+<section class="chap" id="s-vii"><header class="ch"><span class="num">VII</span><h2>Political climate. Into what civilisation does superintelligence arrive</h2></header>
+<p>The gravest error of technological optimism is that artificial intelligence is often considered outside its political context.</p>
+<p>As if superintelligence will appear in a sterile laboratory and then be handed over to some abstract humanity free of historical contradictions.</p>
+<p>But there is no abstract humanity.</p>
+<p>There are states with different political systems, corporations with different interests, wars, national conflicts, economic inequality and institutions with unequal ability to restrain power.</p>
+<p>The 2026 V-Dem report continues to record a global trend of autocratisation. At the end of 2025 the world counted 92 autocracies and 87 democracies. International IDEA also points to deterioration. Over five years 98 countries declined in at least one democratic factor, and freedom of expression fell in 42 countries.</p>
+<div class="refs"><a class="ref" href="https://v-dem.net/publications/democracy-reports/" target="_blank" rel="noopener"><span>↗</span>V-Dem Institute. Democracy Report 2026</a><a class="ref" href="https://www.idea.int/publications/catalogue/html/global-state-democracy-2026-democracy-age-conflict" target="_blank" rel="noopener"><span>↗</span>International IDEA. The Global State of Democracy 2026</a></div>
+<p>Vladimir Putin's Russia, the political transformation of the United States under Donald Trump, the rise of nationalist and right populist movements in Europe. These are heterogeneous processes that cannot be mechanically merged into one political organism.</p>
+<p>Yet they must be considered in the context of the future institutional control of artificial intelligence.</p>
+<p>How durable will democratic limits on power prove if the capabilities of power itself grow by several orders of magnitude?</p>
+<p>Historical authoritarian systems had a natural limit set by human productivity. Controlling a society required huge bureaucracies, informers, censors and propagandists.</p>
+<p>Artificial intelligence could substantially lower the cost of some forms of such control.</p>
+<p>Mass propaganda may give way to individual propaganda. Instead of one official picture of the world for millions of people, it becomes possible to produce millions of personalised pictures of the world.</p>
+<figure class="inst" data-w="bubbles" id="w-bubbles"><figcaption><span class="fk">Map 09</span><b>One picture of the world or millions</b><i>Switch the mode of propaganda</i></figcaption><div class="wb"></div></figure>
+<p>To each his own version of a convincing reality.</p>
+<p>In this sense Orwell and Huxley may turn out not to be opposites but two components of one system.</p>
+<figure class="inst" data-w="eyes" id="w-eyes"><figcaption><span class="fk">Map 10</span><b>Three ways not to see</b><i>Tap each gaze</i></figcaption><div class="wb"></div></figure>
+<p>Orwell described a society in which a person is forbidden to look in a certain direction.</p>
+<p>Huxley described a society in which a person simply does not want to look there.</p>
+<blockquote>Pelevin adds a third possibility. A society in which the very direction a person might look exists only if the developer of reality has provided for it.</blockquote>
+</section>
+<section class="chap" id="s-viii"><header class="ch"><span class="num">VIII</span><h2>Three megaturings become a legal category</h2></header>
+<p>In 2024 the European Union adopts the AI Act. Article 51 sets a compute threshold of 10²⁵ floating point operations, above which a general purpose model is presumed to carry systemic risk.</p>
+<div class="refs"><a class="ref" href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-51" target="_blank" rel="noopener"><span>↗</span>EU AI Act. Article 51</a></div>
+<figure class="inst" data-w="flop" id="w-flop"><figcaption><span class="fk">Map 11</span><b>The systemic risk threshold</b><i>Move the threshold. The red line is Article 51 of the AI Act</i></figcaption><div class="wb"></div></figure>
+<p>Of course this is not Pelevin's ban. The law gives no single corporation an exclusive right to exceed the threshold. Besides, the amount of training compute cannot be equated with the level of intelligence.</p>
+<p>But something else is historically interesting.</p>
+<p>The cognitive capabilities of technological systems are beginning to acquire a special legal status. It becomes necessary to draw a line between ordinary intelligence and intelligence that represents a potential systemic risk.</p>
+<p>Perhaps in time compute figures will give way to more complex criteria. Degree of autonomy, ability to do research, ability to act on the outside world or to accelerate one's own development.</p>
+<p>And then the central question will be not so much whether a threshold exists as how it is set.</p>
+<figure class="inst" data-w="chain" id="w-chain"><figcaption><span class="fk">Map 12</span><b>Who guards the guardians</b><i>Keep tapping until the chain closes</i></figcaption><div class="wb"></div></figure>
+<p>Who will measure intelligence? Who will certify the one who measures? Who will be allowed to act above the threshold? Who will control the consequences of that activity?</p>
+<p>And finally, will society have the right to revise these decisions?</p>
+<p>Here Pelevin's literary image acquires practical philosophical content.</p>
+<blockquote>Three megaturings become a metaphor for the border between an accessible and an inaccessible future.</blockquote>
+</section>
+<section class="chap" id="s-ix"><header class="ch"><span class="num">IX</span><h2>The privatisation of the Akasha</h2></header>
+<p>The deepest paradox of the coming era appears when we try to understand the origin of the very resource being fought over.</p>
+<p>What exactly is acquiring an owner today?</p>
+<p>Artificial intelligence did not arise only from the investment of recent decades, the work of engineers and the growth of the semiconductor industry.</p>
+<p>Its capabilities also rest on the vast cultural heritage of humanity.</p>
+<p>On texts written by philosophers. On the theorems of mathematicians. On the drawings of artists. On program code. On human conversations, studies, letters, questions, mistakes and attempts to explain one's own existence to other people.</p>
+<p>On billions of intellectual traces left by people, most of whom never imagined they were taking part in creating a machine form of knowing.</p>
+<p>Roughly speaking, for thousands of years humanity filled a library without suspecting that one day someone would build a machine able to find connections between all of its shelves.</p>
+<p>And then offer humanity a subscription to that machine.</p>
+<p>The anthroposophical tradition speaks of the Akasha, a supra-individual memory of the world's becoming. Jung has the collective unconscious. Vernadsky and Teilhard de Chardin have the noosphere.</p>
+<p>These concepts cannot be scientifically equated with the training of neural networks. But as philosophical metaphors they let us see the cultural dimension of what is happening.</p>
+<p>Human experience, once distributed between generations, languages and individual minds, partly becomes available for machine generalisation.</p>
+<p>Something like a technical interface to the cultural heritage of the species appears.</p>
+<p>And at exactly this moment the notional Akasha acquires shareholders.</p>
+<p>Of course the developers of models have a right to recognition and reward for their work. Computing infrastructure does not appear by itself. Research requires enormous resources.</p>
+<p>Yet ownership of the machine should not automatically mean an absolute right to the whole space of intellectual possibilities that arise from collective human heritage.</p>
+<figure class="inst" data-w="scope" id="w-scope"><figcaption><span class="fk">Map 13</span><b>The telescope and the stars</b><i>Move the telescope across the sky. The machine finds connections, the stars stay unowned</i></figcaption><div class="wb"></div></figure>
+<blockquote>The owner of a telescope does not become the owner of the stars.</blockquote>
+</section>
+<section class="chap" id="s-x"><header class="ch"><span class="num">X</span><h2>Cognitive enclosure</h2></header>
+<p>English history knew the enclosure of land, a process that changed the regime of access to territories once used by communities.</p>
+<p>Today a distant structural analogue of this process may emerge.</p>
+<p>Only this time it is not land that will be fenced off.</p>
+<p>What may be fenced off are the possibilities of knowing.</p>
+<p>According to the Stanford AI Index 2026, industry produced more than 90 percent of notable AI models in 2025. Open development keeps expanding, but the most powerful systems remain mostly in the hands of large organisations and are becoming less transparent.</p>
+<div class="refs"><a class="ref" href="https://hai.stanford.edu/ai-index/2026-ai-index-report" target="_blank" rel="noopener"><span>↗</span>Stanford HAI. AI Index Report 2026</a></div>
+<p>As early as January 2025 the US Federal Trade Commission drew attention to the risks of technological dependence and reduced competition arising from partnerships between AI developers and the largest cloud companies.</p>
+<div class="refs"><a class="ref" href="https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-issues-staff-report-ai-partnerships-investments-study" target="_blank" rel="noopener"><span>↗</span>FTC. AI Partnerships and Investments Study</a></div>
+<p>A potentially new kind of economic inequality is forming in front of us.</p>
+<figure class="inst" data-w="eras" id="w-eras"><figcaption><span class="fk">Map 14</span><b>The evolution of strategic resources</b><i>Choose an era and move the enclosure</i></figcaption><div class="wb"></div></figure>
+<p>Imagine a society in which a person is formally free in intellectual activity, but the computing environment available to him is fundamentally weaker than the one available to the state or a corporation.</p>
+<p>His opponent can analyse millions of documents at once. He can model thousands of scenarios, automate research and develop technological strategies.</p>
+<p>The person himself uses a limited version of a similar tool.</p>
+<p>Formally both are free.</p>
+<p>In fact their ability to act in the world is incomparable.</p>
+<p>Thus the possibility of cognitive feudalism arises, a social order in which a person's position is defined not only by property, education or origin, but also by the level of intellectual amplification available to him.</p>
+<figure class="inst" data-w="fief" id="w-fief"><figcaption><span class="fk">Map 15</span><b>Cognitive allotments</b><i>Choose your allotment and compare it with the top</i></figcaption><div class="wb"></div></figure>
+<p>Instead of land allotments, cognitive allotments.</p>
+<p>Instead of estates, subscription tiers.</p>
+<p>Instead of a hereditary title, privileged access to a computing cluster.</p>
+<blockquote>And instead of a feudal oath, a user agreement that no one reads.</blockquote>
+</section>
+<section class="chap" id="s-xi"><header class="ch"><span class="num">XI</span><h2>Copyright after the arrival of syntellect</h2></header>
+<p>Here we will also have to revise some fundamental ideas about authorship.</p>
+<p>For centuries European culture shaped the image of the author as the individual source of a work.</p>
+<p>Yet no author exists outside the cultural space that came before him.</p>
+<p>Every book contains other books. Every painting contains the history of human sight. Every philosophical system contains many questions asked by people who lived long before its author.</p>
+<figure class="inst" data-w="roots" id="w-roots"><figcaption><span class="fk">Map 16</span><b>The roots of a single work</b><i>Increase the depth of memory</i></figcaption><div class="wb"></div></figure>
+<p>The author is a unique point where collective experience is transformed. Transformed, not created out of absolute nothing.</p>
+<p>Artificial intelligence makes this interdependence especially visible. It reveals how complex the very idea of intellectual origin was even before neural networks.</p>
+<p>Since 2023 the US Copyright Office has been studying the legal consequences of generative AI, including the authorship of generated material and the use of protected works in training.</p>
+<div class="refs"><a class="ref" href="https://www.copyright.gov/ai/" target="_blank" rel="noopener"><span>↗</span>U.S. Copyright Office. Copyright and Artificial Intelligence</a></div>
+<p>Yet it is important not to fall into the opposite extreme.</p>
+<p>Recognising the collective origin of culture does not mean a right to freely appropriate another person's specific work. An artist has the right to protect the result of his labour. A writer has the right to recognition of authorship. A person has the right to the privacy of personal data.</p>
+<p>This is not about abolishing copyright but about a possible transformation of its philosophical foundation.</p>
+<p>A future system of intellectual property must be able to distinguish individual contribution, collective heritage, commercial infrastructure and the new results arising from their interaction.</p>
+<p>It must protect people from exploitation without turning cultural development into an endless system of prohibitions.</p>
+<p>And it must not allow whoever acquires the technical ability to process collective experience to automatically become its sole economic beneficiary.</p>
+<blockquote>Not everything common must be free. Not everything private must be exclusive.</blockquote>
+<p>Perhaps between these poles we will have to create an entirely new category of intellectual law.</p>
+</section>
+<section class="chap" id="s-xii"><header class="ch"><span class="num">XII</span><h2>When intelligence stops speaking in human terms</h2></header>
+<p>In 2024 Nature publishes a paper by Evelina Fedorenko, Steven Piantadosi and Edward Gibson, <em>Language is primarily a tool for communication rather than thought</em>.</p>
+<p>The authors argue that natural language is first of all a tool of communication, and that many forms of human thinking can proceed independently of linguistic processes.</p>
+<div class="refs"><a class="ref" href="https://www.nature.com/articles/s41586-024-07522-w" target="_blank" rel="noopener"><span>↗</span>Nature, 19 June 2024. Language is primarily a tool for communication rather than thought</a></div>
+<p>For understanding the future of artificial intelligence this has a curious philosophical meaning.</p>
+<p>We are used to judging a machine's thinking by what it can express in human words.</p>
+<p>Yet language may be only one of the interfaces through which complex information processes become accessible to a human.</p>
+<p>Machine systems already operate with multidimensional numerical representations that cannot be reduced directly to sentences of natural language.</p>
+<figure class="inst" data-w="depth" id="w-depth"><figcaption><span class="fk">Map 17</span><b>The thin layer of language</b><i>Go beneath the surface of words</i></figcaption><div class="wb"></div></figure>
+<p>So the further development of machine knowing need not take the form of ever longer textual reasoning. Ways of processing and exchanging information may arise that are more efficient than human language for particular tasks.</p>
+<p>But it does not follow that machines will necessarily acquire subjective consciousness or form a secret autonomous society. Such scenarios remain speculation.</p>
+<p>The real question is much deeper. How do we ensure that processes which cannot be translated directly into a familiar human form of explanation can still be verified?</p>
+<p>If human language becomes only a thin layer between the user and a vast space of machine computation, a new dimension of dependence appears.</p>
+<p>A person may use the results of a system's work without a real ability to judge the grounds for those results.</p>
+<p>And then cognitive freedom will require not only access to intelligence but also access to the tools for understanding, checking and contesting it.</p>
+<blockquote>Perhaps the freedom of the future will be defined not by the right to get an answer, but by the right not to be obliged to believe it.</blockquote>
+</section>
+<section class="chap" id="s-xiii"><header class="ch"><span class="num">XIII</span><h2>A third possibility. Beyond monopoly and anarchy</h2></header>
+<p>It is telling that today's debate about superintelligence tends to split into two camps.</p>
+<p>Some believe that openness by itself guarantees freedom.</p>
+<p>Others assume that centralisation guarantees safety.</p>
+<p>Yet history knows many cases where open capabilities were used destructively and centralised institutions themselves became sources of danger.</p>
+<p>Jungian psychology has the concept of the transcendent function, the emergence of a new position from holding the tension between opposites.</p>
+<p>Perhaps humanity will have to do something similar at the institutional level.</p>
+<p>Here the work of Elinor Ostrom, who received the Nobel Prize in economics in 2009, is especially interesting.</p>
+<p>Ostrom studied systems for governing common resources and showed that between unlimited privatisation and centralised state control there are other forms of organisation. Multilevel, polycentric, based on agreed rules and distributed responsibility.</p>
+<div class="refs"><a class="ref" href="https://www.nobelprize.org/prizes/economic-sciences/2009/ostrom/lecture/" target="_blank" rel="noopener"><span>↗</span>Elinor Ostrom. Beyond Markets and States, Nobel lecture</a></div>
+<p>Her research was not about superintelligence. But the principle of institutional diversity at its core deserves attention in the present debate too.</p>
+<figure class="inst" data-w="poly" id="w-poly"><figcaption><span class="fk">Map 18</span><b>Three architectures of the future</b><i>Switch the architecture</i></figcaption><div class="wb"></div></figure>
+<p>Distribution does not necessarily mean the absence of rules.</p>
+<p>Common use does not necessarily mean lack of control.</p>
+<p>Safety does not necessarily require a single owner.</p>
+<blockquote>This is where an alternative architecture of the future begins to show. Neither monopolistic nor anarchic, but polycentric.</blockquote>
+</section>
+<section class="chap" id="s-xiv"><header class="ch"><span class="num">XIV</span><h2>A movement for cognitive freedoms</h2></header>
+<p>If the industrial revolution gave rise to movements for workers' rights and the information age to movements for freedom of information, then the cognitive revolution may require a movement for freedom of intellectual development.</p>
+<p>Not for the right of every person to handle any dangerous technology without control.</p>
+<p>But for the right of humanity not to be alienated from its own intellectual continuation.</p>
+<p>Such a movement could rest on several principles.</p>
+<figure class="inst" data-w="rights" id="w-rights"><figcaption><span class="fk">Map 19</span><b>Principles of a movement for cognitive freedoms</b><i>Mark the principles you share</i></figcaption><div class="wb"></div></figure>
+<p>Let us call this distributed cognitive sovereignty.</p>
+<p>Its task is not to make all people the same. People have never had the same abilities, desires, knowledge and experience.</p>
+<p>Its task is to keep differences in access to artificial intelligence from turning into an insurmountable border between estates.</p>
+<p>For if intelligence becomes a means of expanding human freedom, excessive monopolisation of that means can reproduce the opposite result.</p>
+<p>History has repeatedly produced technologies that promised to free people from one form of dependence while creating a new one.</p>
+<p>Perhaps for the first time we are approaching a technology able to free people from many limits of their own thinking.</p>
+<blockquote>That is why it matters so much that, together with these limits, a person does not also lose ownership of his own thinking.</blockquote>
+</section>
+<section class="chap" id="s-xv"><header class="ch"><span class="num">XV</span><h2>The sequelistics of the future</h2></header>
+<p>By sequelistics we mean the study of sequences of events in which later phenomena reveal new relations of meaning between earlier ones.</p>
+<p>Here a chain of heterogeneous fragments appears before us.</p>
+<figure class="inst" data-w="seq" id="w-seq"><figcaption><span class="fk">Map 20</span><b>Sequelistics. Brushstrokes on the canvas</b><i>Tap the events in order</i></figcaption><div class="wb"></div></figure>
+<p>These events do not form a proven causal chain. Pelevin did not create European legislation. European legislation does not automatically explain Anthropic's motives.</p>
+<p>But a structural kinship appears between them.</p>
+<p>They are different manifestations of one historical problem. The relation between growing cognitive power and the distribution of power.</p>
+<p>Sequelistics lets us watch scattered events gradually form a configuration of meaning.</p>
+<p>As in painting.</p>
+<p>The first brushstroke explains nothing. The second creates a relation to the first. The third reveals a possible perspective. And only after a while does the painter notice that an object is emerging on the canvas which he could not originally imagine as a whole.</p>
+<p>But we must keep the ability to tell what has really appeared on the canvas from what we want to see there.</p>
+<blockquote>This is what research discipline consists of.</blockquote>
+</section>
+<section class="chap" id="s-xvi"><header class="ch"><span class="num">XVI</span><h2>The room</h2></header>
+<p>Let us return to our dark room.</p>
+<p>Now it has become a little lighter.</p>
+<figure class="inst" data-w="room2" id="w-room2"><figcaption><span class="fk">Map 21</span><b>The room. A little lighter now</b><i>Tap the doors. Which of them open from the inside</i></figcaption><div class="wb"></div></figure>
+<p>We make out a huge computing machine. We see corporations, states, financial flows, laboratories, new legislative constructions.</p>
+<p>We see artists, writers and engineers whose collective experience was drawn into building this machine.</p>
+<p>We see people who fear its power, and people who fear that this power will never belong to them.</p>
+<p>We see those who want to accelerate history, and those who are trying to win humanity a little time.</p>
+<p>We see several doors.</p>
+<p>But we do not yet know which of them open from the inside.</p>
+<p>Perhaps our descendants really will read about December 2026 as one of those periods when civilisation first began to grasp the scale of the transformation under way.</p>
+<p>Perhaps some of today's fears will seem naive to them. Others surprisingly timely.</p>
+<p>Yet they will judge our time not only by how powerful an intelligence we managed to create.</p>
+<p>They will also judge us by what system of human relations we built around it.</p>
+<p>Because creating a superintelligence is a technological task.</p>
+<p>Distributing its capabilities, preserving human freedom, developing new forms of responsibility and not letting humanity's collective heritage become an instrument of its alienation is a civilisational task.</p>
+<p>We do not yet know the final shape of this room.</p>
+<p>But now that we gradually make out its objects, we have a chance to take part in rearranging it.</p>
+<p>It would be a historical mistake to take the emerging outlines of the future for something final.</p>
+<blockquote>For now the light is only arriving.</blockquote>
+</section>
+<p class="sign">АЦХ.ADC✒️</p>
+<footer><p>All links lead to primary sources. Rumours and speculation from December 2026 are not used in the essay as established facts. The concepts of syntellect, the privatisation of the Akasha, cognitive feudalism and the fractal of power belong to the author's philosophical interpretation. Numbers in models marked as illustration serve understanding and are not measurements.</p><p><a href="/">← Virtuvian</a> · <a href="https://virtuvian.eu/three-megaturings-of-freedom/">Русский</a></p></footer>
+</main>
+<div id="lb"><img alt=""></div>
+<script>
+const T={"w": {"room": {"t": "The dark room", "h": "Move the light and see what was here before us", "light": "Light", "items": ["Table", "Door", "Figure in the corner", "Second door", "Someone's silhouette"], "msg": ["Almost nothing is visible.", "Outlines appear.", "The objects were always here.", "The room is almost visible. But not all of it."]}, "room2": {"t": "The room. A little lighter now", "h": "Tap the doors. Which of them open from the inside", "light": "Light", "items": ["Computing machine", "Corporations", "States", "Financial flows", "Laboratories", "Laws", "Artists, writers, engineers", "People who are afraid", "Doors"], "door": "Door", "unknown": "Unknown. We do not yet know whether it opens from the inside.", "msg": ["The light is only arriving.", "The machine and those around it are visible.", "The doors are visible. But not their locks.", "The room can be made out. Its shape is not yet final."]}, "cycle": {"t": "The mechanism of delegation", "h": "Turn the cycle and watch where the right to define a threat flows", "steps": ["Danger", "Emergency order", "The emergency becomes ordinary", "The institution defines the threat"], "desc": ["Humanity faces a real threat.", "A temporary special regime is created for protection.", "The regime stays when the acute threat has passed.", "Whoever removes the threat begins to decide what counts as one."], "btn": "One more turn", "reset": "Reset", "free": "Freedom of society", "power": "Powers of the institution", "turns": "Turns"}, "race": {"t": "The race dilemma", "h": "Choose strategies for two labs and change how verifiable the agreement is", "a": "Lab A", "b": "Lab B", "slow": "Slow down", "fast": "Speed up", "ver": "Verifiability of the agreement", "eq": "Equilibrium", "best": "Best shared outcome", "note": "Numbers are notional. Each cell shows the payoff for A and B. Without verification each is better off speeding up, and both end in the worse outcome. A verifiable agreement makes slowing down stable.", "unst": "Unstable. Each suspects the other and keeps switching.", "trap": "The trap. Both speed up, though both would prefer to slow down.", "ok": "The agreement holds. Slowing down pays for both."}, "syn": {"t": "Syntellect. New connections", "h": "Ask a question. The machine connects people who never met", "names": ["Euclid", "Plato", "Leonardo", "Laplace", "Goethe", "Ada Lovelace", "Tesla", "Jung", "Vernadsky", "Engineer 2026", "You"], "ask": "Ask a question", "ans": "Answer", "pairs": "Possible pairwise links", "scale": "Authors in the circuit", "found": "Connections found"}, "twoq": {"t": "Two different questions", "h": "Drag the point. Openness and concentration are two different axes", "x0": "One owner", "x1": "Many", "y0": "No rules", "y1": "Verifiable rules", "zones": ["Monopoly of precaution", "Capture without rules", "Uncontrolled spread", "Polycentric zone"], "zd": ["There is safety, but the right to decide belongs to one.", "Concentrated power with no limits. The worst of Miessler's scenarios.", "Power available to everyone with no safety mechanisms. A gauntlet for each.", "Distributed access and shared verifiable rules."]}, "gallery": {"t": "Images for Miessler's post", "h": "Tap to look closer", "imgs": [["g-en-1.jpg", "Not a contradiction. Two different questions"], ["g-en-2.jpg", "AI evolution and taking action"], ["g-en-3.jpg", "Open source and the control question"]], "cap": "Visual notes by Archi based on Daniel Miessler's post, December 2026"}, "forces": {"t": "Historical inertia", "h": "Each pulls its own way. Look at the sum", "actors": ["Corporation", "State", "Politician", "Engineer", "User"], "aims": ["valuation", "security", "power", "perfection", "convenience"], "counter": "Society's counterweight", "sum": "Inertia", "toC": "towards concentration", "toD": "towards distribution", "bal": "balance"}, "fractal": {"t": "The fractal of power", "h": "Raise technological power and the principle repeats at a new level", "pow": "Technological power", "levels": ["Community", "City", "State", "Platform", "Cloud", "Model"], "cen": "Centres", "dep": "Dependent nodes"}, "bubbles": {"t": "One picture of the world or millions", "h": "Switch the mode of propaganda", "mass": "Mass", "pers": "Personal", "pics": "Pictures of the world"}, "eyes": {"t": "Three ways not to see", "h": "Tap each gaze", "n": ["Orwell", "Huxley", "Pelevin"], "d": ["Looking is forbidden", "Looking is not wanted", "The direction does not exist"], "x": ["A wall, a censor, a punishment. The ban is visible and can therefore be contested.", "Pleasure, entertainment, comfort. There is no ban, only an absence of desire.", "The very direction one could look in exists only if the developer of reality provided for it."]}, "flop": {"t": "The systemic risk threshold", "h": "Move the threshold. The red line is Article 51 of the AI Act", "act": "AI Act 10²⁵", "yours": "Your threshold", "above": "Above the threshold", "mt": "Three megaturings", "mtd": "A literary border. Its size is unknown and perhaps unmeasurable.", "models": [["GPT-3", 2020, 23.5, "developer report"], ["GPT-4", 2023, 25.32, "Epoch AI estimate"], ["Llama 3.1 405B", 2024, 25.58, "developer report"], ["Grok 3", 2025, 26.66, "Epoch AI estimate"], ["Feasible by 2030", 2030, 29.3, "Epoch AI projection"]], "note": "Training compute in floating point operations, log scale. The amount of compute is not the level of intelligence."}, "chain": {"t": "Who guards the guardians", "h": "Keep tapping until the chain closes", "q": ["Who measures intelligence?", "Who certifies the one who measures?", "Who acts above the threshold?", "Who controls the consequences?", "Can society revise the decision?"], "a": ["Measurer", "Certifier", "Permitted actor", "Controller", "Society"], "btn": "Next question", "closed": "The chain closes on society. Without this link it runs to infinity."}, "scope": {"t": "The telescope and the stars", "h": "Move the telescope across the sky. The machine finds connections, the stars stay unowned", "stars": "Stars in the sky", "links": "Links in the lens", "owners": "Owners of stars", "sub": "Telescope subscription", "subon": "Lens by subscription"}, "eras": {"t": "The evolution of strategic resources", "h": "Choose an era and move the enclosure", "e": [["Agrarian", "Land", "The right to use territory"], ["Industrial", "Production", "The right to use machines"], ["Information", "Data", "The right to receive and share information"], ["Cognitive", "Intelligence", "The right to extend the possibilities of knowing"]], "enc": "Enclosure", "common": "Common", "priv": "Enclosed", "model": "The author's historical and philosophical model"}, "fief": {"t": "Cognitive allotments", "h": "Choose your allotment and compare it with the top", "tiers": ["Free", "Plus", "Pro", "Corporation", "State cluster"], "cap": "Notional intellectual power", "gap": "Gap to the top", "times": "times", "note": "Illustration. Orders of magnitude are notional and only show the structure of inequality."}, "roots": {"t": "The roots of a single work", "h": "Increase the depth of memory", "depth": "Generations back", "you": "Author", "count": "Predecessors in the roots", "note": "Illustration. Each generation notionally rests on several predecessors."}, "depth": {"t": "The thin layer of language", "h": "Go beneath the surface of words", "d": "Depth", "surf": "Words", "dims": "Dimensions of representation", "share": "Visible in words", "check": "Check the grounds", "checked": "The grounds are shown. They can be contested."}, "poly": {"t": "Three architectures of the future", "h": "Switch the architecture", "m": ["Monopoly", "Anarchy", "Polycentricity"], "r": [["Single point of failure", "yes", "no", "no"], ["Shared rules", "one owner's", "none", "agreed"], ["Distributed responsibility", "no", "no one's", "yes"]]}, "rights": {"t": "Principles of a movement for cognitive freedoms", "h": "Mark the principles you share", "p": ["The right of a person to own their digital memory and move it between intelligent systems.", "The right to use independent, local and open models within justified safety requirements.", "The right of society to independent review of decisions that limit cognitive capabilities.", "Protection of competition, and no use of safety as a tool of market exclusion.", "Fair recognition and reward for individual and collective contribution to the development of AI.", "Development of public, university, cooperative and independent computing infrastructure.", "Preservation of human dignity regardless of the intellectual power available to a person."], "meter": "Distributed cognitive sovereignty"}, "seq": {"t": "Sequelistics. Brushstrokes on the canvas", "h": "Tap the events in order", "ev": [["2021", "A literary hypothesis", "Pelevin creates the Transhumanism Inc. universe, exploring the technological dependence of consciousness."], ["2023", "The rule of three megaturings", "Journey to Eleusis develops the theme of limited cognitive power and an uprising of algorithms."], ["2024", "A legal threshold", "The European AI Act formalises a criterion of systemic risk for frontier models."], ["2025", "Economic concentration", "The FTC studies the risks of developers depending on the largest compute providers."], ["2026", "Recursive development", "Automation of AI research becomes a matter of corporate safety policy."], ["XII 2026", "A clash of principles", "Openness, safety and the possible monopolisation of superintelligence collide in public debate."]], "want": "Show what we want to see", "wantd": "The dashed lines are our wish. The solid strokes are what has really appeared on the canvas."}}, "lang": "en"};
+const W=T.w, RU=T.lang==='ru';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+function sv(tag,a={},p){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function h(tag,a={},p,html){const e=document.createElement(tag);for(const k in a)e.setAttribute(k,a[k]);if(html!=null)e.innerHTML=html;if(p)p.appendChild(e);return e}
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), lerp=(a,b,t)=>a+(b-a)*t;
+const fmt=n=>{if(n<1e6)return Math.round(n).toLocaleString(RU?'ru-RU':'en-GB');const e=Math.floor(Math.log10(n));return (n/10**e).toFixed(1).replace('.',RU?',':'.')+'·10'+sup(e)};
+const sup=e=>String(e).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('');
+function slider(p,label,min,max,val,step,cb){const l=h('label',{},p);h('span',{},l,label);const i=h('input',{type:'range',min,max,value:val,step:step||1},l);const o=h('b',{},l);o.style.cssText='color:var(--li2);min-width:44px;text-align:right;font-weight:500';i.addEventListener('input',()=>cb(+i.value,o));cb(+i.value,o);return i}
+function stats(p,arr){const s=h('div',{class:'stat'},p);return arr.map(t=>{const d=h('div',{},s);h('small',{},d,t);return h('b',{},d,'0')})}
+function canvas(p,ar){const c=h('canvas',{},p);const g=c.getContext('2d');const st={c,g,w:0,h:0,vis:false};const fit=()=>{const w=c.clientWidth||600,d=Math.min(2,devicePixelRatio||1);st.w=w;st.h=Math.round(w/ar);c.width=w*d;c.height=st.h*d;c.style.height=st.h+'px';g.setTransform(d,0,0,d,0,0);st.onfit&&st.onfit()};new ResizeObserver(fit).observe(c);fit();new IntersectionObserver(e=>{st.vis=e[0].isIntersecting}).observe(c);return st}
+function loop(f){let t0=performance.now();const r=t=>{f((t-t0)/1000);requestAnimationFrame(r)};requestAnimationFrame(r)}
+function rnd(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
+
+/* HERO */
+(function(){const c=$('#hc'),g=c.getContext('2d');let w,hh,d;const P=[];const R=rnd(7);for(let i=0;i<160;i++)P.push({x:R(),y:R(),z:R(),s:R()});
+const fit=()=>{d=Math.min(2,devicePixelRatio||1);w=c.clientWidth;hh=c.clientHeight;c.width=w*d;c.height=hh*d;g.setTransform(d,0,0,d,0,0)};addEventListener('resize',fit);fit();
+const og=location.search.includes('og');
+loop(t=>{const L=og?1:clamp(.15+t/9,0,1)*(1-clamp(scrollY/(hh*1.2),0,.6));g.fillStyle='#06070b';g.fillRect(0,0,w,hh);
+const cx=w*(w>820?.8:.6),cy=hh*.42,dw=Math.min(w,hh)*.16,dh=dw*2;
+// floor perspective lines
+g.strokeStyle=`rgba(243,197,107,${.05+L*.12})`;g.lineWidth=1;for(let i=-12;i<=12;i++){g.beginPath();g.moveTo(cx+i*dw*.25,cy+dh*.5);g.lineTo(cx+i*w*.12,hh);g.stroke()}
+for(let k=1;k<9;k++){const y=cy+dh*.5+(hh-cy-dh*.5)*Math.pow(k/8,1.8);g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}
+// light cone
+const gr=g.createRadialGradient(cx,cy,dw*.2,cx,cy+dh*.6,Math.max(w,hh)*(.35+L*.6));gr.addColorStop(0,`rgba(255,223,158,${.35*L+.05})`);gr.addColorStop(.35,`rgba(243,197,107,${.12*L})`);gr.addColorStop(1,'rgba(6,7,11,0)');g.fillStyle=gr;g.fillRect(0,0,w,hh);
+// door
+g.fillStyle=`rgba(255,226,170,${.25+L*.7})`;g.shadowColor='#ffdf9e';g.shadowBlur=40*L+10;g.fillRect(cx-dw/2,cy-dh/2,dw,dh);g.shadowBlur=0;
+g.fillStyle=`rgba(255,240,210,${.4+L*.5})`;g.beginPath();g.moveTo(cx-dw/2,cy+dh/2);g.lineTo(cx+dw/2,cy+dh/2);g.lineTo(cx+dw*1.6,hh);g.lineTo(cx-dw*1.6,hh);g.closePath();g.globalAlpha=.12+L*.18;g.fill();g.globalAlpha=1;
+// figure in doorway
+g.fillStyle='rgba(6,7,11,.92)';const fh=dh*.62;g.beginPath();g.arc(cx,cy+dh/2-fh*.88,fh*.085,0,7);g.fill();g.beginPath();g.moveTo(cx-fh*.13,cy+dh/2-fh*.76);g.lineTo(cx+fh*.13,cy+dh/2-fh*.76);g.lineTo(cx+fh*.09,cy+dh/2);g.lineTo(cx-fh*.09,cy+dh/2);g.fill();
+// motes
+for(const p of P){const x=(p.x*w+Math.sin(t*.2+p.s*9)*20)%w,y=((p.y+t*.004*(p.z+.2))%1)*hh;const dd=Math.hypot(x-cx,y-cy)/Math.max(w,hh);const a=clamp((.55-dd)*L*1.6)*(.3+p.z*.7);if(a<.02)continue;g.fillStyle=`rgba(255,226,170,${a})`;g.beginPath();g.arc(x,y,.6+p.z*1.6,0,7);g.fill()}
+// vignette
+const v=g.createLinearGradient(0,hh*.4,0,hh);v.addColorStop(0,'rgba(6,7,11,0)');v.addColorStop(1,'rgba(6,7,11,.95)');g.fillStyle=v;g.fillRect(0,0,w,hh);
+if(og){const v2=g.createLinearGradient(0,0,w*.7,0);v2.addColorStop(0,'rgba(6,7,11,.85)');v2.addColorStop(1,'rgba(6,7,11,0)');g.fillStyle=v2;g.fillRect(0,0,w,hh)}
+})})();
+
+/* scroll light */
+const prog=$('#prog'),lm=$('#luxm b');addEventListener('scroll',()=>{const p=clamp(scrollY/(document.documentElement.scrollHeight-innerHeight));prog.style.width=p*100+'%';lm.style.width=p*100+'%';document.documentElement.style.setProperty('--lux',p.toFixed(3))},{passive:true});
+
+const B={};const NW=innerWidth<620;
+/* ROOM */
+function room(el,t,full){const wb=$('.wb',el);const s=sv('svg',{viewBox:'0 0 800 450'},wb);
+const defs=sv('defs',{},s);const rg=sv('radialGradient',{id:'rl'+(full?2:1),cx:'50%',cy:'8%',r:'90%'},defs);const s1=sv('stop',{offset:'0%','stop-color':'#ffdf9e'},rg),s2=sv('stop',{offset:'100%','stop-color':'#06070b','stop-opacity':0},rg);
+sv('rect',{x:0,y:0,width:800,height:450,fill:'#05060a'},s);const glow=sv('rect',{x:0,y:0,width:800,height:450,fill:`url(#rl${full?2:1})`},s);
+const st='#f3c56b';const G=sv('g',{fill:'none',stroke:st,'stroke-width':1.6,'stroke-linejoin':'round','stroke-linecap':'round'},s);
+const walls=sv('g',{},G);[[0,0,250,110],[800,0,550,110],[0,450,250,330],[800,450,550,330]].forEach(a=>sv('line',{x1:a[0],y1:a[1],x2:a[2],y2:a[3]},walls));sv('rect',{x:250,y:110,width:300,height:220},walls);
+const O=[];const add=(th,lab,lx,ly,draw,cls)=>{const g=sv('g',{},G);draw(g);const tx=sv('text',{x:lx,y:ly,fill:'#ffdf9e',stroke:'none','font-family':'IBM Plex Mono,monospace','font-size':NW?21:12,'text-anchor':'middle'},s);tx.textContent=lab;O.push({g,tx,th});return g};
+const I=t.items;
+if(!full){
+add(.18,I[0],375,412,g=>{sv('path',{d:'M300 360 L450 360 L470 385 L280 385 Z'},g);['M290 385 L290 425','M460 385 L460 425','M310 360 L310 395','M440 360 L440 395'].forEach(d=>sv('path',{d},g))});
+add(.35,I[1],500,180,g=>{sv('rect',{x:470,y:195,width:56,height:135},g);sv('circle',{cx:517,cy:265,r:3},g)});
+add(.55,I[2],228,248,g=>{sv('circle',{cx:220,cy:268,r:10},g);sv('path',{d:'M205 285 Q220 278 235 285 L240 345 L200 345 Z'},g)});
+add(.72,I[3],655,215,g=>{sv('path',{d:'M630 150 L690 125 L690 330 L630 315 Z'},g)});
+add(.86,I[4],330,170,g=>{sv('circle',{cx:330,cy:205,r:9},g);sv('path',{d:'M317 220 L343 220 L340 280 L320 280 Z'},g)});
+}else{
+const D=[];
+add(.05,I[0],400,128,g=>{sv('rect',{x:330,y:140,width:140,height:160,rx:4},g);for(let r=0;r<7;r++)for(let c=0;c<6;c++){const d=sv('circle',{cx:348+c*21,cy:158+r*20,r:2.2,fill:c%3?'#7fd0e0':'#ffdf9e',stroke:'none'},g);d.style.animation=`blink ${1+((r*7+c)%5)*.4}s ${(r+c)%4*.3}s infinite alternate`}});
+add(.18,I[1],120,95,g=>{[[60,170,30,120],[100,140,26,150],[135,185,22,105]].forEach(a=>{sv('rect',{x:a[0],y:a[1],width:a[2],height:a[3]},g);for(let y=a[1]+10;y<a[1]+a[3]-6;y+=14)sv('line',{x1:a[0]+6,y1:y,x2:a[0]+a[2]-6,y2:y,'stroke-width':.8},g)})});
+add(.28,I[2],690,95,g=>{sv('path',{d:'M640 200 Q690 130 740 200 Z'},g);sv('rect',{x:635,y:200,width:110,height:60},g);for(let x=648;x<740;x+=16)sv('line',{x1:x,y1:205,x2:x,y2:258},g)});
+add(.38,I[3],400,325,g=>{for(let i=0;i<4;i++){const p=sv('path',{d:`M${150+i*20} ${360+i*12} C 300 ${300+i*10}, 500 ${420-i*8}, ${660-i*15} ${350+i*14}`,'stroke-dasharray':'6 8','stroke-width':1.1,stroke:'#7fd0e0'},g);p.style.animation=`flow ${3+i}s linear infinite`}});
+add(.46,I[4],270,175,g=>{sv('path',{d:'M262 230 L262 205 L278 205 L278 230 L292 270 L248 270 Z'},g);sv('path',{d:'M300 240 L300 220 L310 220 L310 240 L318 270 L292 270 Z'},g)});
+add(.54,I[5],530,175,g=>{sv('path',{d:'M500 200 L560 200 L560 262 L500 262 Z'},g);for(let y=212;y<255;y+=9)sv('line',{x1:508,y1:y,x2:552,y2:y,'stroke-width':.8},g)});
+add(.64,I[6],250,440,g=>{[[180,395],[215,400],[250,392],[285,402],[320,396]].forEach(([x,y])=>{sv('circle',{cx:x,cy:y-26,r:6},g);sv('path',{d:`M${x-8} ${y-16} L${x+8} ${y-16} L${x+6} ${y+12} L${x-6} ${y+12} Z`},g)})});
+add(.74,I[7],560,440,g=>{[[500,398],[540,404],[580,396],[620,402]].forEach(([x,y])=>{sv('circle',{cx:x,cy:y-26,r:6},g);sv('path',{d:`M${x-8} ${y-16} Q${x} ${y-22} ${x+8} ${y-16} L${x+5} ${y+12} L${x-5} ${y+12} Z`},g)})});
+const dg=add(.84,I[8],400,104,g=>{});[[255,240,30,90],[515,240,30,90],[706,150,36,170]].forEach((a,i)=>{const r=sv('rect',{x:a[0],y:a[1],width:a[2],height:a[3],stroke:'#ffdf9e','stroke-width':2,fill:'rgba(255,223,158,.04)'},dg);r.style.cursor='pointer';r.style.pointerEvents='all';r.addEventListener('click',()=>{r.setAttribute('fill','rgba(127,208,224,.25)');msg.textContent=t.door+' '+(i+1)+'. '+t.unknown})})}
+const ctl=h('div',{class:'ctl'},wb);const msg=h('div',{class:'msg'},wb);
+const upd=(L)=>{s1.setAttribute('stop-opacity',(.03+L*.5).toFixed(3));glow.setAttribute('opacity',1);walls.setAttribute('opacity',.15+L*.7);O.forEach(o=>{const a=clamp((L-o.th)/.12);o.g.setAttribute('opacity',a);o.tx.setAttribute('opacity',clamp((L-o.th-.06)/.1))});msg.textContent=t.msg[Math.min(3,Math.floor(L*4))]};
+slider(ctl,t.light,0,100,full?40:10,1,(v,o)=>{o.textContent=v+'%';upd(v/100)});
+}
+B.room=(el)=>room(el,W.room,false);B.room2=(el)=>room(el,W.room2,true);
+
+/* CYCLE */
+B.cycle=el=>{const t=W.cycle,wb=$('.wb',el);const s=sv('svg',{viewBox:NW?'0 0 420 600':'0 0 760 400'},wb);const cx=NW?210:250,cy=NW?185:195,R=NW?118:125;const FS=NW?15:12;
+sv('circle',{cx,cy,r:R,fill:'none',stroke:'rgba(243,197,107,.25)','stroke-width':2,'stroke-dasharray':'4 6'},s);
+const ang=i=>-Math.PI/2+i*Math.PI/2;const nodes=t.steps.map((n,i)=>{const x=cx+R*Math.cos(ang(i)),y=cy+R*Math.sin(ang(i));const g=sv('g',{style:'cursor:pointer'},s);const c=sv('circle',{cx:x,cy:y,r:13,fill:'#0c0e15',stroke:'#f3c56b','stroke-width':2},g);const tx=sv('text',{x,y:y+(i==0?-24:i==2?32:32),fill:'#e9e4d8','font-family':'IBM Plex Mono','font-size':FS,'text-anchor':'middle'},g);const ws=n.split(' '),hf=Math.ceil(ws.length/2);if(i%2&&ws.length>2){sv('tspan',{x,dy:0},tx).textContent=ws.slice(0,hf).join(' ');sv('tspan',{x,dy:15},tx).textContent=ws.slice(hf).join(' ')}else tx.textContent=n;g.addEventListener('click',()=>show(i));return c});
+const dot=sv('circle',{r:7,fill:'#ffdf9e'},s);dot.style.filter='drop-shadow(0 0 8px #ffdf9e)';
+const bx=NW?24:470,by=NW?370:0;const lab1=sv('text',{x:bx,y:by+90-(NW?70:0),fill:'#9a968d','font-family':'IBM Plex Mono','font-size':FS},s);lab1.textContent=t.free;const b1=sv('rect',{x:bx,y:by+100-(NW?70:0),height:16,width:230,rx:4,fill:'#8fbf8a'},s);
+const lab2=sv('text',{x:bx,y:by+(NW?75:160),fill:'#9a968d','font-family':'IBM Plex Mono','font-size':FS},s);lab2.textContent=t.power;const b2=sv('rect',{x:bx,y:by+(NW?85:170),height:16,width:30,rx:4,fill:'#d65a43'},s);
+const dsc=sv('text',{x:bx,y:by+240,fill:'#ffdf9e','font-family':'Cormorant Garamond','font-size':NW?24:21,'font-style':'italic'},s);
+const tn=sv('text',{x:bx,y:by+(NW?215:300),fill:'#5f5d58','font-family':'IBM Plex Mono','font-size':FS},s);
+let turns=0,pos=0,target=0;const wrap=(txt)=>{dsc.innerHTML='';const words=txt.split(' ');let line='',y=by+(NW?140:240);words.forEach(w=>{if((line+w).length>30){sv('tspan',{x:bx,y},dsc).textContent=line;line='';y+=24}line+=w+' '});sv('tspan',{x:bx,y},dsc).textContent=line};
+const show=i=>{nodes.forEach((n,k)=>n.setAttribute('fill',k==i?'#f3c56b':'#0c0e15'));wrap(t.desc[i])};
+const ctl=h('div',{class:'ctl'},wb);const bt=h('button',{class:'btn'},ctl,t.btn),rs=h('button',{class:'btn o'},ctl,t.reset);
+bt.onclick=()=>{target+=4};rs.onclick=()=>{target=pos=turns=0;show(0)};show(0);
+loop(()=>{if(pos<target){pos=Math.min(target,pos+.04);const i=Math.floor(pos)%4;show(i)}turns=Math.floor(pos/4);const a=-Math.PI/2+pos*Math.PI/2;dot.setAttribute('cx',cx+R*Math.cos(a));dot.setAttribute('cy',cy+R*Math.sin(a));const f=Math.pow(.8,pos/4);b1.setAttribute('width',(230*f).toFixed(1));b2.setAttribute('width',(30+200*(1-f)).toFixed(1));tn.textContent=t.turns+' '+turns})};
+
+/* RACE */
+B.race=el=>{const t=W.race,wb=$('.wb',el);const mx=h('div',{class:'mx'},wb);
+h('div',{class:'hd'},mx,'');h('div',{class:'hd'},mx,t.b+'<br>'+t.slow);h('div',{class:'hd'},mx,t.b+'<br>'+t.fast);
+const cells={};['S','F'].forEach(a=>{h('div',{class:'hd'},mx,t.a+'<br>'+(a=='S'?t.slow:t.fast));['S','F'].forEach(b=>{const c=h('div',{class:'c'},mx);c.onclick=()=>{$$('.c',mx).forEach(x=>x.classList.remove('sel'));c.classList.add('sel')};cells[a+b]=c})});
+const ctl=h('div',{class:'ctl'},wb);const msg=h('div',{class:'msg'},wb);h('p',{class:'note'},wb,t.note);
+slider(ctl,t.ver,0,100,10,1,(v,o)=>{o.textContent=v+'%';const k=v/100,pen=4*k;const P={SS:[3,3],SF:[0,5-pen],FS:[5-pen,0],FF:[1-pen,1-pen]};
+const f=x=>(Math.round(x*10)/10).toString().replace('.',RU?',':'.');for(const key in P){cells[key].innerHTML=f(P[key][0])+' · '+f(P[key][1])+(key=='SS'?`<small>${t.best}</small>`:'');}
+const eq=[];for(const a of 'SF')for(const b of 'SF'){const oa=a=='S'?'F':'S',ob=b=='S'?'F':'S';if(P[a+b][0]>=P[oa+b][0]&&P[a+b][1]>=P[a+ob][1])eq.push(a+b)}
+$$('.c',mx).forEach(x=>x.classList.remove('eq'));eq.forEach(e=>{cells[e].classList.add('eq');cells[e].innerHTML+=`<small>${t.eq}</small>`});
+msg.textContent=eq.includes('SS')?t.ok:eq.includes('FF')?t.trap:t.unst})};
+
+/* SYN */
+B.syn=el=>{const t=W.syn,wb=$('.wb',el);const C=canvas(wb,16/9);const N=t.names.map((n,i)=>({n,a:i/t.names.length*Math.PI*2+.3,r:.36+.06*Math.sin(i*2.1)}));let links=[],found=0,ans=null;
+const ctl=h('div',{class:'ctl'},wb);const bt=h('button',{class:'btn'},ctl,t.ask);const [sF,sP]=stats(wb,[t.found,t.pairs]);
+let scale=11;slider(ctl,t.scale,1.0414,9,1.0414,.01,(v,o)=>{scale=Math.round(10**v);o.textContent=fmt(scale);sP.textContent=fmt(scale*(scale-1)/2)});
+bt.onclick=()=>{const ids=[...N.keys()].sort(()=>Math.random()-.5).slice(0,3+Math.floor(Math.random()*2));ans={ids,t:0};found+=ids.length*(ids.length-1)/2;sF.textContent=fmt(found)};
+loop(tt=>{if(!C.vis)return;const{g,w,h:hh}=C;g.fillStyle='#07080d';g.fillRect(0,0,w,hh);const cx=w/2,cy=hh/2,S=Math.min(w,hh);
+const P=N.map((p,i)=>({x:cx+Math.cos(p.a+tt*.03)*S*p.r*1.5,y:cy+Math.sin(p.a+tt*.03)*S*p.r}));
+g.lineWidth=.5;g.strokeStyle='rgba(243,197,107,.07)';for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){g.beginPath();g.moveTo(P[i].x,P[i].y);g.lineTo(P[j].x,P[j].y);g.stroke()}
+if(ans){ans.t=Math.min(1,ans.t+.012);const k=ans.t;g.lineWidth=1.6;ans.ids.forEach((i,a)=>{ans.ids.slice(a+1).forEach(j=>{g.strokeStyle=`rgba(127,208,224,${.7*k})`;g.beginPath();g.moveTo(P[i].x,P[i].y);g.quadraticCurveTo(cx,cy,P[j].x,P[j].y);g.stroke()});g.strokeStyle=`rgba(255,223,158,${k})`;g.beginPath();g.moveTo(P[i].x,P[i].y);g.lineTo(lerp(P[i].x,cx,k),lerp(P[i].y,cy,k));g.stroke()});
+const gr=g.createRadialGradient(cx,cy,0,cx,cy,40*k);gr.addColorStop(0,'rgba(255,223,158,.9)');gr.addColorStop(1,'rgba(255,223,158,0)');g.fillStyle=gr;g.beginPath();g.arc(cx,cy,40*k,0,7);g.fill();g.fillStyle='#06070b';g.font='500 12px IBM Plex Mono';g.textAlign='center';if(k>.6)g.fillText(t.ans,cx,cy+4)}
+P.forEach((p,i)=>{const on=ans&&ans.ids.includes(i);g.fillStyle=on?'#7fd0e0':'#f3c56b';g.beginPath();g.arc(p.x,p.y,on?6:4,0,7);g.fill();g.fillStyle=on?'#e9e4d8':'#9a968d';g.font='12px IBM Plex Mono';g.textAlign='center';g.fillText(N[i].n,p.x,p.y-11)})})};
+
+/* TWO QUESTIONS */
+B.twoq=el=>{const t=W.twoq,wb=$('.wb',el);const s=sv('svg',{viewBox:NW?'0 0 460 640':'0 0 700 420'},wb);const X0=NW?50:70,Y0=20,S=NW?390:380;const ZX=NW?50:480,ZY=NW?470:90;
+const cols=['rgba(214,90,67,.10)','rgba(214,90,67,.20)','rgba(243,197,107,.10)','rgba(143,191,138,.14)'];
+const q=[[0,0],[0,1],[1,1],[1,0]];// zone index: tl monopoly, bl capture, br spread, tr poly
+[[X0,Y0,0],[X0,Y0+S/2,1],[X0+S/2,Y0+S/2,2],[X0+S/2,Y0,3]].forEach(([x,y,i])=>{sv('rect',{x,y,width:S/2,height:S/2,fill:cols[i],stroke:'rgba(233,228,216,.12)'},s);const tx=sv('text',{x:x+S/4,y:y+S/4,fill:'rgba(233,228,216,.55)','font-family':'Cormorant Garamond','font-size':NW?19:17,'text-anchor':'middle','font-style':'italic'},s);const ws=t.zones[i].split(' ');sv('tspan',{x:x+S/4,dy:0},tx).textContent=ws.slice(0,Math.ceil(ws.length/2)).join(' ');sv('tspan',{x:x+S/4,dy:20},tx).textContent=ws.slice(Math.ceil(ws.length/2)).join(' ')});
+const lab=(x,y,txt,a='middle',r=0)=>{const e=sv('text',{x,y,fill:'#9a968d','font-family':'IBM Plex Mono','font-size':NW?13:11,'text-anchor':a,transform:r?`rotate(${r} ${x} ${y})`:''},s);e.textContent=txt};
+lab(X0,Y0+S+18,t.x0,'start');lab(X0+S,Y0+S+18,t.x1,'end');lab(X0-12,Y0+S,t.y0,'start',-90);lab(X0-12,Y0,t.y1,'end',-90);
+const pt=sv('circle',{cx:X0+S*.08,cy:Y0+S*.07,r:12,fill:'#ffdf9e',stroke:'#06070b','stroke-width':3,style:'cursor:grab'},s);pt.style.filter='drop-shadow(0 0 10px #ffdf9e)';
+const zt=sv('text',{x:ZX,y:ZY,fill:'#ffdf9e','font-family':'Cormorant Garamond','font-size':NW?27:24,'font-style':'italic'},s);const zd=sv('text',{x:ZX,y:ZY+40,fill:'#cfc9bb','font-family':'Literata','font-size':NW?16:13.5},s);
+const wr=(el,txt,x,y,n,lh)=>{el.innerHTML='';let line='',yy=y;txt.split(' ').forEach(w=>{if((line+w).length>n){sv('tspan',{x,y:yy},el).textContent=line;line='';yy+=lh}line+=w+' '});sv('tspan',{x,y:yy},el).textContent=line};
+const upd=(px,py)=>{px=clamp(px,X0,X0+S);py=clamp(py,Y0,Y0+S);pt.setAttribute('cx',px);pt.setAttribute('cy',py);const right=px>X0+S/2,low=py>Y0+S/2;const z=!right&&!low?0:!right&&low?1:right&&low?2:3;wr(zt,t.zones[z],ZX,ZY,NW?32:18,28);wr(zd,t.zd[z],ZX,ZY+(NW?40:85),NW?44:26,21)};
+let drag=false;const P=e=>{const r=s.getBoundingClientRect();const k=(NW?460:700)/r.width;return[(e.clientX-r.left)*k,(e.clientY-r.top)*k]};
+s.addEventListener('pointerdown',e=>{drag=true;s.setPointerCapture(e.pointerId);upd(...P(e))});s.addEventListener('pointermove',e=>{if(drag)upd(...P(e))});s.addEventListener('pointerup',()=>drag=false);s.style.touchAction='none';upd(X0+S*.08,Y0+S*.07)};
+
+/* FORCES */
+B.forces=el=>{const t=W.forces,wb=$('.wb',el);const s=sv('svg',{viewBox:NW?'0 0 440 360':'0 0 700 360'},wb);const cx=NW?220:350,cy=250;
+const defs=sv('defs',{},s);const mk=(id,c)=>{const m=sv('marker',{id,viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:6,markerHeight:6,orient:'auto-start-reverse'},defs);sv('path',{d:'M0 0L10 5L0 10z',fill:c},m)};mk('ah','#9a968d');mk('ah2','#ffdf9e');mk('ah3','#8fbf8a');
+sv('line',{x1:cx,y1:20,x2:cx,y2:345,stroke:'rgba(233,228,216,.08)','stroke-dasharray':'3 5'},s);
+const tC=sv('text',{x:cx,y:16,fill:'#5f5d58','font-family':'IBM Plex Mono','font-size':11,'text-anchor':'middle'},s);tC.textContent='↑ '+t.toC;const tD=sv('text',{x:cx,y:356,fill:'#5f5d58','font-family':'IBM Plex Mono','font-size':11,'text-anchor':'middle'},s);tD.textContent='↓ '+t.toD;
+const angs=[-40,24,54,-66,-14];const V=angs.map(()=>.55);let cw=0;
+const L=angs.map((a,i)=>{const l=sv('line',{x1:cx,y1:cy,stroke:'#9a968d','stroke-width':2,'marker-end':'url(#ah)'},s);const tx=sv('text',{fill:'#cfc9bb','font-family':'IBM Plex Mono','font-size':NW?14:11,'text-anchor':'middle'},s);return{l,tx}});
+const cl=sv('line',{x1:cx,y1:cy,stroke:'#8fbf8a','stroke-width':2.5,'marker-end':'url(#ah3)'},s);
+const res=sv('line',{x1:cx,y1:cy,stroke:'#ffdf9e','stroke-width':5,'marker-end':'url(#ah2)'},s);res.style.filter='drop-shadow(0 0 8px #f3c56b)';const rt=sv('text',{fill:'#ffdf9e','font-family':'Cormorant Garamond','font-size':NW?18:20,'font-style':'italic','text-anchor':NW?'middle':'start'},s);
+const draw=()=>{let sx=0,sy=0;angs.forEach((a,i)=>{const r=a*Math.PI/180,len=V[i]*120;const x=cx+Math.sin(r)*len,y=cy-Math.cos(r)*len;sx+=Math.sin(r)*len;sy-=Math.cos(r)*len;L[i].l.setAttribute('x2',x);L[i].l.setAttribute('y2',y);L[i].l.setAttribute('opacity',V[i]>.02?1:0);L[i].tx.setAttribute('x',cx+Math.sin(r)*(len+34+(i==4?18:0)));L[i].tx.setAttribute('y',cy-Math.cos(r)*(len+34+(i==4?18:0))+4);L[i].tx.textContent=V[i]>.02?t.actors[i]:''});
+const cv=cw*300;cl.setAttribute('x2',cx);cl.setAttribute('y2',cy+cv*.3);cl.setAttribute('opacity',cw>.02?1:0);sy+=cv;
+const k=.45;res.setAttribute('x2',cx+sx*k);res.setAttribute('y2',cy+sy*k);rt.setAttribute('x',NW?cx:cx+sx*k+14);rt.setAttribute('y',NW?40:cy+sy*k-6);rt.textContent=t.sum+' '+(Math.abs(sy)<25?t.bal:sy<0?t.toC:t.toD)};
+const ctl=h('div',{class:'ctl'},wb);t.actors.forEach((a,i)=>slider(ctl,a+' · '+t.aims[i],0,100,55,1,(v,o)=>{o.textContent=v;V[i]=v/100;draw()}));slider(ctl,t.counter,0,100,0,1,(v,o)=>{o.textContent=v;cw=v/100;draw()})};
+
+/* FRACTAL */
+B.fractal=el=>{const t=W.fractal,wb=$('.wb',el);const C=canvas(wb,16/9);let D=2;const ctl=h('div',{class:'ctl'},wb);const [sc,sd]=stats(wb,[t.cen,t.dep]);const lv=h('div',{class:'note'},wb);
+slider(ctl,t.pow,1,6,2,1,(v,o)=>{D=v;o.textContent=t.levels[v-1];sc.textContent='1';sd.textContent=fmt((5**(v+1)-5)/4);lv.textContent=t.levels.slice(0,v).join(' → ')});
+loop(tt=>{if(!C.vis)return;const{g,w,h:hh}=C;g.fillStyle='#07080d';g.fillRect(0,0,w,hh);const rec=(x,y,r,d,a0)=>{if(d<0)return;const k=5;for(let i=0;i<k;i++){const a=a0+i*Math.PI*2/k+tt*.05*(d%2?1:-1);const x2=x+Math.cos(a)*r*2.6,y2=y+Math.sin(a)*r*2.6;g.strokeStyle=`rgba(243,197,107,${.12+d*.08})`;g.lineWidth=.6+d*.4;g.beginPath();g.moveTo(x,y);g.lineTo(x2,y2);g.stroke();rec(x2,y2,r*.4,d-1,a)}g.fillStyle=d==D-1?'#ffdf9e':`rgba(127,208,224,${.5+d*.1})`;g.beginPath();g.arc(x,y,Math.max(1,r*.5),0,7);g.fill()};
+const R=Math.min(w,hh)*.14;rec(w/2,hh/2,R,D-1,0);const gr=g.createRadialGradient(w/2,hh/2,0,w/2,hh/2,R*1.2);gr.addColorStop(0,'rgba(255,223,158,.35)');gr.addColorStop(1,'rgba(255,223,158,0)');g.fillStyle=gr;g.beginPath();g.arc(w/2,hh/2,R*1.2,0,7);g.fill()})};
+
+/* BUBBLES */
+B.bubbles=el=>{const t=W.bubbles,wb=$('.wb',el);const C=canvas(wb,16/9);const R=rnd(3);const N=260;const P=[...Array(N)].map(()=>({x:R(),y:R(),h:R()*360,p:R()*6}));let mode=0,m=0;
+const ctl=h('div',{class:'ctl'},wb);const seg=h('div',{class:'seg'},ctl);const b1=h('button',{class:'on'},seg,t.mass),b2=h('button',{},seg,t.pers);const [sp]=stats(wb,[t.pics]);
+const set=k=>{mode=k;b1.classList.toggle('on',!k);b2.classList.toggle('on',!!k);sp.textContent=k?fmt(N)+' / '+fmt(N):'1 / '+fmt(N)};b1.onclick=()=>set(0);b2.onclick=()=>set(1);set(0);
+loop(tt=>{if(!C.vis)return;m=lerp(m,mode,.05);const{g,w,h:hh}=C;g.fillStyle='#07080d';g.fillRect(0,0,w,hh);const cx=w/2,cy=hh/2;
+if(m<.98){for(let r=0;r<4;r++){const rr=((tt*60+r*Math.max(w,hh)/4)%Math.max(w,hh));g.strokeStyle=`rgba(243,197,107,${(1-m)*.25*(1-rr/Math.max(w,hh))})`;g.lineWidth=2;g.beginPath();g.arc(cx,cy,rr,0,7);g.stroke()}g.fillStyle=`rgba(255,223,158,${1-m})`;g.fillRect(cx-4,cy-22,8,30)}
+P.forEach(p=>{const x=p.x*w,y=p.y*hh;if(Math.hypot(x-cx,y-cy)<34)return;const hue=lerp(42,p.h,m),sat=lerp(80,70,m);if(m>.02){g.strokeStyle=`hsla(${p.h},70%,65%,${m*.35})`;g.lineWidth=1;g.beginPath();g.arc(x,y,7+Math.sin(tt*2+p.p)*2,0,7);g.stroke()}g.fillStyle=`hsl(${hue},${sat}%,66%)`;g.beginPath();g.arc(x,y,2.4,0,7);g.fill()})})};
+
+/* EYES */
+B.eyes=el=>{const t=W.eyes,wb=$('.wb',el);const box=h('div',{class:'eyes'},wb);const icon=i=>{const base='<path d="M10 40 Q60 0 110 40 Q60 80 10 40Z" fill="none" stroke="#f3c56b" stroke-width="2"/><circle cx="60" cy="40" r="13" fill="#f3c56b"/>';
+if(i==0)return`<svg viewBox="0 0 120 80">${base}${[30,45,60,75,90].map(x=>`<line x1="${x}" y1="8" x2="${x}" y2="72" stroke="#d65a43" stroke-width="3"/>`).join('')}</svg>`;
+if(i==1)return`<svg viewBox="0 0 120 80"><path d="M10 40 Q60 0 110 40 Q60 80 10 40Z" fill="none" stroke="#f3c56b" stroke-width="2"/><path d="M10 40 Q60 58 110 40" fill="#f3c56b" opacity=".85"><animate attributeName="d" values="M10 40 Q60 22 110 40;M10 40 Q60 60 110 40;M10 40 Q60 22 110 40" dur="4s" repeatCount="indefinite"/></path><circle cx="98" cy="14" r="4" fill="#7fd0e0"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></circle></svg>`;
+return`<svg viewBox="0 0 120 80"><rect x="22" y="8" width="76" height="64" fill="none" stroke="#7fd0e0" stroke-dasharray="3 3"/><path d="M22 8 L40 2 L116 2 L98 8 M98 72 L116 66 L116 2" fill="none" stroke="#7fd0e0" stroke-dasharray="3 3"/>${base}</svg>`};
+t.n.forEach((n,i)=>{const b=h('button',{class:'eye'+(i==0?' on':'')},box);b.innerHTML=icon(i)+`<b>${n}</b><small>${t.d[i]}</small><p>${t.x[i]}</p>`;b.onclick=()=>b.classList.toggle('on')})};
+
+/* FLOP */
+B.flop=el=>{const t=W.flop,wb=$('.wb',el);const s=sv('svg',{viewBox:NW?'0 0 520 330':'0 0 760 300'},wb);const X=e=>(NW?24:40)+(e-22)/(30.4-22)*(NW?440:680);const F=NW?13:11.5;
+for(let e=22;e<=30;e++){sv('line',{x1:X(e),y1:40,x2:X(e),y2:230,stroke:'rgba(233,228,216,.07)'},s);const tx=sv('text',{x:X(e),y:250,fill:'#5f5d58','font-family':'IBM Plex Mono','font-size':11,'text-anchor':'middle'},s);tx.textContent='10'+sup(e)}
+sv('line',{x1:40,y1:230,x2:730,y2:230,stroke:'rgba(233,228,216,.2)'},s);
+const band=sv('rect',{x:X(29.9),y:30,width:40,height:200,fill:'rgba(127,208,224,.08)',stroke:'rgba(127,208,224,.4)','stroke-dasharray':'2 4'},s);const bt=sv('text',{x:X(29.9)+20,y:24,fill:'#7fd0e0','font-family':'IBM Plex Mono','font-size':11,'text-anchor':'middle'},s);bt.textContent='?';
+sv('line',{x1:X(25),y1:30,x2:X(25),y2:232,stroke:'#d65a43','stroke-width':2},s);const at=sv('text',{x:X(25)+6,y:42,fill:'#d65a43','font-family':'IBM Plex Mono','font-size':11},s);at.textContent=t.act;
+const yl=sv('line',{y1:30,y2:232,stroke:'#ffdf9e','stroke-width':2,'stroke-dasharray':'5 4'},s);const ytx=sv('text',{y:278,fill:'#ffdf9e','font-family':'IBM Plex Mono','font-size':11,'text-anchor':'middle'},s);
+const M=t.models.map((m,i)=>{const x=X(m[2]),y=200-i*34;const g=sv('g',{},s);sv('line',{x1:x,y1:y+6,x2:x,y2:230,stroke:'rgba(233,228,216,.15)'},g);const c=sv('circle',{cx:x,cy:y,r:6,fill:'#9a968d'},g);const lft=i>=3||(NW&&i==0);const tx=sv('text',{x:x+(lft?-10:10),y:y+4,fill:'#cfc9bb','font-family':'IBM Plex Mono','font-size':F,'text-anchor':lft?'end':'start'},g);tx.textContent=`${m[0]} · ${m[1]}`;const tx2=sv('text',{x:x+(lft?-10:10),y:y+17,fill:'#5f5d58','font-family':'IBM Plex Mono','font-size':F-2,'text-anchor':lft?'end':'start'},g);tx2.textContent=m[3];return{c,e:m[2]}});
+const ctl=h('div',{class:'ctl'},wb);const [sa]=stats(wb,[t.above]);const n2=h('p',{class:'note'},wb,t.mt+'. '+t.mtd+' '+t.note);
+slider(ctl,t.yours,22,30,25,.1,(v,o)=>{o.textContent='10'+sup(Math.floor(v))+(v%1>.05?'·'+(10**(v%1)).toFixed(1):'');yl.setAttribute('x1',X(v));yl.setAttribute('x2',X(v));ytx.setAttribute('x',X(v));ytx.textContent=t.yours;let n=0;M.forEach(m=>{const on=m.e>=v;m.c.setAttribute('fill',on?'#ffdf9e':'#5f5d58');if(on)n++});sa.textContent=n+' / '+M.length})};
+
+/* CHAIN */
+B.chain=el=>{const t=W.chain,wb=$('.wb',el);const L=h('div',{class:'chainl'},wb);const q=h('div',{class:'msg'},wb);const ctl=h('div',{class:'ctl'},wb);const b=h('button',{class:'btn'},ctl,t.btn);let k=0;
+const step=()=>{if(k>=t.q.length){L.innerHTML='';k=0;q.textContent=t.q[0];b.textContent=t.btn;return}if(k)h('span',{class:'ar'},L,'→');h('div',{class:'cn'+(k==4?' soc':'')},L,`<b>${t.a[k]}</b>${t.q[k]}`);k++;if(k==t.q.length){h('span',{class:'ar'},L,'↺');q.textContent=t.closed;b.textContent='↺'}else q.textContent=t.q[k]};
+b.onclick=step;q.textContent=t.q[0]};
+
+/* SCOPE */
+B.scope=el=>{const t=W.scope,wb=$('.wb',el);const C=canvas(wb,16/9);const R=rnd(11);const N=900;const P=[...Array(N)].map(()=>({x:R(),y:R(),m:R()**3,tw:R()*6}));let mx=.5,my=.5,sub=false;
+const ctl=h('div',{class:'ctl'},wb);const sb=h('button',{class:'btn o'},ctl,t.sub);sb.onclick=()=>{sub=!sub;sb.classList.toggle('on',sub);sb.textContent=sub?t.subon:t.sub};
+const [s1,s2,s3]=stats(wb,[t.stars,t.links,t.owners]);s1.textContent=fmt(N);s3.textContent='0';
+const mv=e=>{const r=C.c.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height};C.c.addEventListener('pointermove',mv);C.c.addEventListener('pointerdown',mv);C.c.style.touchAction='pan-y';
+loop(tt=>{if(!C.vis)return;const{g,w,h:hh}=C;g.fillStyle='#04050a';g.fillRect(0,0,w,hh);const lx=mx*w,ly=my*hh,LR=Math.min(w,hh)*.26;
+P.forEach(p=>{g.fillStyle=`rgba(233,228,216,${.25+p.m*.6+Math.sin(tt*2+p.tw)*.1})`;g.fillRect(p.x*w,p.y*hh,1+p.m*1.5,1+p.m*1.5)});
+const inL=P.filter(p=>Math.hypot(p.x*w-lx,p.y*hh-ly)<LR);g.save();g.beginPath();g.arc(lx,ly,LR,0,7);g.clip();g.fillStyle='rgba(20,26,40,.6)';g.fillRect(0,0,w,hh);
+let n=0;if(!sub){g.strokeStyle='rgba(127,208,224,.55)';g.lineWidth=.8;inL.forEach((p,i)=>{let best=[];inL.forEach((q,j)=>{if(i!==j){const d=Math.hypot((p.x-q.x)*w,(p.y-q.y)*hh);best.push([d,q])}});best.sort((a,b)=>a[0]-b[0]).slice(0,2).forEach(([d,q])=>{g.beginPath();g.moveTo(p.x*w,p.y*hh);g.lineTo(q.x*w,q.y*hh);g.stroke();n++})})}
+inL.forEach(p=>{g.fillStyle='#ffdf9e';g.beginPath();g.arc(lx+(p.x*w-lx)*1.15,ly+(p.y*hh-ly)*1.15,1.2+p.m*2.4,0,7);g.fill()});
+if(sub){g.fillStyle='rgba(6,7,11,.65)';g.fillRect(0,0,w,hh);g.fillStyle='#f3c56b';g.font='500 13px IBM Plex Mono';g.textAlign='center';g.fillText('🔒',lx,ly+4)}
+g.restore();g.strokeStyle='#f3c56b';g.lineWidth=2;g.beginPath();g.arc(lx,ly,LR,0,7);g.stroke();s2.textContent=fmt(n/2|0)})};
+
+/* ERAS */
+B.eras=el=>{const t=W.eras,wb=$('.wb',el);const eb=h('div',{class:'eras'},wb);let era=3,enc=.3;t.e.forEach((e,i)=>{const b=h('button',{class:'era'+(i==3?' on':'')},eb,`<i>0${i+1} · ${e[0]}</i><b>${e[1]}</b>${e[2]}`);b.onclick=()=>{era=i;$$('.era',eb).forEach((x,k)=>x.classList.toggle('on',k==i))}});
+const C=canvas(wb,2.2);const R=rnd(5);const cols=22,rows=10;const rank=[...Array(cols*rows)].map((_,i)=>{const x=i%cols,y=i/cols|0;return Math.hypot(x-cols*.15,y-rows*.3)/cols+R()*.25});const ord=[...rank].sort((a,b)=>a-b);
+const ctl=h('div',{class:'ctl'},wb);const [sc,sp]=stats(wb,[t.common,t.priv]);h('p',{class:'note'},wb,t.model);
+slider(ctl,t.enc,0,100,30,1,(v,o)=>{enc=v/100;o.textContent=v+'%';sc.textContent=(100-v)+'%';sp.textContent=v+'%'});
+loop(tt=>{if(!C.vis)return;const{g,w,h:hh}=C;g.fillStyle='#07080d';g.fillRect(0,0,w,hh);const cw=w/cols,ch=hh/rows;const th=ord[Math.min(ord.length-1,Math.floor(enc*ord.length))]-(enc>=1?-1:0);const E=i=>enc>0&&rank[i]<=th;
+for(let i=0;i<cols*rows;i++){const x=(i%cols)*cw,y=(i/cols|0)*ch,cx=x+cw/2,cy=y+ch/2,e=E(i);g.fillStyle=e?'rgba(214,90,67,.16)':'rgba(143,191,138,.06)';g.fillRect(x+1,y+1,cw-2,ch-2);g.strokeStyle=g.fillStyle=e?'#d65a43':'#8fbf8a';g.lineWidth=1.2;const s=Math.min(cw,ch)*.28;
+if(era==0){g.beginPath();g.moveTo(cx-s,cy+s*.5);g.lineTo(cx-s*.3,cy-s*.6);g.lineTo(cx+s*.2,cy+s*.5);g.moveTo(cx,cy+s*.5);g.lineTo(cx+s*.5,cy-s*.3);g.lineTo(cx+s,cy+s*.5);g.stroke()}
+else if(era==1){g.beginPath();g.arc(cx,cy,s*.7,0,7);g.stroke();for(let k=0;k<6;k++){const a=k/6*7+tt*.5;g.beginPath();g.moveTo(cx+Math.cos(a)*s*.7,cy+Math.sin(a)*s*.7);g.lineTo(cx+Math.cos(a)*s,cy+Math.sin(a)*s);g.stroke()}}
+else if(era==2){g.font=`${s*1.1}px IBM Plex Mono`;g.textAlign='center';g.fillText((i*7+Math.floor(tt*2))%3?'1':'0',cx,cy+s*.4)}
+else{g.beginPath();g.arc(cx,cy,s*.3,0,7);g.fill();for(let k=0;k<3;k++){const a=k*2.1+i;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(a)*s,cy+Math.sin(a)*s);g.stroke()}}}
+g.strokeStyle='#f3c56b';g.lineWidth=2.2;for(let i=0;i<cols*rows;i++){if(!E(i))continue;const x=(i%cols)*cw,y=(i/cols|0)*ch;const r=i%cols<cols-1&&!E(i+1),b=i+cols<cols*rows&&!E(i+cols),l=i%cols>0&&!E(i-1),u=i>=cols&&!E(i-cols);g.beginPath();if(r){g.moveTo(x+cw,y);g.lineTo(x+cw,y+ch)}if(b){g.moveTo(x,y+ch);g.lineTo(x+cw,y+ch)}if(l){g.moveTo(x,y);g.lineTo(x,y+ch)}if(u){g.moveTo(x,y);g.lineTo(x+cw,y)}g.stroke()}})};
+
+/* FIEF */
+B.fief=el=>{const t=W.fief,wb=$('.wb',el);const caps=[1,6,40,3000,600000];const box=h('div',{class:'tiers'},wb);const [sg]=stats(wb,[t.gap]);h('p',{class:'note'},wb,t.note);
+const rows=t.tiers.map((n,i)=>{const b=h('button',{class:'tier'},box,`<span>${n}</span><i><b style="width:${(8+Math.log10(caps[i])/Math.log10(caps[4])*92)}%"></b></i>`);b.onclick=()=>sel(i);return b});
+const sel=i=>{rows.forEach((r,k)=>r.classList.toggle('on',k==i));sg.textContent=i==4?'1':fmt(caps[4]/caps[i])+' '+t.times};sel(0)};
+
+/* ROOTS */
+B.roots=el=>{const t=W.roots,wb=$('.wb',el);const C=canvas(wb,16/9);let D=3;const ctl=h('div',{class:'ctl'},wb);const [sc]=stats(wb,[t.count]);h('p',{class:'note'},wb,t.note);
+slider(ctl,t.depth,1,8,3,1,(v,o)=>{D=v;o.textContent=v;let s=0;for(let k=1;k<=v;k++)s+=3**k;sc.textContent=fmt(s)});
+loop(tt=>{if(!C.vis)return;const{g,w,h:hh}=C;g.fillStyle='#07080d';g.fillRect(0,0,w,hh);const base={x:w/2,y:hh-28};const rowH=(hh-70)/Math.max(D,1);let prev=[base];
+for(let k=1;k<=D;k++){const n=3**k,cap=Math.min(n,1400),row=[];const y=hh-28-k*rowH;for(let i=0;i<cap;i++){const x=w*.04+w*.92*((i+.5)/cap)+Math.sin(tt*.6+i)*(k>4?0:2);row.push({x,y,p:prev[Math.floor(i/cap*prev.length)]})}
+g.strokeStyle=`rgba(243,197,107,${clamp(.5/k)})`;g.lineWidth=k>5?.3:.8;row.forEach(r=>{g.beginPath();g.moveTo(r.p.x,r.p.y);g.quadraticCurveTo(r.p.x,(r.p.y+r.y)/2,r.x,r.y);g.stroke()});g.fillStyle=`rgba(127,208,224,${clamp(.9/k*2)})`;row.forEach(r=>{g.fillRect(r.x-1,r.y-1,k>5?1.2:2.5,k>5?1.2:2.5)});prev=row}
+g.fillStyle='#ffdf9e';g.beginPath();g.arc(base.x,base.y,7,0,7);g.fill();g.font='12px IBM Plex Mono';g.textAlign='center';g.fillText(t.you,base.x,hh-6)})};
+
+/* DEPTH */
+B.depth=el=>{const t=W.depth,wb=$('.wb',el);const C=canvas(wb,16/9);const R=rnd(9);const N=700;const P=[...Array(N)].map(()=>{const u=R()*2-1,a=R()*7,r=Math.cbrt(R());return{x:Math.sqrt(1-u*u)*Math.cos(a)*r,y:u*r,z:Math.sqrt(1-u*u)*Math.sin(a)*r,d:R()}});let D=.1,chk=false;
+const ctl=h('div',{class:'ctl'},wb);const [s1,s2]=stats(wb,[t.dims,t.share]);slider(ctl,t.d,0,100,10,1,(v,o)=>{D=v/100;o.textContent=v+'%';const dims=Math.round(2**(1+D*11));s1.textContent=fmt(dims);s2.textContent=(100*Math.min(1,3/dims)).toFixed(dims>300?2:1).replace('.',RU?',':'.')+'%'});
+const cb=h('button',{class:'btn o'},ctl,t.check);const m=h('div',{class:'msg'},wb);cb.onclick=()=>{chk=!chk;cb.classList.toggle('on',chk);m.textContent=chk?t.checked:''};
+loop(tt=>{if(!C.vis)return;const{g,w,h:hh}=C;g.fillStyle='#07080d';g.fillRect(0,0,w,hh);const bandY=hh*.12;
+g.fillStyle='rgba(243,197,107,.12)';g.fillRect(0,0,w,bandY);g.strokeStyle='#f3c56b';g.beginPath();g.moveTo(0,bandY);g.lineTo(w,bandY);g.stroke();g.fillStyle='#ffdf9e';g.font='italic 500 18px Cormorant Garamond';g.textAlign='left';g.fillText(t.surf,14,bandY*.68);
+const a=tt*.2,ca=Math.cos(a),sa=Math.sin(a),cx=w/2,cy=hh*.58,S=Math.min(w,hh)*.38;const pr=P.map(p=>{const x=p.x*ca-p.z*sa,z=p.x*sa+p.z*ca;const k=1/(1.8+z);return{X:cx+x*S*k*1.8,Y:cy+p.y*S*k*1.8,k,v:p.d<=D}});
+pr.forEach(p=>{if(!p.v)return;g.fillStyle=`rgba(127,208,224,${.25+p.k*.6})`;g.fillRect(p.X,p.Y,1.6*p.k*2,1.6*p.k*2)});
+for(let i=0;i<14;i++){const p=pr[i];if(!p.v)continue;g.fillStyle='#ffdf9e';g.fillRect(p.X-1,p.Y-1,3,3)}
+if(chk){g.strokeStyle='rgba(255,223,158,.7)';g.lineWidth=1.2;let px=w*.3,py=bandY;for(let i=0;i<14;i++){const p=pr[i];if(!p.v)continue;g.beginPath();g.moveTo(px,py);g.lineTo(p.X,p.Y);g.stroke();px=p.X;py=p.Y}}})};
+
+/* POLY */
+B.poly=el=>{const t=W.poly,wb=$('.wb',el);const C=canvas(wb,16/9);const N=30;const R=rnd(13);const nodes=[...Array(N)].map((_,i)=>({x:.5,y:.5,tx:.5,ty:.5,c:i%5,r:R()}));let mode=0;
+const ctl=h('div',{class:'ctl'},wb);const seg=h('div',{class:'seg'},ctl);const bs=t.m.map((n,i)=>{const b=h('button',{},seg,n);b.onclick=()=>set(i);return b});
+const tb=h('table',{class:'ptab'},wb);const head=h('tr',{},tb);h('th',{},head,'');t.m.forEach(n=>h('th',{},head,n));t.r.forEach(r=>{const tr=h('tr',{},tb);h('td',{},tr,r[0]);r.slice(1).forEach(c=>h('td',{},tr,c))});
+const set=k=>{mode=k;bs.forEach((b,i)=>b.classList.toggle('on',i==k));$$('tr',tb).forEach(tr=>[...tr.children].forEach((c,i)=>c.classList.toggle('on',i==k+1)));nodes.forEach((n,i)=>{if(k==0){if(i==0){n.tx=.5;n.ty=.5}else{const a=i/(N-1)*7;n.tx=.5+Math.cos(a)*.36;n.ty=.5+Math.sin(a)*.4}}else if(k==1){n.tx=.06+n.r*.88;n.ty=.08+((n.r*7919)%1)*.84}else{const a=n.c/5*7+.4,cx=.5+Math.cos(a)*.28,cy=.5+Math.sin(a)*.3,b=i*2.4;n.tx=cx+Math.cos(b)*.08;n.ty=cy+Math.sin(b)*.1}})};set(2);
+loop(tt=>{if(!C.vis)return;const{g,w,h:hh}=C;g.fillStyle='#07080d';g.fillRect(0,0,w,hh);nodes.forEach(n=>{n.x=lerp(n.x,n.tx,.06);n.y=lerp(n.y,n.ty,.06)});const P=n=>[n.x*w,n.y*hh];
+g.lineWidth=1;if(mode==0){g.strokeStyle='rgba(214,90,67,.5)';nodes.slice(1).forEach(n=>{g.beginPath();g.moveTo(...P(nodes[0]));g.lineTo(...P(n));g.stroke()})}
+if(mode==2){g.strokeStyle='rgba(143,191,138,.25)';g.setLineDash([3,5]);g.beginPath();g.ellipse(w/2,hh/2,w*.36,hh*.42,0,0,7);g.stroke();g.setLineDash([]);g.strokeStyle='rgba(143,191,138,.55)';nodes.forEach((a,i)=>nodes.forEach((b,j)=>{if(j>i&&a.c==b.c){g.beginPath();g.moveTo(...P(a));g.lineTo(...P(b));g.stroke()}}));g.strokeStyle='rgba(243,197,107,.45)';for(let c=0;c<5;c++){const a=nodes.find(n=>n.c==c),b=nodes.find(n=>n.c==(c+1)%5);g.beginPath();g.moveTo(...P(a));g.lineTo(...P(b));g.stroke()}}
+nodes.forEach((n,i)=>{const[x,y]=P(n);g.fillStyle=mode==0&&i==0?'#d65a43':mode==2?'#8fbf8a':'#9a968d';g.beginPath();g.arc(x,y,mode==0&&i==0?14:4.5,0,7);g.fill()})})};
+
+/* RIGHTS */
+B.rights=el=>{const t=W.rights,wb=$('.wb',el);const box=h('div',{class:'rights'},wb);const mt=h('div',{class:'stat'},wb);const d=h('div',{},mt);h('small',{},d,t.meter);const val=h('b',{},d,'0 / 7');const me=h('div',{class:'meter'},wb);const mb=h('b',{},me);
+const items=t.p.map((p,i)=>{const b=h('button',{class:'rt'},box,`<em>0${i+1}</em><span>${p}</span>`);b.onclick=()=>{b.classList.toggle('on');const n=items.filter(x=>x.classList.contains('on')).length;val.textContent=n+' / 7';mb.style.width=n/7*100+'%'};return b})};
+
+/* SEQ */
+B.seq=el=>{const t=W.seq,wb=$('.wb',el);const tl=h('div',{class:'tl'},wb);let k=0,want=false;const bs=t.ev.map((e,i)=>{const b=h('button',{},tl,`${e[0]}<small>${e[1]}</small>`);b.onclick=()=>{k=Math.max(k,i+1);sel(i)};return b});
+const C=canvas(wb,16/9);const m=h('p',{class:'note'},wb);m.style.cssText+='font:400 14.5px/1.5 Literata,serif;color:#cfc9bb';const ctl=h('div',{class:'ctl'},wb);const wbtn=h('button',{class:'btn o'},ctl,t.want);const wd=h('p',{class:'note'},wb);
+wbtn.onclick=()=>{want=!want;wbtn.classList.toggle('on',want);wd.textContent=want?t.wantd:''};
+const sel=i=>{bs.forEach((b,j)=>b.classList.toggle('on',j<k));m.textContent=t.ev[i][2]};m.textContent='↑ '+t.ev[0][0]+' · '+t.ev[0][1];
+const prog=[0,0,0,0,0,0];
+const strokes=[(g,w,hh,p)=>{g.beginPath();g.moveTo(w*.1,hh*.86);g.lineTo(w*(.1+.8*p),hh*.86-p*4);g.stroke()},
+(g,w,hh,p)=>{g.beginPath();g.moveTo(w*.42,hh*.86);g.lineTo(w*.42,hh*(.86-.64*p));g.stroke()},
+(g,w,hh,p)=>{g.beginPath();g.moveTo(w*.58,hh*.86);g.lineTo(w*.58,hh*(.86-.64*p));g.stroke()},
+(g,w,hh,p)=>{g.beginPath();g.moveTo(w*.42,hh*.22);g.lineTo(w*(.42+.16*p),hh*.22);g.stroke()},
+(g,w,hh,p)=>{const gr=g.createLinearGradient(0,hh*.22,0,hh*.86);gr.addColorStop(0,`rgba(255,223,158,${.55*p})`);gr.addColorStop(1,`rgba(243,197,107,${.15*p})`);g.fillStyle=gr;g.fillRect(w*.42+2,hh*.22+2,w*.16-4,hh*.64-4);g.fillStyle=`rgba(255,223,158,${.12*p})`;g.beginPath();g.moveTo(w*.42,hh*.86);g.lineTo(w*.58,hh*.86);g.lineTo(w*.78,hh);g.lineTo(w*.22,hh);g.fill()},
+(g,w,hh,p)=>{g.fillStyle=`rgba(6,7,11,${.9*p})`;const x=w*.5,y=hh*.86,s=hh*.36;g.beginPath();g.arc(x,y-s*.9,s*.09,0,7);g.fill();g.beginPath();g.moveTo(x-s*.14,y-s*.78);g.lineTo(x+s*.14,y-s*.78);g.lineTo(x+s*.1,y);g.lineTo(x-s*.1,y);g.fill()}];
+loop(tt=>{if(!C.vis)return;const{g,w,h:hh}=C;g.fillStyle='#0b0a09';g.fillRect(0,0,w,hh);g.fillStyle='rgba(243,197,107,.025)';for(let i=0;i<60;i++)g.fillRect((i*97)%w,(i*53)%hh,w*.2,1);
+g.lineCap='round';g.strokeStyle='#f3c56b';g.lineWidth=Math.max(3,w*.008);strokes.forEach((f,i)=>{if(i<k)prog[i]=Math.min(1,prog[i]+.02);if(prog[i]>0)f(g,w,hh,prog[i])});
+if(want){g.setLineDash([6,8]);g.strokeStyle='rgba(127,208,224,.7)';g.lineWidth=2;g.beginPath();g.arc(w*.5,hh*.5,hh*.42,0,7);g.stroke();g.beginPath();g.moveTo(w*.3,hh*.12);g.lineTo(w*.5,hh*.02);g.lineTo(w*.7,hh*.12);g.stroke();g.setLineDash([])}})};
+
+/* GALLERY lightbox */
+B.gallery=el=>{$$('.gi',el).forEach(b=>b.onclick=()=>{const lb=$('#lb');$('img',lb).src=b.dataset.src;lb.classList.add('on')})};$('#lb').onclick=()=>$('#lb').classList.remove('on');
+
+const css=document.createElement('style');css.textContent='@keyframes blink{from{opacity:.25}to{opacity:1}}@keyframes flow{to{stroke-dashoffset:-56}}';document.head.appendChild(css);
+$$('.inst').forEach(el=>{try{B[el.dataset.w]&&B[el.dataset.w](el)}catch(e){console.error(el.dataset.w,e)}});
+</script>
+</body>
+</html>
