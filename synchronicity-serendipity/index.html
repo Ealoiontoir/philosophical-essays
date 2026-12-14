@@ -43,6 +43,10 @@
 #sxs button:hover{border-color:var(--gold)}
 #sxs button:focus-visible,#sxs a:focus-visible,#sxs canvas:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 #sxs button[aria-pressed=true]{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+#sxs .sx-uni{position:relative;height:100vh;min-height:600px;max-height:1000px;background:#05060c;border-bottom:1px solid var(--line)}
+#sxs .sx-uni iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+#sxs .sx-deep{position:relative}
+@media (max-width:760px){#sxs .sx-uni{height:88vh;min-height:520px}}
 /* stage */
 #sxs .stage{position:relative;height:100vh;min-height:620px;max-height:980px}
 #sxs canvas#sx-cv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
@@ -231,9 +235,13 @@
 </style>
 
 <div id="sxs">
+ <section class="sx-uni" id="sx-uni" aria-label="The universe of the field">
+  <iframe src="https://virtuvian.eu/synchronicity-serendipity/universe/?embed=1" title="Synchronicity and Serendipity: the universe of the field, computed live" allow="fullscreen; autoplay" allowfullscreen></iframe>
+ </section>
+ <div class="sx-deep" id="sx-deep">
  <header class="hero">
-   <div class="kick">Spirit of Time · Codex · Dublin · 2019 to 2026</div>
-   <h1>Synchronicity &amp; Serendipity</h1>
+   <div class="kick">The field in detail · numbers, dates, links</div>
+   <h1>The field of coincidences</h1>
    <p><span id="sx-hn">Thirty-three</span> chains of coincidence, <span id="sx-hl">eighty</span> single coincidences, one field. Dreams, paintings, a street corner in Dublin and the people through whom the chains passed. Click a point to open its story.</p>
   </header>
  <section class="stage" id="sx-stage" aria-label="Interactive field of coincidences">
@@ -251,6 +259,7 @@
    <a class="maplink" href="https://virtuvian.eu/synchronicity-serendipity/map/" target="_blank" rel="noopener">◎ Places on the map</a>
   </div>
  </section>
+ </div>
 
 
  <section class="sec narrow overture" id="sx-overture">
@@ -735,6 +744,8 @@ function stopPlay(){if(!playing)return;playing=false;$("sx-play").setAttribute("
 $("sx-play").onclick=()=>playing?stopPlay():startPlay();
 $("sx-reset").onclick=()=>{stopPlay();closeD();stage.classList.remove("journey");setView("field")};
 
+/* ---------- the universe above talks to this field ---------- */
+addEventListener("message",ev=>{if(ev.origin!=="https://virtuvian.eu"&&ev.origin!==location.origin)return;const d=ev.data||{};if(d.sxOpen&&E.some(e=>e.id===d.sxOpen))open(d.sxOpen);if(d.sxDeep){const el=document.getElementById("sx-deep");if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}});
 /* ---------- start ---------- */
 resize();fmApply();reheat(1);orbit();renderCodex();
 {const h=(location.hash||"").slice(1);if(h&&E.some(e=>e.id===h))setTimeout(()=>open(h),700)}
