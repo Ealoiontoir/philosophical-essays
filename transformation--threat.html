@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Transformation / Threat · Precursor — Virtuvian</title>
+<meta name="claude:search" content="An interactive archive page about a 2022 painting, Transformation / Threat: a film, a map of eight threads of earlier works converging into the painting, and an illustrated chronicle from autumn 2021 to 2026 with filters and a photo viewer. Dark, gold and red, like a museum archive at night.">
 <meta name="description" content="A painting made at NCAD Dublin in early 2022, before ChatGPT: human states encoded in numbers, tech companies on its edges, a train hidden under the paint. Read again in December 2026 as a precursor of the time that followed. A film, the archive, and the six encoded words.">
 <link rel="canonical" href="https://virtuvian.eu/transformation--threat">
 <meta property="og:site_name" content="Virtuvian · Archi">
 <meta property="og:title" content="Transformation / Threat · Precursor">
-<meta property="og:description" content="Before I knew the name of the force, I painted its pressure. A 2022 painting, read again in December 2026.">
+<meta property="og:description" content="Before I knew the name of the force, I painted its pressure. A 2022 painting, its causes and its chronicle: the works before it, the weeks of the painting, the years after.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://virtuvian.eu/transformation--threat">
 <meta property="og:image" content="https://virtuvian.eu/og/transformation--threat.jpg?v=2">
@@ -291,6 +292,98 @@ footer .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
 .lb img{max-width:100%;max-height:84vh;object-fit:contain;border-radius:4px}
 .lb .x{position:absolute;top:14px;right:14px}
 .lb p{font:14px "Instrument Sans",sans-serif;color:var(--mute);text-align:center;margin:12px 0 0}
+
+/* ═══ why · thread map ═══ */
+.tchips,.fbar{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 18px}
+.tchip,.fchip,.tdot{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:999px;padding:7px 14px;font:500 13.5px "Instrument Sans",sans-serif;transition:border-color .25s,color .25s,background .25s}
+.tchip i,.fchip i{width:10px;height:10px;border-radius:50%;background:var(--c,var(--gold));box-shadow:0 0 10px var(--c,var(--gold))}
+.tchip:hover,.fchip:hover{color:var(--ink);border-color:var(--c,var(--gold))}
+.tchip[aria-pressed=true],.fchip.on{color:var(--ink);border-color:var(--c,var(--gold));background:color-mix(in srgb,var(--c,var(--gold)) 16%,transparent)}
+.tmapw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:radial-gradient(ellipse at 62% 48%,rgba(212,173,82,.07),rgba(10,12,18,.6) 70%)}
+.tmap{display:block;width:100%;min-width:760px;height:auto}
+.tmap .ax{font:600 11px "Instrument Sans",sans-serif;letter-spacing:.14em;fill:var(--mute)}
+.tmap .ax.gold{fill:var(--gold2)}
+.tmap .dl{stroke:rgba(212,173,82,.35);stroke-dasharray:3 5}
+.tmap .th .ln{fill:none;stroke:var(--c);stroke-width:2;opacity:.8;stroke-linecap:round}
+.tmap .th .glow{fill:none;stroke:var(--c);stroke-width:9;opacity:.08;stroke-linecap:round}
+.tmap .th .nd{fill:#0c0f17;stroke:var(--c);stroke-width:2;cursor:pointer;transition:r .2s}
+.tmap .th .nd:hover{r:9;fill:var(--c)}
+.tmap .th .tl{font:600 12px "Instrument Sans",sans-serif;fill:var(--c);opacity:.95;paint-order:stroke;stroke:#0c0f17;stroke-width:4px}
+.tmap .th{transition:opacity .35s}
+.tmap.sel .th{opacity:.1}
+.tmap.sel .th.on{opacity:1}
+.tmap.sel .th.on .ln{stroke-width:3.2;opacity:1}
+.tmap.sel .th.on .glow{opacity:.22}
+.tmap .core{cursor:pointer}
+.tmap .core circle{fill:rgba(212,173,82,.12);stroke:var(--gold);stroke-width:1.5}
+.tmap .core .in{fill:var(--gold2);stroke:none;filter:drop-shadow(0 0 12px rgba(238,218,144,.9))}
+@media (prefers-reduced-motion:no-preference){.tmap .th .ln{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3.2s ease forwards}.tmap .th:nth-child(odd) .ln{animation-delay:.25s}@keyframes draw{to{stroke-dashoffset:0}}}
+.tinfo{margin-top:20px;min-height:150px}
+.tpanel{border-left:2px solid var(--gold);padding:6px 0 6px 22px;max-width:80ch}
+.tpanel[hidden]{display:none}
+.tpanel p{margin:0 0 12px;color:var(--ink)}
+.tnodes{display:flex;flex-wrap:wrap;gap:6px}
+.tnodes a{font:13px "Instrument Sans",sans-serif;color:var(--mute);text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:4px 10px}
+.tnodes a:hover{color:var(--ink);border-color:var(--gold)}
+/* ═══ chronicle ═══ */
+.lv{display:inline-block;font:600 10.5px "Instrument Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:2px 9px;border:1px solid}
+.lv.doc{color:var(--gold2);border-color:rgba(212,173,82,.6)}
+.lv.mem{color:#a9c8ec;border-color:rgba(143,180,217,.55)}
+.lv.read{color:#e9b3dc;border-color:rgba(227,166,214,.55)}
+.fbar{position:sticky;top:54px;z-index:20;background:rgba(12,15,23,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:10px 0;margin:22px 0 10px;border-bottom:1px solid var(--line)}
+.chron{list-style:none;margin:0;padding:0;position:relative}
+.chron:before{content:"";position:absolute;left:178px;top:0;bottom:0;width:1px;background:var(--line)}
+.chron .prog{position:absolute;left:178px;top:0;width:1px;height:0;background:linear-gradient(var(--gold2),var(--gold));box-shadow:0 0 10px rgba(238,218,144,.7)}
+.era{display:flex;align-items:baseline;gap:18px;padding:54px 0 14px 0;position:relative}
+.era span{width:160px;flex:none;text-align:right;font:500 12px "JetBrains Mono",monospace;letter-spacing:.1em;color:var(--gold);text-transform:uppercase}
+.era b{font:500 clamp(26px,3vw,38px)/1.1 "Cormorant Garamond",serif;color:var(--ink);padding-left:38px}
+.era:first-child{padding-top:10px}
+.ent{display:grid;grid-template-columns:160px minmax(0,1fr);gap:0 38px;padding:20px 0 26px;position:relative;transition:opacity .4s}
+.ent:before{content:"";position:absolute;left:172px;top:28px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:1px solid var(--gold);transition:transform .3s,background .3s}
+.ent.key:before{background:var(--blood);border-color:var(--blood2);box-shadow:0 0 14px rgba(224,122,108,.6)}
+.ent#e-done:before{width:19px;height:19px;left:169px;top:25px;background:var(--gold2);border-color:var(--gold2);box-shadow:0 0 22px rgba(238,218,144,.9)}
+.ent.flash .ebody{animation:flash 1.8s ease}
+@keyframes flash{0%{background:rgba(212,173,82,.18)}100%{background:transparent}}
+.ewhen{text-align:right;padding-top:2px}
+.ewhen span:first-child{display:block;font:500 13px/1.4 "JetBrains Mono",monospace;color:var(--gold2);letter-spacing:.03em;margin-bottom:8px}
+.ebody{border-radius:8px;padding:0 0 0 4px}
+.ebody h3{margin:0 0 8px}
+.ebody p{margin:0 0 12px;max-width:70ch;font-size:17.5px;color:#ddd4c0}
+.etags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.tdot{padding:3px 11px;font-size:12px}
+.tdot:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.tdot:hover{color:var(--ink);border-color:var(--c)}
+.eph{display:grid;gap:10px;margin:8px 0 10px}
+.eph.one{grid-template-columns:minmax(0,640px)}
+.eph.feat{grid-template-columns:minmax(0,820px);margin-bottom:0}
+.eph.feat .ph{display:flex;flex-direction:column;align-items:center}.eph.feat .ph img{max-height:68vh;width:auto;max-width:100%}.eph.feat .ph figcaption{align-self:stretch}
+.eph.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px}
+.eph.many{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.eph .ph{margin:0}
+.eph.many .ph{aspect-ratio:1/1}.eph.many .ph img{object-fit:cover}
+.eph.two .ph{aspect-ratio:4/3}.eph.two .ph img{object-fit:cover}
+.eph .ph img{height:auto;transition:transform .6s ease}
+.eph.many .ph img,.eph.two .ph img{height:100%}
+.eph .ph:hover img{transform:scale(1.04)}
+.eph .ph figcaption{font-size:11.5px;padding:6px 9px}
+.eph.many .ph figcaption{position:absolute;left:0;right:0;bottom:0;opacity:0;transition:opacity .3s}
+.eph.many .ph:hover figcaption{opacity:1}
+.elinks{display:flex;flex-wrap:wrap;gap:14px;font:14px "Instrument Sans",sans-serif}
+.chron.f .ent{opacity:.16}
+.chron.f .ent.m{opacity:1}
+@media(max-width:760px){
+ .chron:before,.chron .prog{left:7px}
+ .era{flex-direction:column;gap:2px;padding-left:26px}.era span{width:auto;text-align:left}.era b{padding-left:0}
+ .ent{grid-template-columns:1fr;padding-left:26px}
+ .ent:before{left:1px}.ent#e-done:before{left:-2px}
+ .ewhen{text-align:left;display:flex;gap:10px;align-items:center;margin-bottom:6px}.ewhen span:first-child{margin:0}
+ .fbar{top:52px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.fbar::-webkit-scrollbar{display:none}.fchip{flex:none}
+}
+/* lightbox arrows */
+.lb .nav2{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1px solid rgba(238,218,144,.5);background:rgba(8,8,12,.7);color:var(--gold2);font-size:24px;display:grid;place-items:center}
+.lb .nav2:hover{background:var(--gold);color:#14100a}
+.lb .nav2[hidden]{display:none}
+.lb .pv{left:14px}.lb .nx{right:14px}
 </style>
 </head>
 <body id="top">
@@ -300,7 +393,7 @@ footer .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
  <a class="pill" href="https://virtuvian.eu/">⌂ Home</a>
  <button type="button" class="pill" id="menubtn" aria-haspopup="dialog">Menu</button>
  <b>TRANSFORMATION / THREAT</b>
- <a href="#film">Film</a><a href="#precursor">Precursor</a><a href="#layer">The hidden train</a><a href="#spaces">Three spaces</a><a href="#cipher">Six words</a><a href="#walls">The walls</a><a href="#sync">Synchronicities</a><a href="#map">Map</a><a href="#time">Timeline</a><a href="#inversion">Inversion</a><a href="#evidence">Evidence</a><a href="#archive">Archive</a>
+ <a href="#film">Film</a><a href="#precursor">Precursor</a><a href="#why">Why this painting</a><a href="#chronicle">Chronicle</a><a href="#layer">The hidden train</a><a href="#spaces">Three spaces</a><a href="#cipher">Six words</a><a href="#walls">The walls</a><a href="#sync">Synchronicities</a><a href="#map">Map</a><a href="#inversion">Inversion</a><a href="#evidence">Evidence</a><a href="#archive">Archive</a>
  <a href="https://virtuvian.eu/gallery.html">Gallery</a><a href="https://virtuvian.eu/synchronicity.html">Synchronicity</a>
 </div></nav>
 
@@ -367,6 +460,103 @@ footer .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
   <p>This is not art criticism. Art criticism explains a painting through style, school, influence, market, historical context. The task here is different: to follow the painting from its first impulse to the layers of meaning that revealed themselves later. To follow honestly — without embellishment, without explaining quickly what does not yield to quick explanation.</p>
   <p>The painting does not choose one pole. It holds both simultaneously. It speaks of transformation — but within that transformation, threat is already present. It speaks of threat — but that threat itself becomes the beginning of a new form.</p>
  </div>
+</div></section>
+
+
+<!-- ═══ WHY THIS PROJECT · THE THREADS ═══ -->
+<section class="band alt" id="why"><div class="wrap">
+ <p class="kick rv">December 2026 · the causes, laid out</p>
+ <h2 class="rv">Why this painting: eight threads</h2>
+ <div class="body rv">
+  <p>In January 2022 the brief asked about the traces people leave on the earth. I chose the virtual world. The documents do not record the moment of that choice, but they record what came before it. Through the autumn of 2021 the same few concerns kept returning in different works: the frame, the grid over a face, the interface written over bodies, the fragility of history, number as a way to build form, and a growing attention to coincidence. In February 2022 they met in one canvas.</p>
+  <p>Each line below is a thread through the dated works. Choose a thread to follow it, or touch a point to open that moment in the chronicle.</p>
+ </div>
+ <div class="tchips rv" role="group" aria-label="Threads"><button type="button" class="tchip" data-t="NUM" style="--c:#d4ad52" aria-pressed="false"><i></i>Number → code</button><button type="button" class="tchip" data-t="HIST" style="--c:#e07a6c" aria-pressed="false"><i></i>History → fragility</button><button type="button" class="tchip" data-t="FRAME" style="--c:#8fb4d9" aria-pressed="false"><i></i>Mirror → frame → screen</button><button type="button" class="tchip" data-t="SCREEN" style="--c:#9ad1b5" aria-pressed="false"><i></i>The screen in the hand</button><button type="button" class="tchip" data-t="ANTH" style="--c:#c9a27a" aria-pressed="false"><i></i>Anthropocene → infrastructure</button><button type="button" class="tchip" data-t="MASS" style="--c:#e3a6d6" aria-pressed="false"><i></i>Mass culture → Warhol</button><button type="button" class="tchip" data-t="THREAT" style="--c:#b4423a" aria-pressed="false"><i></i>The train</button><button type="button" class="tchip" data-t="ATT" style="--c:#b9b0ff" aria-pressed="false"><i></i>Attention → coincidence</button></div>
+ <div class="tmapw rv"><svg class="tmap" viewBox="0 0 1100 520" role="img" aria-label="Eight threads of earlier work converge into the painting around 20 February 2022 and part again after it">
+<rect x="70" y="28" width="260" height="458" fill="rgba(255,255,255,.025)"/>
+<text class="ax" x="200" y="508" text-anchor="middle">AUTUMN 2021</text>
+<text class="ax" x="400" y="508" text-anchor="middle">JANUARY 2022</text>
+<rect x="470" y="28" width="290" height="458" fill="rgba(255,255,255,.025)"/>
+<text class="ax" x="615" y="508" text-anchor="middle">FEBRUARY</text>
+<text class="ax" x="802" y="508" text-anchor="middle">22·24 FEB</text>
+<rect x="845" y="28" width="225" height="458" fill="rgba(255,255,255,.025)"/>
+<text class="ax" x="958" y="508" text-anchor="middle">2022 – 2026</text>
+<line x1="740.7" y1="34" x2="740.7" y2="480" class="dl"/>
+<text class="ax gold" x="740.7" y="22" text-anchor="middle">≈ 20 FEB 2022 · THE PAINTING</text>
+<g class="th" data-t="NUM" style="--c:#d4ad52"><path class="glow" d="M83.3,70.0 C98.3,70.0 98.3,70.0 113.3,70.0 C174.7,70.0 174.7,70.0 236.1,70.0 C261.4,70.0 261.4,70.0 286.7,70.0 C369.6,70.0 369.6,70.0 452.5,70.0 C545.8,70.0 545.8,147.2 639.2,147.2 C663.3,147.2 663.3,185.4 687.5,185.4 C706.8,185.4 706.8,220.0 726.2,220.0 C733.4,220.0 733.4,252.0 740.7,252.0 C830.6,252.0 830.6,70.0 920.6,70.0 C946.1,70.0 946.1,70.0 971.7,70.0 C1020.9,70.0 1020.9,70.0 1070.0,70.0 C1083.0,70.0 1083.0,70.0 1096.0,70.0"/><path class="ln" d="M83.3,70.0 C98.3,70.0 98.3,70.0 113.3,70.0 C174.7,70.0 174.7,70.0 236.1,70.0 C261.4,70.0 261.4,70.0 286.7,70.0 C369.6,70.0 369.6,70.0 452.5,70.0 C545.8,70.0 545.8,147.2 639.2,147.2 C663.3,147.2 663.3,185.4 687.5,185.4 C706.8,185.4 706.8,220.0 726.2,220.0 C733.4,220.0 733.4,252.0 740.7,252.0 C830.6,252.0 830.6,70.0 920.6,70.0 C946.1,70.0 946.1,70.0 971.7,70.0 C1020.9,70.0 1020.9,70.0 1070.0,70.0 C1083.0,70.0 1083.0,70.0 1096.0,70.0"/>
+<circle class="nd" cx="113.3" cy="70.0" r="6" data-e="fib"><title>Autumn 2021 · Number organises form</title></circle>
+<circle class="nd" cx="236.1" cy="70.0" r="6" data-e="mirror"><title>9 November 2021 · Mirror and frame</title></circle>
+<circle class="nd" cx="286.7" cy="70.0" r="6" data-e="gaze"><title>30 November 2021 · Male Gaze · and the frame of the interface</title></circle>
+<circle class="nd" cx="452.5" cy="70.0" r="6" data-e="notes"><title>Late January 2022 · The notebooks: slow time, three times</title></circle>
+<circle class="nd" cx="639.2" cy="147.2" r="6" data-e="words"><title>February 2022 · Words into numbers</title></circle>
+<circle class="nd" cx="687.5" cy="185.4" r="6" data-e="sky"><title>17 February 2022 · A sky made of pixels</title></circle>
+<circle class="nd" cx="726.2" cy="220.0" r="6" data-e="t2"><title>20 February 2022, 19:42 · Transformation 2: the stencils on another canvas</title></circle>
+<circle class="nd" cx="920.6" cy="70.0" r="6" data-e="gpt"><title>30 November 2022 · ChatGPT · the Codex begins</title></circle>
+<circle class="nd" cx="971.7" cy="70.0" r="6" data-e="codex"><title>2022 – 2026 · The Codex · Spirit of Time · NUCLEUS</title></circle>
+<circle class="nd" cx="1070.0" cy="70.0" r="6" data-e="dec26"><title>December 2026 · Read again: Precursor · the chronicle</title></circle>
+<text class="tl" x="14" y="74">Number → code</text></g>
+<g class="th" data-t="HIST" style="--c:#e07a6c"><path class="glow" d="M184.4,122.0 C199.4,122.0 199.4,122.0 214.4,122.0 C477.6,122.0 477.6,252.0 740.7,252.0 C765.3,252.0 765.3,199.4 790.0,199.4 C808.8,199.4 808.8,149.2 827.6,149.2 C948.8,149.2 948.8,122.0 1070.0,122.0 C1083.0,122.0 1083.0,122.0 1096.0,122.0"/><path class="ln" d="M184.4,122.0 C199.4,122.0 199.4,122.0 214.4,122.0 C477.6,122.0 477.6,252.0 740.7,252.0 C765.3,252.0 765.3,199.4 790.0,199.4 C808.8,199.4 808.8,149.2 827.6,149.2 C948.8,149.2 948.8,122.0 1070.0,122.0 C1083.0,122.0 1083.0,122.0 1096.0,122.0"/>
+<circle class="nd" cx="214.4" cy="122.0" r="6" data-e="moon"><title>1 November 2021 · FRAGILE · the child on the moon</title></circle>
+<circle class="nd" cx="790.0" cy="199.4" r="6" data-e="d24"><title>24 February 2022 · War</title></circle>
+<circle class="nd" cx="827.6" cy="149.2" r="6" data-e="parallel"><title>Spring 2022 · Parallel Worlds · The Knitted Now</title></circle>
+<circle class="nd" cx="1070.0" cy="122.0" r="6" data-e="dec26"><title>December 2026 · Read again: Precursor · the chronicle</title></circle>
+<text class="tl" x="14" y="126">History → fragility</text></g>
+<g class="th" data-t="FRAME" style="--c:#8fb4d9"><path class="glow" d="M206.1,174.0 C221.1,174.0 221.1,174.0 236.1,174.0 C261.4,174.0 261.4,174.0 286.7,174.0 C402.5,174.0 402.5,178.5 518.3,178.5 C602.9,178.5 602.9,223.5 687.5,223.5 C714.1,223.5 714.1,252.0 740.7,252.0 C825.9,252.0 825.9,174.0 911.1,174.0 C990.6,174.0 990.6,174.0 1070.0,174.0 C1083.0,174.0 1083.0,174.0 1096.0,174.0"/><path class="ln" d="M206.1,174.0 C221.1,174.0 221.1,174.0 236.1,174.0 C261.4,174.0 261.4,174.0 286.7,174.0 C402.5,174.0 402.5,178.5 518.3,178.5 C602.9,178.5 602.9,223.5 687.5,223.5 C714.1,223.5 714.1,252.0 740.7,252.0 C825.9,252.0 825.9,174.0 911.1,174.0 C990.6,174.0 990.6,174.0 1070.0,174.0 C1083.0,174.0 1083.0,174.0 1096.0,174.0"/>
+<circle class="nd" cx="236.1" cy="174.0" r="6" data-e="mirror"><title>9 November 2021 · Mirror and frame</title></circle>
+<circle class="nd" cx="286.7" cy="174.0" r="6" data-e="gaze"><title>30 November 2021 · Male Gaze · and the frame of the interface</title></circle>
+<circle class="nd" cx="518.3" cy="178.5" r="6" data-e="train"><title>6 · 10 February 2022 · A train in the frame</title></circle>
+<circle class="nd" cx="687.5" cy="223.5" r="6" data-e="over"><title>February 2022 · Painted over</title></circle>
+<circle class="nd" cx="911.1" cy="174.0" r="6" data-e="door"><title>2022 – 2023 · The Hidden Door</title></circle>
+<circle class="nd" cx="1070.0" cy="174.0" r="6" data-e="dec26"><title>December 2026 · Read again: Precursor · the chronicle</title></circle>
+<text class="tl" x="14" y="178">Mirror → frame → screen</text></g>
+<g class="th" data-t="SCREEN" style="--c:#9ad1b5"><path class="glow" d="M256.7,226.0 C271.7,226.0 271.7,226.0 286.7,226.0 C293.9,226.0 293.9,226.0 301.1,226.0 C385.6,226.0 385.6,226.0 470.0,226.0 C518.3,226.0 518.3,230.5 566.7,230.5 C627.1,230.5 627.1,242.5 687.5,242.5 C687.5,242.5 687.5,242.5 687.5,242.5 C714.1,242.5 714.1,252.0 740.7,252.0 C784.1,252.0 784.1,231.4 827.6,231.4 C850.5,231.4 850.5,226.0 873.3,226.0 C896.9,226.0 896.9,226.0 920.6,226.0 C995.3,226.0 995.3,226.0 1070.0,226.0 C1083.0,226.0 1083.0,226.0 1096.0,226.0"/><path class="ln" d="M256.7,226.0 C271.7,226.0 271.7,226.0 286.7,226.0 C293.9,226.0 293.9,226.0 301.1,226.0 C385.6,226.0 385.6,226.0 470.0,226.0 C518.3,226.0 518.3,230.5 566.7,230.5 C627.1,230.5 627.1,242.5 687.5,242.5 C687.5,242.5 687.5,242.5 687.5,242.5 C714.1,242.5 714.1,252.0 740.7,252.0 C784.1,252.0 784.1,231.4 827.6,231.4 C850.5,231.4 850.5,226.0 873.3,226.0 C896.9,226.0 896.9,226.0 920.6,226.0 C995.3,226.0 995.3,226.0 1070.0,226.0 C1083.0,226.0 1083.0,226.0 1096.0,226.0"/>
+<circle class="nd" cx="286.7" cy="226.0" r="6" data-e="gaze"><title>30 November 2021 · Male Gaze · and the frame of the interface</title></circle>
+<circle class="nd" cx="301.1" cy="226.0" r="6" data-e="dec6"><title>6 December 2021 · A seated figure, repeated</title></circle>
+<circle class="nd" cx="470.0" cy="226.0" r="6" data-e="dc"><title>1 February 2022 · Digital Cultures · the phone as a third space</title></circle>
+<circle class="nd" cx="566.7" cy="230.5" r="6" data-e="street"><title>Early February · 13 February 2022 · The street, and a long strip of fabric</title></circle>
+<circle class="nd" cx="687.5" cy="242.5" r="6" data-e="over"><title>February 2022 · Painted over</title></circle>
+<circle class="nd" cx="687.5" cy="242.5" r="6" data-e="sky"><title>17 February 2022 · A sky made of pixels</title></circle>
+<circle class="nd" cx="827.6" cy="231.4" r="6" data-e="parallel"><title>Spring 2022 · Parallel Worlds · The Knitted Now</title></circle>
+<circle class="nd" cx="873.3" cy="226.0" r="6" data-e="mj"><title>July 2022 · Midjourney</title></circle>
+<circle class="nd" cx="920.6" cy="226.0" r="6" data-e="gpt"><title>30 November 2022 · ChatGPT · the Codex begins</title></circle>
+<circle class="nd" cx="1070.0" cy="226.0" r="6" data-e="dec26"><title>December 2026 · Read again: Precursor · the chronicle</title></circle>
+<text class="tl" x="14" y="230">The screen in the hand</text></g>
+<g class="th" data-t="ANTH" style="--c:#c9a27a"><path class="glow" d="M387.5,278.0 C402.5,278.0 402.5,278.0 417.5,278.0 C435.0,278.0 435.0,278.0 452.5,278.0 C461.2,278.0 461.2,278.0 470.0,278.0 C559.4,278.0 559.4,265.9 648.8,265.9 C687.5,265.9 687.5,256.6 726.2,256.6 C733.4,256.6 733.4,252.0 740.7,252.0 C856.2,252.0 856.2,278.0 971.7,278.0 C1020.9,278.0 1020.9,278.0 1070.0,278.0 C1083.0,278.0 1083.0,278.0 1096.0,278.0"/><path class="ln" d="M387.5,278.0 C402.5,278.0 402.5,278.0 417.5,278.0 C435.0,278.0 435.0,278.0 452.5,278.0 C461.2,278.0 461.2,278.0 470.0,278.0 C559.4,278.0 559.4,265.9 648.8,265.9 C687.5,265.9 687.5,256.6 726.2,256.6 C733.4,256.6 733.4,252.0 740.7,252.0 C856.2,252.0 856.2,278.0 971.7,278.0 C1020.9,278.0 1020.9,278.0 1070.0,278.0 C1083.0,278.0 1083.0,278.0 1096.0,278.0"/>
+<circle class="nd" cx="417.5" cy="278.0" r="6" data-e="brief"><title>24 January 2022 · The brief: Techno Fossils and Tectonic Forces</title></circle>
+<circle class="nd" cx="452.5" cy="278.0" r="6" data-e="notes"><title>Late January 2022 · The notebooks: slow time, three times</title></circle>
+<circle class="nd" cx="470.0" cy="278.0" r="6" data-e="dc"><title>1 February 2022 · Digital Cultures · the phone as a third space</title></circle>
+<circle class="nd" cx="648.8" cy="265.9" r="6" data-e="edges"><title>14 February 2022 · The edges: companies as walls</title></circle>
+<circle class="nd" cx="726.2" cy="256.6" r="6" data-e="t2"><title>20 February 2022, 19:42 · Transformation 2: the stencils on another canvas</title></circle>
+<circle class="nd" cx="971.7" cy="278.0" r="6" data-e="codex"><title>2022 – 2026 · The Codex · Spirit of Time · NUCLEUS</title></circle>
+<circle class="nd" cx="1070.0" cy="278.0" r="6" data-e="dec26"><title>December 2026 · Read again: Precursor · the chronicle</title></circle>
+<text class="tl" x="14" y="282">Anthropocene → infrastructure</text></g>
+<g class="th" data-t="MASS" style="--c:#e3a6d6"><path class="glow" d="M560.8,310.7 C575.8,310.7 575.8,310.7 590.8,310.7 C619.8,310.7 619.8,293.8 648.8,293.8 C694.8,293.8 694.8,252.0 740.7,252.0 C754.8,252.0 754.8,278.9 769.0,278.9 C835.3,278.9 835.3,330.0 901.7,330.0 C985.8,330.0 985.8,330.0 1070.0,330.0 C1083.0,330.0 1083.0,330.0 1096.0,330.0"/><path class="ln" d="M560.8,310.7 C575.8,310.7 575.8,310.7 590.8,310.7 C619.8,310.7 619.8,293.8 648.8,293.8 C694.8,293.8 694.8,252.0 740.7,252.0 C754.8,252.0 754.8,278.9 769.0,278.9 C835.3,278.9 835.3,330.0 901.7,330.0 C985.8,330.0 985.8,330.0 1070.0,330.0 C1083.0,330.0 1083.0,330.0 1096.0,330.0"/>
+<circle class="nd" cx="590.8" cy="310.7" r="6" data-e="dolls"><title>February 2022 · Two dolls from my daughter&#x27;s room</title></circle>
+<circle class="nd" cx="648.8" cy="293.8" r="6" data-e="edges"><title>14 February 2022 · The edges: companies as walls</title></circle>
+<circle class="nd" cx="769.0" cy="278.9" r="6" data-e="d22"><title>22 February 2022 · The sky on the day</title></circle>
+<circle class="nd" cx="901.7" cy="330.0" r="6" data-e="red"><title>Autumn 2022 · Red: the room from the dream</title></circle>
+<circle class="nd" cx="1070.0" cy="330.0" r="6" data-e="dec26"><title>December 2026 · Read again: Precursor · the chronicle</title></circle>
+<text class="tl" x="14" y="334">Mass culture → Warhol</text></g>
+<g class="th" data-t="THREAT" style="--c:#b4423a"><path class="glow" d="M488.3,374.6 C503.3,374.6 503.3,374.6 518.3,374.6 C602.9,374.6 602.9,299.5 687.5,299.5 C714.1,299.5 714.1,252.0 740.7,252.0 C765.3,252.0 765.3,304.6 790.0,304.6 C930.0,304.6 930.0,382.0 1070.0,382.0 C1083.0,382.0 1083.0,382.0 1096.0,382.0"/><path class="ln" d="M488.3,374.6 C503.3,374.6 503.3,374.6 518.3,374.6 C602.9,374.6 602.9,299.5 687.5,299.5 C714.1,299.5 714.1,252.0 740.7,252.0 C765.3,252.0 765.3,304.6 790.0,304.6 C930.0,304.6 930.0,382.0 1070.0,382.0 C1083.0,382.0 1083.0,382.0 1096.0,382.0"/>
+<circle class="nd" cx="518.3" cy="374.6" r="6" data-e="train"><title>6 · 10 February 2022 · A train in the frame</title></circle>
+<circle class="nd" cx="687.5" cy="299.5" r="6" data-e="over"><title>February 2022 · Painted over</title></circle>
+<circle class="nd" cx="790.0" cy="304.6" r="6" data-e="d24"><title>24 February 2022 · War</title></circle>
+<circle class="nd" cx="1070.0" cy="382.0" r="6" data-e="dec26"><title>December 2026 · Read again: Precursor · the chronicle</title></circle>
+<text class="tl" x="14" y="386">The train</text></g>
+<g class="th" data-t="ATT" style="--c:#b9b0ff"><path class="glow" d="M220.6,434.0 C235.6,434.0 235.6,434.0 250.6,434.0 C261.4,434.0 261.4,434.0 272.2,434.0 C295.7,434.0 295.7,434.0 319.2,434.0 C529.9,434.0 529.9,252.0 740.7,252.0 C754.8,252.0 754.8,314.8 769.0,314.8 C835.3,314.8 835.3,434.0 901.7,434.0 C906.4,434.0 906.4,434.0 911.1,434.0 C941.4,434.0 941.4,434.0 971.7,434.0 C1020.9,434.0 1020.9,434.0 1070.0,434.0 C1083.0,434.0 1083.0,434.0 1096.0,434.0"/><path class="ln" d="M220.6,434.0 C235.6,434.0 235.6,434.0 250.6,434.0 C261.4,434.0 261.4,434.0 272.2,434.0 C295.7,434.0 295.7,434.0 319.2,434.0 C529.9,434.0 529.9,252.0 740.7,252.0 C754.8,252.0 754.8,314.8 769.0,314.8 C835.3,314.8 835.3,434.0 901.7,434.0 C906.4,434.0 906.4,434.0 911.1,434.0 C941.4,434.0 941.4,434.0 971.7,434.0 C1020.9,434.0 1020.9,434.0 1070.0,434.0 C1083.0,434.0 1083.0,434.0 1096.0,434.0"/>
+<circle class="nd" cx="250.6" cy="434.0" r="6" data-e="dream"><title>Autumn 2021 · The dream of the studio</title></circle>
+<circle class="nd" cx="272.2" cy="434.0" r="6" data-e="dorset"><title>November 2021 · Dorset Street · Three works about one person</title></circle>
+<circle class="nd" cx="319.2" cy="434.0" r="6" data-e="dec13"><title>13 December 2021 · Hands and drips</title></circle>
+<circle class="nd" cx="769.0" cy="314.8" r="6" data-e="d22"><title>22 February 2022 · The sky on the day</title></circle>
+<circle class="nd" cx="901.7" cy="434.0" r="6" data-e="red"><title>Autumn 2022 · Red: the room from the dream</title></circle>
+<circle class="nd" cx="911.1" cy="434.0" r="6" data-e="door"><title>2022 – 2023 · The Hidden Door</title></circle>
+<circle class="nd" cx="971.7" cy="434.0" r="6" data-e="codex"><title>2022 – 2026 · The Codex · Spirit of Time · NUCLEUS</title></circle>
+<circle class="nd" cx="1070.0" cy="434.0" r="6" data-e="dec26"><title>December 2026 · Read again: Precursor · the chronicle</title></circle>
+<text class="tl" x="14" y="438">Attention → coincidence</text></g>
+<g class="core" data-e="done"><circle cx="740.7" cy="252" r="26"/><circle class="in" cx="740.7" cy="252" r="15"/><title>Around 20 February 2022 · The painting is complete</title></g>
+</svg></div>
+ <div class="tinfo rv"><div class="tpanel on" data-t="">
+  <h3>All threads</h3><p>Every thread runs into the painting around 20 February 2022 and comes out of it changed. What happened after is in the last column: Midjourney, Red, ChatGPT, the Codex. This is a reading of the order of the documents. It is not a claim that the earlier works caused the later events.</p></div><div class="tpanel" data-t="NUM" hidden><h3 style="color:#d4ad52">Number → code</h3><p>In autumn 2021 number was a way to build form: Fibonacci, the golden section, ellipses, a grid laid over a face. In February 2022 the same hand turned number into content: six inner states written as A1Z26 and cut into stencils, a sky made of pixels. After November 2022 code moved into my own days: conversations with machines, the Codex.</p><div class="tnodes"><a href="#e-fib" data-e="fib">Autumn 2021 · Number organises form</a><a href="#e-mirror" data-e="mirror">9 November 2021 · Mirror and frame</a><a href="#e-gaze" data-e="gaze">30 November 2021 · Male Gaze · and the frame of the interface</a><a href="#e-notes" data-e="notes">Late January 2022 · The notebooks: slow time, three times</a><a href="#e-words" data-e="words">February 2022 · Words into numbers</a><a href="#e-sky" data-e="sky">17 February 2022 · A sky made of pixels</a><a href="#e-t2" data-e="t2">20 February 2022, 19:42 · Transformation 2: the stencils on another canvas</a><a href="#e-done" data-e="done">Around 20 February 2022 · The painting is complete</a><a href="#e-gpt" data-e="gpt">30 November 2022 · ChatGPT · the Codex begins</a><a href="#e-codex" data-e="codex">2022 – 2026 · The Codex · Spirit of Time · NUCLEUS</a><a href="#e-dec26" data-e="dec26">December 2026 · Read again: Precursor · the chronicle</a></div></div><div class="tpanel" data-t="HIST" hidden><h3 style="color:#e07a6c">History → fragility</h3><p>November 2021: a child on the moon over pages of a red encyclopedia of the twentieth century, crossed by FRAGILE tape. The same word returns on the sheet glued to the back of Transformation. On 24 February 2022 I opened a book of political cartoons from my childhood. A material line through the works, not a prophecy.</p><div class="tnodes"><a href="#e-moon" data-e="moon">1 November 2021 · FRAGILE · the child on the moon</a><a href="#e-done" data-e="done">Around 20 February 2022 · The painting is complete</a><a href="#e-d24" data-e="d24">24 February 2022 · War</a><a href="#e-parallel" data-e="parallel">Spring 2022 · Parallel Worlds · The Knitted Now</a><a href="#e-dec26" data-e="dec26">December 2026 · Read again: Precursor · the chronicle</a></div></div><div class="tpanel" data-t="FRAME" hidden><h3 style="color:#8fb4d9">Mirror → frame → screen</h3><p>A cracked frame and a grid over a face (9 November). Interface words written over bodies (30 November). Then a frame inside the painting: first it held a train, then a mirror full of people from the street. The question stayed the same: does the frame change what we see?</p><div class="tnodes"><a href="#e-mirror" data-e="mirror">9 November 2021 · Mirror and frame</a><a href="#e-gaze" data-e="gaze">30 November 2021 · Male Gaze · and the frame of the interface</a><a href="#e-train" data-e="train">6 · 10 February 2022 · A train in the frame</a><a href="#e-over" data-e="over">February 2022 · Painted over</a><a href="#e-done" data-e="done">Around 20 February 2022 · The painting is complete</a><a href="#e-door" data-e="door">2022 – 2023 · The Hidden Door</a><a href="#e-dec26" data-e="dec26">December 2026 · Read again: Precursor · the chronicle</a></div></div><div class="tpanel" data-t="SCREEN" hidden><h3 style="color:#9ad1b5">The screen in the hand</h3><p>From reading about the mobile phone as a &quot;third space&quot; to drawing strangers with phones on a long strip of fabric, then placing them in the mirror of the painting. After 30 November 2022 I was inside that world myself.</p><div class="tnodes"><a href="#e-gaze" data-e="gaze">30 November 2021 · Male Gaze · and the frame of the interface</a><a href="#e-dec6" data-e="dec6">6 December 2021 · A seated figure, repeated</a><a href="#e-dc" data-e="dc">1 February 2022 · Digital Cultures · the phone as a third space</a><a href="#e-street" data-e="street">Early February · 13 February 2022 · The street, and a long strip of fabric</a><a href="#e-over" data-e="over">February 2022 · Painted over</a><a href="#e-sky" data-e="sky">17 February 2022 · A sky made of pixels</a><a href="#e-done" data-e="done">Around 20 February 2022 · The painting is complete</a><a href="#e-parallel" data-e="parallel">Spring 2022 · Parallel Worlds · The Knitted Now</a><a href="#e-mj" data-e="mj">July 2022 · Midjourney</a><a href="#e-gpt" data-e="gpt">30 November 2022 · ChatGPT · the Codex begins</a><a href="#e-dec26" data-e="dec26">December 2026 · Read again: Precursor · the chronicle</a></div></div><div class="tpanel" data-t="ANTH" hidden><h3 style="color:#c9a27a">Anthropocene → infrastructure</h3><p>The brief asked about the traces people leave on the earth. I chose the virtual world and asked where its body is. The answer became the edges of the canvas: companies as the strata of a new geology. Today those names stand for data centres, power and cooling.</p><div class="tnodes"><a href="#e-brief" data-e="brief">24 January 2022 · The brief: Techno Fossils and Tectonic Forces</a><a href="#e-notes" data-e="notes">Late January 2022 · The notebooks: slow time, three times</a><a href="#e-dc" data-e="dc">1 February 2022 · Digital Cultures · the phone as a third space</a><a href="#e-edges" data-e="edges">14 February 2022 · The edges: companies as walls</a><a href="#e-t2" data-e="t2">20 February 2022, 19:42 · Transformation 2: the stencils on another canvas</a><a href="#e-done" data-e="done">Around 20 February 2022 · The painting is complete</a><a href="#e-codex" data-e="codex">2022 – 2026 · The Codex · Spirit of Time · NUCLEUS</a><a href="#e-dec26" data-e="dec26">December 2026 · Read again: Precursor · the chronicle</a></div></div><div class="tpanel" data-t="MASS" hidden><h3 style="color:#e3a6d6">Mass culture → Warhol</h3><p>Warhol and Basquiat were the mentors of the project. Mass culture was found in my daughter&#x27;s room: Cinderella and Draculaura. Only after the painting did I learn that Warhol&#x27;s nickname was Drella, and that he died on 22 February.</p><div class="tnodes"><a href="#e-dolls" data-e="dolls">February 2022 · Two dolls from my daughter&#x27;s room</a><a href="#e-edges" data-e="edges">14 February 2022 · The edges: companies as walls</a><a href="#e-done" data-e="done">Around 20 February 2022 · The painting is complete</a><a href="#e-d22" data-e="d22">22 February 2022 · The sky on the day</a><a href="#e-red" data-e="red">Autumn 2022 · Red: the room from the dream</a><a href="#e-dec26" data-e="dec26">December 2026 · Read again: Precursor · the chronicle</a></div></div><div class="tpanel" data-t="THREAT" hidden><h3 style="color:#b4423a">The train</h3><p>A Sapsan train taken from a Russian tourist website, placed in the frame by 6 February, still there on 10 February, painted over before the 24th. On 24 February the covered layer began to read differently.</p><div class="tnodes"><a href="#e-train" data-e="train">6 · 10 February 2022 · A train in the frame</a><a href="#e-over" data-e="over">February 2022 · Painted over</a><a href="#e-d24" data-e="d24">24 February 2022 · War</a><a href="#e-dec26" data-e="dec26">December 2026 · Read again: Precursor · the chronicle</a></div></div><div class="tpanel" data-t="ATT" hidden><h3 style="color:#b9b0ff">Attention → coincidence</h3><p>A dream of a dark studio, the encounter on Dorset Street, hands and drips in December: before the painting my attention was already turning towards meaningful coincidence. After it came Drella, 22 February, and the room from the dream recognised in Red.</p><div class="tnodes"><a href="#e-dream" data-e="dream">Autumn 2021 · The dream of the studio</a><a href="#e-dorset" data-e="dorset">November 2021 · Dorset Street · Three works about one person</a><a href="#e-dec13" data-e="dec13">13 December 2021 · Hands and drips</a><a href="#e-d22" data-e="d22">22 February 2022 · The sky on the day</a><a href="#e-red" data-e="red">Autumn 2022 · Red: the room from the dream</a><a href="#e-door" data-e="door">2022 – 2023 · The Hidden Door</a><a href="#e-codex" data-e="codex">2022 – 2026 · The Codex · Spirit of Time · NUCLEUS</a><a href="#e-dec26" data-e="dec26">December 2026 · Read again: Precursor · the chronicle</a></div></div></div>
 </div></section>
 
 <!-- ═══ HIDDEN LAYER ═══ -->
@@ -437,7 +627,7 @@ footer .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
   <div class="body"><span class="analog">≈ infrastructure</span><h3>The edges</h3><p>Along the edges, the names of companies: computing, cloud, search, social networks, robotics, machine vision, the industry of images. Not as critique, not as slogan, but as the physical boundary of the world the dolls inhabit. They were there before the figures arrived. They are the walls of the room.</p></div>
  </div>
  <div class="panel" role="tabpanel" id="sp3" aria-labelledby="t3" hidden>
-  <figure class="ph" style="margin:0"><img src="/media/i.postimg.cc/2be7d2db69999c9c8ee50913.jpg" alt="FRAGILE sheet on the back of the canvas: the 2022 annotation" loading="lazy"><figcaption>Archive · FRAGILE · the annotation on the back, with photographs of the first version</figcaption></figure>
+  <figure class="ph" style="margin:0"><img src="media/i.postimg.cc/2be7d2db69999c9c8ee50913.jpg" alt="FRAGILE sheet on the back of the canvas: the 2022 annotation" loading="lazy"><figcaption>Archive · FRAGILE · the annotation on the back, with photographs of the first version</figcaption></figure>
   <div class="body"><span class="analog">≈ source data, metadata, provenance</span><h3>The back</h3><p>The annotation written in 2022, photographs of the first version with the train, and the stencils with their key. The full meaning of the face opens only through the back. A container that holds the image, its content, and the way to recover the meaning.</p><p>This is why the 2022 annotation is never rewritten. Today's reading lives on this page, separately.</p></div>
  </div>
 </div></section>
@@ -453,7 +643,7 @@ footer .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
   <input id="enc" maxlength="16" autocomplete="off" placeholder="e.g. HOPE" aria-describedby="encout">
   <output id="encout" for="enc">8 · 15 · 16 · 5</output>
  </div>
- <figure class="ph rv" style="margin:26px auto 0;max-width:640px;aspect-ratio:auto"><img src="/media/i.postimg.cc/892e5acdfebc5cd85103ea44.png" alt="The original stencil sheet: Threat, Addiction, Ego, Faith, Loneliness, Confidence" loading="lazy"><figcaption>Archive · the stencil sheet · original working document. The six strips read: Threat, Addiction, Ego (above Faith), Faith, Loneliness, Confidence.</figcaption></figure>
+ <figure class="ph rv" style="margin:26px auto 0;max-width:640px;aspect-ratio:auto"><img src="media/i.postimg.cc/892e5acdfebc5cd85103ea44.png" alt="The original stencil sheet: Threat, Addiction, Ego, Faith, Loneliness, Confidence" loading="lazy"><figcaption>Archive · the stencil sheet · original working document. The six strips read: Threat, Addiction, Ego (above Faith), Faith, Loneliness, Confidence.</figcaption></figure>
 
  <h3 class="rv" style="margin-top:56px">After Warhol: the code moves inside the human</h3>
  <div class="shift rv">
@@ -525,28 +715,160 @@ footer .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
 </div></section>
 
 <!-- ═══ TIMELINE ═══ -->
-<section class="band" id="time"><div class="narrow">
- <p class="kick rv">Archive</p>
- <h2 class="rv">Chronological record</h2>
- <ol class="tline">
-  <li class="rv"><span class="when">AUTUMN 2021</span><h4>Dream. Structural threshold.</h4><p>A dream that would later become part of the text “Eto ona.” The interior state shifts.</p></li>
-  <li class="rv"><span class="when">NOVEMBER 2021</span><h4>Dorset Street. A synchronicity with a client from Riga.</h4><p>An encounter after twenty-five years. The pattern of meaningful coincidence begins to clarify.</p></li>
-  <li class="rv"><span class="when">WINTER 2021–2022</span><h4>NCAD, Dublin. The Anthropocene project begins.</h4><p>Studying Warhol, Basquiat, pop art. The question of the digital world as threat to the human and to the artist.</p></li>
-  <li class="rv"><span class="when">WINTER 2021–2022</span><h4>Phone call with a colleague. Advice to watch Red — deferred.</h4><p>She confirms the Dorset Street encounter. She recommends the Rothko play. The advice is not taken yet.</p></li>
-  <li class="rv red"><span class="when">WINTER 2022</span><h4>First layer: the Sapsan train.</h4><p>Image sourced from justgorussia.co.uk/en/sapsan.html. The locomotive moves toward the dolls on the rails.</p></li>
-  <li class="rv red"><span class="when">EARLY FEBRUARY 2022</span><h4>The train is painted over.</h4><p>A bodily anxiety — not intellectual analysis. The image felt too direct, too dangerous in its visibility.</p></li>
-  <li class="rv"><span class="when">AROUND 20 FEBRUARY 2022</span><h4>The painting is completed.</h4><p>Final layer: two dolls before a mirror. Six words encoded in numbers. Company names on the edges.</p></li>
-  <li class="rv red"><span class="when">22 FEBRUARY 2022</span><h4>My stepfather dies.</h4><p>Later discovered: Andy Warhol died on 22 February 1987. Thirty-five years apart. One date.</p></li>
-  <li class="rv"><span class="when">AFTER COMPLETION</span><h4>Discovery: Warhol's nickname was Drella.</h4><p>Dracula + Cinderella. The hand had chosen the dolls before the mind knew the connection.</p></li>
-  <li class="rv red"><span class="when">24 FEBRUARY 2022</span><h4>Russia begins the full-scale invasion of Ukraine.</h4><p>The covered Russian train acquires a new historical dimension. The archive preserves the sequence.</p></li>
-  <li class="rv"><span class="when">JULY 2022</span><h4>MidJourney. Artistic recognition of a digital tool.</h4><p>Not fear, not rejection — an encounter with a new medium for visual thinking.</p></li>
-  <li class="rv"><span class="when">AUTUMN 2022</span><h4>Watching Red. Bodily recognition of the studio from the 2021 dream.</h4><p>Rothko enters. The dialogue about Warhol overtaking Rothko, as Rothko had overtaken Kandinsky, becomes personal.</p></li>
-  <li class="rv"><span class="when">30 NOVEMBER 2022 · LATE 2022</span><h4>ChatGPT. The Codex begins.</h4><p>The digital world that the painting registered as threat becomes the instrument through which the archive learns to speak.</p></li>
-  <li class="rv"><span class="when">2022–2026</span><h4>The Codex. Synchronistic maps. Spirit of Time.</h4><p>The painting as origin point of a larger archive.</p></li>
-  <li class="rv"><span class="when">MAY 2026</span><h4>The first archive page.</h4><p>Four years after completion. The painting continues to open.</p></li>
-  <li class="rv now"><span class="when">10 DECEMBER 2026</span><h4>Read again: Precursor.</h4><p>The stencils are re-read in full (six words, with Confidence), the edges are set against the ties the companies announced in 2025–2026, and the film opens the page.</p></li>
+
+<!-- ═══ THE CHRONICLE ═══ -->
+<section class="band" id="chronicle"><div class="wrap">
+ <p class="kick rv">Archive · in order</p>
+ <h2 class="rv">The chronicle</h2>
+ <div class="body rv"><p>Everything I have kept from the months before the painting, the weeks of the painting, and the years after it. Each entry says how it is known: <span class="lv doc" title="A dated photograph, file or document">documented</span><span class="lv mem" title="My memory or my own account, not yet backed by a dated file">memory</span><span class="lv read" title="A later reading, an interpretation">reading</span>. Touch a photograph to open it; within an entry, use the arrows.</p></div>
+ <div class="fbar" role="group" aria-label="Filter by thread"><button type="button" class="fchip on" data-t="">All</button><button type="button" class="fchip" data-t="NUM" style="--c:#d4ad52"><i></i>Number → code</button><button type="button" class="fchip" data-t="HIST" style="--c:#e07a6c"><i></i>History → fragility</button><button type="button" class="fchip" data-t="FRAME" style="--c:#8fb4d9"><i></i>Mirror → frame → screen</button><button type="button" class="fchip" data-t="SCREEN" style="--c:#9ad1b5"><i></i>The screen in the hand</button><button type="button" class="fchip" data-t="ANTH" style="--c:#c9a27a"><i></i>Anthropocene → infrastructure</button><button type="button" class="fchip" data-t="MASS" style="--c:#e3a6d6"><i></i>Mass culture → Warhol</button><button type="button" class="fchip" data-t="THREAT" style="--c:#b4423a"><i></i>The train</button><button type="button" class="fchip" data-t="ATT" style="--c:#b9b0ff"><i></i>Attention → coincidence</button></div>
+ <ol class="chron">
+<li class="era" id="era-before"><span>Before</span><b>A late start</b></li>
+<li class="ent" id="e-late" data-t="">
+ <div class="ewhen"><span>Before NCAD</span><span class="lv mem" title="My memory or my own account, not yet backed by a dated file">memory</span></div>
+ <div class="ebody"><h3>A late start, in Ireland</h3><p>My art began late, at about forty. It came alive in Ireland. I would not have found in Latvia what I found here. I came to the art college as an adult and had to learn to look again.</p></div>
+</li>
+<li class="ent" id="e-ncad" data-t="">
+ <div class="ewhen"><span>2021 · Thomas Street</span><span class="lv doc" title="A dated photograph, file or document">documented</span></div>
+ <div class="ebody"><h3>NCAD, Dublin: a mature student</h3><p>The National College of Art and Design on Thomas Street: the narrow arch, the yard, the chimney, the studio table. Fine Art, Painting. Here the question was not yet the digital world. It was how to see at all.</p><div class="eph many"><figure class="ph"><img src="media/tt/ncad-arch-s.jpg" data-full="media/tt/ncad-arch.jpg" alt="The arch on Thomas Street" loading="lazy" decoding="async" width="901" height="1600"><figcaption>The arch on Thomas Street</figcaption></figure><figure class="ph"><img src="media/tt/me-sep21-s.jpg" data-full="media/tt/me-sep21.jpg" alt="Me, 29 September 2021, with my books" loading="lazy" decoding="async" width="1200" height="1600"><figcaption>Me, 29 September 2021, with my books</figcaption></figure><figure class="ph"><img src="media/tt/ncad-s.jpg" data-full="media/tt/ncad.jpg" alt="NCAD, the yard" loading="lazy" decoding="async" width="1600" height="720"><figcaption>NCAD, the yard</figcaption></figure><figure class="ph"><img src="media/tt/ncad2-s.jpg" data-full="media/tt/ncad2.jpg" alt="NCAD, rain" loading="lazy" decoding="async" width="720" height="1600"><figcaption>NCAD, rain</figcaption></figure><figure class="ph"><img src="media/tt/ncad-studio-s.jpg" data-full="media/tt/ncad-studio.jpg" alt="NCAD · the studio table" loading="lazy" decoding="async" width="901" height="1600"><figcaption>NCAD · the studio table</figcaption></figure><figure class="ph"><img src="media/tt/me-nov21-s.jpg" data-full="media/tt/me-nov21.jpg" alt="Me at my desk, 11 November 2021" loading="lazy" decoding="async" width="1200" height="1600"><figcaption>Me at my desk, 11 November 2021</figcaption></figure></div></div>
+</li>
+<li class="ent" id="e-fib" data-t="NUM">
+ <div class="ewhen"><span>Autumn 2021</span><span class="lv mem" title="My memory or my own account, not yet backed by a dated file">memory</span></div>
+ <div class="ebody"><h3>Number organises form</h3><p>Studying Roderic O&#x27;Conor, I worked with the Fibonacci sequence and the golden section: 1, 1, 2, 3, 5, 8, 13, and the ratio of neighbours tending to 1.618. At that time number helped to organise form. Later it became part of the content. (Which O&#x27;Conor painting I studied is not yet established.)</p><div class="etags"><button type="button" class="tdot" data-t="NUM" style="--c:#d4ad52" title="Follow: Number → code">Number → code</button></div><div class="eph many"><figure class="ph"><img src="media/tt/fib-s.jpg" data-full="media/tt/fib.jpg" alt="At work, autumn 2021" loading="lazy" decoding="async" width="901" height="1600"><figcaption>At work, autumn 2021</figcaption></figure><figure class="ph"><img src="media/tt/fib2-s.jpg" data-full="media/tt/fib2.jpg" alt="At work" loading="lazy" decoding="async" width="564" height="1156"><figcaption>At work</figcaption></figure><figure class="ph"><img src="media/tt/fib3-s.jpg" data-full="media/tt/fib3.jpg" alt="At work" loading="lazy" decoding="async" width="865" height="1536"><figcaption>At work</figcaption></figure></div></div>
+</li>
+<li class="era" id="era-autumn"><span>Autumn 2021</span><b>The works before the painting</b></li>
+<li class="ent" id="e-moon" data-t="HIST">
+ <div class="ewhen"><span>1 November 2021</span><span class="lv doc" title="A dated photograph, file or document">documented</span></div>
+ <div class="ebody"><h3>FRAGILE · the child on the moon</h3><p>A child&#x27;s face over pages from a red English-language encyclopedia of the twentieth century, crossed by FRAGILE tape. History as the outer story. The working title was FRAGILE; the final title is still to be confirmed. The same word will return three months later, on the sheet glued to the back of Transformation: a material repeat, not a coincidence.</p><div class="etags"><button type="button" class="tdot" data-t="HIST" style="--c:#e07a6c" title="Follow: History → fragility">History → fragility</button></div><div class="eph many"><figure class="ph"><img src="media/tt/moon1-s.jpg" data-full="media/tt/moon1.jpg" alt="FRAGILE · detail" loading="lazy" decoding="async" width="901" height="1600"><figcaption>FRAGILE · detail</figcaption></figure><figure class="ph"><img src="media/tt/moon2-s.jpg" data-full="media/tt/moon2.jpg" alt="On the easel" loading="lazy" decoding="async" width="720" height="1600"><figcaption>On the easel</figcaption></figure><figure class="ph"><img src="media/tt/moon3-s.jpg" data-full="media/tt/moon3.jpg" alt="Detail" loading="lazy" decoding="async" width="503" height="637"><figcaption>Detail</figcaption></figure><figure class="ph"><img src="media/tt/moon4-s.jpg" data-full="media/tt/moon4.jpg" alt="Detail: FRAGILE, the encyclopedia" loading="lazy" decoding="async" width="372" height="347"><figcaption>Detail: FRAGILE, the encyclopedia</figcaption></figure></div></div>
+</li>
+<li class="ent" id="e-mirror" data-t="FRAME NUM">
+ <div class="ewhen"><span>9 November 2021</span><span class="lv doc" title="A dated photograph, file or document">documented</span></div>
+ <div class="ebody"><h3>Mirror and frame</h3><p>A face behind a cracked frame, a second face beside it, a grid laid over the skin like pixels. In the NCAD library I was reading about Ursula Hodel: the relation to oneself, reflection, body and spirit. The frame, the reflection and the grid will all return in Transformation.</p><div class="etags"><button type="button" class="tdot" data-t="FRAME" style="--c:#8fb4d9" title="Follow: Mirror → frame → screen">Mirror → frame → screen</button><button type="button" class="tdot" data-t="NUM" style="--c:#d4ad52" title="Follow: Number → code">Number → code</button></div><div class="eph two"><figure class="ph"><img src="media/tt/mirror1-s.jpg" data-full="media/tt/mirror1.jpg" alt="Mirror and frame, November 2021" loading="lazy" decoding="async" width="715" height="536"><figcaption>Mirror and frame, November 2021</figcaption></figure><figure class="ph"><img src="media/tt/mirror2-s.jpg" data-full="media/tt/mirror2.jpg" alt="On the wall, with notes" loading="lazy" decoding="async" width="865" height="1536"><figcaption>On the wall, with notes</figcaption></figure></div></div>
+</li>
+<li class="ent" id="e-gaze" data-t="FRAME NUM SCREEN">
+ <div class="ewhen"><span>30 November 2021</span><span class="lv doc" title="A dated photograph, file or document">documented</span></div>
+ <div class="ebody"><h3>Male Gaze · and the frame of the interface</h3><p>It began as ellipses, a mathematical search, and figures grew out of them. A curator read the figures in a way I had not put into them. I answered by adding classical sculptures. Across the painting I wrote HOME · MEDIA · OFFICE · SETTINGS · APPS, the words of an interface. One question remained: does the frame change what we see?</p><div class="etags"><button type="button" class="tdot" data-t="FRAME" style="--c:#8fb4d9" title="Follow: Mirror → frame → screen">Mirror → frame → screen</button><button type="button" class="tdot" data-t="NUM" style="--c:#d4ad52" title="Follow: Number → code">Number → code</button><button type="button" class="tdot" data-t="SCREEN" style="--c:#9ad1b5" title="Follow: The screen in the hand">The screen in the hand</button></div><div class="eph feat"><figure class="ph"><img src="media/tt/gaze1.jpg" data-full="media/tt/gaze1.jpg" alt="Male Gaze, 30 November 2021" loading="lazy" decoding="async" width="1536" height="865"><figcaption>Male Gaze, 30 November 2021</figcaption></figure></div><div class="eph many"><figure class="ph"><img src="media/tt/gaze2-s.jpg" data-full="media/tt/gaze2.jpg" alt="In the studio" loading="lazy" decoding="async" width="669" height="514"><figcaption>In the studio</figcaption></figure></div></div>
+</li>
+<li class="ent" id="e-dream" data-t="ATT">
+ <div class="ewhen"><span>Autumn 2021</span><span class="lv mem" title="My memory or my own account, not yet backed by a dated file">memory</span></div>
+ <div class="ebody"><h3>The dream of the studio</h3><p>A dark studio, a table to the right, a lamp, paintings present like people. A month later I drew it at night, in minutes. A year later I recognised that room in Red, the play about Rothko (see below).</p><div class="etags"><button type="button" class="tdot" data-t="ATT" style="--c:#b9b0ff" title="Follow: Attention → coincidence">Attention → coincidence</button></div><p class="elinks"><a href="https://virtuvian.eu/the-threshold.html" target=_blank rel=noopener>The Threshold →</a><a href="#rothko">The dream and Red ↓</a></p></div>
+</li>
+<li class="ent" id="e-dorset" data-t="ATT">
+ <div class="ewhen"><span>November 2021</span><span class="lv mem" title="My memory or my own account, not yet backed by a dated file">memory</span></div>
+ <div class="ebody"><h3>Dorset Street · Three works about one person</h3><p>The same man appeared across twenty years: in Riga, then in Dublin, then on Dorset Street, where a day before a stranger&#x27;s hands had trembled. After that I began to notice connections. I did not want it to become a drift into esotericism, so I decided to read and to check. The exact day is not yet fixed in the records.</p><div class="etags"><button type="button" class="tdot" data-t="ATT" style="--c:#b9b0ff" title="Follow: Attention → coincidence">Attention → coincidence</button></div><div class="eph one"><figure class="ph"><img src="media/i.postimg.cc/b92752cbc9c02909d8261838.png" data-full="media/i.postimg.cc/b92752cbc9c02909d8261838.png" alt="From the series about one person, November 2021" loading="lazy" decoding="async"><figcaption>From the series about one person, November 2021</figcaption></figure></div><p class="elinks"><a href="https://virtuvian.eu/trembling-on-dorset-street.html" target=_blank rel=noopener>Trembling on Dorset Street →</a><a href="https://virtuvian.eu/three-works-about-coicidence.html" target=_blank rel=noopener>Three Works →</a></p></div>
+</li>
+<li class="ent" id="e-dec6" data-t="SCREEN">
+ <div class="ewhen"><span>6 December 2021</span><span class="lv doc" title="A dated photograph, file or document">documented</span></div>
+ <div class="ebody"><h3>A seated figure, repeated</h3><p>Figures in a row, one man seated. The repetition of people as a form.</p><div class="etags"><button type="button" class="tdot" data-t="SCREEN" style="--c:#9ad1b5" title="Follow: The screen in the hand">The screen in the hand</button></div><div class="eph one"><figure class="ph"><img src="media/tt/dec6.jpg" data-full="media/tt/dec6.jpg" alt="6 December 2021" loading="lazy" decoding="async" width="421" height="720"><figcaption>6 December 2021</figcaption></figure></div></div>
+</li>
+<li class="ent" id="e-dec11" data-t="">
+ <div class="ewhen"><span>11–12 December 2021</span><span class="lv doc" title="A dated photograph, file or document">documented</span></div>
+ <div class="ebody"><h3>Red compositions</h3><p>Portraits and religious imagery worked in one red-brown tone, photographed on the screen and on the wall.</p><div class="eph many"><figure class="ph"><img src="media/tt/dec11a-s.jpg" data-full="media/tt/dec11a.jpg" alt="11 December 2021" loading="lazy" decoding="async" width="865" height="1536"><figcaption>11 December 2021</figcaption></figure><figure class="ph"><img src="media/tt/dec11b-s.jpg" data-full="media/tt/dec11b.jpg" alt="Detail" loading="lazy" decoding="async" width="393" height="517"><figcaption>Detail</figcaption></figure><figure class="ph"><img src="media/tt/dec12-s.jpg" data-full="media/tt/dec12.jpg" alt="12 December 2021" loading="lazy" decoding="async" width="865" height="1536"><figcaption>12 December 2021</figcaption></figure><figure class="ph"><img src="media/tt/dec12b-s.jpg" data-full="media/tt/dec12b.jpg" alt="On the wall" loading="lazy" decoding="async" width="865" height="1536"><figcaption>On the wall</figcaption></figure></div></div>
+</li>
+<li class="ent" id="e-dec13" data-t="ATT">
+ <div class="ewhen"><span>13 December 2021</span><span class="lv mem" title="My memory or my own account, not yet backed by a dated file">memory</span></div>
+ <div class="ebody"><h3>Hands and drips</h3><p>Hands and running paint. I connect this painting with the dream.</p><div class="etags"><button type="button" class="tdot" data-t="ATT" style="--c:#b9b0ff" title="Follow: Attention → coincidence">Attention → coincidence</button></div><div class="eph two"><figure class="ph"><img src="media/tt/dec13a-s.jpg" data-full="media/tt/dec13a.jpg" alt="Hands and drips · detail" loading="lazy" decoding="async" width="361" height="552"><figcaption>Hands and drips · detail</figcaption></figure><figure class="ph"><img src="media/tt/dec13b-s.jpg" data-full="media/tt/dec13b.jpg" alt="13 December 2021" loading="lazy" decoding="async" width="331" height="580"><figcaption>13 December 2021</figcaption></figure></div></div>
+</li>
+<li class="era" id="era-jan"><span>January 2022</span><b>The brief and the notebooks</b></li>
+<li class="ent key" id="e-brief" data-t="ANTH">
+ <div class="ewhen"><span>24 January 2022</span><span class="lv doc" title="A dated photograph, file or document">documented</span></div>
+ <div class="ebody"><h3>The brief: Techno Fossils and Tectonic Forces</h3><p>BA Fine Art Painting, Year 2, five weeks. Key words: time and speed, erosion, human impact, local and global, process over product. A visit to IMMA was planned for 28 January (The Narrow Gate of Here and Now, Chapter Two: The Anthropocene); whether I went is not confirmed. The brief asked about the earth. I chose the virtual world, and asked where it has a body.</p><div class="etags"><button type="button" class="tdot" data-t="ANTH" style="--c:#c9a27a" title="Follow: Anthropocene → infrastructure">Anthropocene → infrastructure</button></div><div class="eph one"><figure class="ph"><img src="media/tt/brief.jpg" data-full="media/tt/brief.jpg" alt="The NCAD brief, 24 January 2022" loading="lazy" decoding="async" width="1133" height="1600"><figcaption>The NCAD brief, 24 January 2022</figcaption></figure></div></div>
+</li>
+<li class="ent" id="e-notes" data-t="ANTH NUM">
+ <div class="ewhen"><span>Late January 2022</span><span class="lv doc" title="A dated photograph, file or document">documented</span></div>
+ <div class="ebody"><h3>The notebooks: slow time, three times</h3><p>Engels on the unforeseen consequences of our victories over nature. Reclamation, mineral resources, allegory, history, local and global, the future as ruins, geological time. Ontology and epistemology. And three times, one under another: slow time, slow time, slow time. In the margin: manipulation.</p><div class="etags"><button type="button" class="tdot" data-t="ANTH" style="--c:#c9a27a" title="Follow: Anthropocene → infrastructure">Anthropocene → infrastructure</button><button type="button" class="tdot" data-t="NUM" style="--c:#d4ad52" title="Follow: Number → code">Number → code</button></div><div class="eph many"><figure class="ph"><img src="media/tt/nb1-s.jpg" data-full="media/tt/nb1.jpg" alt="Notebook" loading="lazy" decoding="async" width="865" height="1536"><figcaption>Notebook</figcaption></figure><figure class="ph"><img src="media/tt/nb2-s.jpg" data-full="media/tt/nb2.jpg" alt="Notebook, with the FRAGILE tape" loading="lazy" decoding="async" width="865" height="1536"><figcaption>Notebook, with the FRAGILE tape</figcaption></figure><figure class="ph"><img src="media/tt/nb4-s.jpg" data-full="media/tt/nb4.jpg" alt="Notebook, open" loading="lazy" decoding="async" width="1600" height="901"><figcaption>Notebook, open</figcaption></figure><figure class="ph"><img src="media/tt/nb5-s.jpg" data-full="media/tt/nb5.jpg" alt="Notebook" loading="lazy" decoding="async" width="901" height="1600"><figcaption>Notebook</figcaption></figure><figure class="ph"><img src="media/tt/nb3-s.jpg" data-full="media/tt/nb3.jpg" alt="Notebook" loading="lazy" decoding="async" width="865" height="1536"><figcaption>Notebook</figcaption></figure></div></div>
+</li>
+<li class="ent" id="e-dc" data-t="SCREEN ANTH">
+ <div class="ewhen"><span>1 February 2022</span><span class="lv doc" title="A dated photograph, file or document">documented</span></div>
+ <div class="ebody"><h3>Digital Cultures · the phone as a third space</h3><p>Reading Digital Cultures (eds. Glen Creeber and Royston Martin), the chapter by Last Moyo on digital democracy: the mobile phone as a third space, time and space compressed, access and corporate limits, the risk of isolation. My printed notes: multitasking, exponential information, virtual interlocutors, dependence, control and the extension of abilities. The book pages are not reproduced here.</p><div class="etags"><button type="button" class="tdot" data-t="SCREEN" style="--c:#9ad1b5" title="Follow: The screen in the hand">The screen in the hand</button><button type="button" class="tdot" data-t="ANTH" style="--c:#c9a27a" title="Follow: Anthropocene → infrastructure">Anthropocene → infrastructure</button></div><div class="eph one"><figure class="ph"><img src="media/tt/print.jpg" data-full="media/tt/print.jpg" alt="My printed notes, February 2022" loading="lazy" decoding="async" width="865" height="1536"><figcaption>My printed notes, February 2022</figcaption></figure></div></div>
+</li>
+<li class="era" id="era-feb"><span>February 2022</span><b>The painting gathers</b></li>
+<li class="ent" id="e-street" data-t="SCREEN">
+ <div class="ewhen"><span>Early February · 13 February 2022</span><span class="lv doc" title="A dated photograph, file or document">documented</span></div>
+ <div class="ebody"><h3>The street, and a long strip of fabric</h3><p>In central Dublin I photographed people walking with phones, then drew them on a long strip of fabric. (The street photographs are not shown here, to protect the passers-by.) On 13 February I photographed the strip. Fabric has length: to see the next person, you have to move yourself. From the fabric the figures went into Procreate, and from there into the painting.</p><div class="etags"><button type="button" class="tdot" data-t="SCREEN" style="--c:#9ad1b5" title="Follow: The screen in the hand">The screen in the hand</button></div><div class="eph feat"><figure class="ph"><img src="media/tt/strip3.jpg" data-full="media/tt/strip3.jpg" alt="The strip, 13 February 2022" loading="lazy" decoding="async" width="1600" height="901"><figcaption>The strip, 13 February 2022</figcaption></figure></div><div class="eph many"><figure class="ph"><img src="media/tt/strip2-s.jpg" data-full="media/tt/strip2.jpg" alt="The strip" loading="lazy" decoding="async" width="1600" height="901"><figcaption>The strip</figcaption></figure><figure class="ph"><img src="media/tt/strip4-s.jpg" data-full="media/tt/strip4.jpg" alt="The strip" loading="lazy" decoding="async" width="1600" height="901"><figcaption>The strip</figcaption></figure><figure class="ph"><img src="media/tt/strip5-s.jpg" data-full="media/tt/strip5.jpg" alt="The strip" loading="lazy" decoding="async" width="1600" height="901"><figcaption>The strip</figcaption></figure><figure class="ph"><img src="media/tt/strip1-s.jpg" data-full="media/tt/strip1.jpg" alt="The whole strip on the floor" loading="lazy" decoding="async" width="1600" height="901"><figcaption>The whole strip on the floor</figcaption></figure></div></div>
+</li>
+<li class="ent" id="e-dolls" data-t="MASS">
+ <div class="ewhen"><span>February 2022</span><span class="lv doc" title="A dated photograph, file or document">documented</span></div>
+ <div class="ebody"><h3>Two dolls from my daughter&#x27;s room</h3><p>Warhol took what everyone knew. I found mass culture in my daughter&#x27;s room: Cinderella and Draculaura. I sat them with their backs to us and gave each a phone. In my Art Practice Statement Warhol and Basquiat stand as the mentors of the project.</p><div class="etags"><button type="button" class="tdot" data-t="MASS" style="--c:#e3a6d6" title="Follow: Mass culture → Warhol">Mass culture → Warhol</button></div><div class="eph many"><figure class="ph"><img src="media/tt/dolls1-s.jpg" data-full="media/tt/dolls1.jpg" alt="The dolls themselves" loading="lazy" decoding="async" width="1354" height="1600"><figcaption>The dolls themselves</figcaption></figure><figure class="ph"><img src="media/tt/dolls2-s.jpg" data-full="media/tt/dolls2.jpg" alt="The dolls, posed" loading="lazy" decoding="async" width="1600" height="901"><figcaption>The dolls, posed</figcaption></figure><figure class="ph"><img src="media/tt/dolls3-s.jpg" data-full="media/tt/dolls3.jpg" alt="The beginning of the painting" loading="lazy" decoding="async" width="901" height="1600"><figcaption>The beginning of the painting</figcaption></figure><figure class="ph"><img src="media/tt/aps-transf-s.jpg" data-full="media/tt/aps-transf.jpg" alt="Art Practice Statement · Transformation / Threat" loading="lazy" decoding="async" width="1600" height="900"><figcaption>Art Practice Statement · Transformation / Threat</figcaption></figure></div></div>
+</li>
+<li class="ent key" id="e-train" data-t="THREAT FRAME">
+ <div class="ewhen"><span>6 · 10 February 2022</span><span class="lv doc" title="A dated photograph, file or document">documented</span></div>
+ <div class="ebody"><h3>A train in the frame</h3><p>File 20220206_090155: on the unfinished canvas, inside the painted frame, a train is coming at the girls. I needed an image of danger: they look into their screens so hard that they do not see what is coming. The train came from a Russian tourist website (justgorussia.co.uk, the Sapsan page). On 10 February the train was still in the frame.</p><div class="etags"><button type="button" class="tdot" data-t="THREAT" style="--c:#b4423a" title="Follow: The train">The train</button><button type="button" class="tdot" data-t="FRAME" style="--c:#8fb4d9" title="Follow: Mirror → frame → screen">Mirror → frame → screen</button></div><div class="eph feat"><figure class="ph"><img src="media/tt/train6.jpg" data-full="media/tt/train6.jpg" alt="6 February 2022 · the train in the frame" loading="lazy" decoding="async" width="433" height="686"><figcaption>6 February 2022 · the train in the frame</figcaption></figure></div><div class="eph many"><figure class="ph"><img src="media/tt/train10-s.jpg" data-full="media/tt/train10.jpg" alt="10 February 2022" loading="lazy" decoding="async" width="901" height="1600"><figcaption>10 February 2022</figcaption></figure><figure class="ph"><img src="media/tt/st10a-s.jpg" data-full="media/tt/st10a.jpg" alt="10 February · detail" loading="lazy" decoding="async" width="1600" height="901"><figcaption>10 February · detail</figcaption></figure><figure class="ph"><img src="media/tt/st10b-s.jpg" data-full="media/tt/st10b.jpg" alt="10 February · detail" loading="lazy" decoding="async" width="901" height="1600"><figcaption>10 February · detail</figcaption></figure></div><p class="elinks"><a href="#layer">The hidden layer ↓</a></p></div>
+</li>
+<li class="ent" id="e-over" data-t="THREAT FRAME SCREEN">
+ <div class="ewhen"><span>February 2022</span><span class="lv mem" title="My memory or my own account, not yet backed by a dated file">memory</span></div>
+ <div class="ebody"><h3>Painted over</h3><p>At some point I felt a bodily anxiety, not an aesthetic doubt: the image was too direct. I painted over the train. In its place the frame became a mirror, and the people from the strip of fabric stepped into it.</p><div class="etags"><button type="button" class="tdot" data-t="THREAT" style="--c:#b4423a" title="Follow: The train">The train</button><button type="button" class="tdot" data-t="FRAME" style="--c:#8fb4d9" title="Follow: Mirror → frame → screen">Mirror → frame → screen</button><button type="button" class="tdot" data-t="SCREEN" style="--c:#9ad1b5" title="Follow: The screen in the hand">The screen in the hand</button></div><p class="elinks"><a href="#layer">Drag across the layers ↓</a></p></div>
+</li>
+<li class="ent" id="e-words" data-t="NUM">
+ <div class="ewhen"><span>February 2022</span><span class="lv doc" title="A dated photograph, file or document">documented</span></div>
+ <div class="ebody"><h3>Words into numbers</h3><p>In the notebook: &quot;Convert words to numbers. Since numbers are the skeleton of the digital world.&quot; Each letter takes its place in the alphabet. Threat, Addiction, Ego, Faith, Loneliness, Confidence. I cut the numbers as stencils (photographed on 14 February) and printed them onto the painting.</p><div class="etags"><button type="button" class="tdot" data-t="NUM" style="--c:#d4ad52" title="Follow: Number → code">Number → code</button></div><div class="eph many"><figure class="ph"><img src="media/tt/words-s.jpg" data-full="media/tt/words.jpg" alt="Notebook: words into numbers" loading="lazy" decoding="async" width="1536" height="865"><figcaption>Notebook: words into numbers</figcaption></figure><figure class="ph"><img src="media/tt/stencil-cut-s.jpg" data-full="media/tt/stencil-cut.jpg" alt="14 February 2022 · the cut stencils" loading="lazy" decoding="async" width="901" height="1600"><figcaption>14 February 2022 · the cut stencils</figcaption></figure><figure class="ph"><img src="media/tt/aps-numbers-s.jpg" data-full="media/tt/aps-numbers.jpg" alt="Art Practice Statement · the numbers" loading="lazy" decoding="async" width="1600" height="900"><figcaption>Art Practice Statement · the numbers</figcaption></figure><figure class="ph"><img src="media/tt/back-stencils-s.jpg" data-full="media/tt/back-stencils.jpg" alt="The stencils kept on the back of the canvas" loading="lazy" decoding="async" width="865" height="1536"><figcaption>The stencils kept on the back of the canvas</figcaption></figure></div><p class="elinks"><a href="#cipher">Decode the six words ↓</a></p></div>
+</li>
+<li class="ent" id="e-edges" data-t="ANTH MASS">
+ <div class="ewhen"><span>14 February 2022</span><span class="lv doc" title="A dated photograph, file or document">documented</span></div>
+ <div class="ebody"><h3>The edges: companies as walls</h3><p>Along the four edges, by hand and stencil: NVIDIA, IBM, Microsoft, Google, Amazon, Meta, Tencent, Boston Dynamics, Megvii, Amgen, Disney, and partial signs still to be checked. Not as a slogan. As the walls of the room the dolls live in, the place where a painting usually ends. To read them, you have to step to the side.</p><div class="etags"><button type="button" class="tdot" data-t="ANTH" style="--c:#c9a27a" title="Follow: Anthropocene → infrastructure">Anthropocene → infrastructure</button><button type="button" class="tdot" data-t="MASS" style="--c:#e3a6d6" title="Follow: Mass culture → Warhol">Mass culture → Warhol</button></div><div class="eph many"><figure class="ph"><img src="media/tt/edge2-s.jpg" data-full="media/tt/edge2.jpg" alt="14 February 2022 · the edge" loading="lazy" decoding="async" width="901" height="1600"><figcaption>14 February 2022 · the edge</figcaption></figure><figure class="ph"><img src="media/tt/edge1-s.jpg" data-full="media/tt/edge1.jpg" alt="14 February 2022 · the edge" loading="lazy" decoding="async" width="901" height="1600"><figcaption>14 February 2022 · the edge</figcaption></figure><figure class="ph"><img src="media/tt/edge3-s.jpg" data-full="media/tt/edge3.jpg" alt="The edge with Microsoft and Boston Dynamics, Warhol on the wall" loading="lazy" decoding="async" width="865" height="1536"><figcaption>The edge with Microsoft and Boston Dynamics, Warhol on the wall</figcaption></figure><figure class="ph"><img src="media/tt/aps-edges-s.jpg" data-full="media/tt/aps-edges.jpg" alt="Art Practice Statement · the edges" loading="lazy" decoding="async" width="1600" height="900"><figcaption>Art Practice Statement · the edges</figcaption></figure></div><p class="elinks"><a href="#walls">The walls and their ties ↓</a></p></div>
+</li>
+<li class="ent" id="e-sky" data-t="NUM SCREEN">
+ <div class="ewhen"><span>17 February 2022</span><span class="lv doc" title="A dated photograph, file or document">documented</span></div>
+ <div class="ebody"><h3>A sky made of pixels</h3><p>Squares of blue laid like pixels: the sky of the painting as a digital field, the hair of the dolls against it.</p><div class="etags"><button type="button" class="tdot" data-t="NUM" style="--c:#d4ad52" title="Follow: Number → code">Number → code</button><button type="button" class="tdot" data-t="SCREEN" style="--c:#9ad1b5" title="Follow: The screen in the hand">The screen in the hand</button></div><div class="eph two"><figure class="ph"><img src="media/tt/bg17a-s.jpg" data-full="media/tt/bg17a.jpg" alt="17 February 2022 · detail" loading="lazy" decoding="async" width="720" height="1600"><figcaption>17 February 2022 · detail</figcaption></figure><figure class="ph"><img src="media/tt/bg17b-s.jpg" data-full="media/tt/bg17b.jpg" alt="17 February 2022 · detail" loading="lazy" decoding="async" width="720" height="1600"><figcaption>17 February 2022 · detail</figcaption></figure></div></div>
+</li>
+<li class="ent" id="e-t2" data-t="NUM ANTH">
+ <div class="ewhen"><span>20 February 2022, 19:42</span><span class="lv doc" title="A dated photograph, file or document">documented</span></div>
+ <div class="ebody"><h3>Transformation 2: the stencils on another canvas</h3><p>Testing the stencils on a second canvas, I let the letters overlap, and faces rose out of the paint. By my own account: Musk, Gates, Bezos. In the middle someone seems to stand against them. I do not know who. I let my hand lead, and I do not give that figure a mission now.</p><div class="etags"><button type="button" class="tdot" data-t="NUM" style="--c:#d4ad52" title="Follow: Number → code">Number → code</button><button type="button" class="tdot" data-t="ANTH" style="--c:#c9a27a" title="Follow: Anthropocene → infrastructure">Anthropocene → infrastructure</button></div><div class="eph many"><figure class="ph"><img src="media/tt/t2a-s.jpg" data-full="media/tt/t2a.jpg" alt="20 February 2022, 19:42" loading="lazy" decoding="async" width="1600" height="720"><figcaption>20 February 2022, 19:42</figcaption></figure><figure class="ph"><img src="media/tt/t2c-s.jpg" data-full="media/tt/t2c.jpg" alt="Transformation 2" loading="lazy" decoding="async" width="1536" height="1348"><figcaption>Transformation 2</figcaption></figure><figure class="ph"><img src="media/tt/t2b-s.jpg" data-full="media/tt/t2b.jpg" alt="Transformation 2, later" loading="lazy" decoding="async" width="865" height="1536"><figcaption>Transformation 2, later</figcaption></figure><figure class="ph"><img src="media/tt/t2d-s.jpg" data-full="media/tt/t2d.jpg" alt="Transformation 2 · detail" loading="lazy" decoding="async" width="1600" height="1405"><figcaption>Transformation 2 · detail</figcaption></figure></div></div>
+</li>
+<li class="ent key" id="e-done" data-t="FRAME SCREEN MASS NUM ANTH HIST">
+ <div class="ewhen"><span>Around 20 February 2022</span><span class="lv mem" title="My memory or my own account, not yet backed by a dated file">memory</span></div>
+ <div class="ebody"><h3>The painting is complete</h3><p>110 × 110 cm, oil and my own stencils on canvas. Two dolls before a mirror; in the mirror, people from the street; six words in numbers in the sky; companies on the edges; on the back, the FRAGILE sheet with my annotation. The date of completion is my memory; the photograph of the finished state below was taken on 4 April 2022.</p><div class="etags"><button type="button" class="tdot" data-t="FRAME" style="--c:#8fb4d9" title="Follow: Mirror → frame → screen">Mirror → frame → screen</button><button type="button" class="tdot" data-t="SCREEN" style="--c:#9ad1b5" title="Follow: The screen in the hand">The screen in the hand</button><button type="button" class="tdot" data-t="MASS" style="--c:#e3a6d6" title="Follow: Mass culture → Warhol">Mass culture → Warhol</button><button type="button" class="tdot" data-t="NUM" style="--c:#d4ad52" title="Follow: Number → code">Number → code</button><button type="button" class="tdot" data-t="ANTH" style="--c:#c9a27a" title="Follow: Anthropocene → infrastructure">Anthropocene → infrastructure</button><button type="button" class="tdot" data-t="HIST" style="--c:#e07a6c" title="Follow: History → fragility">History → fragility</button></div><div class="eph feat"><figure class="ph"><img src="media/tt/final.jpg" data-full="media/tt/final.jpg" alt="Transformation / Threat · photographed 4 April 2022" loading="lazy" decoding="async" width="1556" height="1600"><figcaption>Transformation / Threat · photographed 4 April 2022</figcaption></figure></div><div class="eph many"><figure class="ph"><img src="media/tt/face1-s.jpg" data-full="media/tt/face1.jpg" alt="The face, at an angle" loading="lazy" decoding="async" width="865" height="1536"><figcaption>The face, at an angle</figcaption></figure><figure class="ph"><img src="media/tt/face2-s.jpg" data-full="media/tt/face2.jpg" alt="The sky of numbers" loading="lazy" decoding="async" width="865" height="1536"><figcaption>The sky of numbers</figcaption></figure><figure class="ph"><img src="media/tt/fragile-sheet-s.jpg" data-full="media/tt/fragile-sheet.jpg" alt="The FRAGILE sheet on the back" loading="lazy" decoding="async" width="865" height="1536"><figcaption>The FRAGILE sheet on the back</figcaption></figure><figure class="ph"><img src="media/tt/home-s.jpg" data-full="media/tt/home.jpg" alt="At home, an evening" loading="lazy" decoding="async" width="1600" height="901"><figcaption>At home, an evening</figcaption></figure></div><p class="elinks"><a href="#spaces">The three spaces of the canvas ↓</a></p></div>
+</li>
+<li class="era" id="era-days"><span>22 · 24 February 2022</span><b>Two days</b></li>
+<li class="ent key" id="e-d22" data-t="ATT MASS">
+ <div class="ewhen"><span>22 February 2022</span><span class="lv doc" title="A dated photograph, file or document">documented</span></div>
+ <div class="ebody"><h3>The sky on the day</h3><p>My stepfather Oleg died. That day I filmed this sky. Later I learned that Andy Warhol died on 22 February 1987: the same day, the same month, thirty-five years apart. The painting held Warhol already, through Drella.</p><div class="etags"><button type="button" class="tdot" data-t="ATT" style="--c:#b9b0ff" title="Follow: Attention → coincidence">Attention → coincidence</button><button type="button" class="tdot" data-t="MASS" style="--c:#e3a6d6" title="Follow: Mass culture → Warhol">Mass culture → Warhol</button></div><div class="eph one"><figure class="ph"><img src="media/tt/sky22.jpg" data-full="media/tt/sky22.jpg" alt="From my video of the sky, 22 February 2022" loading="lazy" decoding="async" width="1600" height="900"><figcaption>From my video of the sky, 22 February 2022</figcaption></figure></div><p class="elinks"><a href="#sync">Synchronicities ↓</a></p></div>
+</li>
+<li class="ent key" id="e-d24" data-t="THREAT HIST">
+ <div class="ewhen"><span>24 February 2022</span><span class="lv doc" title="A dated photograph, file or document">documented</span></div>
+ <div class="ebody"><h3>War</h3><p>Russia launched the full-scale invasion of Ukraine. The train had been on the canvas eighteen days before, by the file name, and was already covered. This is not proof of foresight. That day I also opened a book of cartoons by Herluf Bidstrup from my childhood and photographed two pages, 29 seconds apart (not reproduced here).</p><div class="etags"><button type="button" class="tdot" data-t="THREAT" style="--c:#b4423a" title="Follow: The train">The train</button><button type="button" class="tdot" data-t="HIST" style="--c:#e07a6c" title="Follow: History → fragility">History → fragility</button></div></div>
+</li>
+<li class="ent" id="e-parallel" data-t="HIST SCREEN">
+ <div class="ewhen"><span>Spring 2022</span><span class="lv doc" title="A dated photograph, file or document">documented</span></div>
+ <div class="ebody"><h3>Parallel Worlds · The Knitted Now</h3><p>Separate works that followed, described in my Art Practice Statement: newspapers and an empty surface, a Russian newspaper I could not find, weaving, the error 406 Not Acceptable. Horse blinkers as a figure for directed attention.</p><div class="etags"><button type="button" class="tdot" data-t="HIST" style="--c:#e07a6c" title="Follow: History → fragility">History → fragility</button><button type="button" class="tdot" data-t="SCREEN" style="--c:#9ad1b5" title="Follow: The screen in the hand">The screen in the hand</button></div><div class="eph two"><figure class="ph"><img src="media/tt/aps-parallel-s.jpg" data-full="media/tt/aps-parallel.jpg" alt="Art Practice Statement · Parallel Worlds" loading="lazy" decoding="async" width="1600" height="900"><figcaption>Art Practice Statement · Parallel Worlds</figcaption></figure><figure class="ph"><img src="media/tt/aps-knitted-s.jpg" data-full="media/tt/aps-knitted.jpg" alt="Art Practice Statement · The Knitted Now" loading="lazy" decoding="async" width="1600" height="900"><figcaption>Art Practice Statement · The Knitted Now</figcaption></figure></div></div>
+</li>
+<li class="era" id="era-after"><span>2022 – 2026</span><b>What the painting opened</b></li>
+<li class="ent" id="e-mj" data-t="SCREEN">
+ <div class="ewhen"><span>July 2022</span><span class="lv mem" title="My memory or my own account, not yet backed by a dated file">memory</span></div>
+ <div class="ebody"><h3>Midjourney</h3><p>Almost as soon as it appeared, I began to use it. Not fear, not rejection: an artistic recognition of a new medium.</p><div class="etags"><button type="button" class="tdot" data-t="SCREEN" style="--c:#9ad1b5" title="Follow: The screen in the hand">The screen in the hand</button></div></div>
+</li>
+<li class="ent" id="e-red" data-t="ATT MASS">
+ <div class="ewhen"><span>Autumn 2022</span><span class="lv mem" title="My memory or my own account, not yet backed by a dated file">memory</span></div>
+ <div class="ebody"><h3>Red: the room from the dream</h3><p>Watching Red, the play about Mark Rothko, I recognised the studio from my 2021 dream. In the play Warhol overtakes Rothko as Rothko overtook Kandinsky; I had just been through Warhol from the inside.</p><div class="etags"><button type="button" class="tdot" data-t="ATT" style="--c:#b9b0ff" title="Follow: Attention → coincidence">Attention → coincidence</button><button type="button" class="tdot" data-t="MASS" style="--c:#e3a6d6" title="Follow: Mass culture → Warhol">Mass culture → Warhol</button></div><div class="eph one"><figure class="ph"><img src="media/i.postimg.cc/ebbcd5555f6bd9f2004a8348.jpg" data-full="media/i.postimg.cc/ebbcd5555f6bd9f2004a8348.jpg" alt="The dream sketch, drawn at night" loading="lazy" decoding="async"><figcaption>The dream sketch, drawn at night</figcaption></figure></div><p class="elinks"><a href="#rothko">Rothko ↓</a></p></div>
+</li>
+<li class="ent" id="e-door" data-t="ATT FRAME">
+ <div class="ewhen"><span>2022 – 2023</span><span class="lv doc" title="A dated photograph, file or document">documented</span></div>
+ <div class="ebody"><h3>The Hidden Door</h3><p>A door concealed in a patterned wall, painted from a 2021 dream in which a figure like Jung raised a hand toward a canvas and said: &quot;This is her.&quot;</p><div class="etags"><button type="button" class="tdot" data-t="ATT" style="--c:#b9b0ff" title="Follow: Attention → coincidence">Attention → coincidence</button><button type="button" class="tdot" data-t="FRAME" style="--c:#8fb4d9" title="Follow: Mirror → frame → screen">Mirror → frame → screen</button></div><div class="eph one"><figure class="ph"><img src="https://i.postimg.cc/kMVSw7CB/file-000000000b2071f481e08aa9193d457e.png" data-full="https://i.postimg.cc/kMVSw7CB/file-000000000b2071f481e08aa9193d457e.png" alt="The Hidden Door · oil on canvas, 25.5 × 35.5 cm" loading="lazy" decoding="async"><figcaption>The Hidden Door · oil on canvas, 25.5 × 35.5 cm</figcaption></figure></div><p class="elinks"><a href="https://virtuvian.eu/the-hidden-door.html" target=_blank rel=noopener>The Hidden Door →</a></p></div>
+</li>
+<li class="ent" id="e-gpt" data-t="SCREEN NUM">
+ <div class="ewhen"><span>30 November 2022</span><span class="lv doc" title="A dated photograph, file or document">documented</span></div>
+ <div class="ebody"><h3>ChatGPT · the Codex begins</h3><p>Public release on 30 November 2022. I began keeping my conversations with machines, and the Codex grew from them. The world I had painted from outside, I now worked inside.</p><div class="etags"><button type="button" class="tdot" data-t="SCREEN" style="--c:#9ad1b5" title="Follow: The screen in the hand">The screen in the hand</button><button type="button" class="tdot" data-t="NUM" style="--c:#d4ad52" title="Follow: Number → code">Number → code</button></div></div>
+</li>
+<li class="ent" id="e-grad" data-t="">
+ <div class="ewhen"><span>2023</span><span class="lv mem" title="My memory or my own account, not yet backed by a dated file">memory</span></div>
+ <div class="ebody"><h3>Graduation, Fine Art, NCAD</h3><p>I finished the degree in 2023.</p></div>
+</li>
+<li class="ent" id="e-codex" data-t="NUM ANTH ATT">
+ <div class="ewhen"><span>2022 – 2026</span><span class="lv read" title="A later reading, an interpretation">reading</span></div>
+ <div class="ebody"><h3>The Codex · Spirit of Time · NUCLEUS</h3><p>Dialogues, synchronistic maps, Spirit of Time, the book, and NUCLEUS, my present research architecture. The painting first showed the digital world as an outside threat. Then that world became the instrument through which the archive learned to speak.</p><div class="etags"><button type="button" class="tdot" data-t="NUM" style="--c:#d4ad52" title="Follow: Number → code">Number → code</button><button type="button" class="tdot" data-t="ANTH" style="--c:#c9a27a" title="Follow: Anthropocene → infrastructure">Anthropocene → infrastructure</button><button type="button" class="tdot" data-t="ATT" style="--c:#b9b0ff" title="Follow: Attention → coincidence">Attention → coincidence</button></div><p class="elinks"><a href="#inversion">Inversion ↓</a></p></div>
+</li>
+<li class="ent" id="e-may26" data-t="">
+ <div class="ewhen"><span>May 2026</span><span class="lv doc" title="A dated photograph, file or document">documented</span></div>
+ <div class="ebody"><h3>The first archive page</h3><p>Four years after completion, the first page about the painting.</p></div>
+</li>
+<li class="ent" id="e-dec26" data-t="NUM HIST FRAME SCREEN ANTH MASS THREAT ATT">
+ <div class="ewhen"><span>December 2026</span><span class="lv read" title="A later reading, an interpretation">reading</span></div>
+ <div class="ebody"><h3>Read again: Precursor · the chronicle</h3><p>The stencils are re-read in full, the edges are set against the ties the companies announced in 2025–2026, the film opens the page, and the whole archive is laid out in order, so that the causes can be seen. I call this sequelistics (сиквилистика): the study of sequences of events in which later events reveal new relations of meaning between earlier ones.</p><div class="etags"><button type="button" class="tdot" data-t="NUM" style="--c:#d4ad52" title="Follow: Number → code">Number → code</button><button type="button" class="tdot" data-t="HIST" style="--c:#e07a6c" title="Follow: History → fragility">History → fragility</button><button type="button" class="tdot" data-t="FRAME" style="--c:#8fb4d9" title="Follow: Mirror → frame → screen">Mirror → frame → screen</button><button type="button" class="tdot" data-t="SCREEN" style="--c:#9ad1b5" title="Follow: The screen in the hand">The screen in the hand</button><button type="button" class="tdot" data-t="ANTH" style="--c:#c9a27a" title="Follow: Anthropocene → infrastructure">Anthropocene → infrastructure</button><button type="button" class="tdot" data-t="MASS" style="--c:#e3a6d6" title="Follow: Mass culture → Warhol">Mass culture → Warhol</button><button type="button" class="tdot" data-t="THREAT" style="--c:#b4423a" title="Follow: The train">The train</button><button type="button" class="tdot" data-t="ATT" style="--c:#b9b0ff" title="Follow: Attention → coincidence">Attention → coincidence</button></div><p class="elinks"><a href="#evidence">Evidence: what is documented ↓</a></p></div>
+</li>
  </ol>
+ <p class="honest rv">Photographs of passers-by in central Dublin, the book pages I read, and a photograph with my daughter belong to the archive but are not shown here. Titles, dates and attributions marked <span class="lv mem">memory</span> are still being checked against the original files.</p>
 </div></section>
+
 
 <!-- ═══ ROTHKO ═══ -->
 <section class="band alt" id="rothko"><div class="wrap">
@@ -561,7 +883,7 @@ footer .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
    <p>Three events in different times. All about the same thing. The body understood each time before the mind could form the sentence. <a href="https://virtuvian.eu/the-threshold.html">Read the full story of this dream: The Threshold →</a></p>
   </div>
   <div class="duo rv" style="margin-top:0;grid-template-columns:1fr">
-   <figure class="ph" style="aspect-ratio:4/3;margin:0"><img src="/media/i.postimg.cc/ebbcd5555f6bd9f2004a8348.jpg" alt="Dream sketch, drawn at night a month after the dream" loading="lazy"><figcaption>Archive · dream sketch · drawn at night, a month after the dream · in minutes, as if compelled</figcaption></figure>
+   <figure class="ph" style="aspect-ratio:4/3;margin:0"><img src="media/i.postimg.cc/ebbcd5555f6bd9f2004a8348.jpg" alt="Dream sketch, drawn at night a month after the dream" loading="lazy"><figcaption>Archive · dream sketch · drawn at night, a month after the dream · in minutes, as if compelled</figcaption></figure>
    <figure class="ph" style="aspect-ratio:4/3;margin:0"><img src="https://i.postimg.cc/W1JpGv1k/20220612-001025(1).jpg" alt="Red, the film in which the dream studio was recognised" loading="lazy"><figcaption>Archive · Red · the film in which the dream studio was recognised</figcaption></figure>
   </div>
  </div>
@@ -620,12 +942,12 @@ footer .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
  <div class="gal rv">
   <figure class="ph big" style="margin:0"><img src="https://i.postimg.cc/8CNq8kkw/file-00000000d6b071fd94a0872c2a65617a-(31).png" alt="Transformation / Threat, full painting" loading="lazy"><figcaption>Transformation / Threat · Oil on canvas 110×110 cm</figcaption></figure>
   <figure class="ph cv" style="margin:0"><img src="https://i.postimg.cc/SRBvgktN/file-00000000d6b071fd94a0872c2a65617a-(28).png" alt="Painting detail" loading="lazy"><figcaption>Painting · detail</figcaption></figure>
-  <figure class="ph" style="margin:0"><img src="/media/i.postimg.cc/2be7d2db69999c9c8ee50913.jpg" alt="FRAGILE archive description sheet" loading="lazy"><figcaption>FRAGILE · Archive description sheet</figcaption></figure>
+  <figure class="ph" style="margin:0"><img src="media/i.postimg.cc/2be7d2db69999c9c8ee50913.jpg" alt="FRAGILE archive description sheet" loading="lazy"><figcaption>FRAGILE · Archive description sheet</figcaption></figure>
   <figure class="ph cv" style="margin:0"><img src="https://i.postimg.cc/D0wXRXHM/file-0000000074a07243b7e4c73729d575b0.png" alt="Contextual visualisation" loading="lazy"><figcaption>Contextual visualisation</figcaption></figure>
   <figure class="ph cv" style="margin:0"><img src="https://i.postimg.cc/RCgfKgJj/file-000000003b80720a891eb202374d1878.png" alt="Warhol archive visualisation" loading="lazy"><figcaption>Warhol / archive visualisation</figcaption></figure>
   <figure class="ph cv" style="margin:0"><img src="https://i.postimg.cc/65Sv1T0k/file-00000000d8247243ae6a1f0c95f00bd0.png" alt="Story visualisation" loading="lazy"><figcaption>Story visualisation</figcaption></figure>
   <figure class="ph cv" style="margin:0"><img src="https://i.postimg.cc/SsDXLKR5/file-00000000d2c871f4b3a50e16e9642c46.png" alt="Full context visualisation" loading="lazy"><figcaption>Full context visualisation</figcaption></figure>
-  <figure class="ph" style="margin:0"><img src="/media/i.postimg.cc/892e5acdfebc5cd85103ea44.png" alt="Encoded words stencil sheet" loading="lazy"><figcaption>Archive · encoded words · the stencils</figcaption></figure>
+  <figure class="ph" style="margin:0"><img src="media/i.postimg.cc/892e5acdfebc5cd85103ea44.png" alt="Encoded words stencil sheet" loading="lazy"><figcaption>Archive · encoded words · the stencils</figcaption></figure>
   <figure class="ph" style="margin:0"><img src="https://i.postimg.cc/qMZsV1km/20260519-131542.png" alt="Companies sheet" loading="lazy"><figcaption>Archive · companies sheet</figcaption></figure>
  </div>
 
@@ -728,10 +1050,43 @@ $$('.film').forEach(function(f){
 });
 
 /* lightbox */
-var lb=$('#lb'),lbimg=$('#lbimg'),lbcap=$('#lbcap');
+var lb=$('#lb'),lbimg=$('#lbimg'),lbcap=$('#lbcap'),lbset=[],lbi=0;
+var pv=document.createElement('button'),nx=document.createElement('button');pv.type=nx.type='button';pv.className='nav2 pv';nx.className='nav2 nx';pv.innerHTML='&#8249;';nx.innerHTML='&#8250;';pv.setAttribute('aria-label','Previous');nx.setAttribute('aria-label','Next');lb.appendChild(pv);lb.appendChild(nx);
+function showLB(i){var p=lbset[i];if(!p)return;lbi=i;var im=$('img',p);lbimg.src=im.getAttribute('data-full')||im.currentSrc||im.src;lbimg.alt=im.alt;var fc=$('figcaption',p);lbcap.textContent=(fc?fc.textContent:im.alt)+(lbset.length>1?'  ·  '+(i+1)+' / '+lbset.length:'');pv.hidden=nx.hidden=lbset.length<2;lb.hidden=false}
 function closeLB(){lb.hidden=true;lbimg.removeAttribute('src')}
-$$('.ph').forEach(function(p){p.addEventListener('click',function(){var im=$('img',p);if(!im)return;lbimg.src=im.currentSrc||im.src;lbimg.alt=im.alt;var fc=$('figcaption',p);lbcap.textContent=fc?fc.textContent:im.alt;lb.hidden=false})});
+$$('.ph').forEach(function(p){p.addEventListener('click',function(){var im=$('img',p);if(!im)return;var g=p.closest('.ebody');lbset=g?$$('.ph',g):[p];showLB(lbset.indexOf(p))})});
+pv.onclick=function(e){e.stopPropagation();showLB((lbi-1+lbset.length)%lbset.length)};nx.onclick=function(e){e.stopPropagation();showLB((lbi+1)%lbset.length)};
+addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='ArrowLeft')pv.click();if(e.key==='ArrowRight')nx.click()});
 $('#lbx').onclick=closeLB;lb.addEventListener('click',function(e){if(e.target===lb)closeLB()});
+
+/* ═══ threads + chronicle ═══ */
+(function(){
+ var map=$('.tmap');if(!map)return;
+ var chron=$('.chron');
+ function go(id){var el=document.getElementById('e-'+id);if(!el)return;el.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
+ function selThread(t){
+  map.classList.toggle('sel',!!t);
+  $$('.th',map).forEach(function(g){g.classList.toggle('on',g.getAttribute('data-t')===t)});
+  $$('.tchip').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-t')===t?'true':'false')});
+  $$('.tpanel').forEach(function(p){var on=(p.getAttribute('data-t')||'')===(t||'');p.hidden=!on});
+ }
+ $$('.tchip').forEach(function(b){b.onclick=function(){var t=b.getAttribute('data-t');selThread(b.getAttribute('aria-pressed')==='true'?'':t)}});
+ $$('.th',map).forEach(function(g){g.addEventListener('mouseenter',function(){if(!map.classList.contains('sel'))g.style.opacity=1});g.querySelector('.ln').addEventListener('click',function(){selThread(g.getAttribute('data-t'))})});
+ $$('.nd,.core',map).forEach(function(n){n.addEventListener('click',function(e){e.stopPropagation();go(n.getAttribute('data-e'))})});
+ $$('.tnodes a').forEach(function(a){a.onclick=function(e){e.preventDefault();go(a.getAttribute('data-e'))}});
+ function filt(t){
+  chron.classList.toggle('f',!!t);
+  $$('.ent',chron).forEach(function(li){li.classList.toggle('m',!!t&&(' '+li.getAttribute('data-t')+' ').indexOf(' '+t+' ')>-1)});
+  $$('.fchip').forEach(function(b){b.classList.toggle('on',(b.getAttribute('data-t')||'')===(t||''))});
+ }
+ $$('.fchip').forEach(function(b){b.onclick=function(){filt(b.getAttribute('data-t'))}});
+ $$('.tdot').forEach(function(b){b.onclick=function(){var t=b.getAttribute('data-t');filt(t);selThread(t);$('.fbar').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}});
+ /* progress line */
+ var pr=document.createElement('i');pr.className='prog';chron.appendChild(pr);
+ function prog(){var r=chron.getBoundingClientRect(),h=r.height,v=innerHeight*.55-r.top;pr.style.height=Math.max(0,Math.min(h,v))+'px'}
+ addEventListener('scroll',prog,{passive:true});addEventListener('resize',prog);prog();
+})();
+
 
 /* layer comparison */
 (function(){var c=$('#cmp');if(!c)return;var top=$('.top',c),h=$('.hnd',c),r=$('input',c);function set(v){top.style.clipPath='inset(0 0 0 '+v+'%)';h.style.left=v+'%'}r.addEventListener('input',function(){set(r.value)});set(50);
@@ -786,7 +1141,7 @@ var enc=$('#enc'),out=$('#encout');enc.addEventListener('input',function(){var n
 /* constellation */
 (function(){var svg=$('#cstsvg'),NS='http://www.w3.org/2000/svg';if(!svg)return;
  var N=[
-  ['ncad','NCAD',.12,.12,'National College of Art and Design, Dublin. Final year Fine Art, 2021–2022. The project: The Anthropocene.'],
+  ['ncad','NCAD',.12,.12,'National College of Art and Design, Dublin. Fine Art, Painting, 2021–2022. The project: The Anthropocene.'],
   ['anthrop','Anthropocene',.3,.07,'Not geology — the psychological Anthropocene. Digital screens, phones, IT companies, robotics. The human reshaped by its own tools.'],
   ['warhol','Warhol',.55,.1,'Studied for the project. Initially felt as distance — spectacle without core. But the painting entered his world from the inside.'],
   ['drella','Drella',.78,.18,'Andy Warhol\'s secret name: Dracula + Cinderella. Given by Lou Reed. Discovered after the dolls were already chosen by hand.'],
