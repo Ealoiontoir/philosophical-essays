@@ -256,7 +256,145 @@ td:first-child{font-family:Inconsolata,monospace;font-size:14px;color:var(--gold
 <p>The record also has a use of method. It shows how an apparent coincidence is explained once it is checked. Beside the strong cases of the archive such records are needed: they show the difference between the two.</p>
 <blockquote>42: from a musical coincidence to a philosophy of knowing.</blockquote>
 
-<h2 id="s10"><span class="n">X</span>Sources</h2>
+<h2 id="s11"><span class="n">X</span>The Number Itself</h2>
+<p>After the video, 42 kept arriving: a second clip of Musk, then a conversation between Lex Fridman and the MIT computational biologist Manolis Kellis, recorded for episode 142 because of the number, in which Kellis lists the places where 42 turns up. Here they are, each checked and marked. Touch a star to read it; use the chips to see what holds and what does not.</p>
+<div class="n42">
+ <div class="n42-chips" role="group" aria-label="Show by status">
+  <button type="button" class="on" data-f="all">All</button>
+  <button type="button" data-f="ok"><i style="background:#d8b46a"></i>Checked</button>
+  <button type="button" data-f="near"><i style="background:#45c3a6"></i>Approximately</button>
+  <button type="button" data-f="play"><i style="background:#bdb4ff"></i>Tradition or play</button>
+  <button type="button" data-f="bad"><i style="background:#ff7b6b"></i>Wrong</button>
+  <button type="button" data-f="mine"><i style="background:#e3a447"></i>My week</button>
+ </div>
+ <svg id="n42svg" viewBox="0 0 860 660" role="img" aria-label="Forty-two appearances of the number 42 arranged around it by field: fiction, my week, Musk, number and nature, life, sky, machines, faith and the book"></svg>
+ <div class="n42-card" id="n42card" aria-live="polite"><p class="n42-k">Touch a star</p><h3>42</h3><p>Every point around the number is one place where it appears. Its colour says how well that place holds up.</p></div>
+ <p class="n42-note" id="n42count"></p>
+</div>
+<p>Two readings come out of the same map. Read one way, 42 is everywhere: in the rainbow, the cube, the panda, the nebula and the first printed Bible. Read the other way, it shows how attention works. Any small number gathers a list like this once you go looking. Try one.</p>
+<div class="n42-try">
+ <label for="n42in">Any number</label>
+ <input id="n42in" type="number" min="1" max="99999" value="7" inputmode="numeric">
+ <ul id="n42out"></ul>
+</div>
+<p>One line in that conversation belongs closer to my own work than any of the numbers. Kellis quotes Kierkegaard: life is lived forward but understood only backward. That is the shape of siquilistics, the study of sequences of events in which later events reveal new relations of meaning between earlier ones. It is not a coincidence with my method but one of its ancestors.</p>
+<style>
+.n42{margin:22px -40px 8px;border:1px solid var(--line);border-radius:12px;background:radial-gradient(520px 420px at 50% 46%,rgba(216,180,106,.09),transparent 70%),#080a17;padding:14px 14px 18px}
+.n42-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:6px}
+.n42-chips button{font:500 13px Inconsolata,monospace;color:var(--dim);background:rgba(18,23,51,.8);border:1px solid var(--line);border-radius:999px;padding:7px 13px;min-height:36px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.n42-chips button i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.n42-chips button.on{color:var(--ink);border-color:var(--gold)}
+#n42svg{display:block;width:100%;height:auto}
+#n42svg .nd{cursor:pointer}
+#n42svg .nd:focus{outline:none}
+#n42svg .nd:focus circle.c,#n42svg .nd:hover circle.c{stroke:#fff;stroke-width:2}
+#n42svg .nd.sel circle.c{stroke:#fff;stroke-width:2.5}
+#n42svg .nd.dim{opacity:.13}
+.n42-card{max-width:620px;margin:4px auto 0;padding:14px 18px;border:1px solid var(--line);border-radius:10px;background:rgba(18,23,51,.75);min-height:120px}
+.n42-card h3{margin:2px 0 6px;color:var(--ink);font-family:'Cormorant Garamond',serif;font-size:24px;letter-spacing:0}
+.n42-card p{margin:0 0 6px;font-size:18px;line-height:1.55}
+.n42-k{font:500 12px Inconsolata,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.n42-st{display:inline-block;font:500 12px Inconsolata,monospace;border-radius:999px;padding:2px 10px;margin-right:6px;border:1px solid}
+.n42-card a{font-size:16px}
+.n42-note{text-align:center;font:500 13px Inconsolata,monospace;color:var(--dim);margin:10px 0 0}
+.n42-try{border:1px solid var(--line);border-radius:10px;background:rgba(18,23,51,.6);padding:14px 18px;margin:16px 0 24px}
+.n42-try label{font:500 13px Inconsolata,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-right:10px}
+.n42-try input{font:500 20px Inconsolata,monospace;width:120px;background:#0b0e1f;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+.n42-try ul{margin:10px 0 0;padding-left:20px;font-size:18px;line-height:1.55}
+@media(max-width:860px){.n42{margin:22px 0 8px;padding:10px 6px 14px}}
+@media(max-width:600px){#n42svg .nd text{display:none}#n42svg circle.c{transform-box:fill-box;transform-origin:center;transform:scale(1.6)}}
+</style>
+<script>
+(function(){
+var S={ok:['#d8b46a','Checked'],near:['#45c3a6','Approximately'],play:['#bdb4ff','Tradition or play'],bad:['#ff7b6b','Wrong'],mine:['#e3a447','My week']};
+var G=[['Fiction',-90],['My week',-38],['Musk',14],['Number',66],['Life',118],['Sky',152],['Machines',186],['Faith and the book',236]];
+var D=[
+[0,'ok','The Hitchhiker’s Guide','Douglas Adams, radio 1978, book 1979: the computer Deep Thought gives 42 as the answer to life, the universe and everything; nobody knows the question. Adams said in 1993 it was simply a joke.','https://www.mentalfloss.com/literature/books/16-fun-facts-about-hitchhikers-guide-galaxy'],
+[0,'ok','Level 42','A band from the Isle of Wight, 1979–80, named after the book. Lessons in Love, 1986, was their biggest hit.','https://en.wikipedia.org/wiki/Level_42'],
+[0,'ok','Episode 142','Lex Fridman gave his 142nd episode to Manolis Kellis and to the meaning of life, the universe and everything because of the number. Published 30 November 2020.','https://lexfridman.com/manolis-kellis-4/'],
+[1,'mine','7 Dec · the song','Lessons in Love by Level 42 played in the car at 14:43, after I had thought of it and asked no one. It came by itself.','/the-unspoken-song/'],
+[1,'mine','14 Dec · the video','A clip of Musk on 42 on Facebook at 23:09. It came through the feed; I noticed the number only because of the song.','#s2'],
+[1,'mine','15 Dec · two more clips','A short of Musk from Nikhil Kamath’s podcast, then Kellis on 42. These came once I was already looking: the feed follows what I watch.','#s11'],
+[2,'ok','Philosophy of curiosity','TED 2022, VivaTech 2023, DealBook 2023: the question is harder than the answer; expand consciousness to ask better questions.','https://www.aol.com/news/elon-musk-explains-motivating-philosophy-114500392.html'],
+[2,'ok','xAI · 12.07.23','Musk hinted that the founding date of his AI company adds up to 42: 7 + 12 + 23.','https://ca.news.yahoo.com/3-science-fiction-stories-inspired-095900989.html'],
+[2,'ok','Grok','Announced in 2023 as modelled on the Guide: to answer almost anything and to suggest which questions to ask.','https://x.ai/blog/grok/'],
+[2,'ok','Don’t Panic','The Roadster launched on Falcon Heavy in 2018 carried a copy of the book, a towel and “Don’t Panic!” on its screen.','https://en.wikipedia.org/wiki/Falcon_Heavy_test_flight'],
+[3,'ok','Three cubes','42 was the last number under 100 not known as a sum of three cubes. A solution was found in 2019, with numbers of seventeen digits.','https://en.wikipedia.org/wiki/Sums_of_three_cubes'],
+[3,'ok','Magic cube','In a 3 × 3 × 3 magic cube of the numbers 1 to 27, every row, column, pillar and main diagonal sums to 42.','https://en.wikipedia.org/wiki/Magic_cube'],
+[3,'ok','101010','42 in binary alternates one and zero: 101010.',''],
+[3,'ok','Catalan number','42 is the fifth Catalan number: the number of ways to cut a heptagon into triangles. It is also 6 × 7.','https://en.wikipedia.org/wiki/Catalan_number'],
+[3,'near','The rainbow','The primary rainbow appears at about 42 degrees from the point opposite the sun; the exact angle runs from about 40 to 42 degrees by colour.','https://en.wikipedia.org/wiki/Rainbow'],
+[4,'ok','The giant panda','The giant panda has 42 chromosomes.','https://en.wikipedia.org/wiki/Giant_panda'],
+[4,'near','A yeast cell','A cell of baker’s yeast holds about 42 million protein molecules, by a 2018 estimate; Kellis studied yeast for his PhD.',''],
+[5,'ok','M42','Messier object 42 is the Orion Nebula, a nursery of stars visible to the naked eye.','https://en.wikipedia.org/wiki/Orion_Nebula'],
+[5,'near','Paper to the Moon','A sheet 0.1 mm thick folded 42 times would be about 440 000 km thick, more than the distance to the Moon. True on paper; no sheet folds that often.',''],
+[5,'bad','Light and the proton','Said in the conversation: light crosses a proton in 10⁻⁴² seconds. In fact it takes about 10⁻²⁴ seconds. The 42 here is a slip.',''],
+[6,'ok','The asterisk','In ASCII, code 42 is the asterisk *, the wildcard that matches anything.',''],
+[7,'play','The 42 judges','In the Egyptian Book of the Dead the soul stands before 42 assessors in the hall of Maat and makes 42 negative confessions.','https://en.wikipedia.org/wiki/42_Negative_Confessions'],
+[7,'play','The 42-letter name','In Kabbalah, a 42-letter name of God, entrusted only to the worthy, is linked with creation.',''],
+[7,'play','42 generations','Matthew counts three times fourteen generations from Abraham to Jesus; the list as written holds one name fewer.',''],
+[7,'ok','Sutra of 42 Sections','An early Buddhist text, by tradition the first translated into Chinese.','https://en.wikipedia.org/wiki/Sutra_of_Forty-two_Sections'],
+[7,'ok','The 42-line Bible','Gutenberg’s Bible of about 1455, set in 42 lines a page: the first major book printed with movable type.','https://en.wikipedia.org/wiki/Gutenberg_Bible']
+];
+var svg=document.getElementById('n42svg'),NS='http://www.w3.org/2000/svg',cx=430,cy=330,card=document.getElementById('n42card');
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+var defs=el('defs',{});var rg=el('radialGradient',{id:'n42g'},defs);el('stop',{offset:'0','stop-color':'#ffe3a0','stop-opacity':'.55'},rg);el('stop',{offset:'1','stop-color':'#ffe3a0','stop-opacity':'0'},rg);
+var rings=el('g',{fill:'none',stroke:'rgba(216,180,106,.12)'});[120,190,250].forEach(function(r){el('circle',{cx:cx,cy:cy,r:r},rings)});
+var links=el('g',{}),nodes=el('g',{}),lab=el('g',{'font-family':'Inconsolata,monospace','font-size':'12','fill':'#a99f8a'});
+el('circle',{cx:cx,cy:cy,r:92,fill:'url(#n42g)'});
+var core=el('text',{x:cx,y:cy+26,'text-anchor':'middle','font-family':'Cinzel,serif','font-size':'78',fill:'#eed496'});core.textContent='42';
+var byG={};D.forEach(function(d,i){(byG[d[0]]=byG[d[0]]||[]).push(i)});
+var P=[];
+var slots=D.length+G.length,step=360/slots,ang=-90-step*((byG[0]||[]).length-1)/2;
+G.forEach(function(g,gi){var ids=byG[gi]||[],n=ids.length,a1=ang,mid=ang+step*(n-1)/2;
+ ids.forEach(function(i,k){var a=(ang+k*step)*Math.PI/180,r=k%2?162:236;P[i]=[cx+Math.cos(a)*r,cy+Math.sin(a)*r]});
+ var am=mid*Math.PI/180,co=Math.cos(am),tx=cx+co*345,ty=cy+Math.sin(am)*300+4;
+ var t=el('text',{x:tx,y:ty,'text-anchor':Math.abs(co)<.35?'middle':(co>0?'start':'end'),'font-family':'Cinzel,serif','font-size':'13',fill:'#d8b46a','letter-spacing':'1'},lab);t.textContent=g[0];
+ ang+=step*(n+1)});
+var NE=[];
+D.forEach(function(d,i){var p=P[i],c=S[d[1]][0];
+ var ln=el('line',{x1:cx,y1:cy,x2:p[0],y2:p[1],stroke:c,'stroke-opacity':'.28','stroke-width':'1','stroke-dasharray':d[1]=='bad'?'3 4':(d[1]=='play'?'1 4':'')},links);
+ var g=el('g',{class:'nd',tabindex:'0',role:'button','aria-label':d[2]},nodes);
+ el('circle',{cx:p[0],cy:p[1],r:18,fill:c,'fill-opacity':'.12'},g);
+ el('circle',{class:'c',cx:p[0],cy:p[1],r:d[1]=='mine'?9:7,fill:c,stroke:'#0b0e1f','stroke-width':'1.5'},g);
+ var right=p[0]>=cx,inner=Math.hypot(p[0]-cx,p[1]-cy)<200,below=p[1]>=cy;var tt=el('text',inner?{x:p[0],y:p[1]+24,'text-anchor':'middle','font-family':'Inconsolata,monospace','font-size':'12',fill:'#e9e1cf'}:{x:p[0]+(right?14:-14),y:p[1]+4,'text-anchor':right?'start':'end','font-family':'Inconsolata,monospace','font-size':'12',fill:'#e9e1cf'},g);tt.textContent=d[2];
+ function show(){NE.forEach(function(o){o.g.classList.remove('sel')});g.classList.add('sel');
+  var u=d[4]?'<a href="'+d[4]+'"'+(d[4].charAt(0)=='h'?' target="_blank" rel="noopener"':'')+'>'+(d[4].charAt(0)=='h'?'Source':'Open')+' →</a>':'';
+  card.innerHTML='<p class="n42-k">'+G[d[0]][0]+'</p><h3>'+d[2]+'</h3><p><span class="n42-st" style="color:'+c+';border-color:'+c+'">'+S[d[1]][1]+'</span></p><p>'+d[3]+'</p>'+u}
+ g.addEventListener('click',show);g.addEventListener('keydown',function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();show()}});
+ NE.push({g:g,l:ln,s:d[1]})});
+var cnt=document.getElementById('n42count');
+function count(){var o={};D.forEach(function(d){o[d[1]]=(o[d[1]]||0)+1});cnt.textContent=D.length+' places · '+o.ok+' checked · '+o.near+' approximate · '+o.play+' tradition or play · '+o.bad+' wrong · '+o.mine+' from my week'}
+count();
+document.querySelectorAll('.n42-chips button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.n42-chips button').forEach(function(x){x.classList.toggle('on',x===b)});var f=b.dataset.f;NE.forEach(function(o){var on=f=='all'||o.s==f;o.g.classList.toggle('dim',!on);o.l.setAttribute('stroke-opacity',on?'.28':'.04')})})});
+/* any number */
+var inp=document.getElementById('n42in'),out=document.getElementById('n42out');
+function fac(n){var f=[],d=2;while(n>1&&d*d<=n){while(n%d==0){f.push(d);n/=d}d++}if(n>1)f.push(n);return f}
+function tri(n){var k=Math.round((Math.sqrt(8*n+1)-1)/2);return k*(k+1)/2==n?k:0}
+function fib(n){var a=1,b=1,i=2;while(b<n){var t=a+b;a=b;b=t;i++}return b==n?i:0}
+function cat(n){var c=1,i=0;while(c<n){c=c*2*(2*i+1)/(i+2);i++}return c==n?i:0}
+function run(){var n=Math.floor(+inp.value);out.innerHTML='';if(!(n>=1&&n<=99999))return;var L=[];var f=fac(n);
+ L.push('In binary: '+n.toString(2)+'.');
+ L.push(f.length==1?'A prime number.':'Made of '+f.join(' × ')+'.');
+ var s=Math.round(Math.sqrt(n));if(s*s==n)L.push('A perfect square: '+s+' × '+s+'.');
+ var k=Math.round(Math.sqrt(n));if(k*(k+1)==n)L.push('A product of two neighbours: '+k+' × '+(k+1)+'.');
+ if(tri(n))L.push('A triangular number: the sum 1 + 2 + … + '+tri(n)+'.');
+ if(fib(n))L.push('A Fibonacci number.');
+ if(cat(n))L.push('A Catalan number, the '+cat(n)+'th.');
+ L.push('Its digits add up to '+String(n).split('').reduce(function(a,b){return a+ +b},0)+'.');
+ if(n>=33&&n<=126)L.push('ASCII code '+n+' is the character “'+String.fromCharCode(n)+'”.');
+ if(n<=110)L.push('Messier object M'+n+' is a body in the night sky.');
+ if(n<=118)L.push('Element '+n+' in the periodic table.');
+ if(n>=1000&&n<=2026)L.push('A year: something happened in '+n+'.');
+ var K={42:'Douglas Adams’s answer to life, the universe and everything.',137:'The inverse of the fine-structure constant, about 137.036, a pure number at the heart of physics. Wolfgang Pauli, who wrote on synchronicity with C. G. Jung in 1952, was preoccupied with it all his life, and he died in 1958 in room 137 of the Red Cross Hospital in Zurich.'};
+ if(K[n])L.unshift(K[n]);
+ L.push('Search any field, a holy book, a genome, a sky chart, and more will follow.');
+ L.forEach(function(t){var li=document.createElement('li');li.textContent=t;out.appendChild(li)})}
+inp.addEventListener('input',run);run();
+})();
+</script>
+
+<h2 id="s10"><span class="n">XI</span>Sources</h2>
 <ul class="src">
 <li><a href="https://en.wikipedia.org/wiki/Level_42" target="_blank" rel="noopener">Level 42</a>: the name and the book · <a href="https://www.bonedo.de/?p=484362" target="_blank" rel="noopener">Mark King, Bonedo interview</a> · <a href="https://www.csmonitor.com/1987/1119/l42-f.html" target="_blank" rel="noopener">Christian Science Monitor, 1987</a></li>
 <li><a href="https://www.mentalfloss.com/literature/books/16-fun-facts-about-hitchhikers-guide-galaxy" target="_blank" rel="noopener">Douglas Adams on why 42</a>: the newsgroup post of 3 November 1993</li>
@@ -266,6 +404,7 @@ td:first-child{font-family:Inconsolata,monospace;font-size:14px;color:var(--gold
 <li><a href="https://singjupost.com/transcript-elon-musks-interview-on-people-by-wtf-w-nikhil-kamath/" target="_blank" rel="noopener">Musk with Nikhil Kamath, 30 November 2025</a> (transcript)</li>
 <li><a href="https://www.space.com/34220-spacex-first-mars-ship-hitchhikers-guide-galaxy.html" target="_blank" rel="noopener">Heart of Gold, 2016</a> (Space.com) · <a href="https://en.wikipedia.org/wiki/Falcon_Heavy_test_flight" target="_blank" rel="noopener">Falcon Heavy test flight, 2018</a></li>
 <li><a href="https://x.ai/blog/grok/" target="_blank" rel="noopener">xAI: Announcing Grok</a> · <a href="https://ca.news.yahoo.com/3-science-fiction-stories-inspired-095900989.html" target="_blank" rel="noopener">xAI and its 42 launch date</a> (Yahoo News)</li>
+<li><a href="https://lexfridman.com/manolis-kellis-4/" target="_blank" rel="noopener">Manolis Kellis on Lex Fridman’s podcast, episode 142, 30 November 2020</a>, with the chapter “The number 42”</li>
 <li><a href="https://newhumanist.org.uk/articles/dont-panic/" target="_blank" rel="noopener">New Humanist: did Musk understand the book?</a> · <a href="https://futurism.com/elon-musk-misinterpreting-books" target="_blank" rel="noopener">Futurism: a historian on Musk and the Guide</a></li>
 </ul>
 
