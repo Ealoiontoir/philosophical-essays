@@ -5,3 +5,7 @@
   X-Robots-Tag: noindex
 /home-backup-2026-11.html
   X-Robots-Tag: noindex
+/the-answer-is-the-universe/*
+  X-Robots-Tag: noindex, nofollow
+/the-answer-is-the-universe
+  X-Robots-Tag: noindex, nofollow
