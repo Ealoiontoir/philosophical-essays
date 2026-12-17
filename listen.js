@@ -20,8 +20,9 @@
     there:    { t: "Wish U Were There", a: "Bliss · Quiet Letters", src: BC(3752331439), k: "bc", why: "For writing to someone far away." },
     aquaorc:  { t: "Aqua", a: "Ryuichi Sakamoto · Playing the Orchestra 2014", src: YT("3xflCuF5ssc"), k: "yt", why: "Piano and orchestra, water held in light." },
     aqua:     { t: "aqua", a: "Ryuichi Sakamoto · BTTB", src: YT("SJcbMTz2oNw"), k: "yt", why: "Solo piano, 1999. Water, slowly." },
+    daylight: { t: "On the Nature of Daylight", a: "Max Richter · The Blue Notebooks", src: YT("InyT9Gyoz_o"), k: "yt", why: "Strings that let the light return slowly. Music for the Noosphere film." },
   };
-  const ORDER = ["sleep", "letter", "breathe", "evening", "manv", "dunia", "lookback", "righthere", "there", "aquaorc", "aqua"];
+  const ORDER = ["sleep", "letter", "breathe", "evening", "manv", "dunia", "lookback", "righthere", "there", "aquaorc", "aqua", "daylight"];
   const PAGE = {
     "/": "sleep", "/synchronicity": "sleep", "/beacons-of-thought": "manv", "/gerard-the-returned-morning": "evening",
     "/the-threshold": "manv", "/trembling-on-dorset-street": "lookback", "/hilma-dream-goetheanum": "breathe",
@@ -35,7 +36,7 @@
     "/the-alchemy-of-chanc": "aqua", "/jungian-space": "aqua", "/underwater-paradox": "aqua", "/the-hidden-archetype": "aqua", "/house-for-sale": "aqua",
     "/the-room": "letter", "/god-in-the-paint": "letter", "/8-may-noise-factory": "dunia", "/the-accumulated-debt-of-geography": "dunia",
     "/victory-as-aliby": "dunia", "/heir-by-direct-line": "letter", "/the-human-material-of-evil": "letter", "/the-structure-of-evil-as-system": "letter",
-    "/contact": "there", "/open-omega": "manv", "/ealoiontoir-home": "sleep",
+    "/contact": "there", "/open-omega": "manv", "/noosphere": "daylight", "/ealoiontoir-home": "sleep",
   };
   const here = location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
   const pageKey = PAGE[here] || "sleep";
@@ -53,7 +54,7 @@
     '<header class="vn-room-head"><div><p>Music for this page</p><h2>The listening room</h2></div><button type="button" class="vn-room-x" aria-label="Close the listening room">✕</button></header>' +
     '<div class="vn-feature"></div><div class="vn-player" aria-live="polite"></div>' +
     '<p class="vn-room-sub">Other pieces</p><ul class="vn-tracks"></ul>' +
-    '<p class="vn-room-note">Official players from Bandcamp and YouTube. The music belongs to its artists: Bliss, Quiet Letters, and Ryuichi Sakamoto.</p>';
+    '<p class="vn-room-note">Official players from Bandcamp and YouTube. The music belongs to its artists: Bliss, Quiet Letters, Ryuichi Sakamoto and Max Richter.</p>';
   d.body.append(btn, room);
   const feature = room.querySelector(".vn-feature"), player = room.querySelector(".vn-player"), list = room.querySelector(".vn-tracks");
   let current = null;
@@ -84,6 +85,8 @@
   room.querySelector(".vn-room-x").addEventListener("click", close);
   room.addEventListener("click", (e) => { const b = e.target.closest(".vn-track"); if (b) play(b.dataset.k); });
   d.addEventListener("keydown", (e) => { if (e.key === "Escape" && room.classList.contains("open")) close(); });
+
+  window.vnListen = { open, close, play, key: pageKey, playing: () => !!current };
 
   // keep the controls inside the visible screen even when a page is wider than the phone
   const vv = window.visualViewport;
