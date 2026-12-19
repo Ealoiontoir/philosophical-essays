@@ -169,6 +169,9 @@ document.documentElement.lang=q;return q})();</script>
   .section-title{font-size:clamp(30px,5vw,68px);line-height:1.02;letter-spacing:-.045em;margin:8px 0 26px}
   .part{border-top:1px solid var(--line);padding-top:26px;margin-bottom:clamp(60px,8vw,92px);
     content-visibility:auto;contain-intrinsic-size:auto 900px}
+  /* content-visibility создаёт paint containment и обрезало бы камеру,
+     выходящую за пределы колонки, поэтому главы с камерами его не получают */
+  .part:has(.chamber){content-visibility:visible;contain-intrinsic-size:none}
   .part-header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;
     padding:6px 0 clamp(26px,4vw,44px);flex-wrap:wrap}
   .part-header h2{font-size:clamp(31px,4.6vw,68px);line-height:1;letter-spacing:-.045em;margin-top:10px;max-width:16ch}
@@ -284,6 +287,60 @@ document.documentElement.lang=q;return q})();</script>
   [popover]{border:1px solid var(--line);background:var(--raised);color:var(--ink);
     padding:20px 22px;max-width:min(440px,92vw);box-shadow:0 18px 50px -20px oklch(0% 0 0 / .38)}
   [popover]::backdrop{background:oklch(0% 0 0 / .32);backdrop-filter:blur(2px)}
+}
+
+
+@layer figures {
+  /* Тёмная камера. Длинный текст читается с бумаги, но большие
+     построения выносятся в тёмное пространство: там работают глубина,
+     свечение и объём. Переменные переопределяются внутри блока, поэтому
+     дочерние элементы и холсты подхватывают их автоматически. */
+  .chamber{
+    --paper:  oklch(13.5% .014 258);
+    --raised: oklch(17% .016 258);
+    --ink:    oklch(93% .010 92);
+    --sub:    oklch(67% .016 222);
+    --line:   oklch(31% .018 252);
+    --bronze: oklch(74% .085 62);
+    --gold:   oklch(80% .105 84);
+    --metal:  oklch(72% .045 218);
+    --green:  oklch(74% .060 162);
+    --pos:    var(--green);
+    --neg:    oklch(70% .125 30);
+    --zero:   oklch(60% .010 240);
+    --hover:  color-mix(in oklch, var(--ink) 9%, var(--paper));
+    color:var(--ink);
+    width:100vw;margin-inline:calc(50% - 50vw);max-width:none;
+    padding-block:clamp(42px,6vw,96px);
+    background:
+      radial-gradient(ellipse 70% 50% at 18% 10%, oklch(32% .085 290 / .40), transparent 62%),
+      radial-gradient(ellipse 60% 55% at 84% 78%, oklch(28% .070 262 / .45), transparent 66%),
+      radial-gradient(ellipse 120% 95% at 50% 40%, oklch(19% .030 268) 0%, oklch(14% .018 262) 56%, oklch(11% .012 258) 100%);
+    position:relative;isolation:isolate;overflow:clip;
+  }
+  .chamber::before,.chamber::after{content:"";position:absolute;inset-inline:0;height:1px;z-index:1;
+    background:linear-gradient(90deg,transparent,color-mix(in oklch,var(--gold) 55%,transparent),transparent)}
+  .chamber::before{top:0} .chamber::after{bottom:0}
+  .chamber .figure-frame{border:0;background:none;max-width:1680px;margin-inline:auto;
+    padding-inline:clamp(16px,4vw,64px)}
+  .chamber .figure-frame::before{display:none}
+  .chamber .figure-head,.chamber .figure-body{padding-inline:0}
+  .chamber .figure-head h4{font-size:clamp(25px,3.6vw,48px);letter-spacing:-.035em}
+  .chamber .figcap{border-left-color:color-mix(in oklch,var(--gold) 60%,transparent)}
+  .chamber .chip{background:oklch(100% 0 0 / .04);border-color:color-mix(in oklch,var(--gold) 28%,transparent)}
+  .chamber .chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:oklch(14% .014 258)}
+  .chamber .metric-grid{background:color-mix(in oklch,var(--line) 70%,transparent);
+    border-color:color-mix(in oklch,var(--line) 70%,transparent)}
+  .chamber .metric{background:oklch(100% 0 0 / .03)}
+  .chamber .btn{border-color:color-mix(in oklch,var(--gold) 40%,transparent);color:var(--ink)}
+  .chamber .btn:hover{background:var(--gold);color:oklch(14% .014 258)}
+  .chamber input[type=range]{accent-color:var(--gold)}
+  .chamber a{color:var(--gold)}
+  .chamber aside{border-left-color:color-mix(in oklch,var(--line) 90%,transparent)!important}
+  .figure.chamber,.figure.wide.chamber{max-width:none;margin-block:clamp(56px,8vw,112px)}
+  .chamber .splitpane{grid-template-columns:minmax(0,1.85fr) minmax(0,.9fr);gap:clamp(20px,3.4vw,52px)}
+  .chamber .figure-body>p.small{max-width:62ch}
+  @media(max-width:760px){ .chamber{padding-block:clamp(30px,7vw,54px)} }
 }
 
 @layer motion {
@@ -410,7 +467,7 @@ document.documentElement.lang=q;return q})();</script>
 </section>
 
 <!-- ════════ ГЛОБУС ════════ -->
-<section class="figure wide" id="karta">
+<section class="figure wide chamber" id="karta">
   <div class="figure-frame">
     <div class="figure-head">
       <p class="eyebrow" data-i="23">Наблюдатель над картой · интерактивно</p>
@@ -1063,7 +1120,7 @@ document.documentElement.lang=q;return q})();</script>
     <p data-i="395">Оно показывает, почему использование различных моделей ещё не гарантирует независимости получаемых результатов.</p>
   </div>
 
-  <div class="figure wide" id="pole">
+  <div class="figure wide chamber" id="pole">
     <div class="figure-frame">
       <div class="figure-head"><p class="eyebrow" data-i="396">Поле свидетельств · интерактивно</p><h4 data-i="397">Когда подтверждения перестают быть независимыми</h4></div>
       <div class="figure-body">
@@ -1353,7 +1410,7 @@ document.documentElement.lang=q;return q})();</script>
     <p data-i="561">Именно эта история должна стать видимой.</p>
   </div>
 
-  <div class="figure wide">
+  <div class="figure wide chamber">
     <div class="figure-frame">
       <div class="figure-head"><p class="eyebrow" data-i="562">Рис. 15 · происхождение знания · интерактивно</p><h4 data-i="563">Процедурная объективность</h4></div>
       <div class="figure-body">
@@ -1513,7 +1570,7 @@ document.documentElement.lang=q;return q})();</script>
     <p data-i="656">Последние два наименования используются здесь как элементы авторской символической архитектуры, а не как обозначения установленных исторических философских доктрин.</p>
   </div>
 
-  <div class="figure wide" id="osi">
+  <div class="figure wide chamber" id="osi">
     <div class="figure-frame">
       <div class="figure-head"><p class="eyebrow" data-i="657">Финальная композиция · интерактивно</p><h4>Axis Mundi · Axis Veritatis · Axis Iustitiae</h4></div>
       <div class="figure-body">
@@ -2045,26 +2102,45 @@ function svg(w,h,attrs){
 /* Пользовательские свойства объявлены через light-dark(); canvas и часть
    атрибутов SVG такую запись не принимают. Поэтому каждый токен разрешается
    через скрытый пробный элемент в конкретный rgb() текущей темы. */
-let _probe=null, _cache=null, _cacheKey='';
-function resolve(name){
+let _probe=null, _cache=new Map(), _cacheKey='';
+const TOKENS=['ink','sub','line','gold','bronze','green','metal','paper','raised','pos','neg','zero'];
+/* Пользовательские свойства объявлены через light-dark() и переопределяются
+   внутри тёмных камер; canvas такую запись не принимает. Пробный элемент
+   помещается в нужный контекст и возвращает готовый rgb(). */
+function theme(host){
+  const envKey=(document.documentElement.dataset.theme||'')+'|'+
+    (matchMedia('(prefers-color-scheme: dark)').matches?'d':'l');
+  if(envKey!==_cacheKey){ _cache.clear(); _cacheKey=envKey; }
+  const ch = host && host.closest ? host.closest('.chamber') : null;
+  const k  = ch ? 'chamber' : 'root';
+  if(_cache.has(k)) return _cache.get(k);
   if(!_probe){
     _probe=document.createElement('span');
     _probe.style.cssText='position:absolute;width:0;height:0;opacity:0;pointer-events:none';
-    document.body.appendChild(_probe);
   }
-  _probe.style.color='var('+name+')';
-  const v=getComputedStyle(_probe).color;
-  return v && v!=='' ? v : '#888';
+  (ch||document.body).appendChild(_probe);
+  const o={};
+  TOKENS.forEach(t=>{ _probe.style.color='var(--'+t+')';
+    const v=getComputedStyle(_probe).color; o[t]=toRGB((v&&v!=='')?v:'#888'); });
+  _probe.remove();
+  _cache.set(k,o); return o;
 }
-const TOKENS=['ink','sub','line','gold','bronze','green','metal','paper','raised','pos','neg','zero'];
-function theme(){
-  const key=(document.documentElement.dataset.theme||'')+'|'+
-            (matchMedia('(prefers-color-scheme: dark)').matches?'d':'l');
-  if(_cache && _cacheKey===key) return _cache;
-  const o={}; TOKENS.forEach(t=>{ o[t]=resolve('--'+t); });
-  _cache=o; _cacheKey=key; return o;
+/* Браузер возвращает цвет в том пространстве, в котором он объявлен, и
+   oklch() нельзя дополнить альфой простой подстановкой. Поэтому каждый
+   токен приводится к rgb() через однопиксельный холст. */
+let _pix=null;
+function toRGB(col){
+  if(!_pix){ const c=document.createElement('canvas'); c.width=c.height=1;
+    _pix=c.getContext('2d',{willReadFrequently:true}); }
+  _pix.clearRect(0,0,1,1);
+  _pix.fillStyle='#808080'; _pix.fillStyle=col;
+  _pix.fillRect(0,0,1,1);
+  const d=_pix.getImageData(0,0,1,1).data;
+  return 'rgb('+d[0]+', '+d[1]+', '+d[2]+')';
 }
-function clearThemeCache(){ _cache=null; }
+/* цвет с прозрачностью */
+function A(col,a){ return col.replace('rgb(','rgba(').replace(')',', '+a+')'); }
+function clearThemeCache(){ _cache.clear(); _cacheKey=''; }
 const nf = (v,d)=> v.toLocaleString('ru-RU',{minimumFractionDigits:d===undefined?0:d,
                                              maximumFractionDigits:d===undefined?0:d});
 const redraws = [];
@@ -2646,9 +2722,9 @@ register(function seven(){
 
   function size(){
     const narrow = cv.parentElement.clientWidth<620;
-    const d=fitCanvas(cv, narrow?0.92:0.56);
+    const d=fitCanvas(cv, narrow?0.95:0.68);
     ctx=d.ctx; W=d.w; H=d.h; cx=W/2; cy=H/2;
-    R=Math.min(W,H)*0.47*(view==='region'?REGION.k:1);
+    R=Math.min(W,H)*0.40*(view==='region'?REGION.k:1);
   }
   /* ортографическая проекция с поворотом */
   function pt(lon,lat){
@@ -2691,17 +2767,51 @@ register(function seven(){
     });
     ctx.globalAlpha=1;
   }
+  /* дуги между документами, связанными по существу */
+  const ARCS=[['buda94','inv22'],['buch08','inv22'],['crimea14','es11'],
+              ['minsk15','inv22'],['inv22','es11'],['inv22','echr25'],
+              ['icj86','es11'],['kld26','dsa22']];
+  let stars=null;
   function draw(){
     if(!ctx) size();
-    const T=theme();
+    const T=theme(cv);
+    const dark = cv.closest('.chamber')!==null;
     ctx.clearRect(0,0,W,H);
-    /* сфера */
+
+    /* звёздное поле */
+    if(dark){
+      if(!stars){ stars=[]; for(let i=0;i<150;i++)
+        stars.push({x:Math.random(),y:Math.random(),r:Math.random()*1.25+.25,a:Math.random()*.5+.15}); }
+      stars.forEach(st=>{ ctx.globalAlpha=st.a*.55; ctx.fillStyle=T.ink;
+        ctx.beginPath(); ctx.arc(st.x*W,st.y*H,st.r,0,6.2832); ctx.fill(); });
+      ctx.globalAlpha=1;
+    }
+
+    /* атмосфера */
+    if(dark){
+      const atm=ctx.createRadialGradient(cx,cy,R*0.92,cx,cy,R*1.3);
+      atm.addColorStop(0, A(T.metal,.30));
+      atm.addColorStop(.45,A(T.metal,.09));
+      atm.addColorStop(1,'rgba(0,0,0,0)');
+      ctx.fillStyle=atm; ctx.beginPath(); ctx.arc(cx,cy,R*1.3,0,6.2832); ctx.fill();
+    }
+
+    /* сфера с объёмной заливкой */
     ctx.beginPath(); ctx.arc(cx,cy,R,0,6.2832);
-    ctx.fillStyle=T.raised; ctx.fill();
+    if(dark){
+      const g=ctx.createRadialGradient(cx-R*0.34,cy-R*0.40,R*0.08,cx,cy,R*1.06);
+      g.addColorStop(0,  'rgba(255,255,255,.085)');
+      g.addColorStop(.45,'rgba(255,255,255,.022)');
+      g.addColorStop(1,  'rgba(0,0,0,.42)');
+      ctx.fillStyle=T.raised; ctx.fill();
+      ctx.fillStyle=g; ctx.fill();
+    } else { ctx.fillStyle=T.raised; ctx.fill(); }
     ctx.strokeStyle=T.line; ctx.lineWidth=1; ctx.stroke();
+
     ctx.save(); ctx.beginPath(); ctx.arc(cx,cy,R,0,6.2832); ctx.clip();
+
     /* сетка координат */
-    ctx.strokeStyle=T.line; ctx.globalAlpha=.5; ctx.lineWidth=.6;
+    ctx.strokeStyle=dark?T.metal:T.line; ctx.globalAlpha=dark?.30:.5; ctx.lineWidth=dark?.75:.6;
     for(let la=-60;la<=60;la+=30){
       ctx.beginPath(); let st=false;
       for(let lo=-180;lo<=180;lo+=3){ const p=pt(lo,la);
@@ -2715,32 +2825,68 @@ register(function seven(){
       ctx.stroke();
     }
     ctx.globalAlpha=1;
+
     /* суша */
-    if(land) drawGeo(land, T.paper, T.line, 1);
-    if(borders) drawGeo(borders, null, T.line, .8);
+    if(land) drawGeo(land, dark?'rgba(255,255,255,.075)':T.paper, dark?A(T.metal,.55):T.line, 1);
+    if(borders) drawGeo(borders, null, T.line, .75);
+
+    /* терминатор: мягкая тень на дальней стороне */
+    if(dark){
+      const sh=ctx.createRadialGradient(cx-R*0.3,cy-R*0.35,R*0.1,cx+R*0.25,cy+R*0.3,R*1.25);
+      sh.addColorStop(0,'rgba(0,0,0,0)'); sh.addColorStop(.6,'rgba(0,0,0,.10)');
+      sh.addColorStop(1,'rgba(0,0,0,.34)');
+      ctx.fillStyle=sh; ctx.fillRect(cx-R,cy-R,R*2,R*2);
+    }
     ctx.restore();
+
+    /* дуги между связанными документами */
+    const byId={}; NODES.forEach(n=>byId[n.id]=n);
+    ARCS.forEach(([a,b])=>{
+      const na=byId[a], nb=byId[b]; if(!na||!nb) return;
+      const pa=pt(na.lon,na.lat), pb=pt(nb.lon,nb.lat);
+      if(!pa.v||!pb.v) return;
+      const mx=(pa.x+pb.x)/2, my=(pa.y+pb.y)/2;
+      const dx=pb.x-pa.x, dy=pb.y-pa.y, len=Math.hypot(dx,dy);
+      const lift=Math.min(len*0.34, R*0.5);
+      const nx=-dy/len, ny=dx/len;
+      const sgn=((mx-cx)*nx+(my-cy)*ny)>=0?1:-1;
+      const hot = sel && (sel.id===a||sel.id===b);
+      ctx.globalAlpha = hot?.95:.30;
+      ctx.strokeStyle = T.gold; ctx.lineWidth = hot?1.8:1;
+      ctx.beginPath(); ctx.moveTo(pa.x,pa.y);
+      ctx.quadraticCurveTo(mx+nx*lift*sgn, my+ny*lift*sgn, pb.x,pb.y);
+      ctx.stroke();
+      ctx.globalAlpha=1;
+    });
+
     /* узлы */
     NODES.forEach(n=>{
       const p=pt(n.lon,n.lat); n._p = p.v?p:null;
       if(!p.v) return;
       const active = sel && sel.id===n.id;
       const col = n.status==='mix' ? T.bronze : T.green;
-      ctx.globalAlpha=.22;
-      ctx.beginPath(); ctx.arc(p.x,p.y, active?17:11,0,6.2832); ctx.fillStyle=col; ctx.fill();
-      ctx.globalAlpha=1;
-      ctx.beginPath(); ctx.arc(p.x,p.y, active?6.5:4.2,0,6.2832); ctx.fillStyle=col; ctx.fill();
-      ctx.strokeStyle=T.raised; ctx.lineWidth=1.5; ctx.stroke();
+      const halo=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,active?26:17);
+      halo.addColorStop(0, A(col,.55));
+      halo.addColorStop(1, A(col,0));
+      ctx.fillStyle=halo;
+      ctx.beginPath(); ctx.arc(p.x,p.y,active?26:17,0,6.2832); ctx.fill();
+      ctx.beginPath(); ctx.arc(p.x,p.y, active?6.5:4.4,0,6.2832);
+      ctx.fillStyle=col; ctx.fill();
+      ctx.strokeStyle=dark?'rgba(0,0,0,.55)':T.raised; ctx.lineWidth=1.5; ctx.stroke();
       if(view==='region'||active){
-        ctx.font=(active?'600 ':'')+'12px system-ui, sans-serif';
-        ctx.fillStyle=T.ink; ctx.textAlign='left';
-        ctx.fillText(n.place, p.x+12, p.y+4);
+        ctx.font=(active?'600 ':'')+'12.5px system-ui, sans-serif';
+        ctx.textAlign='left';
+        ctx.lineWidth=3.2; ctx.strokeStyle=dark?'rgba(0,0,0,.62)':'rgba(246,245,240,.8)';
+        ctx.strokeText(n.place, p.x+13, p.y+4);
+        ctx.fillStyle=T.ink; ctx.fillText(n.place, p.x+13, p.y+4);
       }
     });
+
     /* ось мира */
-    const g=ctx.createLinearGradient(0,cy-R-30,0,cy+R+30);
-    g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(.5,T.gold); g.addColorStop(1,'rgba(0,0,0,0)');
-    ctx.globalAlpha=.45; ctx.strokeStyle=g; ctx.lineWidth=1;
-    ctx.beginPath(); ctx.moveTo(cx,cy-R-30); ctx.lineTo(cx,cy+R+30); ctx.stroke();
+    const g2=ctx.createLinearGradient(0,cy-R-70,0,cy+R+70);
+    g2.addColorStop(0,'rgba(0,0,0,0)'); g2.addColorStop(.5,T.gold); g2.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.globalAlpha=dark?.6:.45; ctx.strokeStyle=g2; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(cx,cy-R-70); ctx.lineTo(cx,cy+R+70); ctx.stroke();
     ctx.globalAlpha=1;
   }
   function showNode(n){
@@ -3027,12 +3173,12 @@ register(function ledgers(){
   }
 
   function size(){
-    const d=fitCanvas(cv, cv.parentElement.clientWidth<620?0.80:0.40);
+    const d=fitCanvas(cv, cv.parentElement.clientWidth<620?0.88:0.46);
     ctx=d.ctx; W=d.w; H=d.h;
   }
 
   function step(){
-    const T=theme(), {rho}=stats();
+    const T=theme(cv), {rho}=stats();
     ctx.clearRect(0,0,W,H);
     const cx=W/2, cy=H/2;
     // притяжение к центру тем сильнее, чем выше корреляция: поле стягивается
@@ -3056,7 +3202,9 @@ register(function ledgers(){
         if(d<130){
           ctx.globalAlpha = (1-d/130)*0.34*(0.25+rho);
           ctx.strokeStyle = T.gold;
-          ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+          const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+          ctx.beginPath(); ctx.moveTo(a.x,a.y);
+          ctx.quadraticCurveTo(mx+(a.y-b.y)*0.09,my+(b.x-a.x)*0.09,b.x,b.y); ctx.stroke();
         }
       }
     });
@@ -3065,10 +3213,12 @@ register(function ledgers(){
     P.forEach(p=>{
       const col = p.kind==='pos'?T.pos : p.kind==='neg'?T.neg : T.zero;
       const pulse = reduce?0:0.5+0.5*Math.sin(t*1.6+p.ph);
-      ctx.globalAlpha=.13+.10*pulse;
-      ctx.beginPath(); ctx.arc(p.x,p.y,p.r*3.1,0,6.283); ctx.fillStyle=col; ctx.fill();
-      ctx.globalAlpha=.92;
-      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.283); ctx.fillStyle=col; ctx.fill();
+      const gl=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*5.2);
+      gl.addColorStop(0,A(col,.42+.22*pulse)); gl.addColorStop(1,A(col,0));
+      ctx.fillStyle=gl; ctx.beginPath(); ctx.arc(p.x,p.y,p.r*5.2,0,6.283); ctx.fill();
+      ctx.globalAlpha=1; ctx.shadowColor=col; ctx.shadowBlur=9;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r*1.15,0,6.283); ctx.fillStyle=col; ctx.fill();
+      ctx.shadowBlur=0;
     });
     ctx.globalAlpha=1;
     // легенда
@@ -3128,11 +3278,11 @@ register(function ledgers(){
            ['law','c5'],['m3','c5'],['ctx','c6'],['prop','c6'],
            ['un','c4'],['court','c4'],['press','c3'],
            ['m1','c1'],['m2','c3'],['m3','c6']];
-  const COL=()=>{const T=theme();return{source:T.green,study:T.metal,machine:T.zero,claim:T.bronze};};
+  const COL=(h)=>{const T=theme(h);return{source:T.green,study:T.metal,machine:T.zero,claim:T.bronze};};
   let ctx=null,W=0,H=0,filter='all',hover=null,raf=null;
   N.forEach((n,i)=>{ n.x=0;n.y=0;n.vx=0;n.vy=0;n.i=i; });
 
-  function size(){ const d=fitCanvas(cv, cv.parentElement.clientWidth<620?0.95:0.52);
+  function size(){ const d=fitCanvas(cv, cv.parentElement.clientWidth<620?0.95:0.50);
     ctx=d.ctx; W=d.w; H=d.h;
     // раскладка по колонкам: источники слева, утверждения справа
     const cols={source:0.12,study:0.37,machine:0.37,claim:0.84};
@@ -3150,15 +3300,15 @@ register(function ledgers(){
   }
   function vis(n){ return filter==='all' || n.t===filter || n.t==='claim'; }
   function draw(){
-    const T=theme(), C=COL();
+    const T=theme(cv), C=COL(cv);
     ctx.clearRect(0,0,W,H);
     ctx.lineWidth=1;
     L.forEach(([a,b])=>{
       const na=N.find(x=>x.id===a), nb=N.find(x=>x.id===b);
       if(!vis(na)||!vis(nb)) return;
       const hot = hover && (hover.id===a||hover.id===b);
-      ctx.globalAlpha = hot?0.85:0.2;
-      ctx.strokeStyle = hot?T.gold:T.line;
+      ctx.globalAlpha = hot?0.9:0.26;
+      ctx.strokeStyle = hot?T.gold:T.metal;
       ctx.lineWidth = hot?1.6:1;
       ctx.beginPath(); ctx.moveTo(na.x,na.y);
       ctx.bezierCurveTo((na.x+nb.x)/2,na.y,(na.x+nb.x)/2,nb.y,nb.x,nb.y);
@@ -3169,9 +3319,12 @@ register(function ledgers(){
       if(!vis(n)) return;
       const hot = hover===n;
       const r = n.t==='claim'?7:5.5;
+      const ng=ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,hot?26:16);
+      ng.addColorStop(0,A(C[n.t],hot?.55:.32)); ng.addColorStop(1,A(C[n.t],0));
+      ctx.fillStyle=ng; ctx.beginPath(); ctx.arc(n.x,n.y,hot?26:16,0,6.283); ctx.fill();
       ctx.beginPath(); ctx.arc(n.x,n.y,hot?r+3:r,0,6.283);
-      ctx.fillStyle=C[n.t]; ctx.globalAlpha=hot?1:.85; ctx.fill();
-      ctx.globalAlpha=1; ctx.strokeStyle=T.raised; ctx.lineWidth=1.6; ctx.stroke();
+      ctx.fillStyle=C[n.t]; ctx.globalAlpha=hot?1:.9; ctx.fill();
+      ctx.globalAlpha=1; ctx.strokeStyle=A(T.paper,.75); ctx.lineWidth=1.6; ctx.stroke();
       if(W>620||hot){
         ctx.font=(hot?'600 ':'')+'11.5px system-ui, sans-serif';
         ctx.fillStyle=hot?T.ink:T.sub;
@@ -3221,7 +3374,7 @@ register(function ledgers(){
   ];
   let ctx=null,W=0,H=0,rx=-0.42,ry=0.62,raf=null,drag=null,sel=null,auto=true;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function size(){ const d=fitCanvas(cv, cv.parentElement.clientWidth<620?0.95:0.52); ctx=d.ctx;W=d.w;H=d.h; }
+  function size(){ const d=fitCanvas(cv, cv.parentElement.clientWidth<620?0.95:0.56); ctx=d.ctx;W=d.w;H=d.h; }
   function rot(p){
     let [x,y,z]=p;
     let y1=y*Math.cos(rx)-z*Math.sin(rx), z1=y*Math.sin(rx)+z*Math.cos(rx);
@@ -3233,10 +3386,10 @@ register(function ledgers(){
     return [W/2+r[0]*S*f, H/2+r[1]*S*f, r[2]];
   }
   function draw(){
-    const T=theme();
+    const T=theme(cv);
     ctx.clearRect(0,0,W,H);
     // сетка-сфера
-    ctx.strokeStyle=T.line; ctx.globalAlpha=.3; ctx.lineWidth=.7;
+    ctx.strokeStyle=T.metal; ctx.globalAlpha=.26; ctx.lineWidth=.7;
     for(let la=-60;la<=60;la+=30){
       ctx.beginPath();
       for(let lo=0;lo<=360;lo+=6){
@@ -3252,19 +3405,29 @@ register(function ledgers(){
                   .sort((p,q)=>p.pB[2]-q.pB[2]);
     items.forEach(it=>{
       const hot = sel===it.a.k;
-      ctx.strokeStyle=cols[it.i]; ctx.lineWidth=hot?3:1.8;
-      ctx.globalAlpha=hot?1:.78;
+      ctx.strokeStyle=cols[it.i]; ctx.lineWidth=hot?3.2:2;
+      ctx.globalAlpha=hot?1:.8;
+      ctx.shadowColor=cols[it.i]; ctx.shadowBlur=hot?18:9;
       ctx.beginPath(); ctx.moveTo(it.pA[0],it.pA[1]); ctx.lineTo(it.pB[0],it.pB[1]); ctx.stroke();
-      ctx.globalAlpha=1;
-      ctx.beginPath(); ctx.arc(it.pB[0],it.pB[1],hot?6:4.2,0,6.283); ctx.fillStyle=cols[it.i]; ctx.fill();
+      ctx.shadowBlur=0; ctx.globalAlpha=1;
+      const hl=ctx.createRadialGradient(it.pB[0],it.pB[1],0,it.pB[0],it.pB[1],hot?30:20);
+      hl.addColorStop(0,A(cols[it.i],.5)); hl.addColorStop(1,A(cols[it.i],0));
+      ctx.fillStyle=hl; ctx.beginPath(); ctx.arc(it.pB[0],it.pB[1],hot?30:20,0,6.283); ctx.fill();
+      ctx.beginPath(); ctx.arc(it.pB[0],it.pB[1],hot?6.5:4.6,0,6.283); ctx.fillStyle=cols[it.i]; ctx.fill();
       ctx.font=(hot?'600 ':'')+'12.5px system-ui, sans-serif'; ctx.fillStyle=hot?T.ink:T.sub;
       ctx.textAlign = it.pB[0]<W/2?'right':'left';
       ctx.fillText(it.a.n, it.pB[0]+(it.pB[0]<W/2?-10:10), it.pB[1]+4);
       it._hit=it.pB;
     });
     // человек в точке пересечения
-    ctx.beginPath(); ctx.arc(W/2,H/2,7,0,6.283); ctx.fillStyle=T.ink; ctx.fill();
-    ctx.beginPath(); ctx.arc(W/2,H/2,15,0,6.283); ctx.strokeStyle=T.gold; ctx.lineWidth=1; ctx.stroke();
+    const cg=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,54);
+    cg.addColorStop(0,A(T.gold,.40)); cg.addColorStop(1,A(T.gold,0));
+    ctx.fillStyle=cg; ctx.beginPath(); ctx.arc(W/2,H/2,54,0,6.283); ctx.fill();
+    ctx.beginPath(); ctx.arc(W/2,H/2,7,0,6.283); ctx.fillStyle=T.gold; ctx.fill();
+    [15,26,38].forEach((r,i)=>{ ctx.globalAlpha=.5-i*0.13;
+      ctx.beginPath(); ctx.ellipse(W/2,H/2,r,r*0.34,ry*0.5+i,0,6.283);
+      ctx.strokeStyle=T.gold; ctx.lineWidth=1; ctx.stroke(); });
+    ctx.globalAlpha=1;
     ctx.font='12px system-ui, sans-serif'; ctx.fillStyle=T.sub; ctx.textAlign='center';
     ctx.fillText('человек', W/2, H/2+34);
     cv._items=items;
