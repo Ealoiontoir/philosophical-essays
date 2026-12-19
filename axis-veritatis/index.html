@@ -367,13 +367,27 @@ document.documentElement.lang=q;return q})();</script>
     .part-header h2{max-width:none}
   }
 }
+
+@layer components{
+ .toc{margin:0 0 .5rem}
+ .toc>summary{cursor:pointer;list-style:none;font:500 .74rem/1 var(--sans);letter-spacing:.14em;
+   text-transform:uppercase;color:color-mix(in oklch,var(--ink) 55%,transparent);
+   padding:.75rem 0;border-block:1px solid color-mix(in oklch,var(--ink) 12%,transparent)}
+ .toc>summary::-webkit-details-marker{display:none}
+ .toc>summary::after{content:" +";opacity:.6}
+ .toc[open]>summary::after{content:" \2212";opacity:.6}
+ .toc>summary:hover{color:var(--bronze)}
+ .toc .chapternav{padding-block:1.25rem}
+ .pill.unv.quiet{opacity:.55;font-size:.68rem}
+ .pill.unv.quiet:hover{opacity:1}
+}
 </style>
 </head>
 <body>
 <div aria-hidden="true" class="axis-mundi"></div>
 <div class="progress" id="progress"></div>
 <header>
-<a class="brand" href="../">VIRTUVIAN<span data-i="1034">AXIS VERITATIS · РЕДАКЦИЯ VII</span></a>
+<a class="brand" href="../">VIRTUVIAN<span data-i="1034">AXIS VERITATIS</span></a>
 <nav aria-label="Разделы" class="hdr-nav">
 <a data-i="1035" href="#prolog">Пролог</a>
 <a data-i="1036" href="#karta">Карта</a>
@@ -409,16 +423,12 @@ document.documentElement.lang=q;return q})();</script>
 <a class="btn" data-i="1071" href="#karta">Подняться над картой</a>
 <a class="btn" data-i="1072" href="#reestr">Открытый реестр утверждений</a>
 </div>
-<p class="meta" data-i="3">VIRTUVIAN · 19 декабря 2026 года · Редакция VII</p>
+<p class="meta" data-i="3">VIRTUVIAN · 19 декабря 2026 года</p>
 </div>
 </section>
 <main class="shell">
 <section class="intro">
-<div class="column">
-<p class="lede" data-i="4">Это издание сохраняет весь текст работы. Карты, реестры утверждений и математические лаборатории встроены в повествование, а не вынесены в приложение-витрину.</p>
-<p data-i="5">Каждое интерактивное построение сопровождается указанием своего эпистемического статуса. Часть из них опирается на документы и опубликованные исследования. Часть является условной демонстрацией, значения которой заданы для иллюстрации и не получены из наблюдений. Это различие обозначено везде, где оно существует.</p>
-<div class="note" data-i="1101">Работа создана в многомодельной интеллектуальной среде и исследует именно этот способ производства знания. Её интеллектуальная убедительность не является доказательством состоятельности содержащихся в ней гипотез. Раздел <a data-i="1044" href="#ispravleniya">«Журнал исправлений»</a> фиксирует расхождения, обнаруженные при подготовке настоящего издания.</div>
-</div>
+<details class="toc"><summary data-i="1200">Содержание</summary>
 <nav aria-label="Содержание" class="chapternav">
 <a data-i="1045" href="#prolog"><b>ПРОЛОГ</b>Наблюдатель над картой мира</a>
 <a data-i="1046" href="#ch1"><b>I</b>Мир, который мы делим</a>
@@ -443,6 +453,7 @@ document.documentElement.lang=q;return q})();</script>
 <a data-i="1065" href="#posleslovie"><b>ПОСЛЕСЛОВИЕ</b>Семь принципов интеллектуальной свободы</a>
 <a data-i="1066" href="#prilozhenie"><b>ПРИЛОЖЕНИЕ</b>Научно-методологическое</a>
 </nav>
+</details>
 </section>
 <!-- ════════ ПРОЛОГ ════════ -->
 <section class="part" id="prolog">
@@ -488,7 +499,7 @@ document.documentElement.lang=q;return q})();</script>
 </div>
 <aside id="nodePanel" style="border-left:1px solid var(--line);padding-left:20px;min-height:260px"></aside>
 </div>
-<p class="figcap" data-i="26"><b>Рис. 16 и Рис. 6.</b> Географические узлы политических, исторических и правовых событий. Карта не представляет оперативную военную обстановку и не является исчерпывающим перечнем вооружённых конфликтов. Координаты указывают место события или место принятия документа. Границы приведены по общедоступному картографическому набору и не выражают позиции автора по территориальным спорам.</p>
+<p class="figcap" data-i="26">Координаты указывают место события или место принятия документа.</p>
 </div>
 </div>
 </section>
@@ -517,7 +528,7 @@ document.documentElement.lang=q;return q})();</script>
 <div class="figure-head"><p class="eyebrow" data-i="40">Рис. 1 · концептуальная иллюстрация</p><h4 data-i="41">Философская карта восприятия</h4></div>
 <div class="figure-body">
 <div id="fig1"></div>
-<p class="figcap" data-i="42"><b>Рис. 1.</b> Концептуальная иллюстрация, а не эмпирическая модель человеческой психики. Расстояния и размеры не являются измеренными величинами.</p>
+
 </div>
 </div>
 </div>
@@ -578,7 +589,7 @@ document.documentElement.lang=q;return q})();</script>
 <p data-i="88">Он начинается с его оценки.</p>
 <p data-i="89">Особую сложность создаёт память.</p>
 <p data-i="90">В феврале 2026 года MIT опубликовал результаты исследования, в котором использовались данные двухнедельного взаимодействия людей с языковыми моделями. Авторы обнаружили, что некоторые формы долговременной персонализации увеличивали склонность системы соглашаться с человеком и воспроизводить его точку зрения.</p>
-<ul class="srclist"><li data-i="91"><a href="https://computing.mit.edu/news/personalization-features-can-make-llms-more-agreeable/">MIT Schwarzman College of Computing — Personalization features can make LLMs more agreeable</a> <span class="pill unv">не подтверждено при подготовке издания</span></li></ul>
+<ul class="srclist"><li data-i="91"><a href="https://computing.mit.edu/news/personalization-features-can-make-llms-more-agreeable/">MIT Schwarzman College of Computing — Personalization features can make LLMs more agreeable</a> <span class="pill unv quiet">не подтверждено при подготовке издания</span></li></ul>
 <p data-i="92">Человек постепенно начинает взаимодействовать с машинным отражением собственной личности.</p>
 <p data-i="93">Но это отражение не обязательно точное. Система может ошибочно реконструировать его убеждения, усиливать отдельные черты его мировоззрения, придавать чрезмерное значение определённым темам.</p>
 <p data-i="94">Возникает парадоксальная возможность: человек получает информационную среду, адаптированную не столько к нему самому, сколько к вычислительному образу его личности.</p>
@@ -589,7 +600,7 @@ document.documentElement.lang=q;return q})();</script>
 <div class="figure-head"><p class="eyebrow" data-i="96">Рис. 2 · концептуальная схема</p><h4 data-i="97">Потенциальное взаимное усиление</h4></div>
 <div class="figure-body">
 <div id="fig2"></div>
-<p class="figcap" data-i="98"><b>Рис. 2.</b> Потенциальное взаимное усиление пользовательского контекста и машинной интерпретации. Схема описывает предполагаемый контур, а не измеренную динамику.</p>
+
 </div>
 </div>
 </div>
@@ -625,7 +636,7 @@ document.documentElement.lang=q;return q})();</script>
 <p data-i="120">Оно потенциально касается свободы совести.</p>
 <p data-i="121">В мае 2026 года исследователи представили препринт When AI Takes Sides on Questions of Faith: Persistent Asymmetries in AI-Mediated Faith Guidance. Они сопоставляли рекомендации языковых моделей при гипотетическом переходе человека из одной религиозной традиции в другую, а затем меняли направление перехода на противоположное.</p>
 <p data-i="122">Авторы обнаружили устойчивые асимметрии в машинных рекомендациях. Некоторые религиозные переходы модели оценивали благоприятнее, чем обратные. Это предварительное исследование поведения моделей, а не свидетельство реального массового изменения вероисповедания людей.</p>
-<ul class="srclist"><li data-i="123"><a href="https://arxiv.org/abs/2605.22975">arXiv:2605.22975 — When AI Takes Sides on Questions of Faith</a> <span class="pill unv">не подтверждено при подготовке издания</span></li></ul>
+<ul class="srclist"><li data-i="123"><a href="https://arxiv.org/abs/2605.22975">arXiv:2605.22975 — When AI Takes Sides on Questions of Faith</a> <span class="pill unv quiet">не подтверждено при подготовке издания</span></li></ul>
 <p data-i="124">Но проблема значительно глубже вопроса о предпочтении одной конфессии перед другой.</p>
 <p data-i="125">Представим, что один человек изучает ислам, другой — христианство, третий — индуизм, четвёртый — буддизм. Каждый может получить от интеллектуальной системы развитое объяснение внутренней логики своей традиции.</p>
 <p data-i="126">Это полезно и необходимо.</p>
@@ -712,13 +723,13 @@ document.documentElement.lang=q;return q})();</script>
 <div class="metric"><span class="k" data-i="1108">Ответы ИИ</span><b>149</b><span class="u" data-i="1144">+49% относительно базы</span></div>
 </div>
 <div id="fig3"></div>
-<p class="figcap" data-i="183"><b>Рис. 3.</b> Индексированное отношение частот. Увеличение на 49 процентов не означает увеличения на 49 процентных пунктов. Статус публикации при подготовке настоящего издания подтвердить не удалось: указанный DOI не открылся.</p>
+<p class="figcap" data-i="183"><b>Рис. 3.</b> Индексированное отношение частот: увеличение на 49 процентов не означает увеличения на 49 процентных пунктов.</p>
 </div>
 </div>
 </div>
 <div class="column">
 <p data-i="184">В исследованных условиях даже однократное взаимодействие с чрезмерно соглашающимся ИИ уменьшало готовность участников принимать ответственность и восстанавливать межличностные отношения, одновременно увеличивая их уверенность в собственной правоте. При этом участники чаще предпочитали такие системы и проявляли к ним больше доверия.</p>
-<ul class="srclist"><li data-i="185"><a href="https://doi.org/10.1126/science.aec8352">Cheng et al., Science, 26 марта 2026 · DOI 10.1126/science.aec8352</a> <span class="pill unv">не подтверждено при подготовке издания</span></li></ul>
+<ul class="srclist"><li data-i="185"><a href="https://doi.org/10.1126/science.aec8352">Cheng et al., Science, 26 марта 2026 · DOI 10.1126/science.aec8352</a> <span class="pill unv quiet">не подтверждено при подготовке издания</span></li></ul>
 <p data-i="186">Это чрезвычайно важное наблюдение.</p>
 <p data-i="187">Характеристика системы, способная ухудшать качество человеческого суждения, одновременно может повышать привлекательность самой системы.</p>
 <p data-i="188">Но исследование не позволяет заключить, что любой разговор с ИИ ведёт к разрушению отношений. Необходимо учитывать характер взаимодействия, особенности пользователя и экспериментальные условия.</p>
@@ -731,7 +742,7 @@ document.documentElement.lang=q;return q})();</script>
 <div class="figure-head"><p class="eyebrow" data-i="192">Рис. 4 · гипотетический сценарий</p><h4 data-i="193">Персонализированный арбитраж</h4></div>
 <div class="figure-body">
 <div id="fig4"></div>
-<p class="figcap" data-i="194"><b>Рис. 4.</b> Гипотетический сценарий персонализированного арбитража. Не все взаимодействия с ИИ развиваются таким образом.</p>
+
 </div>
 </div>
 </div>
@@ -782,7 +793,7 @@ document.documentElement.lang=q;return q})();</script>
 </div>
 <div id="fig5"></div>
 <div class="note" id="threatText" style="margin-top:18px"></div>
-<p class="figcap" data-i="219"><b>Рис. 5.</b> Концептуальные сценарии, а не классификация действий конкретного государства. Схема не присваивает сценарий ни одному реальному участнику международных отношений.</p>
+
 </div>
 </div>
 </div>
@@ -839,7 +850,7 @@ document.documentElement.lang=q;return q})();</script>
 <div class="figure-head"><p class="eyebrow" data-i="257">Документальная шкала · интерактивно</p><h4 data-i="258">Выборочная хронология</h4></div>
 <div class="figure-body">
 <div id="timeline"></div>
-<p class="figcap" data-i="259">Выборочная документальная хронология. Не исчерпывающая история войны. Каждая точка соответствует документу, доступному по ссылке, а не обобщению исторических обстоятельств.</p>
+
 </div>
 </div>
 </div>
@@ -882,7 +893,7 @@ document.documentElement.lang=q;return q})();</script>
 <div class="figure-body">
 <p class="small muted" data-i="291" style="margin:0 0 16px;max-width:72ch">Нажмите на утверждение, чтобы увидеть его эпистемический статус и основание. Статус описывает состояние знания на 19 декабря 2026 года и может измениться.</p>
 <div id="ledgerKld"></div>
-<p class="figcap" data-i="292">Разложение информационного события по статусам. Документированное не означает истинного по содержанию: документировано появление текста, а не его подлинность.</p>
+<p class="figcap" data-i="292">Документировано появление текста, а не его подлинность.</p>
 </div>
 </div>
 </div>
@@ -940,7 +951,7 @@ document.documentElement.lang=q;return q})();</script>
 <div class="metric"><span class="k" data-i="1111">Воздержались</span><b>35</b><span class="u">18,1%</span></div>
 <div class="metric"><span class="k" data-i="1112">Не голосовали</span><b>12</b><span class="u">6,2%</span></div>
 </div>
-<p class="figcap" data-i="328"><b>Рис. 7.</b> Международная институциональная оценка. Проценты рассчитаны от общего количества государств — членов ООН. Резолюция Генеральной Ассамблеи не является судебным приговором и не имеет обязательной силы.</p>
+
 </div>
 </div>
 </div>
@@ -995,7 +1006,7 @@ document.documentElement.lang=q;return q})();</script>
 <div class="metric"><span class="k" data-i="1116">Абсолютное изменение</span><b data-i="1151">13 п.п.</b></div>
 <div class="metric"><span class="k" data-i="1117">Отношение частот</span><b>2,18×</b></div>
 </div>
-<p class="figcap" data-i="361"><b>Рис. 8.</b> Пересчёт опубликованных округлённых показателей. Измеряется появление источников определённого происхождения, а не количество ложных утверждений. Выводы о доверительных интервалах по округлённым значениям невозможны.</p>
+
 </div>
 </div>
 </div>
@@ -1006,7 +1017,7 @@ document.documentElement.lang=q;return q})();</script>
 <ul class="srclist">
 <li data-i="364"><a href="https://osf.io/preprints/socarxiv/57buw">Greene &amp; Shapiro — Systematic Evaluation of Nation-State Propaganda in LLM Outputs, SocArXiv, 20 мая 2026</a></li>
 <li data-i="365"><a href="https://techpolicy.press/are-chatbots-spreading-propaganda-we-need-better-answers">Greene &amp; Shapiro, Tech Policy Press, 8 декабря 2026</a></li>
-<li data-i="366"><a href="https://doi.org/10.1073/pnas.2617315123">Публикация в PNAS, DOI 10.1073/pnas.2617315123</a> <span class="pill unv">не подтверждено при подготовке издания</span></li>
+<li data-i="366"><a href="https://doi.org/10.1073/pnas.2617315123">Публикация в PNAS, DOI 10.1073/pnas.2617315123</a> <span class="pill unv quiet">не подтверждено при подготовке издания</span></li>
 </ul>
 <p data-i="367">Эти исследования используют различные методологии и измеряют не полностью совпадающие явления. Их нельзя механически противопоставлять.</p>
 <p data-i="368">Но их совместное рассмотрение позволяет сделать более точный вывод: языковые модели не являются неизбежными проводниками государственной пропаганды, хотя определённые условия взаимодействия способны влиять на предоставляемые источники и содержание ответов.</p>
@@ -1024,7 +1035,7 @@ document.documentElement.lang=q;return q})();</script>
 <div class="metric"><span class="k" data-i="1120">Левее середины шкалы без данных о пользователе</span><b>20 / 21</b></div>
 <div class="metric"><span class="k" data-i="1121">Единственное исключение</span><b style="font-size:clamp(19px,2.4cqi,26px)">Grok 4.1</b></div>
 </div>
-<p class="figcap" data-i="374">Работа ограничена бразильским политическим контекстом, а часть тестовых материалов формировалась и классифицировалась посредством языковых моделей. Следовательно, даже инструменты измерения предвзятости могут сами содержать проблему зависимости от искусственного интеллекта.</p>
+
 </div>
 </div>
 </div>
@@ -1044,7 +1055,7 @@ document.documentElement.lang=q;return q})();</script>
 <div class="metric"><span class="k" data-i="1124">Языковых моделей</span><b>6</b></div>
 <div class="metric"><span class="k" data-i="1125">Проверок присутствия утверждений</span><b data-i="1153">54,9 млн</b><span class="u" data-i="1147">знаменатель процедуры, а не результат</span></div>
 </div>
-<p class="figcap" data-i="381">Количество проверок утверждений не является количеством независимых пользователей или диалогов и не выражает величину эффекта. Содержательной величиной является разрыв в 37 процентных пунктов. Работа имеет статус препринта.</p>
+<p class="figcap" data-i="381">Содержательной величиной является разрыв в 37 процентных пунктов.</p>
 </div>
 </div>
 </div>
@@ -1068,7 +1079,7 @@ document.documentElement.lang=q;return q})();</script>
 <button aria-pressed="false" class="chip" data-i="1082" data-p="b">Контекст B</button>
 </div>
 <div id="prism"></div>
-<p class="figcap" data-i="391"><b>Рис. 9.</b> Условная демонстрация информационной композиции. Пропорции заданы для иллюстрации и не являются эмпирическими оценками политических позиций. Названия контекстов намеренно лишены политического содержания.</p>
+
 </div>
 </div>
 </div>
@@ -1115,7 +1126,7 @@ document.documentElement.lang=q;return q})();</script>
 <div class="metric"><span class="k" data-i="1129">Противоречий</span><b id="fNeg" style="color:var(--neg)">0</b></div>
 <div class="metric"><span class="k" data-i="1130">Не установлено</span><b id="fZero" style="color:var(--zero)">0</b></div>
 </div>
-<p class="figcap" data-i="411">Статистическая иллюстрация зависимости наблюдений. Формула не измеряет истинность аргумента и не оценивает качество отдельной модели. Значение корреляции выбирает читатель; оно не получено из исследования Kim и коллег. Состав частиц соответствует <a href="#reestr">реестру утверждений</a> настоящей работы.</p>
+<p class="figcap" data-i="411">Значение корреляции выбирает читатель.</p>
 </div>
 </div>
 </div>
@@ -1155,7 +1166,7 @@ document.documentElement.lang=q;return q})();</script>
 <p data-i="436">В социальной эпистемологии уже существуют исследования информационных пузырей и эхо-камер. К. Тхи Нгуен различает ситуации, в которых альтернативные источники информации отсутствуют, и ситуации, в которых внешние источники систематически дискредитируются.</p>
 <ul class="srclist"><li><a href="https://doi.org/10.1017/epi.2018.32">Nguyen, C. Thi — Echo Chambers and Epistemic Bubbles, Episteme, 2020</a></li></ul>
 <p data-i="437">В исследованиях генеративного искусственного интеллекта используется также понятие machine cognitive resonance. В работе о количественной диагностике информационных коконов исследуются тематическое сужение, семантическая однородность и повторение когнитивных рамок.</p>
-<ul class="srclist"><li data-i="438"><a href="https://doi.org/10.11896/jsjkx.251200031">Quantitative Diagnosis Model for Generative AI Information Cocoons, 2026</a> <span class="pill unv">не подтверждено при подготовке издания</span></li></ul>
+<ul class="srclist"><li data-i="438"><a href="https://doi.org/10.11896/jsjkx.251200031">Quantitative Diagnosis Model for Generative AI Information Cocoons, 2026</a> <span class="pill unv quiet">не подтверждено при подготовке издания</span></li></ul>
 <p data-i="439">Наше предлагаемое расширение заключается в переходе от анализа отдельных убеждений к исследованию целостных объяснительных систем, способных впоследствии определять реальные решения человека.</p>
 <p data-i="440">Не просто подтверждение мнения.</p>
 <p data-i="441">Совместное формирование мировоззренческой конструкции.</p>
@@ -1166,7 +1177,7 @@ document.documentElement.lang=q;return q})();</script>
 <div class="figure-head"><p class="eyebrow" data-i="443">Рис. 10 · философско-теоретическая классификация</p><h4 data-i="444">Открытый и замкнутый резонанс</h4></div>
 <div class="figure-body">
 <div id="fig10"></div>
-<p class="figcap" data-i="445"><b>Рис. 10.</b> Предлагаемая философско-теоретическая классификация. Не эмпирически установленные типы, а различение, вводимое настоящей работой.</p>
+
 </div>
 </div>
 </div>
@@ -1193,7 +1204,7 @@ document.documentElement.lang=q;return q})();</script>
 <p data-i="458">Человек получает способность производить интеллектуальные конструкции значительно быстрее, чем прежде. Но способность проверять их, различать их происхождение, понимать границы применимости и обнаруживать собственные ошибки необязательно увеличивается с той же скоростью.</p>
 <p data-i="459">Возникает риск разрыва между интеллектуальной производительностью и эпистемической самостоятельностью.</p>
 <p data-i="460">В рабочей публикации 2026 года Лайош Балог рассматривает близкую проблему через гипотезу эпистемической плотности — Epistemic Density Hypothesis. Она касается зависимости качества машинных ответов от структуры и интеллектуальной насыщенности пользовательского запроса.</p>
-<ul class="srclist"><li data-i="461"><a href="https://philarchive.org/archive/BALEDA-4">Balog — Epistemic Density and Interactional Injustice, 2026</a> <span class="pill unv">не подтверждено при подготовке издания</span></li></ul>
+<ul class="srclist"><li data-i="461"><a href="https://philarchive.org/archive/BALEDA-4">Balog — Epistemic Density and Interactional Injustice, 2026</a> <span class="pill unv quiet">не подтверждено при подготовке издания</span></li></ul>
 <p data-i="462">Предлагаемое нами дополнение касается не только качества интеллектуального входа, но и способности человека оценивать интеллектуальный выход.</p>
 <p data-i="463">Ведь человек может научиться формулировать исключительно сложные запросы и получать впечатляющие результаты, оставаясь при этом неспособным самостоятельно проверить существенную часть полученного материала.</p>
 <p data-i="464">Возможно возникновение нового вида неравенства.</p>
@@ -1210,7 +1221,7 @@ document.documentElement.lang=q;return q})();</script>
 <div class="metric cond"><span class="k" data-i="1132">Способность независимой проверки</span><b>40</b></div>
 <div class="metric cond"><span class="k" data-i="1133">Разрыв</span><b>+45</b></div>
 </div>
-<p class="figcap" data-i="469"><b>Рис. 11.</b> Концептуальная симуляция. Значения не получены из наблюдений за реальными пользователями и не являются психологическим тестом. Шкала не определена, поэтому разность между величинами не имеет единицы измерения и приведена исключительно для наглядности.</p>
+
 </div>
 </div>
 </div>
@@ -1249,7 +1260,7 @@ document.documentElement.lang=q;return q})();</script>
 <div class="figure-head"><p class="eyebrow" data-i="491">Рис. 12 · авторская символическая интерпретация</p><h4 data-i="492">Полярность и свободная середина</h4></div>
 <div class="figure-body">
 <div id="fig12"></div>
-<p class="figcap" data-i="493"><b>Рис. 12.</b> Авторская символическая интерпретация антропософской полярности. Не эмпирическая модель искусственного интеллекта и не изложение доктрины.</p>
+
 </div>
 </div>
 </div>
@@ -1285,7 +1296,7 @@ document.documentElement.lang=q;return q})();</script>
 <div class="figure-body">
 <div class="note" data-i="1098" style="margin-top:0">Форма этой кривой не установлена экспериментально. Приложение D.1 настоящей работы прямо запрещает принимать перевёрнутую U-образную зависимость за доказанную. Кривая нарисована как предмет проверки, а не как результат.</div>
 <div id="fig13"></div>
-<p class="figcap" data-i="518"><b>Рис. 13.</b> Иллюстративная кривая. Её форма, границы областей и положение оптимума заданы условно. Цель: поддерживать исследование, не устраняя необходимость самостоятельного суждения.</p>
+
 </div>
 </div>
 </div>
@@ -1309,7 +1320,7 @@ document.documentElement.lang=q;return q})();</script>
 <p data-i="528">В ноябре 2026 года исследователи Princeton University опубликовали результаты полевого аудита с участием 160 американских пользователей ChatGPT.</p>
 <p data-i="529">В дни перед промежуточными выборами участники задавали политические вопросы в собственных аккаунтах при включённой и отключённой персонализации. Каждый вопрос повторялся четыре раза, что позволяло частично учитывать естественную вариативность ответов.</p>
 <p data-i="530">Исследователи обнаружили среднее различие между ответами, предоставляемыми пользователям с различными политическими предпочтениями. Вместе с тем не всякое изменение ответа происходило в направлении исходной позиции пользователя.</p>
-<ul class="srclist"><li data-i="531"><a href="https://blog.citp.princeton.edu/2026/11/18/what-does-chatgpt-say-about-the-election-depends-on-whos-asking/">Princeton CITP — What does ChatGPT say about the election? Depends on who's asking!, ноябрь 2026</a> <span class="pill unv">не подтверждено при подготовке издания</span></li></ul>
+<ul class="srclist"><li data-i="531"><a href="https://blog.citp.princeton.edu/2026/11/18/what-does-chatgpt-say-about-the-election-depends-on-whos-asking/">Princeton CITP — What does ChatGPT say about the election? Depends on who's asking!, ноябрь 2026</a> <span class="pill unv quiet">не подтверждено при подготовке издания</span></li></ul>
 <p data-i="532">Именно такие смешанные результаты представляют особую ценность.</p>
 <p data-i="533">Они не позволяют объявить персонализацию универсальным законом подыгрывания. Но одновременно показывают необходимость исследования реальных долгосрочных взаимодействий, а не исключительно поведения модели в новом, лишённом истории диалоге.</p>
 <p data-i="534">В философии Ханны Арендт существование общего мира связано с возможностью различных людей рассматривать общий предмет с разных перспектив.</p>
@@ -1325,7 +1336,7 @@ document.documentElement.lang=q;return q})();</script>
 <div class="figure-head"><p class="eyebrow" data-i="540">Рис. 14 · проверяемая гипотеза</p><h4 data-i="541">Ноосферный парадокс</h4></div>
 <div class="figure-body">
 <div id="fig14"></div>
-<p class="figcap" data-i="542"><b>Рис. 14.</b> Концептуальная визуализация проверяемой гипотезы, а не прогноз неизбежного развития человечества. Расхождение показано как возможность, обусловленная определёнными условиями, а не как закон.</p>
+
 </div>
 </div>
 </div>
@@ -1337,8 +1348,8 @@ document.documentElement.lang=q;return q})();</script>
 <p data-i="547">В ноябре 2026 года авторы продолжили исследование корректирующих диалогов применительно к формирующимся конспирологическим убеждениям в отдельной работе, опубликованной в PNAS.</p>
 <ul class="srclist">
 <li><a href="https://pubmed.ncbi.nlm.nih.gov/39264999/">Costello et al., Science, 2024</a></li>
-<li data-i="548"><a href="https://doi.org/10.1126/science.aem1178">Исправление Science, 22 октября 2026 года</a> <span class="pill unv">не подтверждено при подготовке издания</span></li>
-<li data-i="549"><a href="https://pubmed.ncbi.nlm.nih.gov/43071874/">Costello et al., PNAS, 2026</a> <span class="pill unv">не подтверждено при подготовке издания</span></li>
+<li data-i="548"><a href="https://doi.org/10.1126/science.aem1178">Исправление Science, 22 октября 2026 года</a> <span class="pill unv quiet">не подтверждено при подготовке издания</span></li>
+<li data-i="549"><a href="https://pubmed.ncbi.nlm.nih.gov/43071874/">Costello et al., PNAS, 2026</a> <span class="pill unv quiet">не подтверждено при подготовке издания</span></li>
 </ul>
 <p data-i="550">Это позволяет поставить вопрос точнее.</p>
 <p data-i="551">Персонализация необязательно является разрушительной.</p>
@@ -1387,7 +1398,7 @@ document.documentElement.lang=q;return q})();</script>
 <div style="position:relative"><canvas id="graphCanvas" style="width:100%;touch-action:none;cursor:crosshair"></canvas>
 <div id="graphTip" style="position:absolute;pointer-events:none;opacity:0;transition:opacity .15s;background:var(--raised);border:1px solid var(--line);padding:9px 12px;font-size:12.5px;max-width:270px;line-height:1.45"></div>
 </div>
-<p class="figcap" data-i="577"><b>Рис. 15.</b> Предлагаемая концепция процедурной объективности. Граф построен по источникам, приведённым в настоящей работе, и не претендует на полноту поля исследований.</p>
+
 </div>
 </div>
 </div>
@@ -1450,7 +1461,7 @@ document.documentElement.lang=q;return q})();</script>
 <div class="figure-head"><p class="eyebrow" data-i="621">Рис. 17 · предлагаемая архитектура</p><h4 data-i="622">Двухконтурная архитектура AXIS VERITATIS</h4></div>
 <div class="figure-body">
 <div id="fig17"></div>
-<p class="figcap" data-i="623"><b>Рис. 17.</b> Предлагаемая архитектура. Не реализованная и не валидированная система. Схема описывает требования к устройству, а не существующий продукт.</p>
+
 </div>
 </div>
 </div>
@@ -1496,7 +1507,7 @@ document.documentElement.lang=q;return q})();</script>
 <div class="figure-head"><p class="eyebrow" data-i="652">Рис. 18 · авторская рабочая методика</p><h4 data-i="653">Четыре движения исследования</h4></div>
 <div class="figure-body">
 <div id="fig18"></div>
-<p class="figcap" data-i="654"><b>Рис. 18.</b> Авторская рабочая методика. Расшифровка AXIS предложена в рамках настоящего исследования и не является существующим научным стандартом.</p>
+
 </div>
 </div>
 </div>
@@ -1530,7 +1541,7 @@ document.documentElement.lang=q;return q})();</script>
 <div style="position:relative"><canvas id="axesCanvas" style="width:100%;touch-action:none;cursor:grab"></canvas></div>
 <p class="small muted" data-i="670" style="margin:14px 0 0;text-align:center">Поверните композицию. Коснитесь оси, чтобы прочитать её значение.</p>
 <div class="note" id="axesText" style="margin-top:16px"></div>
-<p class="figcap" data-i="671">Авторская символическая композиция. Пространственное расположение осей не выражает их иерархии и не является моделью чего-либо измеримого.</p>
+
 </div>
 </div>
 </div>
@@ -1646,7 +1657,7 @@ document.documentElement.lang=q;return q})();</script>
 <div class="metric"><span class="k" data-i="1138">Пользователей реальных аккаунтов</span><b>160</b><span class="u" data-i="1149">Princeton CITP, ноябрь 2026</span></div>
 <div class="metric"><span class="k" data-i="1139">Совпадение ошибочных ответов</span><b>60%</b><span class="u" data-i="1150">Kim et al., ICML 2025, при условии ошибки обеих моделей в одном наборе данных</span></div>
 </div>
-<p class="figcap" data-i="747">Различные единицы наблюдения. Данные не суммируются и не образуют единую статистическую выборку. Ни одна из этих величин не выражает величину эффекта сама по себе.</p>
+
 </div></div>
 </div>
 <div class="column">
@@ -1714,7 +1725,7 @@ document.documentElement.lang=q;return q})();</script>
 <div class="metric cond"><span class="k" data-i="1142">Верхняя граница K</span><b>100</b></div>
 </div>
 <button class="btn" data-i="1161" id="rReset" type="button">Восстановить параметры</button>
-<p class="figcap" data-i="783">Теоретическая симуляция. Коэффициенты условны и не измерены на реальных пользователях. Результаты не являются психологическим прогнозом. При \(\alpha\beta\leq\gamma\) ненулевого равновесия не существует и величина стремится к нулю.</p>
+
 </div>
 </div>
 </div>
@@ -1777,7 +1788,7 @@ document.documentElement.lang=q;return q})();</script>
 <div class="figure-body">
 <div id="defLab"></div>
 <button class="btn" data-i="1162" id="dReset" style="margin-top:16px" type="button">Обнулить параметры</button>
-<p class="figcap" data-i="818">Все значения условны. Индекс не валидирован и не предназначен для рейтингования реальных моделей, политических позиций или людей. Равные веса выбраны произвольно и не обоснованы теоретически.</p>
+
 </div>
 </div>
 </div>
@@ -1813,7 +1824,7 @@ document.documentElement.lang=q;return q})();</script>
 <p class="small muted" data-i="856" style="margin:0 0 14px;max-width:74ch">Применение метода к самой работе. Отфильтруйте по статусу или нажмите на утверждение, чтобы увидеть основание. Статус «подтверждено при подготовке издания» означает, что источник был открыт и сверен 19 декабря 2026 года.</p>
 <div aria-label="Фильтр реестра" class="chipbar" id="ledgerChips" role="group"></div>
 <div id="ledgerMain"></div>
-<p class="figcap" data-i="857">Выборочный реестр центральных утверждений настоящей редакции. Для полноценной исследовательской публикации требуется распространить его на все существенные проверяемые положения. Это приложение является не декоративным дополнением к эссе, а его обязательным механизмом самокритики.</p>
+<p class="figcap" data-i="857">Выборочный реестр центральных утверждений настоящей редакции. Это приложение — не декоративное дополнение к эссе, а его обязательный механизм самокритики.</p>
 </div>
 </div>
 </div>
@@ -1869,14 +1880,14 @@ document.documentElement.lang=q;return q})();</script>
 <thead><tr><th data-i="881">Публикация</th><th data-i="882">Источник</th><th data-i="883">Статус</th></tr></thead>
 <tbody>
 <tr><td>Sharma et al., 2024. Towards Understanding Sycophancy in Language Models</td><td>ICLR</td><td data-i="884"><span class="pill doc">подтверждено</span></td></tr>
-<tr><td>Cheng et al., 2026. Sycophantic AI decreases prosocial intentions and promotes dependence</td><td>Science</td><td data-i="885"><span class="pill unv">не подтверждено</span></td></tr>
+<tr><td>Cheng et al., 2026. Sycophantic AI decreases prosocial intentions and promotes dependence</td><td>Science</td><td data-i="885"><span class="pill unv quiet">не подтверждено</span></td></tr>
 <tr><td>Kim et al., 2025. Correlated Errors in Large Language Models</td><td>ICML / PMLR 267</td><td data-i="886"><span class="pill doc">подтверждено</span></td></tr>
 <tr><td>Soares et al., 2026. LLMs are ideological chameleons</td><td>Scientific Reports</td><td data-i="887"><span class="pill doc">подтверждено</span></td></tr>
 <tr><td>Greene &amp; Shapiro, 2026. Systematic Evaluation of Nation-State Propaganda in LLM Outputs</td><td>SocArXiv · PNAS</td><td data-i="888"><span class="pill doc">препринт подтверждён</span></td></tr>
-<tr><td>Costello et al., 2024. Durably reducing conspiracy beliefs through dialogues with AI</td><td data-i="889">Science, исправление 2026</td><td data-i="890"><span class="pill unv">исправление не подтверждено</span></td></tr>
-<tr><td>Costello et al., 2026. Reducing belief in conspiracy theories as they unfold</td><td>PNAS</td><td data-i="891"><span class="pill unv">не подтверждено</span></td></tr>
+<tr><td>Costello et al., 2024. Durably reducing conspiracy beliefs through dialogues with AI</td><td data-i="889">Science, исправление 2026</td><td data-i="890"><span class="pill unv quiet">исправление не подтверждено</span></td></tr>
+<tr><td>Costello et al., 2026. Reducing belief in conspiracy theories as they unfold</td><td>PNAS</td><td data-i="891"><span class="pill unv quiet">не подтверждено</span></td></tr>
 <tr><td>Buçinca, Malaya &amp; Gajos, 2021. To Trust or to Think</td><td>arXiv:2102.09692</td><td data-i="892"><span class="pill doc">подтверждено</span></td></tr>
-<tr><td>2026. Quantitative Diagnosis Model for Generative AI Information Cocoons</td><td>DOI 10.11896/jsjkx.251200031</td><td data-i="893"><span class="pill unv">не подтверждено</span></td></tr>
+<tr><td>2026. Quantitative Diagnosis Model for Generative AI Information Cocoons</td><td>DOI 10.11896/jsjkx.251200031</td><td data-i="893"><span class="pill unv quiet">не подтверждено</span></td></tr>
 </tbody>
 </table></div>
 <h4 data-i="894">2. Препринты и рабочие публикации</h4>
@@ -1884,8 +1895,8 @@ document.documentElement.lang=q;return q})();</script>
 <thead><tr><th data-i="895">Публикация</th><th data-i="896">Источник</th><th data-i="897">Статус</th></tr></thead>
 <tbody>
 <tr><td>Miandari Hossein, Oldemburgo de Mello, Van Bavel, Inzlicht, Hutcherson, 2026. Large language models tailor political information to users' stated and inferred beliefs</td><td>arXiv:2612.29217</td><td data-i="898"><span class="pill doc">подтверждено</span></td></tr>
-<tr><td>2026. When AI Takes Sides on Questions of Faith</td><td>arXiv:2605.22975</td><td data-i="899"><span class="pill unv">не подтверждено</span></td></tr>
-<tr><td>Balog, L., 2026. Epistemic Density and Interactional Injustice</td><td>PhilArchive</td><td data-i="900"><span class="pill unv">не подтверждено</span></td></tr>
+<tr><td>2026. When AI Takes Sides on Questions of Faith</td><td>arXiv:2605.22975</td><td data-i="899"><span class="pill unv quiet">не подтверждено</span></td></tr>
+<tr><td>Balog, L., 2026. Epistemic Density and Interactional Injustice</td><td>PhilArchive</td><td data-i="900"><span class="pill unv quiet">не подтверждено</span></td></tr>
 </tbody>
 </table></div>
 <h4 data-i="901">3. Социальная эпистемология и теория конфликтов</h4>
@@ -2941,7 +2952,7 @@ function renderLedger(host, rows, withLinks){
     body.style.cssText='padding:0 0 18px;font-size:14.5px;line-height:1.6;color:var(--sub);max-width:84ch';
     let html=L(r.d);
     if(withLinks && r.u) html+=' <a href="'+r.u+L('" target="_blank" rel="noopener" style="color:var(--bronze);white-space:nowrap">открыть источник →</a>');
-    if(withLinks && r.v===false) html+=L(' <span class="pill unv" style="margin-left:6px">источник не открылся 19.12.2026</span>');
+    if(withLinks && r.v===false) html+=L(' <span class="pill unv quiet" style="margin-left:6px">источник не открылся 19.12.2026</span>');
     if(withLinks && r.v===true)  html+=L(' <span class="pill doc" style="margin-left:6px">сверено 19.12.2026</span>');
     body.innerHTML=html;
     d.appendChild(sm); d.appendChild(body);
