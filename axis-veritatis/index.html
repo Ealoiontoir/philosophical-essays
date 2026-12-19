@@ -282,7 +282,10 @@ document.documentElement.lang=q;return q})();</script>
 
   details{border-top:1px solid var(--line)}
   details summary{padding:14px 0;cursor:pointer;font:650 14px/1.4 var(--sans);list-style:none;
-    display:flex;justify-content:space-between;align-items:center;gap:12px}
+    display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px}
+  details summary>span:first-child{flex:1 1 14ch;min-width:0}
+  details summary .pill{white-space:normal;max-width:100%;text-align:center}
+  details summary::after{margin-left:auto}
   details summary::-webkit-details-marker{display:none}
   details summary::after{content:"+";font:400 20px/1 var(--serif);color:var(--gold);transition:transform .25s}
   details[open] summary::after{transform:rotate(45deg)}
@@ -380,6 +383,18 @@ document.documentElement.lang=q;return q})();</script>
  .toc .chapternav{padding-block:1.25rem}
  .pill.unv.quiet{opacity:.55;font-size:.68rem}
  .pill.unv.quiet:hover{opacity:1}
+}
+
+/* не в слоях: должно перебивать .chamber .splitpane */
+@container fig (max-width:760px){
+  .chamber .splitpane,.splitpane{grid-template-columns:1fr!important;gap:20px}
+  .chamber .splitpane>aside,.splitpane>aside{
+    border-left:0!important;border-top:1px solid var(--line);padding:18px 0 0!important;min-height:0!important}
+}
+@media (max-width:760px){
+  .chamber .splitpane,.splitpane{grid-template-columns:1fr!important}
+  .chamber .splitpane>aside,.splitpane>aside{
+    border-left:0!important;border-top:1px solid var(--line);padding:18px 0 0!important;min-height:0!important}
 }
 </style>
 </head>
@@ -487,13 +502,13 @@ document.documentElement.lang=q;return q})();</script>
 <h4 data-i="24">От планеты к документу</h4>
 </div>
 <div class="figure-body">
-<p class="small muted" data-i="25" style="margin:0 0 14px;max-width:70ch">Поверните глобус движением курсора или пальца. Выберите узел, чтобы увидеть событие, его дату, первичный документ и эпистемический статус. Показаны только те узлы, для которых в настоящей работе приведён проверяемый источник.</p>
+<p class="small muted" data-i="25" style="margin:0 0 14px;max-width:70ch">Поверните глобус движением курсора или пальца, приближайте щипком, колесом или двойным касанием. Выберите узел, чтобы увидеть событие, его дату, первичный документ и эпистемический статус. Показаны только те узлы, для которых в настоящей работе приведён проверяемый источник.</p>
 <div aria-label="Вид карты" class="chipbar" role="group">
 <button aria-pressed="true" class="chip" data-i="1073" data-view="globe">Планета</button>
 <button aria-pressed="false" class="chip" data-i="1074" data-view="region">Регион событий</button>
 <button aria-pressed="false" class="chip" data-i="1075" data-view="spin">Вращение</button>
 </div>
-<div id="globeHost" style="position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start">
+<div class="splitpane" id="globeHost" style="position:relative">
 <div style="position:relative"><canvas id="globeCanvas" style="width:100%;touch-action:none;cursor:grab"></canvas>
 <p class="small muted" id="globeStatus" style="position:absolute;left:8px;bottom:4px;margin:0;font-size:12px"></p>
 </div>
@@ -2664,7 +2679,7 @@ register(function seven(){
   const cv=$('#globeCanvas'); if(!cv) return;
   const panel=$('#nodePanel'), statusEl=$('#globeStatus');
   let land=null, borders=null, lam=-14, phi=28, view='globe', spin=false, sel=null, raf=null;
-  let ctx=null, W=0, H=0, R=0, cx=0, cy=0;
+  let ctx=null, W=0, H=0, R=0, cx=0, cy=0, zoom=1, detail=0;
   const D2R=Math.PI/180;
   const REGION={lam:-24,phi:50,k:2.7};
 
@@ -2672,7 +2687,7 @@ register(function seven(){
     const narrow = cv.parentElement.clientWidth<620;
     const d=fitCanvas(cv, narrow?0.95:0.68);
     ctx=d.ctx; W=d.w; H=d.h; cx=W/2; cy=H/2;
-    R=Math.min(W,H)*0.40*(view==='region'?REGION.k:1);
+    R=Math.min(W,H)*0.40*(view==='region'?REGION.k:1)*zoom;
   }
   /* ортографическая проекция с поворотом */
   function pt(lon,lat){
@@ -2775,7 +2790,7 @@ register(function seven(){
     ctx.globalAlpha=1;
 
     /* суша */
-    if(land) drawGeo(land, dark?'rgba(255,255,255,.075)':T.paper, dark?A(T.metal,.55):T.line, 1);
+    if(land) drawGeo(land, dark?'rgba(255,255,255,.115)':T.paper, dark?A(T.metal,.62):T.line, 1);
     if(borders) drawGeo(borders, null, T.line, .75);
 
     /* терминатор: мягкая тень на дальней стороне */
@@ -2856,26 +2871,75 @@ register(function seven(){
     NODES.forEach(n=>{ if(!n._p) return; const d=Math.hypot(n._p.x-x,n._p.y-y); if(d<bd){bd=d;best=n;} });
     if(bd<22) showNode(best);
   }
-  let drag=null;
-  cv.addEventListener('pointerdown',e=>{ drag={x:e.clientX,y:e.clientY,lam,phi,moved:0};
-    cv.style.cursor='grabbing'; spin=false; });
-  addEventListener('pointermove',e=>{ if(!drag) return;
-    const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
-    drag.moved=Math.max(drag.moved,Math.hypot(dx,dy));
-    lam=drag.lam+dx*0.35; phi=Math.max(-85,Math.min(85,drag.phi+dy*0.35));
-    draw(); if(e.cancelable) e.preventDefault();
-  },{passive:false});
-  addEventListener('pointerup',e=>{
-    if(drag && drag.moved<5){ const r=cv.getBoundingClientRect(); pick(e.clientX-r.left,e.clientY-r.top); }
-    drag=null; cv.style.cursor='grab';
+  const ZMIN=1, ZMAX=6;
+  const ptrs=new Map();
+  let drag=null, pinch=null;
+  /* более подробные контуры подгружаются только при приближении */
+  function ensureDetail(){
+    if(detail || zoom<1.8) return;
+    detail=1;
+    fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json')
+      .then(r=>{ if(!r.ok) throw 0; return r.json(); })
+      .then(topo=>{ if(!window.topojson) throw 0;
+        land=topojson.feature(topo, topo.objects.countries);
+        borders=topojson.mesh(topo, topo.objects.countries, (a,b)=>a!==b);
+        draw(); })
+      .catch(()=>{});
+  }
+  function setZoom(z){
+    const nz=Math.max(ZMIN,Math.min(ZMAX,z));
+    if(Math.abs(nz-zoom)<1e-4) return;
+    zoom=nz; size(); draw(); ensureDetail();
+  }
+  cv.addEventListener('pointerdown',e=>{
+    try{ cv.setPointerCapture(e.pointerId); }catch(_){}
+    ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(ptrs.size===1){ drag={x:e.clientX,y:e.clientY,lam,phi,moved:0}; cv.style.cursor='grabbing'; spin=false; }
+    else if(ptrs.size===2){
+      drag=null; const v=[...ptrs.values()];
+      pinch={d:Math.hypot(v[0].x-v[1].x, v[0].y-v[1].y), z:zoom};
+    }
   });
+  cv.addEventListener('pointermove',e=>{
+    if(!ptrs.has(e.pointerId)) return;
+    ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pinch && ptrs.size>=2){
+      const v=[...ptrs.values()];
+      const d=Math.hypot(v[0].x-v[1].x, v[0].y-v[1].y);
+      if(pinch.d>8) setZoom(pinch.z*(d/pinch.d));
+      if(e.cancelable) e.preventDefault();
+      return;
+    }
+    if(drag){
+      const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+      drag.moved=Math.max(drag.moved,Math.hypot(dx,dy));
+      const sp=0.35/Math.max(1, zoom*0.75);
+      lam=drag.lam+dx*sp; phi=Math.max(-85,Math.min(85,drag.phi+dy*sp));
+      draw(); if(e.cancelable) e.preventDefault();
+    }
+  },{passive:false});
+  function endPtr(e){
+    const single = ptrs.size===1 && drag;
+    ptrs.delete(e.pointerId);
+    if(ptrs.size<2) pinch=null;
+    if(single && drag.moved<5){
+      const r=cv.getBoundingClientRect(); pick(e.clientX-r.left, e.clientY-r.top);
+    }
+    if(ptrs.size===0){ drag=null; cv.style.cursor='grab'; }
+  }
+  cv.addEventListener('pointerup',endPtr);
+  cv.addEventListener('pointercancel',endPtr);
+  cv.addEventListener('wheel',e=>{
+    e.preventDefault(); setZoom(zoom*(e.deltaY<0?1.12:1/1.12));
+  },{passive:false});
+  cv.addEventListener('dblclick',e=>{ e.preventDefault(); setZoom(zoom>1.05?1:2.4); });
   const bar=$('#globeHost') ? $('#globeHost').previousElementSibling : null;
   chips(bar && bar.classList.contains('chipbar')?bar:null, b=>{
     const v=b.dataset.view;
     if(v==='spin'){ spin=!spin; b.setAttribute('aria-pressed',String(spin));
       $$('.chip',b.parentElement).forEach(x=>{ if(x!==b) x.setAttribute('aria-pressed',String(x.dataset.view===view)); });
       if(spin && !raf) loop(); return; }
-    view=v; spin=false;
+    view=v; spin=false; zoom=1;
     if(v==='region'){ lam=REGION.lam; phi=REGION.phi; } else { lam=-14; phi=28; }
     size(); draw();
   });
