@@ -1,0 +1,538 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>GOD CODED — кто кодирует Бога. Человек, масштаб и архитектура будущего</title>
+<meta name="description" content="Философское эссе о том, что происходит, когда частная картина мира получает техническую возможность стать средой. Илон Маск, число 42 Дугласа Адамса, орбита и граница между способностью создать и правом определить.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Virtuvian">
+<meta property="og:url" content="https://virtuvian.eu/god-coded/">
+<meta property="og:title" content="GOD CODED · Кто кодирует Бога">
+<meta property="og:description" content="Шутка о машине, которая не может помочь, превратилась в программу строительства машин. Эссе о масштабе, основании и границе.">
+<meta property="og:image" content="https://virtuvian.eu/god-coded/og-god-coded.jpg">
+<meta property="og:image:secure_url" content="https://virtuvian.eu/god-coded/og-god-coded.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two figures in a vast workshop where a world is being assembled by hand">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://virtuvian.eu/god-coded/og-god-coded.jpg">
+<meta name="twitter:title" content="GOD CODED · Кто кодирует Бога">
+<meta name="twitter:description" content="Что происходит, когда частная картина мира получает техническую возможность стать средой.">
+<meta property="og:locale" content="ru_RU">
+<script>var __L=(function(){var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q!=='ru'&&q!=='en'){try{q=localStorage.getItem('god-coded-lang')}catch(e){}}
+if(q!=='ru'&&q!=='en')q='ru';
+try{localStorage.setItem('god-coded-lang',q)}catch(e){}
+try{var u=new URL(location.href);if(u.searchParams.get('lang')!==q){u.searchParams.set('lang',q);history.replaceState(null,'',u)}}catch(e){}
+document.documentElement.lang=q;return q})();</script>
+<link rel="alternate" hreflang="ru" href="https://virtuvian.eu/god-coded/?lang=ru">
+<link rel="alternate" hreflang="en" href="https://virtuvian.eu/god-coded/?lang=en">
+<link rel="canonical" href="https://virtuvian.eu/god-coded/">
+<style>
+/* ═══════════════════════════════════════════════════════════
+   GOD CODED · Virtuvian
+   Палитра наследует AXIS VERITATIS и предыдущие издания.
+   Техническое продолжение серии: слой оснований. Каждое
+   несущее утверждение несёт собственный эпистемический статус,
+   который читатель может сделать видимым.
+   ═══════════════════════════════════════════════════════════ */
+@layer base, type, layout, figures, components, motion;
+
+@layer base {
+  :root{
+    color-scheme:light dark;
+    --paper:  light-dark(oklch(96.4% .006 95),  oklch(16.5% .009 250));
+    --raised: light-dark(oklch(98.2% .005 95),  oklch(20.5% .011 250));
+    --ink:    light-dark(oklch(26.5% .013 205), oklch(92% .008 95));
+    --sub:    light-dark(oklch(49% .010 195),   oklch(68% .012 200));
+    --line:   light-dark(oklch(85% .009 120),   oklch(31% .012 240));
+    --bronze: light-dark(oklch(50% .070 55),    oklch(72% .075 60));
+    --metal:  light-dark(oklch(57% .028 215),   oklch(70% .035 215));
+    --green:  light-dark(oklch(50% .035 160),   oklch(72% .050 160));
+    --gold:   light-dark(oklch(63% .085 80),    oklch(76% .095 82));
+    --tint:  color-mix(in oklch, var(--gold) 12%, transparent);
+    --tint2: color-mix(in oklch, var(--ink)  5%,  transparent);
+    --hover: color-mix(in oklch, var(--ink)  7%,  var(--paper));
+    --gap:clamp(20px,4vw,70px);
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  html[data-theme=light]{color-scheme:light}
+  html[data-theme=dark] {color-scheme:dark}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:86px;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font:16px/1.65 var(--sans);overflow-x:hidden;
+    transition:background .4s ease,color .4s ease}
+  button{cursor:pointer;background:none;border:0;color:inherit;font:inherit}
+  a{color:inherit;text-underline-offset:.25em}
+  :is(a,button,summary):focus-visible{outline:2px solid var(--bronze);outline-offset:3px;border-radius:2px}
+  img{display:block;max-width:100%;height:auto}
+  ::selection{background:var(--tint)}
+}
+
+@layer type {
+  h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.03em;text-wrap:balance;margin:0}
+  p{text-wrap:pretty}
+  .eyebrow{font:650 .74rem/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sub);margin:0}
+  .muted{color:var(--sub)}
+  .small{font-size:.86rem}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .column{max-width:min(720px,100%);margin-inline:auto}
+  .column p{font-size:clamp(17px,.55rem + .7vw,19.5px);line-height:1.64;margin:0 0 1.15em}
+  .column p.lede{font-size:clamp(20px,1rem + 1vw,27px);line-height:1.42;letter-spacing:-.012em;color:var(--sub)}
+  .column h2{font-size:clamp(24px,1rem + 1.4vw,35px);line-height:1.12;margin:2.6em 0 .2em}
+  .column h2 + .num{margin:0 0 1.4em}
+  .num{font:650 .72rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+  .column blockquote{margin:1.9em 0;padding:2px 0 2px 24px;border-left:2px solid var(--gold);
+    font:italic clamp(19px,.8rem + .8vw,22px)/1.5 var(--serif);
+    color:color-mix(in oklch,var(--ink) 88%,var(--paper))}
+  .dropcap::first-letter{float:left;font:400 clamp(56px,9vw,92px)/.78 var(--serif);
+    margin:6px 12px 0 0;color:var(--gold)}
+  .beat{margin:0 0 1.15em}
+}
+
+@layer layout {
+  .shell{max-width:1340px;margin:auto;padding-inline:var(--gap);position:relative;z-index:2}
+  header.top{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);
+    background:color-mix(in oklch,var(--paper) 86%,transparent);
+    border-bottom:1px solid var(--line)}
+  .topbar{max-width:1340px;margin:auto;padding:12px var(--gap);
+    display:flex;align-items:center;gap:16px}
+  .home{font:650 .76rem/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;
+    color:var(--sub);text-decoration:none}
+  .home:hover{color:var(--gold)}
+  .spacer{flex:1}
+  .lang-switch{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .lang-switch a{padding:5px 11px;font:650 .72rem/1 var(--sans);letter-spacing:.08em;
+    text-decoration:none;color:var(--sub)}
+  .lang-switch a[aria-current]{background:var(--tint);color:var(--ink)}
+  .theme-btn,.ground-btn{border:1px solid var(--line);border-radius:999px;
+    display:inline-flex;align-items:center;gap:7px;padding:5px 11px;color:var(--sub)}
+  .theme-btn{padding:6px}
+  .ground-btn{font:650 .72rem/1 var(--sans);letter-spacing:.07em;text-transform:uppercase}
+  .ground-btn[aria-pressed=true]{background:var(--tint);color:var(--ink);border-color:var(--gold)}
+  .ground-btn .dotmark{width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none}
+  @media (max-width:620px){ .ground-btn span.lbl{display:none} .ground-btn{padding:6px} }
+  .hero{padding:clamp(56px,11vh,120px) 0 clamp(30px,5vh,56px)}
+  section{scroll-margin-top:86px}
+  footer{border-top:1px solid var(--line);margin-top:clamp(60px,10vh,110px);
+    padding:34px 0 60px;color:var(--sub);font-size:.88rem;
+    display:flex;flex-wrap:wrap;gap:22px;justify-content:space-between}
+  footer a{color:var(--sub)}
+  footer a:hover{color:var(--gold)}
+}
+
+@layer figures {
+  figure{margin:clamp(40px,7vh,76px) 0}
+  figure img{width:100%;border-radius:3px;
+    box-shadow:0 1px 0 var(--line),0 24px 60px -32px rgba(0,0,0,.6)}
+  figure.wide{max-width:1120px;margin-inline:auto}
+  .rule{height:1px;background:var(--line);border:0;margin:clamp(40px,7vh,70px) 0}
+}
+
+@layer components {
+  /* ── слой оснований ──────────────────────────────────────
+     Утверждение несёт свой статус в разметке. По умолчанию
+     текст читается как текст. По нажатию статусы становятся
+     видимыми и каждое несущее место можно раскрыть.        */
+  .cl{position:relative;cursor:default}
+  body.grounded .cl{border-bottom:1px dotted color-mix(in oklch,var(--gold) 65%,transparent);
+    cursor:pointer}
+  body.grounded .cl::after{content:attr(data-st);font:650 .58em/1 var(--sans);
+    vertical-align:super;margin-left:2px;letter-spacing:.04em;
+    color:var(--gold)}
+  body.grounded .cl[data-k=inf]::after{color:var(--metal)}
+  body.grounded .cl[data-k=unk]::after{color:var(--bronze)}
+  body.grounded .cl[data-k=inf]{border-bottom-color:color-mix(in oklch,var(--metal) 60%,transparent)}
+  body.grounded .cl[data-k=unk]{border-bottom-color:color-mix(in oklch,var(--bronze) 60%,transparent)}
+  .cl.open{background:var(--tint)}
+
+  .notepanel{position:fixed;left:50%;bottom:16px;transform:translate(-50%,calc(100% + 32px));
+    width:min(680px,calc(100vw - 28px));z-index:60;
+    background:var(--raised);border:1px solid var(--line);border-radius:6px;
+    box-shadow:0 20px 60px -24px rgba(0,0,0,.55);
+    padding:15px 17px;font-size:.9rem;line-height:1.55;color:var(--ink);
+    transition:transform .32s cubic-bezier(.2,.8,.3,1);display:flex;gap:13px}
+  .notepanel.show{transform:translate(-50%,0)}
+  .notepanel .tag{font:650 .64rem/1.5 var(--sans);letter-spacing:.1em;text-transform:uppercase;
+    color:var(--gold);flex:none;padding-top:1px}
+  .notepanel[data-k=inf] .tag{color:var(--metal)}
+  .notepanel[data-k=unk] .tag{color:var(--bronze)}
+  .notepanel .body{flex:1}
+  .notepanel .x{flex:none;color:var(--sub);font-size:1.1rem;line-height:1;padding:2px 2px 0}
+
+  .legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin:1.4em 0 0;
+    font-size:.82rem;color:var(--sub)}
+  .legend b{font-weight:650;color:var(--gold)}
+  .legend .m{color:var(--metal)}
+  .legend .u{color:var(--bronze)}
+
+  .pull{border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:1.5em 0;margin:2.2em 0}
+  .pull p{margin:0;font:italic clamp(19px,.85rem + .8vw,24px)/1.45 var(--serif)}
+
+  .ledger{border:1px solid var(--line);border-radius:5px;background:var(--raised);
+    padding:clamp(18px,3vw,28px);margin:2.4em 0}
+  .ledger h3{font:650 .74rem/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;
+    color:var(--sub);margin:0 0 .9em}
+  .ledger ul{margin:0;padding-left:1.1em}
+  .ledger li{margin:0 0 .55em;font-size:.96rem;line-height:1.55}
+  .ledger li:last-child{margin-bottom:0}
+
+  .sources{font-size:.85rem;line-height:1.6;color:var(--sub)}
+  .sources li{margin:0 0 .5em}
+}
+
+@layer motion {
+  @media (prefers-reduced-motion:no-preference){
+    .reveal{opacity:0;transform:translateY(14px);
+      animation:rise linear both;animation-timeline:view();animation-range:entry 8% cover 22%}
+    @keyframes rise{to{opacity:1;transform:none}}
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+<div class="topbar">
+<a class="home" href="../" data-i="200">Virtuvian</a>
+<div class="spacer"></div>
+<button class="ground-btn" id="groundBtn" type="button" aria-pressed="false">
+<span class="dotmark" aria-hidden="true"></span><span class="lbl" data-i="201">Основания</span>
+</button>
+<div class="lang-switch" hidden id="langSwitch">
+<a data-lang="ru" href="?lang=ru">RU</a><a data-lang="en" href="?lang=en">EN</a>
+</div>
+<button aria-label="Переключить тему" class="theme-btn" id="themeBtn" title="Светлая или тёмная тема" type="button">
+<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" width="16"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.4v2.4M12 19.2v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.4 12h2.4M19.2 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"></path></svg>
+</button>
+</div>
+</header>
+
+<main class="shell">
+
+<section class="hero">
+<div class="column">
+<p class="eyebrow" data-i="0">Философское эссе</p>
+<h1 style="font-size:clamp(44px,5vw + 1rem,92px);line-height:.95;margin:.22em 0 .3em" data-i="1">GOD&nbsp;CODED<em style="display:block;font-size:.34em;font-style:italic;letter-spacing:-.01em;color:var(--sub);margin-top:.5em">Кто кодирует Бога</em></h1>
+<p class="lede" data-i="2">Что происходит, когда частная картина мира получает техническую возможность стать средой, в которой живут остальные.</p>
+<p class="small muted mono" data-i="3">VIRTUVIAN · 20 декабря 2026 года</p>
+<p class="legend" data-i="4"><span><b>A</b> — проверяемый источник</span><span class="m"><b class="m">B</b> — вывод эссе</span><span class="u"><b class="u">C</b> — неизвестное</span></p>
+<p class="small muted" data-i="5" style="margin-top:.8em">Нажмите «Основания» в шапке, чтобы увидеть статус каждого несущего утверждения.</p>
+</div>
+</section>
+
+<figure class="wide reveal">
+<img src="prologue.jpg" width="2036" height="1536" alt="Декорация: кирпичный лабиринт, нарисованный задник с мостом, строительные леса и съёмочная площадка; на переднем плане лежит потрёпанный экземпляр «Автостопом по галактике» Дугласа Адамса">
+</figure>
+
+<section class="column">
+
+<h2 data-i="10">Пролог: 1979</h2>
+<p class="num" data-i="11">I</p>
+
+<p class="dropcap" data-i="12">В 1979 году Дуглас Адамс напечатал шутку.</p>
+
+<p data-i="13">Компьютер размером с планету думает семь с половиной миллионов лет над Главным Вопросом жизни, Вселенной и всего остального и выдаёт ответ: сорок два. Соль шутки в том, что ответ бесполезен. Никто уже не помнит вопроса. Чтобы его восстановить, нужен компьютер ещё больше.</p>
+
+<p data-i="14">В том же году на острове Уайт четверо музыкантов назвали свою группу <span class="cl" data-k="src" data-st="A" data-note="Level 42 — английская джаз-фанк-группа, образована на острове Уайт в 1979 году; название взято из «Автостопом по галактике», где 42 — ответ на главный вопрос. Christian Science Monitor, 1987; Songfacts." data-note-k="300">Level 42 — по этому числу</span>. Через семь лет «Lessons in Love» станет их самым продаваемым синглом, и миллионы людей будут подпевать припеву, не задумываясь, что имя на обложке отсылает к бесполезному ответу на забытый вопрос.</p>
+
+<p data-i="15">А в Претории двенадцатилетний мальчик читал Шопенгауэра и Ницше и, по его собственным словам, скатился в нигилизм. <span class="cl" data-k="src" data-st="A" data-note="Маск рассказывал об экзистенциальном кризисе примерно в двенадцать лет и о том, что обратился к религиозным и философским книгам, а затем нашёл Адамса. DealBook Summit, ноябрь 2023; Business Insider." data-note-k="301">Вытащила его та же книга</span>.</p>
+
+<p data-i="16">Дуглас Адамс умер в 2001 году. Мальчику было двадцать девять.</p>
+
+<div class="pull">
+<p data-i="17">Сегодня этот человек строит компьютеры.</p>
+</div>
+
+<p data-i="18">Шутка о машине, которая не может помочь, превратилась в программу строительства машин. Отсюда и начинается этот текст — не с интервью, не с биографии и не с приговора, а с вопроса о том, что происходит, когда частное представление о смысле получает инженерную реализацию.</p>
+
+<hr class="rule">
+
+<h2 data-i="20">Формула, которая не менялась</h2>
+<p class="num" data-i="21">II</p>
+
+<p data-i="22">1 декабря 2026 года Илон Маск появился в первом эпизоде <em>God Coded</em> — <span class="cl" data-k="src" data-st="A" data-note="God Coded — восьмисерийный цикл Tablet Studios, ведущий Лиэл Лейбовиц, создан при поддержке John Templeton Foundation; первый эпизод с Маском вышел 1 декабря 2026 года." data-note-k="302">восьмисерийного проекта Tablet Studios о пересечении религии и искусственного интеллекта</span>. Религиозная рамка принадлежала не ему: проект изначально построен вокруг вопроса, чему древнейшие религиозные традиции могут научить в эпоху новой технологии, и создавался при поддержке John Templeton Foundation.</p>
+
+<p data-i="23">Отвечая на вопрос, связывает ли одна идея Tesla, SpaceX, xAI и остальное, Маск сказал, что по меньшей мере в идеале старается совершать действия, которые <span class="cl" data-k="src" data-st="A" data-note="«I'm trying to take the set of actions that maximize the future light cone of consciousness» — God Coded, эпизод 1, стенограмма." data-note-k="303">«maximize the future light cone of consciousness»</span> — максимально расширяют будущий световой конус сознания.</p>
+
+<p data-i="24">Интересно здесь не внезапное обращение к философии. Ничего внезапного нет. Ту же формулу он произносил на TED в 2022 году, рассказывал историю про Адамса и 42 на DealBook Summit в 2023-м, а в январе 2024 года в разговоре с Беном Шапиро <span class="cl" data-k="src" data-st="A" data-note="Fortune, 25 января 2024: Маск назвал свою религию «одной из любопытства» (a religion «of curiosity») в интервью Бену Шапиро. Эта формулировка относится именно к этому разговору, а не к DealBook 2023." data-note-k="304">назвал свою религию «одной из любопытства»</span>.</p>
+
+<p data-i="25">Философское ядро не менялось почти пятнадцать лет. Менялся масштаб средств.</p>
+
+<p data-i="26"><span class="cl" data-k="unk" data-st="C" data-note="По открытым данным различить эти два процесса нельзя. Между мировоззрением основателя и конкретным инженерным решением стоят инвесторы, государственные контракты, регуляторы, рынки и тысячи инженеров." data-note-k="305">Мы не знаем, насколько эта философия действительно определяет решения его компаний</span>. Возможно, она ведёт проекты. Возможно, отчасти связывает их постфактум в единый рассказ. Вероятно, работает и то и другое. Поэтому здесь рассматривается не «что Маск на самом деле думает», а мировоззрение, которое он публично предъявляет и повторяет годами, — рядом с инфраструктурой, которая вокруг его компаний складывается.</p>
+
+<p data-i="27">Этого уже достаточно для вопроса.</p>
+
+<hr class="rule">
+
+<h2 data-i="30">Орбита</h2>
+<p class="num" data-i="31">III</p>
+
+<p data-i="32">Самый наглядный слой — небо над головой. <span class="cl" data-k="src" data-st="A" data-note="По каталогу Джонатана Макдауэлла (planet4589.org) на 26 ноября 2026 года: 17 316 активных спутников, из них 11 177 — Starlink. Другие каталоги дают от 52 до 66 процентов в зависимости от того, что считается активным аппаратом." data-note-k="306">По каталогу Джонатана Макдауэлла на 26 ноября 2026 года из 17 316 активных спутников 11 177 составляли Starlink — около 64,5 процента</span>. Оценки расходятся: разные каталоги дают от половины до двух третей в зависимости от того, что считать действующим аппаратом. Порядок величины при этом один и тот же.</p>
+
+<p data-i="33">Это не значит, что Илон Маск «контролирует космос» — такая формулировка была бы публицистическим преувеличением. Но одна коммерческая система составляет больше, чем все остальные операторы мира вместе: NASA, военные структуры, Китай, навигационные сети.</p>
+
+<p data-i="34">И это только один слой. Рядом — ракеты SpaceX, информационная платформа X, искусственный интеллект xAI, робототехника и автономные системы Tesla, Neuralink. Ни одна из этих областей не принадлежит ему целиком, и ни одна компания не существует вне государства, рынка и конкуренции.</p>
+
+<p data-i="35">Частная инфраструктурная власть не нова. Ост-Индская компания управляла территориями и армиями. Standard Oil определяла значительную часть нефтяной инфраструктуры США. Форд изменил не только автомобильный рынок, но и устройство труда и города. Херст формировал информационную среду миллионов. Новизна XXI века не в том, что частный человек впервые получил огромное влияние.</p>
+
+<p data-i="36"><span class="cl" data-k="inf" data-st="B" data-note="Вывод эссе, а не установленный факт. Он проверяем в принципе: вопрос о существовании эквивалентного средства исправления решается не рассуждением, а регуляторной и инженерной практикой." data-note-k="307">Новое — в исправимости</span>.</p>
+
+<p data-i="37">Standard Oil разделили на тридцать четыре компании, и нефть продолжала течь. AT&amp;T разделили, и звонки продолжали соединяться. Антимонопольное средство работало потому, что узел был делим, а функция воспроизводима другими.</p>
+
+<p data-i="38">Применительно к орбитальной группировке такого средства пока не предъявлено. Власть в сети взаимных зависимостей определяется не юридическим титулом, а тем, насколько трудно заменить конкретный узел. Если узел незаменим, обычные механизмы коррекции к нему просто не прикладываются — не потому, что кто-то злоупотребил правом, а потому, что инструмент не подходит к предмету.</p>
+
+<p data-i="39">Инфраструктура при этом становится одновременно физической и когнитивной: спутник переносит информацию, платформа организует внимание, модель участвует в производстве смысла, нейроинтерфейс приближается к нервной системе, автономная машина принимает решения в физическом мире. Это усиливает ставку, но само по себе не ново — Херст тоже был когнитивной инфраструктурой. Ново то, что при сбое или ошибке заменить такую систему может оказаться не на что.</p>
+
+<hr class="rule">
+
+<h2 data-i="40">Измеримое и неизмеримое</h2>
+<p class="num" data-i="41">IV</p>
+
+<p data-i="42">Маск рассуждает в языке масштаба: вычислительная мощность, энергия, скорость итераций, многопланетность, расширение сознания. Для инженера в этом нет ничего странного. Сложная система становится управляемой ровно тогда, когда из неё удаётся выделить измеримые параметры.</p>
+
+<p data-i="43">Ракета не рассчитывается нравственными категориями. Для неё существуют масса, тяга, температура, давление, стоимость, скорость производства. Дата-центру нужны мегаватты, охлаждение, чипы, пропускная способность. Способность превращать хаос в систему измеримых ограничений — одна из фундаментальных сил инженерного мышления.</p>
+
+<p data-i="44">Проблема начинается там, где тот же язык переносится на человека.</p>
+
+<p data-i="45">Можно измерить производительность человека. Значительно труднее измерить его достоинство. Можно измерить объём полученной информации. Значительно труднее измерить смысл. Можно подсчитать число интеллектуальных агентов — но отсюда ещё не следует, что мы знаем, стало ли во Вселенной больше сознания.</p>
+
+<blockquote data-i="46">Формула maximize the future light cone of consciousness открывает вопрос, которого сама не решает: что именно максимизируется?</blockquote>
+
+<p data-i="47">Количество носителей интеллекта? Объём вычислений? Продолжительность существования разума? Разнообразие опыта? Свобода субъекта? Способность задавать новые вопросы? Глубина внутренней жизни? Миллиард цифровых разумов может означать прирост сознания в одном определении и ничего не означать в другом.</p>
+
+<p data-i="48">Инженерной системе необходима целевая функция. Человек не обязательно к целевой функции сводим.</p>
+
+<p data-i="49"><span class="cl" data-k="unk" data-st="C" data-note="Открытый вопрос, а не установленный факт — в обе стороны. Эссе не утверждает, что сознание невычислимо." data-note-k="308">И это философская позиция, а не научно установленный факт</span>. Возможно, сознание действительно окажется вычислительным процессом. Возможно, многое из того, что сегодня кажется несводимым, будет однажды формализовано. Мы не знаем. Но пока это неизвестно, превращение одной модели человека в технический стандарт остаётся не нейтральным действием, а выбором.</p>
+
+<hr class="rule">
+
+<h2 data-i="50">Способность создать и право определить</h2>
+<p class="num" data-i="51">V</p>
+
+<p data-i="52">Из того, что нечто можно построить, не следует, что его следует строить. Из способности реализовать будущее не возникает права определять, каким оно будет для остальных.</p>
+
+<p data-i="53"><span class="cl" data-k="src" data-st="A" data-note="Проверяемый факт: таких выборов не проводилось." data-note-k="309">Никаких выборов, на которых человечество поручало бы Илону Маску формулировать направление развития цивилизации, не происходило</span>. Но вывод о нелегитимной власти отсюда делать слишком легко. История почти никогда не создаёт будущее через всемирное голосование: изобретатели, предприниматели, художники и учёные постоянно меняют мир без предварительного разрешения человечества.</p>
+
+<p data-i="54">Поэтому настоящий вопрос другой.</p>
+
+<div class="pull">
+<p data-i="55">Какие механизмы способны корректировать частное решение тогда, когда последствия этого решения становятся инфраструктурными?</p>
+</div>
+
+<p data-i="56">Современная система сложнее образа всемогущего миллиардера. Маск зависит от государств, лицензий, контрактов, инвесторов, поставщиков, инженеров и рынков. SpaceX не существует вне NASA и американской системы национальной безопасности; Tesla — вне регуляторов и потребителей; xAI — вне огромной вычислительной и энергетической инфраструктуры.</p>
+
+<p data-i="57">Но зависимость становится взаимной. Когда государство начинает зависеть от частной космической системы, когда военная связь идёт через коммерческую спутниковую сеть, когда общественная дискуссия проходит через частную платформу, а модель становится посредником между человеком и информацией, — простой вертикали «частник подчиняется государству» уже недостаточно. Появляется сеть, в которой вес узла измеряется трудностью его замены.</p>
+
+<hr class="rule">
+
+<h2 data-i="60">Макрогуманизм и микрогуманизм</h2>
+<p class="num" data-i="61">VI</p>
+
+<p data-i="62">Макрогуманизм смотрит на вид. Сохранить цивилизацию. Не позволить жизни исчезнуть. Сделать человечество многопланетным. Уменьшить экзистенциальный риск. Думать не десятилетиями, а столетиями. Этот взгляд необходим: без него общество легко оказывается пленником квартальной прибыли и ближайших выборов.</p>
+
+<p data-i="63">Микрогуманизм спрашивает не только о том, сохранится ли человечество через тысячу лет, но и о том, что происходит с человеком сейчас: с его автономией, приватностью, достоинством, правом отказаться, правом быть медленным, правом не быть оптимизированным.</p>
+
+<p data-i="64">Между любовью к человечеству и уважением к человеку нет автоматического равенства. История хорошо знает проекты, которые обещали большое благо будущему и начинали воспринимать сопротивление живущих как помеху.</p>
+
+<p data-i="65">Это не означает, что Маск строит такой проект. Это означает лишь, что всякая философия цивилизационного масштаба должна выдерживать один дополнительный вопрос: что происходит с тем, кто не хочет участвовать в предложенном ему будущем?</p>
+
+<p data-i="66">И потому Маск интересен не как злодей. Карикатура уничтожила бы проблему. Гораздо серьёзнее рассматривать человека, который действительно создаёт вещи, прежде считавшиеся малореалистичными, годами удерживает огромные инженерные проекты, местами прямо признаёт неопределённость собственных прогнозов — и при этом связывает свою деятельность с судьбой сознания.</p>
+
+<p data-i="67">Проблема появляется именно тогда, когда человек способен воплощать собственное представление о будущем. Техническая компетентность не является автоматически этической. Правильно рассчитать ракету — не то же самое, что правильно определить смысл человеческой жизни. И даже искренне желать сохранить человечество ещё не значит знать, какое человечество следует сохранять.</p>
+
+</section>
+
+<figure class="wide reveal">
+<img src="meeting.jpg" width="1122" height="1402" alt="Двое мужчин стоят спиной в огромном цеху, где вручную собирают планету: горы на подвесах, арматурные сферы, антенна, рабочие с тачками. Встреча вымышленная — Дуглас Адамс умер в 2001 году">
+</figure>
+
+<section class="column">
+
+<h2 data-i="70">Бог → человек → машина</h2>
+<p class="num" data-i="71">VII</p>
+
+<p data-i="72">В <em>God Coded</em> Лейбовиц спрашивает Маска об imago Dei — представлении о человеке, созданном по образу Бога. <span class="cl" data-k="src" data-st="A" data-note="«We might very well be created in the image of God. Good chance we are, in fact» — God Coded, эпизод 1. Там же параллель с Optimus: «To Optimus, we are the gods»." data-note-k="310">Маск отвечает, что такая возможность вполне реальна</span>, и тут же обращается к Optimus: мы сами создаём робота в человеческом образе, и с точки зрения Optimus «богами» окажемся мы.</p>
+
+<p data-i="73"><span class="cl" data-k="inf" data-st="B" data-note="Соединение двух мотивов в последовательность — ход настоящего эссе, а не высказывание Маска. Он говорит о том, как создатель выглядит снизу, из позиции созданного; это не то же самое, что передача образа по цепочке." data-note-k="311">Если соединить два мотива уже как ход настоящего эссе, появляется последовательность: Бог → человек → машина</span>. Сам Маск такой цепочки не строит.</p>
+
+<p data-i="74">Но вопрос, который из неё вырастает, стоит отдельно от того, кто его задал. Он не о том, передаёт ли создатель машине собственную личность. Он о том, что создатель передаёт ей через выбор архитектуры.</p>
+
+<p data-i="75">Какие цели считаются достойными оптимизации. Какие ошибки допустимы. Как определяется вред. Что считается безопасностью. Насколько система обязана подчиняться человеку. Какие человеческие ценности вообще засчитываются как ценности.</p>
+
+<div class="pull">
+<p data-i="76">Создатель оставляет след не в коде каждой функции, а в пространстве допустимых решений.</p>
+</div>
+
+<p data-i="77">Маск говорит и о другой стороне: <span class="cl" data-k="src" data-st="A" data-note="«People will worship practically anything… It's going to seem probably somewhat godlike, so some people will worship it» — God Coded, эпизод 1." data-note-k="312">сверхинтеллект покажется людям настолько могущественным, что часть из них станет ему поклоняться</span>. Получается странный исторический поворот. Мы боимся, что машина однажды станет похожа на Бога. Но прежде этого человек должен решить, какого Бога он собирается построить.</p>
+
+<hr class="rule">
+
+<h2 data-i="80">Граница этого текста</h2>
+<p class="num" data-i="81">VIII</p>
+
+<p data-i="82">Здесь особенно важно не закрывать картину красивым выводом.</p>
+
+<div class="ledger">
+<h3 data-i="83">Что остаётся неизвестным</h3>
+<ul>
+<li data-i="84">Останется ли искусственный интеллект сосредоточен в руках нескольких компаний. Конкуренция, государства, открытые модели и новые центры могут радикально размыть сегодняшнее распределение силы.</li>
+<li data-i="85">Является ли сознание вычислением.</li>
+<li data-i="86">Насколько заявленная философия действительно определяет решения компаний.</li>
+<li data-i="87">Окажется ли сегодняшняя концентрация инфраструктуры историческим эпизодом или началом устойчивой формы власти.</li>
+</ul>
+</div>
+
+<p data-i="88">И отдельно — то, что это эссе опровергло бы.</p>
+
+<p data-i="89"><span class="cl" data-k="unk" data-st="C" data-note="Граница применимости. Назвать её — значит признать, что текст может проиграть наблюдению, а не только собирать подтверждения." data-note-k="313">Если окажется, что архитектурные решения в компаниях такого рода практически полностью определяются регуляторами, заказчиками, конкуренцией и инженерной средой, а канал «мировоззрение основателя → архитектура системы» близок к нулю, — центральная тревога этого текста сдувается</span>. Остаётся тогда вопрос о корпоративном управлении, а не о философии. На этом шарнире эссе и стоит, и честнее сказать об этом прямо, чем ждать, пока это скажет первый возражающий.</p>
+
+<p data-i="90">Но одно изменение уже произошло. Вопросы, прежде существовавшие преимущественно внутри философии, религии и искусства, всё чаще становятся инженерными.</p>
+
+<p data-i="91">Что такое интеллект? Что считать человеком? Какая степень автономии допустима? Как определить благо? Что следует оптимизировать? Какие ошибки приемлемы?</p>
+
+<p data-i="92">Когда такие вопросы обсуждает философ, результатом становится текст. Когда на них — иногда явно, иногда молча — отвечают создатели технологических систем, результатом становится среда, внутри которой затем живут другие люди.</p>
+
+<p data-i="93">Поэтому главный риск эпохи искусственного интеллекта может заключаться не только в том, что машина однажды сформулирует чуждую человеку цель. Гораздо раньше слишком узкую цель может сформулировать человек — и построить достаточно мощную систему, чтобы эта цель начала превращаться в среду для остальных.</p>
+
+<p data-i="94">Тогда вопрос <em>God Coded</em> приобретает другой смысл. Не только: кто создал нас? Но и: что именно мы кодируем в тех, кого создаём после себя, — и насколько свободными останутся остальные, если однажды захотят этот код изменить?</p>
+
+<p data-i="95">Компьютер Адамса думал семь с половиной миллионов лет и выдал число. Настоящая работа начиналась после: восстановить вопрос. Эта часть по-прежнему человеческая, и пока она человеческая, её ещё можно сделать иначе.</p>
+
+<hr class="rule">
+
+<h3 style="font:650 .74rem/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sub);margin:0 0 1em" data-i="96">Источники</h3>
+<ol class="sources">
+<li data-i="97">Tablet Studios, <em>God Coded</em>, эпизод 1: Илон Маск и Лиэл Лейбовиц, 1 декабря 2026 года. Цикл создан при поддержке John Templeton Foundation.</li>
+<li data-i="98">Jonathan McDowell, каталог запусков и активных аппаратов, planet4589.org, данные на 26 ноября 2026 года.</li>
+<li data-i="99">DealBook Summit, ноябрь 2023 года — об экзистенциальном кризисе, Дугласе Адамсе и расширении сознания.</li>
+<li data-i="100">Fortune, 25 января 2024 года — о «религии любопытства», в разговоре с Беном Шапиро.</li>
+<li data-i="101">Christian Science Monitor, 19 ноября 1987 года, и Songfacts — о происхождении названия Level 42.</li>
+</ol>
+
+</section>
+</main>
+
+<div class="shell">
+<footer>
+<div data-i="110">
+<strong style="color:var(--ink)">VIRTUVIAN</strong> · <a href="https://virtuvian.eu">virtuvian.eu</a><br>
+GOD CODED · Кто кодирует Бога · 20 декабря 2026 года
+</div>
+<div data-i="111" style="text-align:right">
+Продолжение работ <a href="../axis-veritatis/">«Axis Veritatis»</a> и <a href="../noosphere/">«Ноосфера»</a><br>
+<a href="https://ealoiontoir.weebly.com/">Ealoiontoir</a> · <a href="https://archieire.substack.com/">Substack</a>
+</div>
+<div style="width:100%;text-align:center;padding-top:14px;border-top:1px solid var(--line);margin-top:4px">
+<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" style="display:inline-block;vertical-align:-3px;margin-right:7px;color:var(--gold)"><path d="M20 4c-6 0-11 3.5-13 9-.7 1.9-1 3.6-1 5"/><path d="M6 18c6.5 0 11-4 13-10"/><path d="M4 20l3-2"/></svg>
+<span class="mono" style="letter-spacing:.18em;color:var(--sub)" data-i="112">АЦХ</span>
+</div>
+</footer>
+</div>
+
+<div class="notepanel" id="notepanel" role="status" aria-live="polite">
+<span class="tag" id="noteTag">A</span>
+<span class="body" id="noteBody"></span>
+<button class="x" id="noteClose" aria-label="Закрыть" type="button">×</button>
+</div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+/* ── тема ───────────────────────────────────────────── */
+(function(){
+  var btn=$('#themeBtn'); if(!btn) return;
+  var saved=null; try{saved=localStorage.getItem('virtuvian-theme')}catch(e){}
+  if(saved==='light'||saved==='dark') document.documentElement.setAttribute('data-theme',saved);
+  btn.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    if(!cur) cur = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark':'light';
+    var next = cur==='dark' ? 'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('virtuvian-theme',next)}catch(e){}
+  });
+})();
+
+/* ── слой оснований ─────────────────────────────────── */
+(function(){
+  var btn=$('#groundBtn'), panel=$('#notepanel'),
+      tag=$('#noteTag'), body=$('#noteBody'), close=$('#noteClose');
+  if(!btn||!panel) return;
+  var TAGS={src:'Источник',inf:'Вывод',unk:'Неизвестно'};
+  var TAGS_EN={src:'Source',inf:'Inference',unk:'Unknown'};
+  var on=false, cur=null;
+
+  function hide(){ panel.classList.remove('show'); if(cur){cur.classList.remove('open');cur=null;} }
+  function show(el){
+    if(cur) cur.classList.remove('open');
+    cur=el; el.classList.add('open');
+    var k=el.getAttribute('data-k')||'src';
+    var dict = (document.documentElement.lang==='en') ? TAGS_EN : TAGS;
+    panel.setAttribute('data-k',k);
+    tag.textContent=dict[k]||dict.src;
+    body.textContent=el.getAttribute('data-note')||'';
+    panel.classList.add('show');
+  }
+  btn.addEventListener('click',function(){
+    on=!on;
+    document.body.classList.toggle('grounded',on);
+    btn.setAttribute('aria-pressed', on?'true':'false');
+    if(!on) hide();
+  });
+  document.addEventListener('click',function(e){
+    if(!on) return;
+    var el=e.target.closest ? e.target.closest('.cl') : null;
+    if(el){ e.preventDefault(); if(el===cur) hide(); else show(el); return; }
+    if(!e.target.closest('#notepanel')) hide();
+  });
+  close.addEventListener('click',hide);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') hide(); });
+})();
+
+/* ── двуязычность ───────────────────────────────────────
+   Русский текст — источник и остаётся в разметке.
+   Английская версия подгружается отдельным файлом.      */
+(function(){
+  var sw=$('#langSwitch'); if(!sw) return;
+  var lang = (window.__L==='en'||window.__L==='ru') ? window.__L : 'ru';
+  function mark(l){ $$('a',sw).forEach(function(a){
+    if(a.getAttribute('data-lang')===l) a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current'); }); }
+  function apply(d){
+    $$('[data-i]').forEach(function(n){
+      var k=n.getAttribute('data-i');
+      if(d[k]!==undefined){ if(!n.dataset.ru) n.dataset.ru=n.innerHTML; n.innerHTML=d[k]; }
+    });
+    if(d.__title) document.title=d.__title;
+    var b=$('#groundBtn .lbl'); if(b&&d['201']) b.textContent=d['201'];
+  }
+  function restore(){
+    $$('[data-i]').forEach(function(n){ if(n.dataset.ru) n.innerHTML=n.dataset.ru; });
+  }
+  fetch('en.json').then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(d){
+      sw.hidden=false; mark(lang);
+      if(lang==='en') apply(d);
+      $$('a',sw).forEach(function(a){ a.addEventListener('click',function(e){
+        e.preventDefault();
+        var l=a.getAttribute('data-lang');
+        try{localStorage.setItem('god-coded-lang',l)}catch(err){}
+        var u=new URL(location.href); u.searchParams.set('lang',l); history.replaceState(null,'',u);
+        document.documentElement.lang=l; mark(l);
+        if(l==='en') apply(d); else restore();
+      }); });
+    })
+    .catch(function(){ sw.hidden=true; });
+})();
+
+})();
+</script>
+</body></html>
