@@ -161,6 +161,78 @@ body{background:#f4efe5;color:#292b27}header{background:#181f1d;position:sticky;
 .lab .control label{font-weight:600}.lab .bars>span{display:block;font:600 12px/1.4 system-ui;color:var(--muted);margin:5px 0}
 .lab-meaning{font:500 15px/1.65 system-ui;background:var(--bg);border-left:3px solid var(--accent);padding:14px 16px;margin:20px 0 10px;color:var(--text)}
 @media(max-width:600px){.ethical-portrait{padding:1rem}.lab-presets button{font-size:12px}}
+</style><style id="nb-v2">
+/* NOOSPHAERA BIFURCATA — визуальное усиление. Приложение к существующим стилям. */
+
+/* ── 1. Живое поле в обложке ─────────────────────────────────────── */
+.book-cover{position:relative;isolation:isolate}
+#nb-field{position:absolute;inset:0;width:100%;height:100%;z-index:0;
+  pointer-events:none;opacity:.5;mix-blend-mode:screen}
+.book-cover > *{position:relative;z-index:1}
+
+/* ── 2. Карта власти ─────────────────────────────────────────────── */
+.constellation{position:relative}
+.nb-map-wrap{
+  margin:2.2em 0 1.4em;border-top:1px solid #4a5750;border-bottom:1px solid #4a5750;
+  background:
+    radial-gradient(130% 95% at 50% 8%, rgba(216,181,124,.10), transparent 72%);
+  padding:clamp(14px,2vw,26px) 0 clamp(10px,1.4vw,18px);
+}
+.nb-map{display:block;width:100%;height:auto}
+.nb-map text{font-family:inherit}
+.nb-node{cursor:pointer}
+.nb-node image{clip-path:circle(50% at 50% 50%)}
+.nb-ring{fill:none;stroke:#6b7a6c;stroke-width:1.2}
+.nb-node:hover .nb-ring,.nb-node:focus-visible .nb-ring{stroke:#e3bd80;stroke-width:2}
+.nb-name{font-size:12px;fill:#f2ecdf;text-anchor:middle;pointer-events:none}
+.nb-org{font-size:9.5px;fill:#c6cabc;text-anchor:middle;letter-spacing:.06em;pointer-events:none}
+.nb-grouplabel{font-size:10.5px;fill:#e0bd84;letter-spacing:.14em;text-anchor:middle;
+  text-transform:uppercase;pointer-events:none}
+.nb-edge{fill:none;stroke:#d8b57c;stroke-width:1.7;opacity:.55}
+.nb-substrate{fill:none;stroke:#d8b57c;stroke-width:1;opacity:.16;stroke-dasharray:3 6}
+.nb-core{fill:none;stroke:#948269;stroke-width:1;opacity:.3}
+.nb-coretext{font-size:11px;fill:var(--accent);text-anchor:middle;letter-spacing:.1em;pointer-events:none}
+.nb-map.dim .nb-node{opacity:.28;transition:opacity .18s}
+.nb-map.dim .nb-node.on{opacity:1}
+.nb-map.dim .nb-edge{opacity:.08}
+.nb-map.dim .nb-edge.on{opacity:.85;stroke-width:2}
+
+.nb-legend{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:baseline;
+  padding:12px clamp(14px,2vw,26px) 0;font-size:12px;color:#c6cabc;line-height:1.5}
+.nb-legend b{font-weight:600;color:#f2ecdf;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.nb-legend .k{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.nb-legend .k i{display:inline-block;width:22px;height:0;border-top:1.6px solid #d8b57c;opacity:.75}
+.nb-legend .k.sub i{border-top-style:dashed;opacity:.35}
+.nb-caption{padding:8px clamp(14px,2vw,26px) 0;font-size:12px;color:#c6cabc;max-width:72ch;line-height:1.6}
+
+/* ── 3. Ритм: карты и лаборатории во всю ширину ───────────────────── */
+@media (min-width:1100px){
+  .constellation,.worldview-field,.lab,.model-lab{
+    width:min(1400px,94vw);margin-left:50%;transform:translateX(-50%);
+  }
+}
+/* убрать провал под коротким портретным столбцом */
+.profile-block{align-items:start}
+.profile-pictures{position:sticky;top:96px}
+@media (max-width:1099px){.profile-pictures{position:static}}
+
+/* узкий экран: карта прокручивается, иначе лица нечитаемы */
+@media (max-width:900px){
+  .nb-map-wrap{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .nb-map{min-width:940px}
+  .nb-hint{display:block}
+}
+.nb-hint{display:none;padding:0 clamp(14px,2vw,26px) 2px;font-size:11px;letter-spacing:.07em;
+  text-transform:uppercase;color:#9aa89c}
+
+@media (prefers-reduced-motion:reduce){
+  #nb-field{display:none}
+  .nb-map *{transition:none !important}
+}
+
+/* в печати карта не нужна: ниже идёт тот же состав списком */
+@media print{ .nb-map-wrap{display:none} }
+
 </style></head>
 <body id="top"><header><div id="reading-progress" aria-hidden="true"></div><a class="brand" href="https://virtuvian.eu/" aria-label="Virtuvian home">VIRTUVIAN <span>·</span> <small>NOOSPHAERA BIFURCATA</small></a><div class="header-actions"><button id="contents-toggle" class="contents-toggle" aria-expanded="false" aria-controls="nav-ru">Содержание</button><a id="top-link" href="#top" aria-label="Back to top">↑</a><button id="btn-ru" aria-pressed="true" lang="ru">Русский</button> <button id="btn-en" aria-pressed="false" lang="en">English</button></div></header>
 <section class="book-cover" aria-label="Noosphaera Bifurcata"><div class="cover-inner"><div class="cover-text"><div id="cover-ru" lang="ru"><p class="cover-kicker">Интеллект • власть • человеческое достоинство</p><h1 id="ru-1">NOOSPHAERA<br>BIFURCATA</h1>
@@ -602,4 +674,210 @@ const side=document.querySelector('.book-sidebar');function closeContents(){side
 function progress(){const h=document.documentElement.scrollHeight-window.innerHeight;$('reading-progress').style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%'}window.addEventListener('scroll',progress,{passive:true});window.addEventListener('resize',progress);progress();
 for(const map of document.querySelectorAll('.constellation')){const ru=map.closest('article').lang==='ru';const grid=map.querySelector('.constellation-grid');const groups=[...grid.querySelectorAll('.constellation-group')];const filters=document.createElement('div');filters.className='map-controls';const labels=[ru?'Все направления':'All directions',...groups.map(g=>g.querySelector('h5').textContent)];labels.forEach((label,i)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed',String(i===0));b.addEventListener('click',()=>{[...filters.children].forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));groups.forEach((g,j)=>g.hidden=i!==0&&j!==i-1)});filters.append(b)});grid.before(filters)}
 const lightbox=document.createElement('dialog');lightbox.className='portrait-lightbox';lightbox.innerHTML='<button type="button" aria-label="Close">×</button><img alt=""><p></p>';document.body.append(lightbox);lightbox.querySelector('button').onclick=()=>lightbox.close();lightbox.addEventListener('click',e=>{if(e.target===lightbox)lightbox.close()});for(const img of document.querySelectorAll('.portrait-photo')){img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label',(img.closest('article')?.lang==='ru'?'Увеличить изображение: ':'Enlarge portrait: ')+img.alt);const open=()=>{lightbox.querySelector('img').src=img.src;lightbox.querySelector('img').alt=img.alt;lightbox.querySelector('p').textContent=img.closest('figure')?.querySelector('figcaption')?.innerText||img.alt;lightbox.showModal()};img.addEventListener('click',open);img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})}
+</script><script id="nb-v2-js">
+/* NOOSPHAERA BIFURCATA — визуальное усиление.
+   Карта строится из уже существующей разметки. Ни одного нового отношения
+   не вводится: рёбра берутся только из списка .relation-list этой же секции,
+   у каждого из которых на странице стоит ссылка на источник. */
+(function(){
+"use strict";
+var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+var NS = 'http://www.w3.org/2000/svg';
+function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)if(a[k]!=null)e.setAttribute(k,a[k]);return e;}
+
+/* ───────── 1. Поле в обложке ───────── */
+(function field(){
+  var cover=document.querySelector('.book-cover'); if(!cover||RM) return;
+  var c=document.createElement('canvas'); c.id='nb-field'; c.setAttribute('aria-hidden','true');
+  cover.insertBefore(c,cover.firstChild);
+  var ctx=c.getContext('2d'), pts=[], raf=null, vis=true, W=0,H=0,DPR=Math.min(2,devicePixelRatio||1);
+  function size(){
+    var r=cover.getBoundingClientRect(); W=r.width; H=r.height;
+    c.width=W*DPR; c.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
+    var n=Math.min(70,Math.round(W*H/16000));
+    pts=[]; for(var i=0;i<n;i++) pts.push({x:Math.random()*W,y:Math.random()*H,
+      vx:(Math.random()-.5)*.14,vy:(Math.random()-.5)*.14,r:Math.random()*1.3+.5});
+  }
+  function draw(){
+    raf=null; if(!vis) return;
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<pts.length;i++){
+      var p=pts[i]; p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0||p.x>W)p.vx*=-1; if(p.y<0||p.y>H)p.vy*=-1;
+      for(var j=i+1;j<pts.length;j++){
+        var q=pts[j], dx=p.x-q.x, dy=p.y-q.y, d2=dx*dx+dy*dy;
+        if(d2<18000){ ctx.globalAlpha=(1-d2/18000)*.17; ctx.strokeStyle='#d2ae76';
+          ctx.lineWidth=.6; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke(); }
+      }
+      ctx.globalAlpha=.42; ctx.fillStyle='#d2ae76';
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.2832); ctx.fill();
+    }
+    ctx.globalAlpha=1; raf=requestAnimationFrame(draw);
+  }
+  new IntersectionObserver(function(e){
+    vis=e[0].isIntersecting; if(vis&&!raf) raf=requestAnimationFrame(draw);
+  }).observe(cover);
+  addEventListener('resize',function(){size();},{passive:true});
+  size(); raf=requestAnimationFrame(draw);
+})();
+
+/* ───────── 2. Карта власти ───────── */
+document.querySelectorAll('.constellation').forEach(function(sec){
+  var grid=sec.querySelector('.constellation-grid'); if(!grid) return;
+  var ru = (sec.id||'').indexOf('ru')===0;
+  var T = ru ? {
+    legend:'Читать карту', doc:'документированное партнёрство',
+    sub:'NVIDIA — поставщик вычислений для отрасли',
+    cap:'Рёбра проведены только между организациями и только там, где в тексте есть ссылка на источник. '+
+        'Линий между людьми нет: связь компаний не доказывает личной координации. '+
+        'Наведите на лицо, чтобы увидеть его организацию и касающиеся её связи. Нажмите, чтобы перейти к биографии.',
+    core:'Человек · знание · право выбора'
+  } : {
+    legend:'How to read the map', doc:'documented partnership',
+    sub:'NVIDIA — compute supplier to the industry',
+    cap:'Edges are drawn only between organisations and only where the text carries a source reference. '+
+        'There are no lines between people: a link between companies does not prove personal coordination. '+
+        'Hover a face to see its organisation and the relations touching it. Click to go to the biography.',
+    core:'Person · knowledge · the right to choose'
+  };
+
+  /* данные из разметки */
+  var groups=[];
+  grid.querySelectorAll('.constellation-group').forEach(function(g){
+    var people=[];
+    g.querySelectorAll('.person-node').forEach(function(a){
+      var sp=a.querySelector('span'), sm=a.querySelector('small'), img=a.querySelector('img');
+      if(!sp) return;
+      var name=(sp.childNodes[0]&&sp.childNodes[0].textContent||'').trim();
+      people.push({href:a.getAttribute('href'),name:name,
+        org:(sm?sm.textContent:'').trim(), src:img?img.getAttribute('src'):''});
+    });
+    if(people.length) groups.push({label:(g.querySelector('h5')||{}).textContent||'',people:people});
+  });
+  if(groups.length<2) return;
+
+  /* рёбра — только из .relation-list этой секции */
+  var rels=[];
+  sec.querySelectorAll('.relation b').forEach(function(b){
+    var parts=b.textContent.split('↔').map(function(s){return s.trim();});
+    if(parts.length===2) rels.push(parts);
+  });
+
+  /* раскладка */
+  var W=1420,H=940,cx=W/2,cy=H/2+8,RX=505,RY=356;
+  var svg=el('svg',{viewBox:'0 0 '+W+' '+H,class:'nb-map',role:'group','aria-label':T.legend});
+  var gEdges=el('g',{}), gNodes=el('g',{});
+  var pos={}, orgPts={};
+  groups.forEach(function(gr,gi){
+    var ang=-Math.PI/2 + gi*2*Math.PI/groups.length;
+    var gx=cx+Math.cos(ang)*RX, gy=cy+Math.sin(ang)*RY;
+    var n=gr.people.length, cols=n>4?3:(n>1?2:1);
+    var sx=116, sy=112;
+    gr.people.forEach(function(p,pi){
+      var r=Math.floor(pi/cols), c=pi%cols, rowN=Math.min(cols,n-r*cols);
+      p.x=gx+(c-(rowN-1)/2)*sx; p.y=gy+(r-(Math.ceil(n/cols)-1)/2)*sy;
+      p.gi=gi; pos[p.href]=p;
+      (orgPts[p.org]=orgPts[p.org]||[]).push(p);
+    });
+    var rows=Math.ceil(n/cols);
+    var lx=gx, ly=Math.max(24, gy-(rows*sy)/2-26);
+    gNodes.appendChild(el('text',{x:lx,y:ly,class:'nb-grouplabel'})).textContent=gr.label;
+  });
+
+  function anchor(nameFrag){
+    var best=null;
+    Object.keys(orgPts).forEach(function(org){
+      if(org.toLowerCase().indexOf(nameFrag.toLowerCase())>=0){
+        var a=orgPts[org], mx=0,my=0;
+        a.forEach(function(p){mx+=p.x;my+=p.y;});
+        best={x:mx/a.length,y:my/a.length,org:org};
+      }
+    });
+    return best;
+  }
+
+  /* подложка NVIDIA: отрасль, а не двусторонние сделки */
+  var nv=anchor('NVIDIA');
+  if(nv) gEdges.appendChild(el('ellipse',{cx:cx,cy:cy,rx:RX+74,ry:RY+74,class:'nb-substrate'}));
+
+  var drawn=[];
+  rels.forEach(function(pair){
+    var a=anchor(pair[0].split('/')[0].trim()), b=anchor(pair[1].split('/')[0].trim());
+    if(!a||!b||a.org===b.org) return;
+    var mx=(a.x+b.x)/2, my=(a.y+b.y)/2;
+    var k=0.82, qx=cx+(mx-cx)*k, qy=cy+(my-cy)*k;
+    var path=el('path',{d:'M'+a.x+','+a.y+' Q'+qx+','+qy+' '+b.x+','+b.y,class:'nb-edge'});
+    path.dataset.orgs=a.org+'|'+b.org;
+    gEdges.appendChild(path); drawn.push(path);
+  });
+
+  /* ядро */
+
+  /* узлы */
+  groups.forEach(function(gr){
+    gr.people.forEach(function(p){
+      var a=el('a',{href:p.href,class:'nb-node','aria-label':p.name+' · '+p.org});
+      a.dataset.org=p.org; a.dataset.gi=String(p.gi);
+      if(p.src){
+        a.appendChild(el('image',{href:p.src,x:p.x-31,y:p.y-31,width:62,height:62,preserveAspectRatio:'xMidYMid slice'}));
+      }
+      a.appendChild(el('circle',{cx:p.x,cy:p.y,r:31,class:'nb-ring'}));
+      var t1=el('text',{x:p.x,y:p.y+48,class:'nb-name'}); t1.textContent=p.name;
+      var t2=el('text',{x:p.x,y:p.y+62,class:'nb-org'}); t2.textContent=p.org;
+      a.appendChild(t1); a.appendChild(t2);
+      a.addEventListener('mouseenter',function(){focus(p.org);});
+      a.addEventListener('focus',function(){focus(p.org);});
+      a.addEventListener('mouseleave',blur); a.addEventListener('blur',blur);
+      gNodes.appendChild(a);
+    });
+  });
+  svg.appendChild(gEdges); svg.appendChild(gNodes);
+
+  function focus(org){
+    svg.classList.add('dim');
+    svg.querySelectorAll('.nb-node').forEach(function(n){ n.classList.toggle('on',n.dataset.org===org); });
+    drawn.forEach(function(p){ p.classList.toggle('on',(p.dataset.orgs||'').split('|').indexOf(org)>=0); });
+  }
+  var filtered=null;
+  function clearMarks(){
+    svg.querySelectorAll('.nb-node.on').forEach(function(n){n.classList.remove('on');});
+    drawn.forEach(function(p){p.classList.remove('on');});
+  }
+  function applyFilter(){
+    clearMarks();
+    if(filtered==null){ svg.classList.remove('dim'); return; }
+    svg.classList.add('dim');
+    svg.querySelectorAll('.nb-node').forEach(function(n){
+      n.classList.toggle('on', n.dataset.gi===String(filtered));
+    });
+  }
+  function blur(){ applyFilter(); }
+
+  /* существующие кнопки направлений управляют и картой */
+  var ctrls=sec.querySelector('.map-controls');
+  if(ctrls){
+    ctrls.addEventListener('click',function(e){
+      var btn=e.target.closest('button'); if(!btn) return;
+      var idx=[].indexOf.call(ctrls.children,btn);
+      filtered = idx<=0 ? null : idx-1;
+      applyFilter();
+    });
+  }
+
+  var wrap=document.createElement('div'); wrap.className='nb-map-wrap';
+  var hint=document.createElement('div'); hint.className='nb-hint';
+  hint.textContent = ru ? 'карта шире экрана — её можно двигать вбок' : 'the map is wider than the screen — drag it sideways';
+  wrap.appendChild(hint);
+  wrap.appendChild(svg);
+  var leg=document.createElement('div'); leg.className='nb-legend';
+  leg.innerHTML='<b>'+T.legend+'</b>'+
+    '<span class="k"><i></i>'+T.doc+'</span>'+
+    '<span class="k sub"><i></i>'+T.sub+'</span>';
+  wrap.appendChild(leg);
+  var cap=document.createElement('p'); cap.className='nb-caption'; cap.textContent=T.cap;
+  wrap.appendChild(cap);
+  grid.parentNode.insertBefore(wrap,grid);
+});
+})();
+
 </script></body></html>
