@@ -206,9 +206,19 @@ body{background:#f4efe5;color:#292b27}header{background:#181f1d;position:sticky;
 .nb-caption{padding:8px clamp(14px,2vw,26px) 0;font-size:12px;color:#c6cabc;max-width:72ch;line-height:1.6}
 
 /* ── 3. Ритм: карты и лаборатории во всю ширину ───────────────────── */
+/* Разворот на всю ширину.
+   NB: margin-left:50% отсчитывается от ширины родителя, а translateX(-50%) —
+   от собственной ширины элемента. Они гасят друг друга только когда ширины
+   совпадают; у .lab есть своя max-width, поэтому элемент уезжал влево.
+   Считаем смещение явно, через половину заданной ширины, и без transform
+   (он к тому же создаёт containing block для fixed-потомков). */
 @media (min-width:1100px){
   .constellation,.worldview-field,.lab,.model-lab{
-    width:min(1400px,94vw);margin-left:50%;transform:translateX(-50%);
+    width:min(1400px, 94vw);
+    max-width:none;
+    margin-left:calc(50% - min(700px, 47vw));
+    margin-right:calc(50% - min(700px, 47vw));
+    transform:none;
   }
 }
 /* убрать провал под коротким портретным столбцом */
