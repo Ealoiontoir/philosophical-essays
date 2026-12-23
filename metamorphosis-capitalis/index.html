@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>METAMORPHOSIS CAPITALIS · Проверочная рабочая версия</title>
+<meta name="description" content="Метаморфоза капитала в эпоху искусственного интеллекта. Проверка гипотезы по звеньям: что стоит на документах, что на моделях, что пока ни на чём.">
+<meta property="og:title" content="METAMORPHOSIS CAPITALIS — проверочная рабочая версия">
+<meta property="og:description" content="Капитал, собственность и власть в эпоху искусственного интеллекта. Гипотеза, разобранная на звенья и проверенная по первоисточникам.">
+<meta property="og:image" content="https://virtuvian.eu/metamorphosis-capitalis/og-metamorphosis-capitalis.jpg">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--surface:#101014;--surface-2:#16161c;--ink:#e8e3d8;--ink-dim:#9a948a;--ink-faint:#6b665e;--rule:#2a2a33;--gold:#c2902f;--teal:#2e9cbd;--red:#c25a4a;--violet:#8f6fc9;--neutral:#3c3c46}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{margin:0;background:var(--surface);color:var(--ink);font:19px/1.62 "Cormorant Garamond",Georgia,"Times New Roman",serif;-webkit-font-smoothing:antialiased}
+#sky{position:fixed;inset:0;z-index:0;opacity:.45;pointer-events:none}
+header{position:sticky;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px clamp(14px,4vw,40px);background:#0b0b0ef2;border-bottom:1px solid var(--rule)}
+.brand{font:600 13px/1.3 "Cinzel",Georgia,serif;letter-spacing:.16em;color:var(--ink);text-decoration:none}
+.brand span{color:var(--gold);padding:0 5px}
+.brand small{font-weight:400;letter-spacing:.1em;color:var(--ink-faint);font-size:11px}
+.hactions{display:flex;gap:6px}
+button{font:10px/1 "Cinzel",Georgia,serif;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--rule);background:transparent;color:var(--ink-dim);padding:8px 11px;border-radius:2px;cursor:pointer;transition:all .15s}
+button:hover{border-color:var(--ink-faint);color:var(--ink)}
+button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:rgba(194,144,47,.08)}
+.wrap{position:relative;z-index:1;max-width:770px;margin:0 auto;padding:54px 22px 90px}
+h1,h2,h3,.kicker,.meta,th,.tag,.axis,.vlabel,.num,.fig-title,summary,.status,.sign,.panel h4{font-family:"Cinzel",Georgia,serif}
+.kicker{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin:0 0 16px}
+h1{font-size:clamp(28px,5vw,38px);font-weight:600;letter-spacing:.055em;line-height:1.18;margin:0 0 14px;color:var(--ink)}
+.sub{font-size:21px;color:var(--ink-dim);font-style:italic;margin:0 0 10px}
+.meta{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 40px}
+h2{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:54px 0 8px;padding-top:25px;border-top:1px solid var(--rule)}
+p{margin:0 0 17px}
+b,strong{color:var(--ink);font-weight:600}
+.status{display:inline-block;font-size:10px;letter-spacing:.17em;text-transform:uppercase;padding:3px 9px;border:1px solid;border-radius:2px;margin-bottom:14px}
+.s-doc{color:var(--teal);border-color:var(--teal)}
+.s-model{color:var(--violet);border-color:var(--violet)}
+.s-open{color:var(--red);border-color:var(--red)}
+figure{margin:28px 0 24px;padding:21px 19px 15px;background:var(--surface-2);border:1px solid var(--rule);border-radius:3px}
+figcaption{font-size:15px;color:var(--ink-dim);line-height:1.5;margin-top:13px;padding-top:12px;border-top:1px solid var(--rule)}
+.fig-title{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin:0 0 4px}
+.fig-note{font-size:13px;color:var(--ink-faint);font-style:italic;margin:0 0 18px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.vlabel{font-size:11px;letter-spacing:.09em;fill:var(--ink-dim)}
+.vsub{fill:var(--ink-faint)}
+.num{font-size:13px;fill:var(--ink);letter-spacing:.04em}
+.bar{transition:opacity .15s}
+.bar:hover{opacity:.78}
+.grid{stroke:var(--rule);stroke-width:1}
+.axis{font-size:10px;letter-spacing:.09em;fill:var(--ink-faint)}
+.tip{position:fixed;z-index:9;pointer-events:none;background:#07070a;border:1px solid var(--gold);border-radius:2px;padding:8px 11px;font-size:14px;color:var(--ink);max-width:280px;opacity:0;transition:opacity .12s;line-height:1.42}
+.tip-h{font:10px/1.3 "Cinzel",Georgia,serif;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:3px}
+details{margin-top:13px}
+summary{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-faint);cursor:pointer}
+summary:hover{color:var(--gold)}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+th{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-faint);text-align:left;font-weight:400;padding:7px 10px 7px 0;border-bottom:1px solid var(--rule)}
+td{padding:7px 10px 7px 0;border-bottom:1px solid var(--rule);color:var(--ink-dim);vertical-align:top}
+td:first-child{color:var(--ink)}
+.switch{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:17px}
+.panel{min-height:140px}
+.panel h4{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);margin:0 0 9px;font-weight:600}
+.panel p{font-size:16px;color:var(--ink-dim);margin:0 0 10px}
+.panel .out{font-size:15px;color:var(--ink);border-left:2px solid var(--violet);padding-left:13px}
+blockquote{margin:24px 0;padding:0 0 0 18px;border-left:2px solid var(--gold);font-style:italic;color:var(--ink);font-size:20px}
+.defs{margin:22px 0 26px;padding:18px 19px;border:1px solid var(--rule);border-left:2px solid var(--teal);background:var(--surface-2);font-size:16px}
+.defs dt{font:11px/1.4 "Cinzel",Georgia,serif;letter-spacing:.13em;text-transform:uppercase;color:var(--teal);margin-top:12px}
+.defs dt:first-child{margin-top:0}
+.defs dd{margin:4px 0 0;color:var(--ink-dim)}
+.sign{margin-top:66px;padding-top:22px;border-top:1px solid var(--rule);text-align:center;color:var(--ink-faint);font-size:11px;letter-spacing:.24em;text-transform:uppercase}
+.quill{display:block;margin:0 auto 11px;opacity:.5}
+a{color:var(--gold);text-underline-offset:3px}
+[hidden]{display:none!important}
+@media(max-width:620px){body{font-size:18px}.wrap{padding:34px 16px 64px}}
+</style>
+</head>
+<body data-palette="#c2902f,#2e9cbd,#c25a4a,#8f6fc9">
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header>
+  <a class="brand" href="https://virtuvian.eu/" aria-label="Virtuvian">VIRTUVIAN <span>·</span> <small>METAMORPHOSIS CAPITALIS</small></a>
+  <div class="hactions">
+    <button id="btn-ru" aria-pressed="true" lang="ru">Русский</button>
+    <button id="btn-en" aria-pressed="false" lang="en">English</button>
+  </div>
+</header>
+
+<!-- ============================== RU ============================== -->
+<article class="wrap" id="article-ru" lang="ru">
+
+  <p class="kicker">Проверочная рабочая версия</p>
+  <h1>METAMORPHOSIS CAPITALIS</h1>
+  <p class="sub">Метаморфоза капитала в эпоху искусственного интеллекта: что стоит на документах, что на моделях, а что пока ни на чём</p>
+  <p class="meta">Исследование в процессе · 23 декабря 2026 · первая редакция</p>
+
+  <p>Название этой работы — <b>Metamorphosis Capitalis</b>, «метаморфоза капитала», — рабочее, предложенное в ходе самого исследования и сохранённое потому, что оно не связывает вывод заранее. Страница тоже рабочая: она публикуется незавершённой, и это её форма, а не её недостаток. Проверенное в ней отделено от предполагаемого построчно, и всякий, кто читает, может пройти тот же путь по тем же источникам.</p>
+
+  <p>Началось всё с замечания о противоречии: люди, владеющие крупнейшими капиталами, финансируют технологию, которая по некоторым их собственным прогнозам способна устранить экономические условия их привилегированного положения. Противоречие выглядит сильным, и именно сила впечатления — причина разобрать его на части, а не принять целиком.</p>
+
+  <p>Разобранная на звенья, гипотеза состоит из трёх утверждений, и опираются они на разное. Первое: ключевые ресурсы искусственного интеллекта сосредоточены у немногих владельцев. Второе: человеческий труд перестаёт быть экономически необходимым. Третье: контроль над инфраструктурой превращается в новую форму власти, работающую и без денег. Ниже каждое проверено отдельно, и выясняется, что подтверждены они далеко не в равной мере.</p>
+
+  <dl class="defs">
+    <dt>Гиперскейлеры</dt>
+    <dd>Крупнейшие операторы облачной и вычислительной инфраструктуры — Microsoft, Alphabet, Amazon, Meta, Oracle. Слово держится в тексте потому, что все приводимые ниже финансовые показатели относятся именно к этой пятёрке, а не к отрасли вообще.</dd>
+    <dt>Свободный денежный поток</dt>
+    <dd>То, что остаётся у компании после оплаты текущей деятельности и после вложений в здания, оборудование и чипы. Когда он отрицателен, вложения оплачены не заработанным, а занятым или привлечённым.</dd>
+    <dt>Градиент подверженности</dt>
+    <dd>Мера соприкосновения задач профессии с технологией. Подверженность не означает потерю рабочего места и не является прогнозом увольнений: она говорит лишь о том, что задачи такого рода технология способна затронуть.</dd>
+    <dt>Круговое финансирование</dt>
+    <dd>Схема, при которой инвестор вкладывает средства в разработчика, а разработчик тратит значительную часть полученного на услуги самого инвестора. Инвестор одновременно приобретает долю в разработчике и получает крупного клиента для собственной инфраструктуры.</dd>
+    <dt>Механизм исключения</dt>
+    <dd>Устройство, которым кого-либо не допускают к произведённому: право, сила или технический контроль доступа. В отличие от механизма распределения, он отвечает не на вопрос «кому сколько достанется», а на вопрос «кого можно не пустить».</dd>
+    <dt>Ноосферная асинхрония</dt>
+    <dd>Понятие из предыдущих работ этой серии: одновременное существование участков человечества, живущих в разных технологических временах, при общем информационном поле. Ниже оно получает измеренное экономико-географическое выражение.</dd>
+  </dl>
+
+  <h2>Звено 1 · Концентрация входов</h2>
+  <span class="status s-doc">Документировано для 2023 года</span>
+
+  <p>Производство искусственного интеллекта опирается на две вещи, которых нельзя получить быстро: специализированные процессоры и облачные мощности. По обеим Организация экономического сотрудничества и развития приводит показатели сосредоточенности, и они высокие.</p>
+
+  <figure>
+    <p class="fig-title">Доля на рынке критических входов, 2023</p>
+    <p class="fig-note">Два разных рынка. Показатели не складываются и не образуют общего целого.</p>
+    <svg viewBox="0 0 660 190" role="img" aria-label="NVIDIA занимает 90 процентов рынка графических процессоров, три крупнейших облачных провайдера — 74 процента мирового облачного рынка, данные за 2023 год">
+      <line class="grid" x1="250" y1="16" x2="250" y2="152"></line>
+      <line class="grid" x1="340" y1="16" x2="340" y2="152"></line>
+      <line class="grid" x1="430" y1="16" x2="430" y2="152"></line>
+      <line class="grid" x1="520" y1="16" x2="520" y2="152"></line>
+      <line class="grid" x1="610" y1="16" x2="610" y2="152"></line>
+      <text class="vlabel" x="0" y="46">ГРАФИЧЕСКИЕ ПРОЦЕССОРЫ</text>
+      <text class="vlabel vsub" x="0" y="62">NVIDIA</text>
+      <rect class="bar" x="160" y="30" width="324" height="30" rx="4" fill="#c2902f" data-tip-h="Рынок графических процессоров" data-tip="90% рынка GPU в 2023 году. OECD приводит цифру со ссылкой на стороннюю работу Gambacorta and Shreeti (2026): это не собственное измерение OECD."></rect>
+      <text class="num" x="496" y="51">90%</text>
+      <text class="vlabel" x="0" y="112">ОБЛАЧНАЯ ИНФРАСТРУКТУРА</text>
+      <text class="vlabel vsub" x="0" y="128">ТРИ КРУПНЕЙШИХ ПРОВАЙДЕРА</text>
+      <rect class="bar" x="160" y="96" width="266" height="30" rx="4" fill="#c2902f" data-tip-h="Мировой облачный рынок" data-tip="74% мирового облачного рынка в 2023 году, тот же вторичный источник."></rect>
+      <text class="num" x="438" y="117">74%</text>
+      <text class="axis" x="160" y="172">0</text><text class="axis" x="336" y="172">50%</text><text class="axis" x="596" y="172">100%</text>
+    </svg>
+    <figcaption><b>Что показывает.</b> На двух верхних этажах производственной цепочки доля немногих поставщиков близка к пределу. <b>Чего не показывает.</b> Это данные за 2023 год, приведённые в обзоре от 10 июля 2026 года со ссылкой на стороннюю работу, поэтому сегодняшний рынок они не описывают. Две полосы относятся к разным рынкам: владелец 90% одного и владельцы 74% другого — не одно и то же множество лиц.</figcaption>
+    <details><summary>Таблица</summary>
+      <table><thead><tr><th>Рынок</th><th>Доля</th><th>Год</th><th>Источник цифры</th></tr></thead><tbody>
+        <tr><td>Графические процессоры (NVIDIA)</td><td>90%</td><td>2023</td><td>OECD, обзор 10.07.2026, со ссылкой на Gambacorta and Shreeti 2026</td></tr>
+        <tr><td>Облачный рынок (три провайдера)</td><td>74%</td><td>2023</td><td>там же</td></tr>
+      </tbody></table>
+    </details>
+  </figure>
+
+  <p>Высокая доля на рынке входов сама по себе ещё не говорит, что положение владельцев устойчиво. Тот же обзор называет общую картину смешанной: на этаже базовых моделей за три года выросло число разработчиков и поставщиков, а цены снизились. Концентрация железа и облака, следовательно, сосуществует с конкуренцией этажом выше, и первое на второе не переносится.</p>
+
+  <h2>Звено 2 · Становится ли человек экономически ненужным</h2>
+  <span class="status s-doc">Документировано, но против гипотезы</span>
+
+  <p>Второе утверждение проверяется прямее первого, потому что по нему есть измерения занятости. Международная организация труда дважды оценивала, какая доля рабочих мест вообще соприкасается с генеративным искусственным интеллектом.</p>
+
+  <figure>
+    <p class="fig-title">Доля занятости в градиентах подверженности генеративному ИИ</p>
+    <p class="fig-note">Подверженность — соприкосновение задач с технологией, а не прогноз увольнений.</p>
+    <svg viewBox="0 0 660 230" role="img" aria-label="Подверженность занятости генеративному ИИ: страны с высоким доходом 34 процента, мир в целом 25 процентов, страны с низким доходом 11 процентов">
+      <line class="grid" x1="160" y1="14" x2="160" y2="186"></line>
+      <line class="grid" x1="272" y1="14" x2="272" y2="186"></line>
+      <line class="grid" x1="384" y1="14" x2="384" y2="186"></line>
+      <line class="grid" x1="496" y1="14" x2="496" y2="186"></line>
+      <line class="grid" x1="608" y1="14" x2="608" y2="186"></line>
+      <text class="vlabel" x="0" y="46">ВЫСОКИЙ ДОХОД</text>
+      <rect class="bar" x="160" y="30" width="304" height="30" rx="4" fill="#c2902f" data-tip-h="Страны с высоким доходом" data-tip="34% занятости в одном из четырёх градиентов подверженности. ILO Working Paper 140, май 2025, выборка из 29 753 задач."></rect>
+      <text class="num" x="476" y="51">34%</text>
+      <text class="vlabel" x="0" y="106">МИР В ЦЕЛОМ</text>
+      <rect class="bar" x="160" y="90" width="224" height="30" rx="4" fill="#c2902f" data-tip-h="Мировой показатель" data-tip="25% совокупной занятости. Для стран G20 показатель практически совпадает с мировым."></rect>
+      <text class="num" x="396" y="111">25%</text>
+      <text class="vlabel" x="0" y="166">НИЗКИЙ ДОХОД</text>
+      <rect class="bar" x="160" y="150" width="98" height="30" rx="4" fill="#c2902f" data-tip-h="Страны с низким доходом" data-tip="Около 11%. Работа марта 2026 года даёт для низкодоходных стран 10–15%, а для высокодоходных 30–32%."></rect>
+      <text class="num" x="270" y="171">11%</text>
+      <text class="axis" x="160" y="208">0</text><text class="axis" x="356" y="208">50%</text><text class="axis" x="594" y="208">100%</text>
+    </svg>
+    <figcaption><b>Что показывает.</b> Даже в самых богатых странах две трети занятости технология пока не затрагивает, а в бедных — почти девять десятых. <b>Что из этого следует для гипотезы.</b> Вывод авторов измерения состоит в том, что генеративный ИИ сейчас скорее дополняет работу как инструмент повышения производительности, чем отменяет её. Посылка «человек перестал быть экономически необходимым» этими данными не подтверждается, а ослабляется.</figcaption>
+    <details><summary>Таблица</summary>
+      <table><thead><tr><th>Группа стран</th><th>Доля занятости</th><th>Источник</th></tr></thead><tbody>
+        <tr><td>Высокий доход</td><td>34%; в работе 2026 года 30–32%</td><td>ILO WP 140, май 2025 · ILO WP 166, март 2026</td></tr>
+        <tr><td>Мир в целом</td><td>25%</td><td>ILO WP 140, май 2025</td></tr>
+        <tr><td>Низкий доход</td><td>около 11%; в работе 2026 года 10–15%</td><td>ILO WP 140 · ILO WP 166</td></tr>
+      </tbody></table>
+    </details>
+  </figure>
+
+  <p>Обратная сторона этого распределения обнаруживается там, где подверженность низкая. Совместная работа Международной организации труда и Всемирного банка, охватившая 135 стран и около двух третей мировой занятости, показывает, что возможность воспользоваться технологией распределена ещё неравномернее, чем риск от неё.</p>
+
+  <figure>
+    <p class="fig-title">Рабочие места, подверженные генеративному ИИ, по доступу в интернет</p>
+    <p class="fig-note">Выборка: 135 стран, около 67% мировой занятости. Март 2026 года.</p>
+    <svg viewBox="0 0 660 150" role="img" aria-label="Из 441,8 миллиона подверженных рабочих мест 66,9 миллиона, то есть 15,1 процента, не имеют доступа в интернет">
+      <text class="vlabel" x="0" y="22">ВСЕГО 441,8 МЛН ПОДВЕРЖЕННЫХ РАБОЧИХ МЕСТ</text>
+      <rect class="bar" x="0" y="34" width="558" height="34" rx="4" fill="#c2902f" data-tip-h="Есть доступ в интернет" data-tip="374,9 млн рабочих мест из 441,8 млн, то есть 84,9%. Доступ в интернет назван предварительным условием пользования инструментами генеративного ИИ."></rect>
+      <rect class="bar" x="562" y="34" width="98" height="34" rx="4" fill="#3c3c46" data-tip-h="Доступа в интернет нет" data-tip="66,9 млн рабочих мест, то есть 15,1% от 441,8 млн. Эти работники могут столкнуться с давлением технологии раньше, чем получат возможность ею пользоваться."></rect>
+      <text class="num" x="0" y="100">374,9 МЛН · 84,9%</text>
+      <text class="num" x="452" y="100" fill="#9a948a">66,9 МЛН · 15,1%</text>
+      <text class="axis" x="0" y="128">С ДОСТУПОМ</text><text class="axis" x="566" y="128">БЕЗ ДОСТУПА</text>
+    </svg>
+    <figcaption><b>Что показывает.</b> Доступ в интернет — предварительное условие пользования этими инструментами, и у 66,9 млн работников на подверженных местах его нет. <b>Как это читать.</b> В развивающихся экономиках давление автоматизации может прийти раньше, чем появится инфраструктура, позволяющая получить от технологии выгоду; авторы называют это «подрывом без дивиденда». Ноосферная асинхрония получает здесь измеренное выражение: разрыв проходит не между эпохами, а между подключёнными и неподключёнными внутри одного года.</figcaption>
+  </figure>
+
+  <h2>Чем оплачена стройка</h2>
+  <span class="status s-doc">Документировано, 2026 год</span>
+
+  <p>Первые два звена описывают, что строится и кого это затрагивает. Третье звено — о власти — нельзя проверять, не посмотрев, на какие деньги стройка идёт, потому что от этого зависит, кто в итоге окажется владельцем построенного.</p>
+
+  <figure>
+    <p class="fig-title">Четыре крупнейших оператора: деньги от деятельности и капитальные расходы, III квартал 2026</p>
+    <p class="fig-note">Microsoft, Alphabet, Amazon и Meta вместе, млрд долларов.</p>
+    <svg viewBox="0 0 660 250" role="img" aria-label="В третьем квартале 2026 года четыре крупнейших оператора потратили 201,9 миллиарда долларов при операционном потоке 175,5 миллиарда">
+      <line class="grid" x1="210" y1="10" x2="210" y2="150"></line>
+      <line class="grid" x1="322" y1="10" x2="322" y2="150"></line>
+      <line class="grid" x1="434" y1="10" x2="434" y2="150"></line>
+      <line class="grid" x1="546" y1="10" x2="546" y2="150"></line>
+      <text class="vlabel" x="0" y="44">ДЕНЬГИ ОТ ДЕЯТЕЛЬНОСТИ</text>
+      <rect class="bar" x="210" y="24" width="392" height="30" rx="4" fill="#2e9cbd" data-tip-h="Деньги от основной деятельности" data-tip="175,5 млрд долларов за III квартал 2026 года у Microsoft, Alphabet, Amazon и Meta вместе."></rect>
+      <text class="num" x="614" y="45">175,5</text>
+      <text class="vlabel" x="0" y="104">КАПИТАЛЬНЫЕ РАСХОДЫ</text>
+      <rect class="bar" x="210" y="84" width="451" height="30" rx="4" fill="#c2902f" data-tip-h="Вложения в дата-центры, чипы и оборудование" data-tip="201,9 млрд долларов за тот же квартал — на 26,4 млрд больше, чем принесла основная деятельность."></rect>
+      <text class="num" x="470" y="105">201,9</text>
+      <text class="axis" x="210" y="172">0</text><text class="axis" x="404" y="172">100</text><text class="axis" x="560" y="172">200 МЛРД $</text>
+      <line class="grid" x1="0" y1="196" x2="660" y2="196"></line>
+      <text class="num" x="0" y="224" fill="#c25a4a">РАЗНИЦА: −26,4 МЛРД $</text>
+      <text class="axis" x="290" y="224">ГОДОМ РАНЬШЕ ЗА ТОТ ЖЕ КВАРТАЛ: +61,7 МЛРД $</text>
+    </svg>
+    <figcaption><b>Что показывает.</b> В III квартале 2026 года четыре компании вложили в дата-центры, чипы и оборудование на 26,4 млрд долларов больше, чем принесла им вся основная деятельность; годом раньше за тот же квартал оставалось плюс 61,7 млрд. <b>Что это значит.</b> Совокупный свободный денежный поток пятёрки гиперскейлеров, вместе с Oracle, впервые за всю историю отчётности стал отрицательным именно в этом квартале. Разницу покрывают долгом и привлечённым капиталом.</figcaption>
+    <details><summary>Таблица</summary>
+      <table><thead><tr><th>Показатель</th><th>Значение</th><th>Период</th></tr></thead><tbody>
+        <tr><td>Деньги от основной деятельности (четыре компании)</td><td>175,5 млрд $</td><td>III кв. 2026</td></tr>
+        <tr><td>Капитальные расходы (четыре компании)</td><td>201,9 млрд $</td><td>III кв. 2026</td></tr>
+        <tr><td>Свободный денежный поток</td><td>−26,4 млрд $</td><td>III кв. 2026</td></tr>
+        <tr><td>Он же годом раньше</td><td>+61,7 млрд $</td><td>III кв. 2025</td></tr>
+        <tr><td>Alphabet отдельно</td><td>−9,1 млрд $</td><td>III кв. 2026</td></tr>
+        <tr><td>Meta отдельно</td><td>−2,1 млрд $</td><td>III кв. 2026</td></tr>
+        <tr><td>Amazon за 12 месяцев</td><td>−42,4 млрд $</td><td>к III кв. 2026</td></tr>
+      </tbody></table>
+    </details>
+  </figure>
+
+  <p>К тому же выводу приходит и Международный валютный фонд. Его техническая записка от 9 октября 2026 года описывает экосистему искусственного интеллекта как всё более капиталоёмкую и всё сильнее зависящую от внешнего финансирования, а круговое финансирование — как связь, которая вместе с технологическим устареванием и растущей синхронностью движения этих компаний способна усилить шоки, если монетизация разочарует. В октябрьском докладе того же фонда о финансовой стабильности названа и величина взаимных обязательств: 1,4 трлн долларов будущей выручки по 14 публично раскрытым сделкам начиная с 2023 года.</p>
+
+  <blockquote>Конструкция, которую нельзя обслуживать без растущего долга, — слабый кандидат на роль вечной власти над инфраструктурой.</blockquote>
+
+  <h2>Где стройка упирается в физическое</h2>
+  <span class="status s-doc">Документировано, 2025 год</span>
+
+  <p>Долг — не единственное ограничение. Второе не снимается деньгами вовсе: вычисления потребляют электричество, а сеть, которая его доставляет, строится годами. Ирландия показывает этот предел отчётливее прочих стран, и показывает его на собственном примере.</p>
+
+  <figure>
+    <p class="fig-title">Доля дата-центров в учтённом потреблении электроэнергии, Ирландия</p>
+    <p class="fig-note">Центральное статистическое управление Ирландии, опубликовано 7 июля 2026 года.</p>
+    <svg viewBox="0 0 660 200" role="img" aria-label="Доля дата-центров в учтённом потреблении электроэнергии в Ирландии выросла с 5 процентов в 2015 году до 23 процентов в 2025 году">
+      <line class="grid" x1="150" y1="10" x2="150" y2="162"></line>
+      <line class="grid" x1="252" y1="10" x2="252" y2="162"></line>
+      <line class="grid" x1="354" y1="10" x2="354" y2="162"></line>
+      <line class="grid" x1="456" y1="10" x2="456" y2="162"></line>
+      <line class="grid" x1="558" y1="10" x2="558" y2="162"></line>
+      <text class="vlabel" x="0" y="42">ДАТА-ЦЕНТРЫ, 2015</text>
+      <rect class="bar" x="150" y="26" width="50" height="28" rx="4" fill="#3c3c46" data-tip-h="2015 год" data-tip="5% учтённого потребления электроэнергии."></rect>
+      <text class="num" x="212" y="46">5%</text>
+      <text class="vlabel" x="0" y="94">ДАТА-ЦЕНТРЫ, 2025</text>
+      <rect class="bar" x="150" y="78" width="235" height="28" rx="4" fill="#c2902f" data-tip-h="2025 год" data-tip="23% учтённого потребления, 7 663 ГВт·ч. Рост за год 10% при 2% у всех остальных потребителей вместе."></rect>
+      <text class="num" x="397" y="98">23%</text>
+      <text class="vlabel" x="0" y="146">ВСЕ ЖИЛЫЕ ДОМА, 2025</text>
+      <rect class="bar" x="150" y="130" width="286" height="28" rx="4" fill="#8f6fc9" data-tip-h="Для сравнения" data-tip="28% — всё жилое потребление страны, городское и сельское вместе, за тот же 2025 год."></rect>
+      <text class="num" x="448" y="150">28%</text>
+      <text class="axis" x="150" y="186">0</text><text class="axis" x="340" y="186">25%</text><text class="axis" x="546" y="186">50%</text>
+    </svg>
+    <figcaption><b>Что показывает.</b> За десять лет доля дата-центров в учтённом потреблении электроэнергии Ирландии выросла с 5% до 23%, то есть вплотную приблизилась к 28%, которые потребляют все жилые дома страны вместе. <b>Темп.</b> За один 2025 год потребление дата-центров выросло на 10%, тогда как у всех прочих потребителей — на 2%. <b>Почему это существенно для гипотезы.</b> Электросеть, разрешение на подключение и согласие местных жителей не ускоряются вложением капитала, поэтому контроль над инфраструктурой ограничен не только деньгами.</figcaption>
+    <details><summary>Таблица</summary>
+      <table><thead><tr><th>Показатель</th><th>Значение</th></tr></thead><tbody>
+        <tr><td>Доля дата-центров, 2015</td><td>5%</td></tr>
+        <tr><td>Доля дата-центров, 2025</td><td>23%</td></tr>
+        <tr><td>Потребление дата-центров, 2025</td><td>7 663 ГВт·ч</td></tr>
+        <tr><td>Рост за 2025 год</td><td>10% против 2% у остальных</td></tr>
+        <tr><td>Всё жилое потребление, 2025</td><td>28%</td></tr>
+      </tbody></table>
+    </details>
+  </figure>
+
+  <h2>Звено 3 · Власть без денег</h2>
+  <span class="status s-open">Данных нет</span>
+
+  <p>Третье утверждение — что контроль над инфраструктурой станет работать как власть и после исчезновения денег — не поддержано ни одним из проверенных источников. Это не значит, что оно ложно; это значит, что ни одна из приведённых работ его не касается, и подкреплять его цифрами из первых двух звеньев нельзя.</p>
+
+  <p>Чтобы это звено вообще можно было исследовать, нужно понять, чем в такой экономике становится богатство. Пока деньги работают, дата-центр есть богатство, потому что существуют те, кто платит за его продукцию. Если платящих не остаётся, тот же дата-центр превращается в расход — электричество, охлаждение, замена оборудования, — и его владелец располагает уже не богатством, а физическим контролем. Переход от одного к другому не совершается сам: он требует того, что принуждает к исключению из доступа.</p>
+
+  <p>Отсюда следует, что предмет исследования в этом звене — механизм исключения, а не механизм распределения. При одной и той же производственной мощности распределять можно по-разному, и получившееся общество определяется выбранным правилом доступа, а не объёмом произведённого.</p>
+
+  <figure>
+    <p class="fig-title">Четыре правила доступа при одинаковой производственной мощности</p>
+    <p class="fig-note">Авторская условная модель, а не данные. Выберите правило.</p>
+    <div class="switch" role="group" aria-label="Правило доступа">
+      <button class="rule-btn" data-rule="0" aria-pressed="true">Владелец раздаёт</button>
+      <button class="rule-btn" data-rule="1" aria-pressed="false">Налог и перераспределение</button>
+      <button class="rule-btn" data-rule="2" aria-pressed="false">Доля в собственности</button>
+      <button class="rule-btn" data-rule="3" aria-pressed="false">Доступ по условиям</button>
+    </div>
+    <div class="panel" id="panel-ru" aria-live="polite"></div>
+    <figcaption><b>Что показывает модель.</b> Производственная мощность во всех четырёх случаях одна и та же, а получившиеся общества разные. <b>Зачем она здесь.</b> Из одной технологической возможности не следует одного общественного устройства, поэтому вопрос «кто устанавливает правило доступа» нельзя вывести из данных о мощности. Это рассуждение, а не измерение, и в выводах оно не может стоять рядом с цифрами статистических служб.</figcaption>
+  </figure>
+
+  <h2>Что обнаружилось при проверке источников</h2>
+  <span class="status s-doc">Документировано</span>
+
+  <p>Проверка цифр дала побочный результат, который важнее самих цифр. Оба документа, откуда взяты показатели концентрации, говорят не то, ради чего их привлекли.</p>
+
+  <p>Записка Международного валютного фонда посвящена уязвимости описанной конструкции, а не её прочности; обзор Организации экономического сотрудничества и развития называет картину смешанной и фиксирует на этаже базовых моделей рост числа поставщиков и снижение цен. Из документа о хрупкости взяты четыре цифры о масштабе, а из документа о смешанной картине — только та половина, которая говорит о концентрации. Отбор источников, подтверждающих исходную интуицию, — не ошибка счёта, а ошибка построения, и обнаруживается она лишь при обращении к первоисточнику.</p>
+
+  <p>Из этого следует и равноправная альтернатива, которой в исходной постановке не было. Если вложения не окупятся, инфраструктура будет списана и перейдёт к новым владельцам по сниженной цене, а первоначальные строители окажутся не держателями новой власти, а носителями убытка. Такой исход объясняет те же факты противоположным образом, и до проверки он остаётся столь же возможным, как исходный.</p>
+
+  <h2>Эпистемический реестр</h2>
+
+  <table>
+    <thead><tr><th>Утверждение</th><th>Статус</th><th>На чём стоит</th></tr></thead>
+    <tbody>
+      <tr><td>Доля NVIDIA на рынке GPU — 90%, трёх облачных провайдеров — 74%</td><td>Документировано для 2023</td><td>OECD, обзор 10.07.2026, вторичная ссылка; данные трёхлетней давности</td></tr>
+      <tr><td>На этаже базовых моделей выросло число поставщиков, цены снизились</td><td>Документировано</td><td>тот же обзор OECD</td></tr>
+      <tr><td>34% / 25% / 11% занятости в градиентах подверженности</td><td>Документировано</td><td>ILO WP 140, май 2025; выборка из 29 753 задач</td></tr>
+      <tr><td>Генеративный ИИ скорее дополняет труд, чем отменяет</td><td>Вывод авторов измерения</td><td>ILO WP 140</td></tr>
+      <tr><td>66,9 млн из 441,8 млн подверженных мест без доступа в интернет</td><td>Документировано</td><td>ILO WP 166, март 2026, совместно со Всемирным банком, 135 стран</td></tr>
+      <tr><td>Свободный денежный поток пятёрки впервые отрицателен; 201,9 против 175,5 млрд $</td><td>Документировано</td><td>Квартальная отчётность компаний за III кв. 2026</td></tr>
+      <tr><td>Зависимость от внешнего финансирования; круговые схемы; 1,4 трлн $ обязательств по 14 сделкам</td><td>Документировано</td><td>Техническая записка МВФ 09.10.2026 и доклад МВФ, октябрь 2026</td></tr>
+      <tr><td>Дата-центры — 23% учтённого электричества Ирландии в 2025 году</td><td>Документировано</td><td>Центральное статистическое управление Ирландии, 07.07.2026</td></tr>
+      <tr><td>Обладание властью меняет поведение в сторону свободного достижения целей</td><td>Поддержано метаанализом</td><td>Psychological Bulletin 151(10), октябрь 2025: 1 712 оценок эффекта, 813 выборок, 432 работы, 269 534 участника</td></tr>
+      <tr><td>Автоматизация может увеличивать имущественное неравенство</td><td>Результат модели, не измерение</td><td>Рабочий документ МВФ 2025/068 — по первоисточнику не проверен</td></tr>
+      <tr><td>Деньги исчезнут в ближайшие десять лет</td><td>Прогноз, не данные</td><td>Публичное высказывание; ничем из проверенного не поддержано</td></tr>
+      <tr><td>Контроль над инфраструктурой станет властью без денег</td><td>Открыто</td><td>Ни один проверенный источник этого не касается</td></tr>
+      <tr><td>Существует согласованный план такой системы</td><td>Доказательств нет</td><td>—</td></tr>
+      <tr><td>Капитальные расходы: 500 млрд в 2025, 4 трлн к 2029, доли 35% и 75%</td><td>Не проверено</td><td>В доступных страницах записки МВФ не найдены; нужен полный текст</td></tr>
+      <tr><td>Юридически оформленные механизмы исключения в Китае и ЕС</td><td>Не проверено</td><td>Собрано как список направлений проверки; до сверки с официальными текстами на странице не приводится</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Что изменило бы вывод</h2>
+
+  <p>Гипотеза усилилась бы, если бы нашлись: данные за 2025–2026 годы, показывающие рост, а не размывание концентрации на этаже входов; юридические механизмы, закрепляющие исключение из доступа к вычислениям; признаки того, что взаимные обязательства по будущей выручке обслуживаются из заработанного, а не из нового долга.</p>
+
+  <p>Гипотеза ослабла бы при подтверждении обратного по любому из трёх пунктов: доля ключевых поставщиков снижается, правило доступа устанавливает регулятор, а не владелец, инфраструктура начинает переходить от строителей к покупателям по сниженной цене. Пока признаки обоих родов присутствуют одновременно, и потому итог остаётся открытым — это и есть на сегодня самый точный вывод.</p>
+
+  <p>Центральный вопрос, который отсюда можно поставить без недоказанных посылок, звучит иначе, чем в первой постановке. Не «как человек, переставший быть необходимым, сохранит самостоятельность», поскольку эта посылка данными ослаблена, а так: <b>чем обеспечивается доступ человека к произведённому по мере того, как доля труда в производстве сокращается, и кто устанавливает правило этого доступа.</b></p>
+
+  <div class="sign">
+    <svg class="quill" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#c2902f" stroke-width="1.1" aria-hidden="true"><path d="M3 19 C7 15, 9 10, 13 6 C15 4, 17 3, 19 3 C19 6, 18 9, 16 11 C12 15, 7 16, 3 19 Z"/><path d="M3 19 L9 13"/></svg>
+    АЦХ
+  </div>
+</article>
+
+<!-- ============================== EN ============================== -->
+<article class="wrap" id="article-en" lang="en" hidden>
+
+  <p class="kicker">Working version under verification</p>
+  <h1>METAMORPHOSIS CAPITALIS</h1>
+  <p class="sub">The metamorphosis of capital in the age of artificial intelligence: what rests on documents, what on models, and what on nothing yet</p>
+  <p class="meta">Research in progress · 23 December 2026 · first edition</p>
+
+  <p>The title of this work — <b>Metamorphosis Capitalis</b>, the metamorphosis of capital — is a working one, proposed in the course of the research itself and kept because it does not bind the conclusion in advance. The page is a working one too: it is published unfinished, and that is its form rather than its defect. What has been verified is separated from what is merely assumed, line by line, so that any reader can walk the same path through the same sources.</p>
+
+  <p>It began with a remark about a contradiction: the people who hold the largest capital are financing a technology that, by some of their own forecasts, is capable of removing the economic conditions of their privileged position. The contradiction looks strong, and the strength of that impression is precisely the reason to take it apart rather than accept it whole.</p>
+
+  <p>Taken apart, the hypothesis consists of three claims, and they rest on different things. First: the key resources of artificial intelligence are concentrated in few hands. Second: human labour is ceasing to be economically necessary. Third: control over infrastructure turns into a new form of power that works without money. Each is checked separately below, and they turn out to be supported very unequally.</p>
+
+  <dl class="defs">
+    <dt>Hyperscalers</dt>
+    <dd>The largest operators of cloud and compute infrastructure — Microsoft, Alphabet, Amazon, Meta, Oracle. The word is kept because every financial figure given below belongs to these five, not to the industry at large.</dd>
+    <dt>Free cash flow</dt>
+    <dd>What a company has left after paying for its current operations and after investing in buildings, equipment and chips. When it is negative, the investment was paid for not out of earnings but out of borrowed or raised money.</dd>
+    <dt>Exposure gradient</dt>
+    <dd>A measure of how far the tasks of an occupation come into contact with the technology. Exposure does not mean the loss of a job and is not a forecast of redundancies: it says only that tasks of this kind are the sort the technology can touch.</dd>
+    <dt>Circular financing</dt>
+    <dd>An arrangement in which an investor puts money into a developer and the developer spends much of it on the investor's own services. The investor acquires a stake in the developer and a large customer for its own infrastructure at the same time.</dd>
+    <dt>Mechanism of exclusion</dt>
+    <dd>Whatever keeps someone out of what has been produced: law, force, or technical control of access. Unlike a mechanism of distribution, it answers not "who gets how much" but "who can be kept out".</dd>
+    <dt>Noospheric asynchrony</dt>
+    <dd>A term from earlier works in this series: parts of humanity living in different technological times while sharing one information field. Below it acquires a measured economic and geographical expression.</dd>
+  </dl>
+
+  <h2>Link 1 · Concentration of inputs</h2>
+  <span class="status s-doc">Documented for 2023</span>
+
+  <p>Producing artificial intelligence rests on two things that cannot be obtained quickly: specialised processors and cloud capacity. For both, the Organisation for Economic Co-operation and Development reports concentration figures, and they are high.</p>
+
+  <figure>
+    <p class="fig-title">Share of critical input markets, 2023</p>
+    <p class="fig-note">Two different markets. The figures do not add up and form no common whole.</p>
+    <svg viewBox="0 0 660 190" role="img" aria-label="NVIDIA holds 90 per cent of the GPU market and the three largest cloud providers 74 per cent of the global cloud market, 2023 data">
+      <line class="grid" x1="250" y1="16" x2="250" y2="152"></line>
+      <line class="grid" x1="340" y1="16" x2="340" y2="152"></line>
+      <line class="grid" x1="430" y1="16" x2="430" y2="152"></line>
+      <line class="grid" x1="520" y1="16" x2="520" y2="152"></line>
+      <line class="grid" x1="610" y1="16" x2="610" y2="152"></line>
+      <text class="vlabel" x="0" y="46">GRAPHICS PROCESSORS</text>
+      <text class="vlabel vsub" x="0" y="62">NVIDIA</text>
+      <rect class="bar" x="160" y="30" width="324" height="30" rx="4" fill="#c2902f" data-tip-h="GPU market" data-tip="90% of the GPU market in 2023. The OECD gives the figure citing outside work by Gambacorta and Shreeti (2026): it is not the OECD's own measurement."></rect>
+      <text class="num" x="496" y="51">90%</text>
+      <text class="vlabel" x="0" y="112">CLOUD INFRASTRUCTURE</text>
+      <text class="vlabel vsub" x="0" y="128">THREE LARGEST PROVIDERS</text>
+      <rect class="bar" x="160" y="96" width="266" height="30" rx="4" fill="#c2902f" data-tip-h="Global cloud market" data-tip="74% of the global cloud market in 2023, from the same secondary source."></rect>
+      <text class="num" x="438" y="117">74%</text>
+      <text class="axis" x="160" y="172">0</text><text class="axis" x="336" y="172">50%</text><text class="axis" x="596" y="172">100%</text>
+    </svg>
+    <figcaption><b>What it shows.</b> On the two upper floors of the production chain the share held by a few suppliers is close to the limit. <b>What it does not show.</b> These are 2023 figures, given in a brief dated 10 July 2026 and citing outside work, so they do not describe today's market. The two bars belong to different markets: the owner of 90% of one and the owners of 74% of the other are not the same set of parties.</figcaption>
+    <details><summary>Table</summary>
+      <table><thead><tr><th>Market</th><th>Share</th><th>Year</th><th>Source of the figure</th></tr></thead><tbody>
+        <tr><td>Graphics processors (NVIDIA)</td><td>90%</td><td>2023</td><td>OECD brief, 10.07.2026, citing Gambacorta and Shreeti 2026</td></tr>
+        <tr><td>Cloud market (three providers)</td><td>74%</td><td>2023</td><td>same</td></tr>
+      </tbody></table>
+    </details>
+  </figure>
+
+  <p>A high share of the input markets does not by itself say that the owners' position is stable. The same brief calls the overall picture mixed: on the floor of foundation models the number of developers and providers has grown over three years while prices have fallen. Concentration in hardware and cloud therefore coexists with competition one floor above, and the first does not carry over into the second.</p>
+
+  <h2>Link 2 · Is the human becoming economically unnecessary</h2>
+  <span class="status s-doc">Documented, but against the hypothesis</span>
+
+  <p>The second claim can be checked more directly than the first, because employment has been measured. The International Labour Organization has twice estimated what share of jobs comes into contact with generative artificial intelligence at all.</p>
+
+  <figure>
+    <p class="fig-title">Share of employment in exposure gradients to generative AI</p>
+    <p class="fig-note">Exposure is contact between tasks and the technology, not a forecast of redundancies.</p>
+    <svg viewBox="0 0 660 230" role="img" aria-label="Employment exposure to generative AI: high-income countries 34 per cent, world 25 per cent, low-income countries 11 per cent">
+      <line class="grid" x1="160" y1="14" x2="160" y2="186"></line>
+      <line class="grid" x1="272" y1="14" x2="272" y2="186"></line>
+      <line class="grid" x1="384" y1="14" x2="384" y2="186"></line>
+      <line class="grid" x1="496" y1="14" x2="496" y2="186"></line>
+      <line class="grid" x1="608" y1="14" x2="608" y2="186"></line>
+      <text class="vlabel" x="0" y="46">HIGH INCOME</text>
+      <rect class="bar" x="160" y="30" width="304" height="30" rx="4" fill="#c2902f" data-tip-h="High-income countries" data-tip="34% of employment in one of four exposure gradients. ILO Working Paper 140, May 2025, a sample of 29,753 tasks."></rect>
+      <text class="num" x="476" y="51">34%</text>
+      <text class="vlabel" x="0" y="106">WORLD</text>
+      <rect class="bar" x="160" y="90" width="224" height="30" rx="4" fill="#c2902f" data-tip-h="Global figure" data-tip="25% of total employment. For the G20 the figure is almost the same as the global one."></rect>
+      <text class="num" x="396" y="111">25%</text>
+      <text class="vlabel" x="0" y="166">LOW INCOME</text>
+      <rect class="bar" x="160" y="150" width="98" height="30" rx="4" fill="#c2902f" data-tip-h="Low-income countries" data-tip="About 11%. The March 2026 paper gives 10–15% for low-income and 30–32% for high-income countries."></rect>
+      <text class="num" x="270" y="171">11%</text>
+      <text class="axis" x="160" y="208">0</text><text class="axis" x="356" y="208">50%</text><text class="axis" x="594" y="208">100%</text>
+    </svg>
+    <figcaption><b>What it shows.</b> Even in the richest countries two thirds of employment is untouched so far, and in the poorest almost nine tenths. <b>What follows for the hypothesis.</b> The conclusion of those who did the measuring is that generative AI currently augments work as a productivity tool rather than abolishing it. The premise that the human has ceased to be economically necessary is not supported by these data but weakened by them.</figcaption>
+    <details><summary>Table</summary>
+      <table><thead><tr><th>Country group</th><th>Share of employment</th><th>Source</th></tr></thead><tbody>
+        <tr><td>High income</td><td>34%; 30–32% in the 2026 paper</td><td>ILO WP 140, May 2025 · ILO WP 166, March 2026</td></tr>
+        <tr><td>World</td><td>25%</td><td>ILO WP 140, May 2025</td></tr>
+        <tr><td>Low income</td><td>about 11%; 10–15% in the 2026 paper</td><td>ILO WP 140 · ILO WP 166</td></tr>
+      </tbody></table>
+    </details>
+  </figure>
+
+  <p>The other side of this distribution appears where exposure is low. A joint paper by the International Labour Organization and the World Bank covering 135 countries and about two thirds of global employment shows that the ability to make use of the technology is spread even more unevenly than the risk from it.</p>
+
+  <figure>
+    <p class="fig-title">Jobs exposed to generative AI, by internet access</p>
+    <p class="fig-note">Sample: 135 countries, about 67% of global employment. March 2026.</p>
+    <svg viewBox="0 0 660 150" role="img" aria-label="Of 441.8 million exposed jobs, 66.9 million, or 15.1 per cent, have no internet access">
+      <text class="vlabel" x="0" y="22">441.8M EXPOSED JOBS IN TOTAL</text>
+      <rect class="bar" x="0" y="34" width="558" height="34" rx="4" fill="#c2902f" data-tip-h="Has internet access" data-tip="374.9M jobs out of 441.8M, or 84.9%. Internet access is named as a precondition for using generative AI tools."></rect>
+      <rect class="bar" x="562" y="34" width="98" height="34" rx="4" fill="#3c3c46" data-tip-h="No internet access" data-tip="66.9M jobs, or 15.1% of 441.8M. These workers may meet the pressure of the technology before they are able to use it."></rect>
+      <text class="num" x="0" y="100">374.9M · 84.9%</text>
+      <text class="num" x="470" y="100" fill="#9a948a">66.9M · 15.1%</text>
+      <text class="axis" x="0" y="128">WITH ACCESS</text><text class="axis" x="566" y="128">WITHOUT</text>
+    </svg>
+    <figcaption><b>What it shows.</b> Internet access is a precondition for using these tools, and 66.9M workers in exposed jobs do not have it. <b>How to read it.</b> In developing economies the pressure of automation may arrive before the infrastructure that would let anyone gain from the technology; the authors call this disruption without dividend. Noospheric asynchrony acquires a measured expression here: the divide runs not between epochs but between the connected and the unconnected within one and the same year.</figcaption>
+  </figure>
+
+  <h2>What the build is paid for with</h2>
+  <span class="status s-doc">Documented, 2026</span>
+
+  <p>The first two links describe what is being built and whom it touches. The third link, about power, cannot be checked without looking at the money the build runs on, because that is what decides who ends up owning what has been built.</p>
+
+  <figure>
+    <p class="fig-title">The four largest operators: cash from operations and capital spending, Q3 2026</p>
+    <p class="fig-note">Microsoft, Alphabet, Amazon and Meta combined, billions of dollars.</p>
+    <svg viewBox="0 0 660 250" role="img" aria-label="In the third quarter of 2026 the four largest operators spent 201.9 billion dollars against operating cash flow of 175.5 billion">
+      <line class="grid" x1="210" y1="10" x2="210" y2="150"></line>
+      <line class="grid" x1="322" y1="10" x2="322" y2="150"></line>
+      <line class="grid" x1="434" y1="10" x2="434" y2="150"></line>
+      <line class="grid" x1="546" y1="10" x2="546" y2="150"></line>
+      <text class="vlabel" x="0" y="44">CASH FROM OPERATIONS</text>
+      <rect class="bar" x="210" y="24" width="392" height="30" rx="4" fill="#2e9cbd" data-tip-h="Cash the business itself produced" data-tip="$175.5bn in Q3 2026 for Microsoft, Alphabet, Amazon and Meta combined."></rect>
+      <text class="num" x="614" y="45">175.5</text>
+      <text class="vlabel" x="0" y="104">CAPITAL SPENDING</text>
+      <rect class="bar" x="210" y="84" width="451" height="30" rx="4" fill="#c2902f" data-tip-h="Spending on data centres, chips and equipment" data-tip="$201.9bn in the same quarter, $26.4bn more than the business brought in."></rect>
+      <text class="num" x="470" y="105">201.9</text>
+      <text class="axis" x="210" y="172">0</text><text class="axis" x="404" y="172">100</text><text class="axis" x="566" y="172">200 BN $</text>
+      <line class="grid" x1="0" y1="196" x2="660" y2="196"></line>
+      <text class="num" x="0" y="224" fill="#c25a4a">GAP: −$26.4BN</text>
+      <text class="axis" x="290" y="224">SAME QUARTER A YEAR EARLIER: +$61.7BN</text>
+    </svg>
+    <figcaption><b>What it shows.</b> In Q3 2026 the four companies put $26.4bn more into data centres, chips and equipment than their entire operating business brought in; a year earlier the same quarter left $61.7bn over. <b>What it means.</b> The combined free cash flow of the five hyperscalers, Oracle included, turned negative in that quarter for the first time on record. The gap is covered by debt and raised capital.</figcaption>
+    <details><summary>Table</summary>
+      <table><thead><tr><th>Measure</th><th>Value</th><th>Period</th></tr></thead><tbody>
+        <tr><td>Cash from operations (four companies)</td><td>$175.5bn</td><td>Q3 2026</td></tr>
+        <tr><td>Capital spending (four companies)</td><td>$201.9bn</td><td>Q3 2026</td></tr>
+        <tr><td>Free cash flow</td><td>−$26.4bn</td><td>Q3 2026</td></tr>
+        <tr><td>The same a year earlier</td><td>+$61.7bn</td><td>Q3 2025</td></tr>
+        <tr><td>Alphabet alone</td><td>−$9.1bn</td><td>Q3 2026</td></tr>
+        <tr><td>Meta alone</td><td>−$2.1bn</td><td>Q3 2026</td></tr>
+        <tr><td>Amazon, trailing 12 months</td><td>−$42.4bn</td><td>to Q3 2026</td></tr>
+      </tbody></table>
+    </details>
+  </figure>
+
+  <p>The International Monetary Fund reaches the same conclusion. Its technical note of 9 October 2026 describes the AI ecosystem as increasingly capital-intensive and increasingly reliant on external financing, and circular financing as a link that, together with technological obsolescence and the growing co-movement of these firms, could amplify shocks if monetisation disappoints. The Fund's October stability report names the size of the mutual commitments: $1.4 trillion of future revenue across 14 publicly disclosed deals since 2023.</p>
+
+  <blockquote>A structure that cannot be serviced without growing debt is a weak candidate for permanent power over infrastructure.</blockquote>
+
+  <h2>Where the build meets the physical</h2>
+  <span class="status s-doc">Documented, 2025</span>
+
+  <p>Debt is not the only constraint. The second is not removed by money at all: computation consumes electricity, and the network that delivers it takes years to build. Ireland shows this limit more sharply than other countries, and shows it on its own example.</p>
+
+  <figure>
+    <p class="fig-title">Data centres' share of metered electricity consumption, Ireland</p>
+    <p class="fig-note">Central Statistics Office of Ireland, published 7 July 2026.</p>
+    <svg viewBox="0 0 660 200" role="img" aria-label="The data centre share of metered electricity in Ireland rose from 5 per cent in 2015 to 23 per cent in 2025">
+      <line class="grid" x1="150" y1="10" x2="150" y2="162"></line>
+      <line class="grid" x1="252" y1="10" x2="252" y2="162"></line>
+      <line class="grid" x1="354" y1="10" x2="354" y2="162"></line>
+      <line class="grid" x1="456" y1="10" x2="456" y2="162"></line>
+      <line class="grid" x1="558" y1="10" x2="558" y2="162"></line>
+      <text class="vlabel" x="0" y="42">DATA CENTRES, 2015</text>
+      <rect class="bar" x="150" y="26" width="50" height="28" rx="4" fill="#3c3c46" data-tip-h="2015" data-tip="5% of metered electricity consumption."></rect>
+      <text class="num" x="212" y="46">5%</text>
+      <text class="vlabel" x="0" y="94">DATA CENTRES, 2025</text>
+      <rect class="bar" x="150" y="78" width="235" height="28" rx="4" fill="#c2902f" data-tip-h="2025" data-tip="23% of metered consumption, 7,663 GWh. Up 10% in one year against 2% for every other user combined."></rect>
+      <text class="num" x="397" y="98">23%</text>
+      <text class="vlabel" x="0" y="146">ALL HOMES, 2025</text>
+      <rect class="bar" x="150" y="130" width="286" height="28" rx="4" fill="#8f6fc9" data-tip-h="For comparison" data-tip="28% is all residential consumption in the country, urban and rural together, in the same year."></rect>
+      <text class="num" x="448" y="150">28%</text>
+      <text class="axis" x="150" y="186">0</text><text class="axis" x="340" y="186">25%</text><text class="axis" x="546" y="186">50%</text>
+    </svg>
+    <figcaption><b>What it shows.</b> Over ten years the data centre share of Ireland's metered electricity rose from 5% to 23%, close to the 28% used by every home in the country combined. <b>The pace.</b> In 2025 alone data centre consumption rose 10%, against 2% for all other users. <b>Why this matters for the hypothesis.</b> The grid, a connection permit and the consent of local residents are not accelerated by capital, so control over infrastructure is limited by more than money.</figcaption>
+    <details><summary>Table</summary>
+      <table><thead><tr><th>Measure</th><th>Value</th></tr></thead><tbody>
+        <tr><td>Data centre share, 2015</td><td>5%</td></tr>
+        <tr><td>Data centre share, 2025</td><td>23%</td></tr>
+        <tr><td>Data centre consumption, 2025</td><td>7,663 GWh</td></tr>
+        <tr><td>Growth in 2025</td><td>10% against 2% for other users</td></tr>
+        <tr><td>All residential consumption, 2025</td><td>28%</td></tr>
+      </tbody></table>
+    </details>
+  </figure>
+
+  <h2>Link 3 · Power without money</h2>
+  <span class="status s-open">No data</span>
+
+  <p>The third claim — that control over infrastructure will work as power once money is gone — is supported by none of the verified sources. That does not make it false; it means that none of the works cited touches it, and that it cannot be propped up with figures drawn from the first two links.</p>
+
+  <p>To make this link researchable at all, one has to see what wealth becomes in such an economy. While money works, a data centre is wealth, because there are people who pay for what it produces. If the payers are gone, the same data centre turns into a cost — electricity, cooling, replacement of equipment — and its owner holds not wealth but physical control. The passage from one to the other does not happen by itself: it requires something that enforces exclusion from access.</p>
+
+  <p>It follows that the object of research in this link is the mechanism of exclusion, not the mechanism of distribution. At one and the same productive capacity, distribution can be arranged in different ways, and the society that results is settled by the access rule chosen rather than by the volume produced.</p>
+
+  <figure>
+    <p class="fig-title">Four access rules at one and the same productive capacity</p>
+    <p class="fig-note">A conceptual model of the author's, not data. Choose a rule.</p>
+    <div class="switch" role="group" aria-label="Access rule">
+      <button class="rule-btn-en" data-rule="0" aria-pressed="true">The owner gives</button>
+      <button class="rule-btn-en" data-rule="1" aria-pressed="false">Tax and redistribution</button>
+      <button class="rule-btn-en" data-rule="2" aria-pressed="false">A share in ownership</button>
+      <button class="rule-btn-en" data-rule="3" aria-pressed="false">Access on terms</button>
+    </div>
+    <div class="panel" id="panel-en" aria-live="polite"></div>
+    <figcaption><b>What the model shows.</b> Productive capacity is the same in all four cases, and the resulting societies differ. <b>Why it is here.</b> One technological possibility does not entail one social order, so the question of who sets the access rule cannot be derived from data about capacity. This is reasoning, not measurement, and in any conclusion it cannot stand beside the figures of statistical offices.</figcaption>
+  </figure>
+
+  <h2>What the source check turned up</h2>
+  <span class="status s-doc">Documented</span>
+
+  <p>Checking the figures produced a by-product more important than the figures themselves. Both documents from which the concentration numbers were taken say something other than what they were brought in for.</p>
+
+  <p>The Monetary Fund's note is about the fragility of the structure it describes, not its solidity; the OECD brief calls the picture mixed and records a growing number of providers and falling prices on the floor of foundation models. From a document about fragility, four figures about scale were taken; from a document about a mixed picture, only the half that speaks of concentration. Selecting the sources that confirm an initial intuition is not an error of arithmetic but an error of construction, and it shows up only when the primary source is opened.</p>
+
+  <p>From this follows an alternative of equal standing that the original framing lacked. If the investment does not pay for itself, the infrastructure will be written down and pass to new owners at a reduced price, and the original builders will turn out to hold not new power but the loss. That outcome explains the same facts the opposite way, and until it is checked it remains as possible as the original.</p>
+
+  <h2>Epistemic register</h2>
+
+  <table>
+    <thead><tr><th>Claim</th><th>Status</th><th>What it rests on</th></tr></thead>
+    <tbody>
+      <tr><td>NVIDIA holds 90% of the GPU market, three cloud providers 74%</td><td>Documented for 2023</td><td>OECD brief 10.07.2026, secondary citation; three-year-old data</td></tr>
+      <tr><td>More providers and lower prices on the foundation-model floor</td><td>Documented</td><td>the same OECD brief</td></tr>
+      <tr><td>34% / 25% / 11% of employment in exposure gradients</td><td>Documented</td><td>ILO WP 140, May 2025; a sample of 29,753 tasks</td></tr>
+      <tr><td>Generative AI augments labour rather than abolishing it</td><td>Conclusion of those who measured</td><td>ILO WP 140</td></tr>
+      <tr><td>66.9M of 441.8M exposed jobs lack internet access</td><td>Documented</td><td>ILO WP 166, March 2026, with the World Bank, 135 countries</td></tr>
+      <tr><td>The five hyperscalers' free cash flow negative for the first time; $201.9bn against $175.5bn</td><td>Documented</td><td>Company quarterly reporting, Q3 2026</td></tr>
+      <tr><td>Reliance on external financing; circular arrangements; $1.4tn of commitments across 14 deals</td><td>Documented</td><td>IMF technical note 09.10.2026 and IMF report, October 2026</td></tr>
+      <tr><td>Data centres took 23% of Ireland's metered electricity in 2025</td><td>Documented</td><td>Central Statistics Office of Ireland, 07.07.2026</td></tr>
+      <tr><td>Holding power shifts behaviour towards freer pursuit of one's own goals</td><td>Supported by meta-analysis</td><td>Psychological Bulletin 151(10), October 2025: 1,712 effect sizes, 813 samples, 432 manuscripts, 269,534 participants</td></tr>
+      <tr><td>Automation may increase wealth inequality</td><td>Result of a model, not a measurement</td><td>IMF working paper 2025/068 — not checked against the primary text</td></tr>
+      <tr><td>Money will disappear within ten years</td><td>A forecast, not data</td><td>A public statement; unsupported by anything verified</td></tr>
+      <tr><td>Control over infrastructure will become power without money</td><td>Open</td><td>No verified source touches it</td></tr>
+      <tr><td>A coordinated plan for such a system exists</td><td>No evidence</td><td>—</td></tr>
+      <tr><td>Capital spending: $500bn in 2025, $4tn by 2029, shares of 35% and 75%</td><td>Not verified</td><td>Not found in the accessible pages of the IMF note; the full text is needed</td></tr>
+      <tr><td>Legally formalised mechanisms of exclusion in China and the EU</td><td>Not verified</td><td>Gathered as a list of leads; not stated on this page until checked against official texts</td></tr>
+    </tbody>
+  </table>
+
+  <h2>What would change the conclusion</h2>
+
+  <p>The hypothesis would strengthen if these were found: 2025–2026 data showing concentration on the input floor growing rather than dissolving; legal mechanisms that fix exclusion from access to compute; signs that mutual commitments on future revenue are being serviced out of earnings rather than out of new debt.</p>
+
+  <p>The hypothesis would weaken if the opposite were confirmed on any of the three: the share of key suppliers falling, the access rule being set by a regulator rather than an owner, infrastructure beginning to pass from builders to buyers at a reduced price. For now signs of both kinds are present at once, and the outcome therefore stays open — which is, as of today, the most accurate conclusion available.</p>
+
+  <p>The central question that can be put without unproven premises is not the one first asked. Not "how will a human who has ceased to be necessary keep their independence", since that premise is weakened by the data, but this: <b>what secures a person's access to what is produced as the share of labour in production falls, and who sets the rule of that access.</b></p>
+
+  <div class="sign">
+    <svg class="quill" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#c2902f" stroke-width="1.1" aria-hidden="true"><path d="M3 19 C7 15, 9 10, 13 6 C15 4, 17 3, 19 3 C19 6, 18 9, 16 11 C12 15, 7 16, 3 19 Z"/><path d="M3 19 L9 13"/></svg>
+    ADC
+  </div>
+</article>
+
+<div class="tip" id="tip" role="status"></div>
+
+<script>
+(function(){
+  var c=document.getElementById('sky'),x=c.getContext('2d'),stars=[],w,h;
+  function size(){w=c.width=innerWidth;h=c.height=innerHeight;stars=[];
+    var n=Math.round(w*h/14000);
+    for(var i=0;i<n;i++)stars.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.1+.2,p:Math.random()*6.28,s:Math.random()*.012+.004});}
+  function draw(){x.clearRect(0,0,w,h);
+    for(var i=0;i<stars.length;i++){var s=stars[i];s.p+=s.s;
+      var a=.18+.3*(Math.sin(s.p)*.5+.5);
+      x.beginPath();x.arc(s.x,s.y,s.r,0,6.2832);
+      x.fillStyle='rgba(194,144,47,'+a.toFixed(3)+')';x.fill();}
+    requestAnimationFrame(draw);}
+  size();draw();addEventListener('resize',size);
+})();
+
+(function(){
+  var tip=document.getElementById('tip');
+  function bind(el){
+    el.addEventListener('mouseenter',function(){
+      tip.innerHTML='<span class="tip-h">'+el.getAttribute('data-tip-h')+'</span>'+el.getAttribute('data-tip');
+      tip.style.opacity='1';});
+    el.addEventListener('mousemove',function(e){
+      var tw=tip.offsetWidth,th=tip.offsetHeight,lx=e.clientX+16,ly=e.clientY-th-10;
+      if(lx+tw>innerWidth-8)lx=e.clientX-tw-16;
+      if(ly<8)ly=e.clientY+18;
+      tip.style.left=lx+'px';tip.style.top=ly+'px';});
+    el.addEventListener('mouseleave',function(){tip.style.opacity='0';});
+  }
+  document.querySelectorAll('[data-tip]').forEach(bind);
+})();
+
+(function(){
+  var ru=[
+    {t:'Владелец раздаёт',
+     p:'Производство принадлежит одному владельцу, который предоставляет произведённое населению бесплатно по собственному решению.',
+     o:'Материальное обеспечение есть, правового основания у него нет. Доступ держится на решении, которое можно отменить, и самостоятельности человека он поэтому не создаёт.'},
+    {t:'Налог и перераспределение',
+     p:'Собственность остаётся у владельца, государство изымает часть дохода и распределяет её.',
+     o:'Доступ опирается на право, а не на чужое решение. Слабое место в другом: при сокращении трудовых доходов сжимается и налоговая база, то есть механизм слабеет именно тогда, когда он нужнее всего.'},
+    {t:'Доля в собственности',
+     p:'Население получает долю в автоматизированных предприятиях и доход от неё.',
+     o:'У человека появляется второй источник дохода помимо труда, и именно он сохраняется при автоматизации. Вопрос переносится на то, как доля достаётся тем, кому нечего вложить.'},
+    {t:'Доступ по условиям',
+     p:'Владелец сохраняет собственность и устанавливает условия, на которых к произведённому допускают.',
+     o:'Изобилие и зависимость сосуществуют. Богатство здесь перестаёт быть покупательной способностью и становится способностью не пустить.'}
+  ];
+  var en=[
+    {t:'The owner gives',
+     p:'Production belongs to one owner, who provides what is produced to the population free of charge by their own decision.',
+     o:'The material provision is there; a legal ground for it is not. Access rests on a decision that can be revoked, and so it creates no independence.'},
+    {t:'Tax and redistribution',
+     p:'Ownership stays with the owner; the state takes part of the income and distributes it.',
+     o:'Access rests on a right rather than on someone else\u2019s decision. The weak point lies elsewhere: as labour income shrinks the tax base shrinks with it, so the mechanism weakens exactly when it is needed most.'},
+    {t:'A share in ownership',
+     p:'The population receives a share in the automated enterprises and an income from it.',
+     o:'A person gains a second source of income besides labour, and it is the one that survives automation. The question moves to how a share reaches those with nothing to put in.'},
+    {t:'Access on terms',
+     p:'The owner keeps ownership and sets the terms on which anyone is admitted to what is produced.',
+     o:'Abundance and dependence coexist. Wealth here stops being purchasing power and becomes the power to keep out.'}
+  ];
+  function wire(sel,data,panelId){
+    var panel=document.getElementById(panelId),btns=document.querySelectorAll(sel);
+    function show(i){var r=data[i];
+      panel.innerHTML='<h4>'+r.t+'</h4><p>'+r.p+'</p><p class="out">'+r.o+'</p>';
+      btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-rule')===String(i)));});}
+    btns.forEach(function(b){b.addEventListener('click',function(){show(+b.getAttribute('data-rule'));});});
+    show(0);
+  }
+  wire('.rule-btn',ru,'panel-ru');
+  wire('.rule-btn-en',en,'panel-en');
+})();
+
+(function(){
+  function $(id){return document.getElementById(id)}
+  function chooseLang(lang){
+    for(var i=0,ls=['ru','en'];i<ls.length;i++){var l=ls[i];
+      $('article-'+l).hidden=l!==lang;
+      $('btn-'+l).setAttribute('aria-pressed',String(l===lang));}
+    document.documentElement.lang=lang;
+    document.title=lang==='ru'
+      ? 'METAMORPHOSIS CAPITALIS · Проверочная рабочая версия'
+      : 'METAMORPHOSIS CAPITALIS · Working version under verification';
+    try{localStorage.setItem('mc-lang',lang)}catch(e){}
+  }
+  $('btn-ru').addEventListener('click',function(){chooseLang('ru')});
+  $('btn-en').addEventListener('click',function(){chooseLang('en')});
+  var lang=new URLSearchParams(location.search).get('lang');
+  if(lang!=='ru'&&lang!=='en'){try{lang=localStorage.getItem('mc-lang')}catch(e){}}
+  chooseLang(lang==='en'?'en':'ru');
+})();
+</script>
+</body>
+</html>
