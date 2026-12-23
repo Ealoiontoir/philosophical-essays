@@ -78,6 +78,15 @@ blockquote{margin:24px 0;padding:0 0 0 18px;border-left:2px solid var(--gold);fo
 .readout b{display:block;font:clamp(16px,3vw,23px)/1.15 "Cinzel",Georgia,serif;color:var(--gold)}
 .readout span{display:block;font-size:13px;color:var(--ink-dim);margin-top:4px}
 @media(max-width:560px){.readout{grid-template-columns:1fr}}
+@keyframes mcflow{to{stroke-dashoffset:-24}}
+.cmap .fl{stroke-dasharray:8 4;animation:mcflow 1.6s linear infinite}
+@media(prefers-reduced-motion:reduce){.cmap .fl{animation:none}}
+.cmap .lyr{display:none}
+.cmap[data-layer="phys"] .lyr-phys,.cmap[data-layer="money"] .lyr-money,.cmap[data-layer="labour"] .lyr-lab{display:block}
+.band{stroke:none}
+.bl{font-size:11px;fill:var(--ink-dim);letter-spacing:.05em}
+.bn{font:12px/1.2 "Cinzel",Georgia,serif;letter-spacing:.03em;fill:var(--ink)}
+.hair{font-size:11px;fill:var(--red);letter-spacing:.05em}
 .cmap{margin:0 0 6px}
 .cmap .node{transition:opacity .25s}
 .cmap .flow{transition:opacity .25s}
@@ -310,42 +319,26 @@ a{color:var(--gold);text-underline-offset:3px}
   <p>Предыдущий раздел показал одну площадку и один годовой отчёт. Если отойти на шаг, видно, что площадка — только нижний этаж конструкции, у которой есть география: вещь стоит в одном месте, выручка считается в том же месте, а налоговая база находится в третьем. Карта ниже показывает эту конструкцию в трёх слоях.</p>
 
   <div class="cmap" id="map-ru" data-layer="phys">
-<svg viewBox="0 0 660 330" role="img" aria-label="Схема: площадка в Дублине передаёт мощность ирландским операциям AWS, прибыль уходит в Люксембург, налог остаётся в Ирландии">
-<rect class="nbox node l-phys" x="0" y="26" width="196" height="118" rx="4"/>
-<text class="nttl l-phys" x="14" y="50">ПЛОЩАДКА</text>
-<text class="nsub l-phys" x="14" y="72">Clonshaugh, Дублин 17</text>
-<text class="nsub l-phys" x="14" y="92">24,2 га · 6 зданий</text>
-<text class="nbig l-phys" x="14" y="122" fill="#c2902f">1 020 ГВт·ч</text>
-<rect class="nbox node l-money" x="232" y="26" width="196" height="118" rx="4"/>
-<text class="nttl l-money" x="246" y="50">ИРЛАНДСКИЕ ОПЕРАЦИИ AWS</text>
-<text class="nsub l-money" x="246" y="72">больше половины мощностей страны</text>
-<text class="nsub l-money" x="246" y="92">13% электричества Ирландии</text>
-<text class="nbig l-money" x="246" y="122" fill="#c2902f">10,6 млрд € выручки</text>
-<rect class="nbox node l-money" x="464" y="26" width="196" height="118" rx="4"/>
-<text class="nttl l-money" x="478" y="50">ЛЮКСЕМБУРГ</text>
-<text class="nsub l-money" x="478" y="72">основная европейская</text>
-<text class="nsub l-money" x="478" y="92">налоговая база Amazon</text>
-<text class="nbig l-money" x="478" y="122" fill="#8f6fc9">дата-центров нет</text>
-<line class="flow l-phys" x1="196" y1="85" x2="232" y2="85" stroke="#2e9cbd" stroke-width="2"/>
-<polygon class="flow l-phys" points="232,85 224,81 224,89" fill="#2e9cbd"/>
-<line class="flow l-money" x1="428" y1="85" x2="464" y2="85" stroke="#8f6fc9" stroke-width="2"/>
-<polygon class="flow l-money" points="464,85 456,81 456,89" fill="#8f6fc9"/>
-<line class="flow l-money" x1="330" y1="144" x2="330" y2="196" stroke="#2e9cbd" stroke-width="2" stroke-dasharray="4 4"/>
-<polygon class="flow l-money" points="330,196 326,188 334,188" fill="#2e9cbd"/>
-<text class="flab l-money" x="342" y="176">налог</text>
-<rect class="nbox node l-money" x="232" y="200" width="196" height="54" rx="4"/>
-<text class="nttl l-money" x="246" y="224">ОСТАЛОСЬ В ИРЛАНДИИ</text>
-<text class="nbig l-money" x="246" y="244" fill="#c25a4a">менее 100 млн € налога</text>
-<text class="flab l-phys" x="0" y="166">земля · электричество · вода</text>
-<text class="flab l-money" x="464" y="166">прибыль</text>
-<rect class="nbox node l-lab" x="0" y="268" width="660" height="54" rx="4"/>
-<text class="nttl l-lab" x="14" y="292">ЛЮДИ</text>
-<text class="nsub l-lab" x="14" y="312">342 человека в сутки на площадке по проекту · 1 682 во всей Amazon Data Services Ireland · 350 сокращены в марте 2026</text>
+<svg viewBox="0 0 660 330" role="img" aria-label="Карта в трёх слоях: полосы нарисованы в масштабе — электричество, деньги и люди">
+<rect class="nbox" x="366" y="14" width="140" height="74" rx="4"/>
+<text class="nttl" x="378" y="36">ИРЛАНДИЯ</text>
+<text class="nsub" x="378" y="56">площадка, выручка,</text>
+<text class="nsub" x="378" y="74">земля и электричество</text>
+<rect class="nbox" x="520" y="14" width="140" height="74" rx="4"/>
+<text class="nttl" x="532" y="36">ЛЮКСЕМБУРГ</text>
+<text class="nsub" x="532" y="56">налоговая база,</text>
+<text class="nsub" x="532" y="74">дата-центров нет</text>
+<line class="fl" x1="506" y1="51" x2="520" y2="51" stroke="#8f6fc9" stroke-width="3"/>
+<text class="nttl" x="366" y="118">ПОЛОСЫ В МАСШТАБЕ</text>
+<text class="nsub" x="366" y="138" id="map-ru-hd2">Физический слой: электричество за 2025 год</text>
+<g class="lyr lyr-phys"><rect class="band bar" x="0" y="64.0" width="300" height="56.0" fill="#3c3c46" data-tip-h="Вся страна" data-tip="32 986 ГВт·ч учтённого потребления за 2025 год."></rect><text class="bl" x="0" y="136">ВСЯ УЧТЁННАЯ СЕТЬ ИРЛАНДИИ</text><text class="bn" x="310" y="122">32 986 ГВт·ч</text><rect class="band bar" x="0" y="197.0" width="300" height="13.0" fill="#2e9cbd" data-tip-h="Все дата-центры" data-tip="7 663 ГВт·ч, то есть 23% национального потребления."></rect><text class="bl" x="0" y="226">ВСЕ ДАТА-ЦЕНТРЫ СТРАНЫ</text><text class="bn" x="310" y="212">7 663 ГВт·ч</text><rect class="band bar" x="0" y="278.3" width="300" height="1.7" fill="#c2902f" data-tip-h="Одна площадка" data-tip="1 020 ГВт·ч по годовому отчёту EPA, лицензия P1171."></rect><text class="bl" x="0" y="296">ОДНА ПЛОЩАДКА В CLONSHAUGH</text><text class="bn" x="310" y="282">1 020 ГВт·ч</text><text class="hair" x="310" y="298">3,1% всей сети — одна площадка</text></g>
+<g class="lyr lyr-money"><rect class="band bar" x="0" y="64.0" width="300" height="56.0" fill="#c2902f" data-tip-h="Выручка" data-tip="10,6 млрд евро по корпоративной отчётности, установлено расследованием RTÉ от 30 ноября 2026 года."></rect><text class="bl" x="0" y="136">ВЫРУЧКА AWS В ИРЛАНДИИ, 2025</text><text class="bn" x="310" y="122">10,6 млрд €</text><rect class="band bar" x="0" y="199.0" width="300" height="1.0" fill="#c25a4a" data-tip-h="Налог AWS" data-tip="Менее 100 млн евро за 2025 год. В масштабе этой карты полоса тоньше пикселя."></rect><text class="bl" x="0" y="216">НАЛОГ, УПЛАЧЕННЫЙ В ИРЛАНДИИ</text><text class="bn" x="310" y="202">&lt; 100 млн €</text><text class="hair" x="310" y="218">полоса в 106 раз тоньше полосы выручки</text><rect class="band bar" x="0" y="244.1" width="300" height="25.9" fill="#2e9cbd" data-tip-h="Контрольный случай" data-tip="4,9 млрд евро корпоративного налога у второго по величине оператора дата-центров в той же стране за тот же год."></rect><text class="bl" x="0" y="286">НАЛОГ MICROSOFT ЗА ТОТ ЖЕ ГОД</text><text class="bn" x="310" y="272">4,9 млрд €</text><text class="hair" x="310" y="288">в 49 раз больше при том же праве</text></g>
+<g class="lyr lyr-lab"><rect class="band bar" x="0" y="64.0" width="300" height="56.0" fill="#8f6fc9" data-tip-h="Стройка" data-tip="До 400 человек по оценке самой компании в заявке на строительство."></rect><text class="bl" x="0" y="136">НА СТРОЙКЕ ДВУХ КОРПУСОВ</text><text class="bn" x="310" y="122">400</text><rect class="band bar" x="0" y="152.1" width="300" height="47.9" fill="#c2902f" data-tip-h="Проектная численность" data-tip="342 человека в сутки на 24,2 гектара и шесть зданий, включая ночные смены."></rect><text class="bl" x="0" y="216">НА ВСЕЙ ПЛОЩАДКЕ ПО ПРОЕКТУ</text><text class="bn" x="310" y="202">342</text><rect class="band bar" x="0" y="266.9" width="300" height="8.1" fill="#2e9cbd" data-tip-h="Эксплуатация" data-tip="От 15 до 58 человек за сутки по той же заявке."></rect><text class="bl" x="0" y="291">В ЭКСПЛУАТАЦИИ ДВУХ КОРПУСОВ</text><text class="bn" x="310" y="277">15–58</text><text class="hair" x="310" y="293">стройка нанимает, работа не нанимает</text></g>
 </svg></div>
 <div class="switch" role="group" aria-label="Слой карты">
-<button class="lay-btn" data-map="map-ru" data-layer="phys" aria-pressed="true">Физический слой</button>
-<button class="lay-btn" data-map="map-ru" data-layer="money" aria-pressed="false">Денежный слой</button>
-<button class="lay-btn" data-map="map-ru" data-layer="labour" aria-pressed="false">Трудовой слой</button>
+<button class="lay-btn" data-map="map-ru" data-layer="phys" aria-pressed="true">Физический</button>
+<button class="lay-btn" data-map="map-ru" data-layer="money" aria-pressed="false">Денежный</button>
+<button class="lay-btn" data-map="map-ru" data-layer="labour" aria-pressed="false">Трудовой</button>
 </div>
 <div class="panel" id="map-ru-panel" aria-live="polite"></div>
 
@@ -703,42 +696,26 @@ a{color:var(--gold);text-underline-offset:3px}
   <p>The previous section showed one site and one annual report. Step back and the site turns out to be only the ground floor of a structure that has a geography: the thing stands in one place, the revenue is counted in the same place, and the tax base sits in a third. The map below shows that structure in three layers.</p>
 
   <div class="cmap" id="map-en" data-layer="phys">
-<svg viewBox="0 0 660 330" role="img" aria-label="Diagram: the Dublin site feeds capacity to AWS Irish operations, profit goes to Luxembourg, tax stays in Ireland">
-<rect class="nbox node l-phys" x="0" y="26" width="196" height="118" rx="4"/>
-<text class="nttl l-phys" x="14" y="50">THE SITE</text>
-<text class="nsub l-phys" x="14" y="72">Clonshaugh, Dublin 17</text>
-<text class="nsub l-phys" x="14" y="92">24.2 ha · 6 buildings</text>
-<text class="nbig l-phys" x="14" y="122" fill="#c2902f">1,020 GWh</text>
-<rect class="nbox node l-money" x="232" y="26" width="196" height="118" rx="4"/>
-<text class="nttl l-money" x="246" y="50">AWS IRISH OPERATIONS</text>
-<text class="nsub l-money" x="246" y="72">over half the country's capacity</text>
-<text class="nsub l-money" x="246" y="92">13% of Ireland's electricity</text>
-<text class="nbig l-money" x="246" y="122" fill="#c2902f">€10.6bn revenue</text>
-<rect class="nbox node l-money" x="464" y="26" width="196" height="118" rx="4"/>
-<text class="nttl l-money" x="478" y="50">LUXEMBOURG</text>
-<text class="nsub l-money" x="478" y="72">Amazon's main European</text>
-<text class="nsub l-money" x="478" y="92">tax base</text>
-<text class="nbig l-money" x="478" y="122" fill="#8f6fc9">no data centres</text>
-<line class="flow l-phys" x1="196" y1="85" x2="232" y2="85" stroke="#2e9cbd" stroke-width="2"/>
-<polygon class="flow l-phys" points="232,85 224,81 224,89" fill="#2e9cbd"/>
-<line class="flow l-money" x1="428" y1="85" x2="464" y2="85" stroke="#8f6fc9" stroke-width="2"/>
-<polygon class="flow l-money" points="464,85 456,81 456,89" fill="#8f6fc9"/>
-<line class="flow l-money" x1="330" y1="144" x2="330" y2="196" stroke="#2e9cbd" stroke-width="2" stroke-dasharray="4 4"/>
-<polygon class="flow l-money" points="330,196 326,188 334,188" fill="#2e9cbd"/>
-<text class="flab l-money" x="342" y="176">tax</text>
-<rect class="nbox node l-money" x="232" y="200" width="196" height="54" rx="4"/>
-<text class="nttl l-money" x="246" y="224">LEFT IN IRELAND</text>
-<text class="nbig l-money" x="246" y="244" fill="#c25a4a">under €100m in tax</text>
-<text class="flab l-phys" x="0" y="166">land · electricity · water</text>
-<text class="flab l-money" x="464" y="166">profit</text>
-<rect class="nbox node l-lab" x="0" y="268" width="660" height="54" rx="4"/>
-<text class="nttl l-lab" x="14" y="292">PEOPLE</text>
-<text class="nsub l-lab" x="14" y="312">342 per day on site by design · 1,682 across Amazon Data Services Ireland · 350 made redundant in March 2026</text>
+<svg viewBox="0 0 660 330" role="img" aria-label="A map in three layers: the bands are drawn to scale — electricity, money and people">
+<rect class="nbox" x="366" y="14" width="140" height="74" rx="4"/>
+<text class="nttl" x="378" y="36">IRELAND</text>
+<text class="nsub" x="378" y="56">the site, the revenue,</text>
+<text class="nsub" x="378" y="74">land and electricity</text>
+<rect class="nbox" x="520" y="14" width="140" height="74" rx="4"/>
+<text class="nttl" x="532" y="36">LUXEMBOURG</text>
+<text class="nsub" x="532" y="56">the tax base,</text>
+<text class="nsub" x="532" y="74">no data centres</text>
+<line class="fl" x1="506" y1="51" x2="520" y2="51" stroke="#8f6fc9" stroke-width="3"/>
+<text class="nttl" x="366" y="118">BANDS DRAWN TO SCALE</text>
+<text class="nsub" x="366" y="138" id="map-en-hd2">Physical layer: electricity in 2025</text>
+<g class="lyr lyr-phys"><rect class="band bar" x="0" y="64.0" width="300" height="56.0" fill="#3c3c46" data-tip-h="The whole country" data-tip="32,986 GWh of metered consumption in 2025."></rect><text class="bl" x="0" y="136">ALL METERED ELECTRICITY IN IRELAND</text><text class="bn" x="310" y="122">32,986 GWh</text><rect class="band bar" x="0" y="197.0" width="300" height="13.0" fill="#2e9cbd" data-tip-h="All data centres" data-tip="7,663 GWh, that is 23% of national consumption."></rect><text class="bl" x="0" y="226">ALL DATA CENTRES IN THE COUNTRY</text><text class="bn" x="310" y="212">7,663 GWh</text><rect class="band bar" x="0" y="278.3" width="300" height="1.7" fill="#c2902f" data-tip-h="One site" data-tip="1,020 GWh in the EPA annual report, licence P1171."></rect><text class="bl" x="0" y="296">ONE SITE IN CLONSHAUGH</text><text class="bn" x="310" y="282">1,020 GWh</text><text class="hair" x="310" y="298">3.1% of the whole grid — one site</text></g>
+<g class="lyr lyr-money"><rect class="band bar" x="0" y="64.0" width="300" height="56.0" fill="#c2902f" data-tip-h="Revenue" data-tip="€10.6bn in corporate filings, established by the RTÉ investigation of 30 November 2026."></rect><text class="bl" x="0" y="136">AWS IRISH REVENUE, 2025</text><text class="bn" x="310" y="122">€10.6bn</text><rect class="band bar" x="0" y="199.0" width="300" height="1.0" fill="#c25a4a" data-tip-h="AWS tax" data-tip="Under €100m for 2025. At the scale of this map the band is thinner than a pixel."></rect><text class="bl" x="0" y="216">TAX PAID IN IRELAND</text><text class="bn" x="310" y="202">&lt; €100m</text><text class="hair" x="310" y="218">the band is 106 times thinner than the revenue band</text><rect class="band bar" x="0" y="244.1" width="300" height="25.9" fill="#2e9cbd" data-tip-h="The control case" data-tip="€4.9bn of corporation tax from the second-largest data centre operator in the same country in the same year."></rect><text class="bl" x="0" y="286">MICROSOFT&#x27;S TAX THE SAME YEAR</text><text class="bn" x="310" y="272">€4.9bn</text><text class="hair" x="310" y="288">49 times more under the same law</text></g>
+<g class="lyr lyr-lab"><rect class="band bar" x="0" y="64.0" width="300" height="56.0" fill="#8f6fc9" data-tip-h="Construction" data-tip="Up to 400 people by the company&#x27;s own estimate in the planning application."></rect><text class="bl" x="0" y="136">BUILDING TWO BLOCKS</text><text class="bn" x="310" y="122">400</text><rect class="band bar" x="0" y="152.1" width="300" height="47.9" fill="#c2902f" data-tip-h="Design figure" data-tip="342 people per day across 24.2 hectares and six buildings, night shifts included."></rect><text class="bl" x="0" y="216">THE WHOLE SITE BY DESIGN</text><text class="bn" x="310" y="202">342</text><rect class="band bar" x="0" y="266.9" width="300" height="8.1" fill="#2e9cbd" data-tip-h="Operation" data-tip="Between 15 and 58 people over 24 hours, from the same application."></rect><text class="bl" x="0" y="291">RUNNING TWO BLOCKS</text><text class="bn" x="310" y="277">15–58</text><text class="hair" x="310" y="293">building hires; running does not</text></g>
 </svg></div>
 <div class="switch" role="group" aria-label="Map layer">
-<button class="lay-btn" data-map="map-en" data-layer="phys" aria-pressed="true">Physical layer</button>
-<button class="lay-btn" data-map="map-en" data-layer="money" aria-pressed="false">Money layer</button>
-<button class="lay-btn" data-map="map-en" data-layer="labour" aria-pressed="false">Labour layer</button>
+<button class="lay-btn" data-map="map-en" data-layer="phys" aria-pressed="true">Physical</button>
+<button class="lay-btn" data-map="map-en" data-layer="money" aria-pressed="false">Money</button>
+<button class="lay-btn" data-map="map-en" data-layer="labour" aria-pressed="false">Labour</button>
 </div>
 <div class="panel" id="map-en-panel" aria-live="polite"></div>
 
@@ -994,6 +971,10 @@ a{color:var(--gold);text-underline-offset:3px}
     m.setAttribute('data-layer',layer==='labour'?'labour':layer);
     var d=txt[mapId][layer];
     document.getElementById(mapId+'-panel').innerHTML='<h4>'+d.t+'</h4><p>'+d.p+'</p><p class="out">'+d.o+'</p>';
+    var hd=document.getElementById(mapId+'-hd2');
+    if(hd) hd.textContent = mapId==='map-ru'
+      ? {phys:'Физический слой: электричество за 2025 год',money:'Денежный слой: выручка и налог за 2025 год',labour:'Трудовой слой: люди на одной площадке'}[layer]
+      : {phys:'Physical layer: electricity in 2025',money:'Money layer: revenue and tax in 2025',labour:'Labour layer: people on one site'}[layer];
     document.querySelectorAll('.lay-btn[data-map="'+mapId+'"]').forEach(function(b){
       b.setAttribute('aria-pressed',String(b.getAttribute('data-layer')===layer));});
   }
