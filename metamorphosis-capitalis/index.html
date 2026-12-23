@@ -70,6 +70,14 @@ blockquote{margin:24px 0;padding:0 0 0 18px;border-left:2px solid var(--gold);fo
 .defs dt{font:11px/1.4 "Cinzel",Georgia,serif;letter-spacing:.13em;text-transform:uppercase;color:var(--teal);margin-top:12px}
 .defs dt:first-child{margin-top:0}
 .defs dd{margin:4px 0 0;color:var(--ink-dim)}
+.proj input[type=range]{width:100%;accent-color:var(--gold);display:block;margin:4px 0 2px}
+.proj label{display:block;font:10px/1.4 "Cinzel",Georgia,serif;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-dim)}
+.proj output{float:right;color:var(--gold);font-variant-numeric:tabular-nums}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 2px}
+.readout div{border-top:1px solid var(--rule);padding-top:9px}
+.readout b{display:block;font:clamp(16px,3vw,23px)/1.15 "Cinzel",Georgia,serif;color:var(--gold)}
+.readout span{display:block;font-size:13px;color:var(--ink-dim);margin-top:4px}
+@media(max-width:560px){.readout{grid-template-columns:1fr}}
 .cmap{margin:0 0 6px}
 .cmap .node{transition:opacity .25s}
 .cmap .flow{transition:opacity .25s}
@@ -369,6 +377,55 @@ a{color:var(--gold);text-underline-offset:3px}
   <p>Соблазн назвать это детерминизмом силён, и ему стоит сопротивляться по двум причинам, обе из которых лежат в самих данных. Первая — Microsoft: при тех же законах и той же технологии результат оказался другим, значит исход задаётся решением, а решение по определению могло быть иным. Вторая — финансирование: стройка оплачена долгом, свободный денежный поток пятёрки крупнейших операторов впервые стал отрицательным, и исторические прецеденты показывают, что при несостоявшейся окупаемости инфраструктура не закрепляется за строителями, а переходит к другим владельцам по сниженной цене.</p>
 
   <p>Точная формулировка поэтому такая: вектор устойчив, и механизма, который его разворачивает, сейчас не действует ни одного. Это не то же самое, что неизбежность. Разница существенна практически, а не терминологически: неизбежное не требует решения, а действующий вектор при отсутствии противодействующего механизма требует именно его, и требует сейчас, пока конструкция ещё достраивается и оплачивается в долг.</p>
+
+  <h2>Если продлить линию</h2>
+  <span class="status s-model">Экстраполяция, не прогноз</span>
+
+  <p>Собранные ряды позволяют сделать то, о чём обычно говорят отвлечённо: продлить наблюдаемую тенденцию вперёд и посмотреть, куда она приходит. Операция простая и проверяемая — взять наблюдённые величины за 2025 год и умножать их на наблюдённый годовой темп. Ниже она проделана на трёх рядах, и ни один результат не является предсказанием: это ответ на вопрос «что получится, если ничего не изменится», а не утверждение, что ничего не изменится.</p>
+
+  <figure class="proj">
+<p class="fig-title">Если продлить линию: доля в учтённом электричестве Ирландии</p>
+<p class="fig-note">Сплошная линия — наблюдения. Пунктир — простая экстраполяция при постоянных темпах роста.</p>
+<svg viewBox="0 0 660 300" role="img" aria-label="График доли дата-центров и жилых домов в учтённом электричестве Ирландии с 2015 по 2045 год, наблюдения до 2025 года и экстраполяция после">
+<line class="grid" x1="60" y1="250" x2="648" y2="250"></line>
+<line class="grid" x1="60" y1="173" x2="648" y2="173"></line>
+<line class="grid" x1="60" y1="96" x2="648" y2="96"></line>
+<line class="grid" x1="60" y1="20" x2="648" y2="20"></line>
+<text class="axis" x="0" y="254">0</text><text class="axis" x="0" y="177">20%</text>
+<text class="axis" x="0" y="100">40%</text><text class="axis" x="0" y="24">60%</text>
+<text class="axis" x="52" y="272">2015</text><text class="axis" x="245" y="272">2025</text>
+<text class="axis" x="438" y="272">2035</text><text class="axis" x="612" y="272">2045</text>
+<polyline id="pr-ru-hist" fill="none" stroke="#c2902f" stroke-width="2" points=""></polyline>
+<polyline id="pr-ru-dc" fill="none" stroke="#c2902f" stroke-width="2" stroke-dasharray="5 4" points=""></polyline>
+<polyline id="pr-ru-res" fill="none" stroke="#8f6fc9" stroke-width="2" stroke-dasharray="5 4" points=""></polyline>
+<circle id="pr-ru-x" r="4" fill="#c25a4a" cx="-20" cy="-20"></circle>
+<text class="num" id="pr-ru-xl" x="-100" y="-100" fill="#c25a4a"></text>
+<text class="vlabel" x="252" y="-2" id="pr-ru-lab1" fill="#c2902f">ДАТА-ЦЕНТРЫ</text>
+<text class="vlabel" x="452" y="-2" id="pr-ru-lab2" fill="#8f6fc9">ВСЕ ЖИЛЫЕ ДОМА</text>
+</svg>
+<label>Годовой темп роста потребления дата-центрами <output id="pr-ru-out">10%</output></label>
+<input type="range" id="pr-ru-rng" min="4" max="14" step="0.5" value="10" aria-label="Годовой темп роста потребления дата-центрами">
+<div class="readout">
+<div><b id="pr-ru-r1">—</b><span>год, когда дата-центры обгоняют все жилые дома страны</span></div>
+<div><b id="pr-ru-r2">—</b><span>доля дата-центров в 2035 году</span></div>
+<div><b id="pr-ru-r3">—</b><span>год, когда на дата-центры приходится половина сети</span></div>
+</div>
+<figcaption><b>Что это такое.</b> Не прогноз, а арифметика: наблюдаемые 7 663 ГВт·ч у дата-центров и 25 323 ГВт·ч у всех остальных потребителей за 2025 год, умноженные на постоянный годовой темп. Для прочих потребителей взяты наблюдённые 2% в год, для жилого сектора тоже. <b>Зачем ползунок.</b> Чтобы видеть, насколько вывод зависит от единственного допущения. При наблюдённых в 2025 году 10% пересечение с жилым сектором приходится на 2028 год; при 6% оно отодвигается, при 13% придвигается. Ни одно из этих чисел не является предсказанием.</figcaption>
+</figure>
+
+  <p>Второй ряд — деньги. Выручка Amazon Data Services Ireland росла на 31,8%, затем на 25,4%, затем на 16,6% в год; средний темп за три года — 24,4%, при этом он замедляется. Прибыль, с которой берётся налог, за те же годы составляла 67,2, 61,5, 15,16 и 22,96 млн евро и никакого направления не показывает. Продление даёт к 2030 году выручку от 17,8 до 26,3 млрд евро в зависимости от взятого темпа и прибыль того же порядка, что и сегодня, — несколько десятков миллионов.</p>
+
+  <p>Третий ряд — люди. Выручка на одного сотрудника ирландской компании составляла 2,57 млн евро в 2021 году, 2,77 млн в 2022-м и 4,22 млн в 2024-м при численности, которая за эти годы не выросла. При сохранении штата и тех же темпов выручки к 2030 году на одного сотрудника приходилось бы от 10,6 до 15,6 млн евро.</p>
+
+  <h3 style="font-family:'Cinzel',Georgia,serif;font-size:17px;letter-spacing:.05em;color:var(--ink);margin:38px 0 10px">Линия опровергает сама себя</h3>
+
+  <p>Здесь экстраполяция даёт результат, которого от неё не ждёшь. Продлённая линия упирается в потолок раньше, чем доходит до интересных значений: доля в сети не может превысить 100%, а задолго до этого электросеть физически не доставит требуемого — строительство линий и подстанций занимает годы и капиталом не ускоряется. Иными словами, арифметика тенденции доказывает, что тенденция прервётся.</p>
+
+  <p>Содержательный вопрос поэтому не в том, продолжится ли рост, а в том, каким образом он прекратится. Способов ровно три, и каждый распределяет издержки на разных.</p>
+
+  <p>Первый: строится новая генерация и сеть. Рост продолжается, счёт за инфраструктуру оплачивает тот, на кого его переложат через тарифы или бюджет. Второй: государство ограничивает подключения. Рост останавливается решением, и тогда становится важно, кто уже успел подключиться, — ограничение закрепляет положение занявших очередь первыми. Третий: спрос не оправдывает вложений. Рост останавливается сам, построенное списывается и переходит к другим владельцам по сниженной цене, а убыток несут те, кто финансировал стройку.</p>
+
+  <p>Эти три исхода и есть настоящий предмет исследования, потому что они различаются не темпом, а тем, кто платит. Данные, собранные выше, пока не позволяют различить, какой из них реализуется: признаки первого видны в продолжающемся строительстве, второго — в появлении регулирования, третьего — в отрицательном денежном потоке и долговом финансировании. Все три присутствуют одновременно.</p>
 
   <h2>Звено 3 · Власть без денег</h2>
   <span class="status s-open">Данных нет</span>
@@ -714,6 +771,55 @@ a{color:var(--gold);text-underline-offset:3px}
 
   <p>The accurate formulation is therefore this: the vector is steady, and not one mechanism that would reverse it is currently in force. That is not the same as inevitability. The difference is practical rather than terminological: the inevitable requires no decision, whereas a running vector with no counter-mechanism requires exactly that, and requires it now, while the structure is still being completed and still being paid for on credit.</p>
 
+  <h2>If the line is extended</h2>
+  <span class="status s-model">Extrapolation, not a forecast</span>
+
+  <p>The series gathered here allow what is usually only spoken of in the abstract: extending an observed trend forward to see where it arrives. The operation is simple and checkable — take the observed 2025 quantities and multiply them by the observed annual rate. It is carried out below on three series, and no result is a prediction: it answers the question of what follows if nothing changes, not the claim that nothing will.</p>
+
+  <figure class="proj">
+<p class="fig-title">If the line is extended: share of Ireland’s metered electricity</p>
+<p class="fig-note">Solid line is observation. Dashed is a simple extrapolation at constant growth rates.</p>
+<svg viewBox="0 0 660 300" role="img" aria-label="Chart of the data centre and residential shares of Irish metered electricity from 2015 to 2045, observed to 2025 and extrapolated after">
+<line class="grid" x1="60" y1="250" x2="648" y2="250"></line>
+<line class="grid" x1="60" y1="173" x2="648" y2="173"></line>
+<line class="grid" x1="60" y1="96" x2="648" y2="96"></line>
+<line class="grid" x1="60" y1="20" x2="648" y2="20"></line>
+<text class="axis" x="0" y="254">0</text><text class="axis" x="0" y="177">20%</text>
+<text class="axis" x="0" y="100">40%</text><text class="axis" x="0" y="24">60%</text>
+<text class="axis" x="52" y="272">2015</text><text class="axis" x="245" y="272">2025</text>
+<text class="axis" x="438" y="272">2035</text><text class="axis" x="612" y="272">2045</text>
+<polyline id="pr-en-hist" fill="none" stroke="#c2902f" stroke-width="2" points=""></polyline>
+<polyline id="pr-en-dc" fill="none" stroke="#c2902f" stroke-width="2" stroke-dasharray="5 4" points=""></polyline>
+<polyline id="pr-en-res" fill="none" stroke="#8f6fc9" stroke-width="2" stroke-dasharray="5 4" points=""></polyline>
+<circle id="pr-en-x" r="4" fill="#c25a4a" cx="-20" cy="-20"></circle>
+<text class="num" id="pr-en-xl" x="-100" y="-100" fill="#c25a4a"></text>
+<text class="vlabel" x="252" y="-2" id="pr-en-lab1" fill="#c2902f">DATA CENTRES</text>
+<text class="vlabel" x="452" y="-2" id="pr-en-lab2" fill="#8f6fc9">ALL HOMES</text>
+</svg>
+<label>Annual growth rate of data centre consumption <output id="pr-en-out">10%</output></label>
+<input type="range" id="pr-en-rng" min="4" max="14" step="0.5" value="10" aria-label="Annual growth rate of data centre consumption">
+<div class="readout">
+<div><b id="pr-en-r1">—</b><span>year data centres overtake every home in the country</span></div>
+<div><b id="pr-en-r2">—</b><span>data centre share in 2035</span></div>
+<div><b id="pr-en-r3">—</b><span>year data centres reach half the grid</span></div>
+</div>
+<figcaption><b>What this is.</b> Not a forecast but arithmetic: the observed 7,663 GWh for data centres and 25,323 GWh for all other users in 2025, multiplied by a constant annual rate. Other users, and the residential sector, are carried at the observed 2% a year. <b>Why the slider.</b> So that the dependence of the conclusion on a single assumption is visible. At the 10% observed in 2025 the crossing with the residential sector falls in 2028; at 6% it moves out, at 13% it moves in. None of these numbers is a prediction.</figcaption>
+</figure>
+
+  <p>The second series is money. Amazon Data Services Ireland's revenue grew by 31.8%, then 25.4%, then 16.6% a year; the three-year average is 24.4%, and it is decelerating. The profit on which tax is levied was €67.2m, €61.5m, €15.16m and €22.96m over the same years and shows no direction at all. Extension gives revenue of €17.8bn to €26.3bn by 2030 depending on the rate taken, and profit of the same order as today — a few tens of millions.</p>
+
+  <p>The third series is people. Revenue per employee at the Irish company was €2.57m in 2021, €2.77m in 2022 and €4.22m in 2024, on a headcount that did not grow across those years. With the same staff and the same revenue rates, by 2030 each employee would correspond to between €10.6m and €15.6m.</p>
+
+  <h3 style="font-family:'Cinzel',Georgia,serif;font-size:17px;letter-spacing:.05em;color:var(--ink);margin:38px 0 10px">The line refutes itself</h3>
+
+  <p>Here the extrapolation yields a result one does not expect from it. The extended line hits a ceiling before it reaches any interesting value: a share of the grid cannot exceed 100%, and long before that the grid physically cannot deliver what is required — lines and substations take years to build and are not accelerated by capital. The arithmetic of the trend, in other words, proves that the trend will break.</p>
+
+  <p>The substantive question is therefore not whether the growth continues but how it stops. There are exactly three ways, and each puts the cost on different people.</p>
+
+  <p>First: new generation and new grid are built. Growth continues, and the infrastructure bill is paid by whoever it is passed to through tariffs or the budget. Second: the state limits connections. Growth is stopped by decision, and it then matters who has already connected — a limit entrenches those who queued first. Third: demand does not justify the investment. Growth stops by itself, what was built is written down and passes to other owners at a reduced price, and the loss falls on those who financed the build.</p>
+
+  <p>These three outcomes are the real subject of the research, because they differ not in rate but in who pays. The data gathered above do not yet allow one to tell which will occur: signs of the first appear in continuing construction, of the second in emerging regulation, of the third in negative cash flow and debt financing. All three are present at once.</p>
+
   <h2>Link 3 · Power without money</h2>
   <span class="status s-open">No data</span>
 
@@ -895,6 +1001,55 @@ a{color:var(--gold);text-underline-offset:3px}
     b.addEventListener('click',function(){show(b.getAttribute('data-map'),b.getAttribute('data-layer'));});
   });
   show('map-ru','phys'); show('map-en','phys');
+})();
+
+(function(){
+  var DC=7663, OTH=25323, RES=0.28*32986;
+  function X(y){return 60+(y-2015)*(588/30);}
+  function Y(sh){return 250-sh*(230/60);}
+  function draw(id,g){
+    var pts=[],res=[],cross=null,half=null;
+    for(var n=0;n<=20;n++){
+      var d=DC*Math.pow(1+g,n), o=OTH*Math.pow(1.02,n), r=RES*Math.pow(1.02,n);
+      var tot=d+o, sd=100*d/tot, sr=100*r/tot, yr=2025+n;
+      pts.push(X(yr).toFixed(1)+','+Y(sd).toFixed(1));
+      res.push(X(yr).toFixed(1)+','+Y(sr).toFixed(1));
+      if(cross===null&&d>r){cross=yr;}
+      if(half===null&&sd>=50){half=yr;}
+    }
+    document.getElementById(id+'-dc').setAttribute('points',pts.join(' '));
+    document.getElementById(id+'-res').setAttribute('points',res.join(' '));
+    document.getElementById(id+'-hist').setAttribute('points',
+      X(2015)+','+Y(5)+' '+X(2024)+','+Y(22)+' '+X(2025)+','+Y(23.2));
+    var n35=10, d35=DC*Math.pow(1+g,n35), o35=OTH*Math.pow(1.02,n35);
+    var sh35=100*d35/(d35+o35);
+    document.getElementById(id+'-r1').textContent=cross?cross:'—';
+    document.getElementById(id+'-r2').textContent=sh35.toFixed(1)+'%';
+    document.getElementById(id+'-r3').textContent=half?half:'после 2045';
+    if(cross){
+      var nc=cross-2025, dc2=DC*Math.pow(1+g,nc), oc=OTH*Math.pow(1.02,nc);
+      var shc=100*dc2/(dc2+oc);
+      var c=document.getElementById(id+'-x');
+      c.setAttribute('cx',X(cross).toFixed(1)); c.setAttribute('cy',Y(shc).toFixed(1));
+      var l=document.getElementById(id+'-xl');
+      l.setAttribute('x',(X(cross)-14).toFixed(1)); l.setAttribute('y',(Y(shc)-14).toFixed(1));
+      l.textContent=cross;
+    }
+    document.getElementById(id+'-out').textContent=(g*100).toFixed(1).replace(/\.0$/,'')+'%';
+  }
+  ['pr-ru','pr-en'].forEach(function(id){
+    var r=document.getElementById(id+'-rng'); if(!r) return;
+    if(id==='pr-en'){
+      var m={'после 2045':'after 2045'};
+      r.addEventListener('input',function(){draw(id,+r.value/100);
+        var e=document.getElementById(id+'-r3'); if(m[e.textContent])e.textContent=m[e.textContent];});
+    } else {
+      r.addEventListener('input',function(){draw(id,+r.value/100);});
+    }
+    draw(id,+r.value/100);
+    if(id==='pr-en'){var e=document.getElementById(id+'-r3');
+      if(e.textContent==='после 2045')e.textContent='after 2045';}
+  });
 })();
 
 (function(){
