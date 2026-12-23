@@ -70,6 +70,22 @@ blockquote{margin:24px 0;padding:0 0 0 18px;border-left:2px solid var(--gold);fo
 .defs dt{font:11px/1.4 "Cinzel",Georgia,serif;letter-spacing:.13em;text-transform:uppercase;color:var(--teal);margin-top:12px}
 .defs dt:first-child{margin-top:0}
 .defs dd{margin:4px 0 0;color:var(--ink-dim)}
+.cmap{margin:0 0 6px}
+.cmap .node{transition:opacity .25s}
+.cmap .flow{transition:opacity .25s}
+.cmap[data-layer="money"] .l-phys,.cmap[data-layer="labour"] .l-phys{opacity:.22}
+.cmap[data-layer="phys"] .l-money,.cmap[data-layer="labour"] .l-money{opacity:.22}
+.cmap[data-layer="phys"] .l-lab,.cmap[data-layer="money"] .l-lab{opacity:.22}
+.nbox{fill:var(--surface);stroke:var(--rule)}
+.nttl{font:11px/1.2 "Cinzel",Georgia,serif;letter-spacing:.12em;fill:var(--ink)}
+.nsub{font-size:12px;fill:var(--ink-dim)}
+.nbig{font:15px/1.2 "Cinzel",Georgia,serif;letter-spacing:.04em}
+.flab{font-size:11px;fill:var(--ink-faint);letter-spacing:.06em}
+.dens{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 4px}
+.dens div{border-top:1px solid var(--rule);padding-top:9px}
+.dens b{display:block;font:clamp(17px,3vw,25px)/1.15 "Cinzel",Georgia,serif;color:var(--gold);letter-spacing:.02em}
+.dens span{display:block;font-size:13px;color:var(--ink-dim);margin-top:4px}
+@media(max-width:560px){.dens{grid-template-columns:1fr 1fr}}
 .witness{margin:26px 0;padding:22px 22px 6px;border:1px solid var(--rule);border-left:2px solid var(--gold);background:var(--surface-2)}
 .witness p{font-size:18px;color:var(--ink)}
 .witness-h{font:10px/1.4 "Cinzel",Georgia,serif;letter-spacing:.17em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
@@ -279,6 +295,80 @@ a{color:var(--gold);text-underline-offset:3px}
   <p>Ничего противозаконного в этих числах нет, и именно поэтому они стоят здесь. Ряд за четыре года показывает устойчивое соотношение: выручка выросла с 3,68 до 7,09 млрд евро, почти вдвое, а прибыль, с которой берётся налог, всё это время держалась в пределах нескольких десятков миллионов. Электричество расходуется в Ирландии в количествах, сопоставимых с потреблением целых городов, а величина, на которую смотрит налог, складывается из цен, назначенных внутри группы.</p>
 
   <p>Это и есть правило доступа в действии — на одном объекте, за один год, с документами. Произведённое огромно, общий ресурс расходуется в национальном масштабе, занято при этом меньше 1 700 человек на всю ирландскую сеть площадок, а решение о том, сколько останется на месте, принимается не на месте. Третье звено гипотезы, которое выше помечено как не обеспеченное данными, здесь впервые обретает проверяемую опору — не в виде власти без денег, а в виде власти над тем, где деньги считаются.</p>
+
+  <h2>Карта одного капитала</h2>
+  <span class="status s-doc">Документировано, 2025–2026</span>
+
+  <p>Предыдущий раздел показал одну площадку и один годовой отчёт. Если отойти на шаг, видно, что площадка — только нижний этаж конструкции, у которой есть география: вещь стоит в одном месте, выручка считается в том же месте, а налоговая база находится в третьем. Карта ниже показывает эту конструкцию в трёх слоях.</p>
+
+  <div class="cmap" id="map-ru" data-layer="phys">
+<svg viewBox="0 0 660 330" role="img" aria-label="Схема: площадка в Дублине передаёт мощность ирландским операциям AWS, прибыль уходит в Люксембург, налог остаётся в Ирландии">
+<rect class="nbox node l-phys" x="0" y="26" width="196" height="118" rx="4"/>
+<text class="nttl l-phys" x="14" y="50">ПЛОЩАДКА</text>
+<text class="nsub l-phys" x="14" y="72">Clonshaugh, Дублин 17</text>
+<text class="nsub l-phys" x="14" y="92">24,2 га · 6 зданий</text>
+<text class="nbig l-phys" x="14" y="122" fill="#c2902f">1 020 ГВт·ч</text>
+<rect class="nbox node l-money" x="232" y="26" width="196" height="118" rx="4"/>
+<text class="nttl l-money" x="246" y="50">ИРЛАНДСКИЕ ОПЕРАЦИИ AWS</text>
+<text class="nsub l-money" x="246" y="72">больше половины мощностей страны</text>
+<text class="nsub l-money" x="246" y="92">13% электричества Ирландии</text>
+<text class="nbig l-money" x="246" y="122" fill="#c2902f">10,6 млрд € выручки</text>
+<rect class="nbox node l-money" x="464" y="26" width="196" height="118" rx="4"/>
+<text class="nttl l-money" x="478" y="50">ЛЮКСЕМБУРГ</text>
+<text class="nsub l-money" x="478" y="72">основная европейская</text>
+<text class="nsub l-money" x="478" y="92">налоговая база Amazon</text>
+<text class="nbig l-money" x="478" y="122" fill="#8f6fc9">дата-центров нет</text>
+<line class="flow l-phys" x1="196" y1="85" x2="232" y2="85" stroke="#2e9cbd" stroke-width="2"/>
+<polygon class="flow l-phys" points="232,85 224,81 224,89" fill="#2e9cbd"/>
+<line class="flow l-money" x1="428" y1="85" x2="464" y2="85" stroke="#8f6fc9" stroke-width="2"/>
+<polygon class="flow l-money" points="464,85 456,81 456,89" fill="#8f6fc9"/>
+<line class="flow l-money" x1="330" y1="144" x2="330" y2="196" stroke="#2e9cbd" stroke-width="2" stroke-dasharray="4 4"/>
+<polygon class="flow l-money" points="330,196 326,188 334,188" fill="#2e9cbd"/>
+<text class="flab l-money" x="342" y="176">налог</text>
+<rect class="nbox node l-money" x="232" y="200" width="196" height="54" rx="4"/>
+<text class="nttl l-money" x="246" y="224">ОСТАЛОСЬ В ИРЛАНДИИ</text>
+<text class="nbig l-money" x="246" y="244" fill="#c25a4a">менее 100 млн € налога</text>
+<text class="flab l-phys" x="0" y="166">земля · электричество · вода</text>
+<text class="flab l-money" x="464" y="166">прибыль</text>
+<rect class="nbox node l-lab" x="0" y="268" width="660" height="54" rx="4"/>
+<text class="nttl l-lab" x="14" y="292">ЛЮДИ</text>
+<text class="nsub l-lab" x="14" y="312">342 человека в сутки на площадке по проекту · 1 682 во всей Amazon Data Services Ireland · 350 сокращены в марте 2026</text>
+</svg></div>
+<div class="switch" role="group" aria-label="Слой карты">
+<button class="lay-btn" data-map="map-ru" data-layer="phys" aria-pressed="true">Физический слой</button>
+<button class="lay-btn" data-map="map-ru" data-layer="money" aria-pressed="false">Денежный слой</button>
+<button class="lay-btn" data-map="map-ru" data-layer="labour" aria-pressed="false">Трудовой слой</button>
+</div>
+<div class="panel" id="map-ru-panel" aria-live="polite"></div>
+
+  <p>Плотность этой конструкции стоит привести отдельно, потому что она и есть ответ на вопрос о занятости. Проектная документация EPA описывает площадку целиком: 24,2 гектара, шесть зданий, до 50 сотрудников в день на здание и до 7 в ночную смену, итого 342 человека в сутки на всю территорию после ввода всех корпусов.</p>
+
+  <div class="dens">
+    <div><b>708 м²</b><span>территории на одного человека в сутки</span></div>
+    <div><b>339 кВт</b><span>непрерывной нагрузки на одного человека</span></div>
+    <div><b>6,3 млн €</b><span>выручки AWS в Ирландии на одного сотрудника Amazon Data Services Ireland</span></div>
+  </div>
+  <p class="fig-note">Первые две величины выведены из проектных 342 человек, 24,2 га и 116 МВт. Третья — из 10,6 млрд € выручки AWS за 2025 год и 1 682 сотрудников на конец 2024 года; это разные юридические лица и разные годы, поэтому величина показывает порядок, а не бухгалтерское соотношение.</p>
+
+  <p>Различение временной и постоянной занятости здесь принципиально, и оно есть в самих заявках на строительство. Для двух новых корпусов в Clonshaugh Amazon оценивала занятость при строительстве до 400 человек, а при эксплуатации — от 15 до 58 человек за сутки. Стройка нанимает, работа не нанимает. Это свойство не отдельной компании, а самого типа объекта: оно заложено в проект до того, как здание построено.</p>
+
+  <h3 style="font-family:'Cinzel',Georgia,serif;font-size:17px;letter-spacing:.05em;color:var(--ink);margin:38px 0 10px">Контрольный случай</h3>
+
+  <p>Здесь исследование обязано поставить себе возражение, иначе вывод будет сделан на одном наблюдении. Если бы дело было в природе дата-центров, в ирландском праве или в самой технологии, все крупные операторы вели бы себя одинаково. Они ведут себя по-разному.</p>
+
+  <p>В том же расследовании RTÉ от 30 ноября 2026 года, которое установило, что AWS заплатила в Ирландии меньше 100 млн евро налога за 2025 год при выручке 10,6 млрд, сказано и другое: Microsoft, второй по величине оператор дата-центров в стране, заплатил за тот же год 4,9 млрд евро корпоративного налога. Одна юрисдикция, один год, один род деятельности, разница в пятьдесят раз.</p>
+
+  <blockquote>Если бы исход определялся технологией, обе цифры были бы одинаковыми.</blockquote>
+
+  <p>Отсюда следует вывод, который сильнее исходного предположения и при этом точнее его. Величина, остающаяся стране, задаётся не мощностью объекта и не количеством израсходованного электричества, а корпоративной структурой: тем, какое юридическое лицо получает выручку, какое владеет правами и где считается прибыль. Amazon объясняет низкий налог крупными инвестициями и низкой налогооблагаемой прибылью, и формально это верно — налог действительно берётся с прибыли. Но пример Microsoft показывает, что при том же праве возможен и другой результат.</p>
+
+  <h3 style="font-family:'Cinzel',Georgia,serif;font-size:17px;letter-spacing:.05em;color:var(--ink);margin:38px 0 10px">Вектор и детерминизм</h3>
+
+  <p>Направление за десять лет устойчиво и односторонне. Доля дата-центров в учтённом электричестве Ирландии выросла с 5% в 2015 году до 23% в 2025-м, увеличиваясь каждый год без единого исключения; на одну AWS пришлось 13% национального потребления; выручка ирландского оператора почти удвоилась за четыре года, а прибыль, с которой берётся налог, не сдвинулась с нескольких десятков миллионов. В марте 2026 года в AWS Ireland прошло 350 сокращений в рамках глобальной реструктуризации, одновременно с продолжающимся строительством.</p>
+
+  <p>Соблазн назвать это детерминизмом силён, и ему стоит сопротивляться по двум причинам, обе из которых лежат в самих данных. Первая — Microsoft: при тех же законах и той же технологии результат оказался другим, значит исход задаётся решением, а решение по определению могло быть иным. Вторая — финансирование: стройка оплачена долгом, свободный денежный поток пятёрки крупнейших операторов впервые стал отрицательным, и исторические прецеденты показывают, что при несостоявшейся окупаемости инфраструктура не закрепляется за строителями, а переходит к другим владельцам по сниженной цене.</p>
+
+  <p>Точная формулировка поэтому такая: вектор устойчив, и механизма, который его разворачивает, сейчас не действует ни одного. Это не то же самое, что неизбежность. Разница существенна практически, а не терминологически: неизбежное не требует решения, а действующий вектор при отсутствии противодействующего механизма требует именно его, и требует сейчас, пока конструкция ещё достраивается и оплачивается в долг.</p>
 
   <h2>Звено 3 · Власть без денег</h2>
   <span class="status s-open">Данных нет</span>
@@ -550,6 +640,80 @@ a{color:var(--gold);text-underline-offset:3px}
 
   <p>This is the access rule in operation — on one site, in one year, with documents. What is produced is enormous, a shared resource is consumed on a national scale, fewer than 1,700 people are employed across the entire Irish network of sites, and the decision about how much stays behind is not made on the spot. The third link of the hypothesis, marked above as unsupported by data, acquires its first checkable footing here — not as power without money, but as power over the place where money is counted.</p>
 
+  <h2>The map of one capital</h2>
+  <span class="status s-doc">Documented, 2025–2026</span>
+
+  <p>The previous section showed one site and one annual report. Step back and the site turns out to be only the ground floor of a structure that has a geography: the thing stands in one place, the revenue is counted in the same place, and the tax base sits in a third. The map below shows that structure in three layers.</p>
+
+  <div class="cmap" id="map-en" data-layer="phys">
+<svg viewBox="0 0 660 330" role="img" aria-label="Diagram: the Dublin site feeds capacity to AWS Irish operations, profit goes to Luxembourg, tax stays in Ireland">
+<rect class="nbox node l-phys" x="0" y="26" width="196" height="118" rx="4"/>
+<text class="nttl l-phys" x="14" y="50">THE SITE</text>
+<text class="nsub l-phys" x="14" y="72">Clonshaugh, Dublin 17</text>
+<text class="nsub l-phys" x="14" y="92">24.2 ha · 6 buildings</text>
+<text class="nbig l-phys" x="14" y="122" fill="#c2902f">1,020 GWh</text>
+<rect class="nbox node l-money" x="232" y="26" width="196" height="118" rx="4"/>
+<text class="nttl l-money" x="246" y="50">AWS IRISH OPERATIONS</text>
+<text class="nsub l-money" x="246" y="72">over half the country's capacity</text>
+<text class="nsub l-money" x="246" y="92">13% of Ireland's electricity</text>
+<text class="nbig l-money" x="246" y="122" fill="#c2902f">€10.6bn revenue</text>
+<rect class="nbox node l-money" x="464" y="26" width="196" height="118" rx="4"/>
+<text class="nttl l-money" x="478" y="50">LUXEMBOURG</text>
+<text class="nsub l-money" x="478" y="72">Amazon's main European</text>
+<text class="nsub l-money" x="478" y="92">tax base</text>
+<text class="nbig l-money" x="478" y="122" fill="#8f6fc9">no data centres</text>
+<line class="flow l-phys" x1="196" y1="85" x2="232" y2="85" stroke="#2e9cbd" stroke-width="2"/>
+<polygon class="flow l-phys" points="232,85 224,81 224,89" fill="#2e9cbd"/>
+<line class="flow l-money" x1="428" y1="85" x2="464" y2="85" stroke="#8f6fc9" stroke-width="2"/>
+<polygon class="flow l-money" points="464,85 456,81 456,89" fill="#8f6fc9"/>
+<line class="flow l-money" x1="330" y1="144" x2="330" y2="196" stroke="#2e9cbd" stroke-width="2" stroke-dasharray="4 4"/>
+<polygon class="flow l-money" points="330,196 326,188 334,188" fill="#2e9cbd"/>
+<text class="flab l-money" x="342" y="176">tax</text>
+<rect class="nbox node l-money" x="232" y="200" width="196" height="54" rx="4"/>
+<text class="nttl l-money" x="246" y="224">LEFT IN IRELAND</text>
+<text class="nbig l-money" x="246" y="244" fill="#c25a4a">under €100m in tax</text>
+<text class="flab l-phys" x="0" y="166">land · electricity · water</text>
+<text class="flab l-money" x="464" y="166">profit</text>
+<rect class="nbox node l-lab" x="0" y="268" width="660" height="54" rx="4"/>
+<text class="nttl l-lab" x="14" y="292">PEOPLE</text>
+<text class="nsub l-lab" x="14" y="312">342 per day on site by design · 1,682 across Amazon Data Services Ireland · 350 made redundant in March 2026</text>
+</svg></div>
+<div class="switch" role="group" aria-label="Map layer">
+<button class="lay-btn" data-map="map-en" data-layer="phys" aria-pressed="true">Physical layer</button>
+<button class="lay-btn" data-map="map-en" data-layer="money" aria-pressed="false">Money layer</button>
+<button class="lay-btn" data-map="map-en" data-layer="labour" aria-pressed="false">Labour layer</button>
+</div>
+<div class="panel" id="map-en-panel" aria-live="polite"></div>
+
+  <p>The density of the structure is worth stating separately, because it is itself the answer to the employment question. The EPA planning documentation describes the whole site: 24.2 hectares, six buildings, up to 50 staff per building during the day and up to 7 on night shifts, totalling 342 people across the entire site per day once all blocks are in service.</p>
+
+  <div class="dens">
+    <div><b>708 m²</b><span>of ground per person per day</span></div>
+    <div><b>339 kW</b><span>of continuous load per person</span></div>
+    <div><b>€6.3m</b><span>of AWS Irish revenue per Amazon Data Services Ireland employee</span></div>
+  </div>
+  <p class="fig-note">The first two are derived from the design figure of 342 people, 24.2 ha and 116 MW. The third from €10.6bn of AWS Irish revenue in 2025 and 1,682 staff at the end of 2024; these are different legal entities and different years, so the figure shows an order of magnitude rather than an accounting ratio.</p>
+
+  <p>The distinction between temporary and permanent employment matters here, and it is present in the planning applications themselves. For two new blocks at Clonshaugh, Amazon estimated up to 400 staff during construction and between 15 and 58 over a 24-hour period in operation. Building hires; running does not. This is a property of the type of object rather than of one company: it is written into the design before the building exists.</p>
+
+  <h3 style="font-family:'Cinzel',Georgia,serif;font-size:17px;letter-spacing:.05em;color:var(--ink);margin:38px 0 10px">The control case</h3>
+
+  <p>Here the research is obliged to put an objection to itself, or the conclusion will rest on a single observation. If the matter lay in the nature of data centres, in Irish law or in the technology, every large operator would behave the same way. They do not.</p>
+
+  <p>The same RTÉ investigation of 30 November 2026 that established AWS paying under €100m of Irish tax in 2025 on €10.6bn of revenue also reports that Microsoft, the second-largest data centre operator in the country, paid €4.9bn in corporation tax for the same year. One jurisdiction, one year, one kind of activity, a difference of fifty times.</p>
+
+  <blockquote>If the outcome were settled by the technology, both figures would be the same.</blockquote>
+
+  <p>From this follows a conclusion stronger than the original supposition and more accurate than it. What stays with a country is set by corporate structure rather than by the capacity of the object or the electricity it consumes: by which legal entity receives the revenue, which one holds the rights, and where profit is counted. Amazon explains the low tax by large investment and low taxable profit, and formally that is correct — tax is indeed levied on profit. But the Microsoft case shows that under the same law a different result is available.</p>
+
+  <h3 style="font-family:'Cinzel',Georgia,serif;font-size:17px;letter-spacing:.05em;color:var(--ink);margin:38px 0 10px">Vector and determinism</h3>
+
+  <p>The direction over ten years is steady and one-sided. The data centre share of Ireland's metered electricity rose from 5% in 2015 to 23% in 2025, increasing every year without a single exception; AWS alone accounted for 13% of national consumption; the Irish operator's revenue nearly doubled in four years while the profit on which tax is levied did not move from a few tens of millions. In March 2026, 350 redundancies went through at AWS Ireland as part of a global restructuring, alongside continuing construction.</p>
+
+  <p>The temptation to call this determinism is strong and worth resisting, for two reasons that both lie in the data. The first is Microsoft: under the same laws and the same technology the result came out differently, so the outcome is set by a decision, and a decision could by definition have gone otherwise. The second is the financing: the build is paid for with debt, the combined free cash flow of the five largest operators turned negative for the first time, and the historical precedents show that when the investment fails to pay for itself, infrastructure does not stay with its builders but passes to other owners at a reduced price.</p>
+
+  <p>The accurate formulation is therefore this: the vector is steady, and not one mechanism that would reverse it is currently in force. That is not the same as inevitability. The difference is practical rather than terminological: the inevitable requires no decision, whereas a running vector with no counter-mechanism requires exactly that, and requires it now, while the structure is still being completed and still being paid for on credit.</p>
+
   <h2>Link 3 · Power without money</h2>
   <span class="status s-open">No data</span>
 
@@ -704,6 +868,33 @@ a{color:var(--gold);text-underline-offset:3px}
   }
   wire('.rule-btn',ru,'panel-ru');
   wire('.rule-btn-en',en,'panel-en');
+})();
+
+(function(){
+  var txt={
+    'map-ru':{
+      phys:{t:'Физический слой',p:'Площадка в Clonshaugh занимает 24,2 гектара и состоит из шести зданий. За 2025 год она израсходовала 1 020 ГВт·ч электричества — 116 мегаватт непрерывной нагрузки, 13,3% всего, что потребили дата-центры страны. Воды 2 910,65 кубометра, точек выброса аварийных генераторов 105.',o:'Земля, электричество и вода расходуются здесь и нигде больше. Это единственный слой конструкции, который нельзя перенести в другую юрисдикцию.'},
+      money:{t:'Денежный слой',p:'Ирландские операции AWS дали за 2025 год выручку 10,6 млрд евро. Налога в Ирландии заплачено меньше 100 млн. Основная европейская налоговая база Amazon находится в Люксембурге, где у компании нет дата-центров.',o:'Выручка считается там же, где стоит железо, а прибыль — нет. Расхождение между этими двумя адресами и есть предмет исследования.'},
+      labour:{t:'Трудовой слой',p:'По проектной документации EPA вся площадка после ввода шести зданий рассчитана на 342 человека в сутки, включая ночные смены. В Amazon Data Services Ireland на конец 2024 года работало 1 682 человека. В марте 2026 года в AWS Ireland прошло 350 сокращений.',o:'При строительстве двух корпусов Amazon оценивала занятость до 400 человек, при эксплуатации — от 15 до 58 за сутки. Соотношение заложено в проект, а не возникло потом.'}
+    },
+    'map-en':{
+      phys:{t:'Physical layer',p:'The Clonshaugh site covers 24.2 hectares and consists of six buildings. In 2025 it used 1,020 GWh of electricity — 116 megawatts of continuous load, 13.3% of everything the country\u2019s data centres consumed. Water: 2,910.65 cubic metres; emission points for emergency generators: 105.',o:'Land, electricity and water are consumed here and nowhere else. This is the only layer of the structure that cannot be moved to another jurisdiction.'},
+      money:{t:'Money layer',p:'AWS Irish operations produced €10.6bn of revenue in 2025. Less than €100m of tax was paid in Ireland. Amazon\u2019s main European tax base is in Luxembourg, where the company operates no data centres.',o:'Revenue is counted where the hardware stands; profit is not. The gap between those two addresses is the subject of this research.'},
+      labour:{t:'Labour layer',p:'By the EPA planning documentation the whole site, once its six buildings are in service, is designed for 342 people per day including night shifts. Amazon Data Services Ireland employed 1,682 at the end of 2024. In March 2026, 350 redundancies went through at AWS Ireland.',o:'For two blocks Amazon estimated up to 400 staff during construction and 15 to 58 over a 24-hour period in operation. The ratio is designed in, not arrived at later.'}
+    }
+  };
+  function show(mapId,layer){
+    var m=document.getElementById(mapId); if(!m) return;
+    m.setAttribute('data-layer',layer==='labour'?'labour':layer);
+    var d=txt[mapId][layer];
+    document.getElementById(mapId+'-panel').innerHTML='<h4>'+d.t+'</h4><p>'+d.p+'</p><p class="out">'+d.o+'</p>';
+    document.querySelectorAll('.lay-btn[data-map="'+mapId+'"]').forEach(function(b){
+      b.setAttribute('aria-pressed',String(b.getAttribute('data-layer')===layer));});
+  }
+  document.querySelectorAll('.lay-btn').forEach(function(b){
+    b.addEventListener('click',function(){show(b.getAttribute('data-map'),b.getAttribute('data-layer'));});
+  });
+  show('map-ru','phys'); show('map-en','phys');
 })();
 
 (function(){
