@@ -1,0 +1,1366 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>MEMBRANA INTERPRETATIONIS — мембрана интерпретации, архитектура познания и автономия сознания</title>
+<meta name="description" content="Открытое междисциплинарное исследование о том, что стоит между человеком и знанием, когда посредником становится машина. Двенадцать интерактивных карт, два рабочих протокола и программа проверки.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Virtuvian">
+<meta property="og:url" content="https://virtuvian.eu/membrana-interpretationis/">
+<meta property="og:title" content="MEMBRANA INTERPRETATIONIS · Мембрана интерпретации">
+<meta property="og:description" content="Между человеком и знанием выросла многослойная мембрана. Исследование её устройства, её невидимости и условий, при которых машина не получает власти над представлением человека о себе.">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_GB">
+<link rel="canonical" href="https://virtuvian.eu/membrana-interpretationis/">
+<style>
+:root{--bg:#090b12;--panel:#131823;--panel2:#1a2030;--line:#364151;--gold:#e5c785;--text:#f2eee6;--muted:#c0c6d1;--blue:#8fd7e6;--green:#a6e2b9;--orange:#f4ae90;--red:#e8907f;--violet:#c2aef0;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(ellipse at 72% -4%,#1d2435 0,transparent 36rem),var(--bg);color:var(--text);font:18px/1.76 var(--serif);overflow-x:hidden}
+a{color:var(--gold);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:#fff}
+button,input,select{font:inherit}
+button{cursor:pointer;color:var(--text);border:1px solid var(--line);background:#161d2a;border-radius:4px}
+button:hover{border-color:var(--gold)}
+button[aria-pressed=true]{background:#352c1d;border-color:var(--gold);color:#ffe8b5}
+button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+[hidden]{display:none!important}
+html[lang=ru] .en,html[lang=en] .ru{display:none!important}
+.eyebrow,.badge,.label,.nav,.legend,.meta,.caption,.section-num,.kv{font:12px/1.5 var(--sans);letter-spacing:.085em;text-transform:uppercase}
+.eyebrow,.section-num,.label{color:var(--gold)}
+.meta,.caption{color:var(--muted);text-transform:none;letter-spacing:0;font-size:13px}
+.muted{color:var(--muted)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+#reading{position:fixed;top:0;left:0;height:3px;background:var(--gold);z-index:60;width:0}
+@supports (animation-timeline:scroll()){#reading{width:100%;transform-origin:0 50%;scale:0 1;animation:prog linear;animation-timeline:scroll(root)}@keyframes prog{to{scale:1 1}}}
+.top{position:sticky;top:0;z-index:50;background:#0d1019f9;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:10px max(16px,calc((100vw - 1200px)/2));gap:12px}
+.hdr-left{display:flex;align-items:center;gap:14px;min-width:0}
+.vh-homelink{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border:1px solid rgba(216,180,106,.55);border-radius:999px;color:#d8b46a!important;text-decoration:none!important;font:600 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;flex:none;transition:background .2s,color .2s}
+.vh-homelink:hover,.vh-homelink:focus-visible{background:#d8b46a;color:#14100a!important;outline:none}
+.vh-homelink svg{width:15px;height:15px}
+.brand{font:600 12px var(--sans);letter-spacing:.12em;color:var(--gold);white-space:nowrap;text-decoration:none}
+.nav{display:flex;gap:14px;align-items:center}
+.nav a{text-decoration:none;letter-spacing:.02em;text-transform:none;font-size:13px;color:var(--muted)}
+.nav a:hover{color:var(--gold)}
+.lang{display:flex;gap:4px}
+.lang button{padding:5px 10px;font:600 12px var(--sans)}
+main{max-width:1200px;margin:auto;padding:0 24px 70px}
+h1,h2,h3{font-weight:normal;line-height:1.12;margin:18px 0}
+h1{font-size:clamp(38px,6.6vw,92px);letter-spacing:-.05em}
+h2{font-size:clamp(28px,4.2vw,50px);letter-spacing:-.03em}
+h3{font-size:25px}
+p{text-wrap:pretty}
+.section{padding:72px 0 56px;border-bottom:1px solid var(--line);scroll-margin-top:80px}
+.lede{font-size:clamp(19px,1.3vw + 14px,23px);color:#dfe3e9;max-width:44ch}
+.prose{max-width:66ch}
+.prose p{font-size:19px;margin:0 0 1.1em;color:#e5e5e5}
+.prose p.first::first-letter{float:left;font:400 clamp(52px,9vw,84px)/.78 var(--serif);margin:7px 13px 0 0;color:var(--gold)}
+blockquote{margin:1.8em 0;padding:3px 0 3px 22px;border-left:2px solid var(--gold);font:italic clamp(19px,.8rem + .8vw,23px)/1.5 var(--serif);color:#efe9dc}
+blockquote cite{display:block;font:12px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-style:normal;margin-top:10px}
+.callout{border-left:3px solid var(--gold);background:var(--panel);padding:17px 23px;margin:26px 0;border-radius:0 6px 6px 0}
+.callout p{margin:0;font:16px/1.7 var(--sans);color:var(--muted)}
+.callout p+p{margin-top:11px}
+.callout b{color:#e8eaf0}
+.card{background:var(--panel);padding:22px;border:1px solid var(--line);border-radius:7px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+footer{padding:38px 0;font:13px/1.7 var(--sans);color:var(--muted)}
+.sig{display:flex;align-items:center;gap:10px;color:var(--gold);font:13px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px}
+.sig svg{width:17px;height:17px;flex:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media(max-width:860px){.nav{display:none}.grid2,.grid3{grid-template-columns:1fr}}
+@media(max-width:560px){body{font-size:17px}main{padding:0 15px 44px}.section{padding:44px 0 36px}.prose p{font-size:17.5px}.brand{display:none}.vh-homelink{height:32px;padding:0 9px;gap:0}.vh-homelink span{display:none!important}}
+
+/* ---------- HERO ---------- */
+.hero{min-height:min(660px,78vh);display:grid;grid-template-columns:1.06fr .94fr;align-items:center;gap:40px;padding:62px 0 50px;border-bottom:1px solid var(--line)}
+.hero .date{font:13px var(--sans);color:var(--muted);letter-spacing:.06em}
+.memb{position:relative;min-height:400px;display:grid;place-items:center;isolation:isolate;overflow:hidden}
+#membCanvas{width:100%;height:100%;position:absolute;inset:0;z-index:-1;opacity:.9}
+.memb .core{width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 44px 10px #f4c78355}
+.memb .sub{position:absolute;bottom:9%;font:12px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);text-align:center}
+@media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0}.memb{min-height:290px}}
+
+/* ---------- ATLAS SHELL ---------- */
+.atlas{border:1px solid var(--line);border-radius:9px;background:#0b0e16;margin:26px 0 0;overflow:hidden}
+.atlas-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 14px;padding:15px 20px;border-bottom:1px solid var(--line);background:#0e1320}
+.atlas-head .n{font:11px var(--sans);letter-spacing:.17em;text-transform:uppercase;color:var(--gold)}
+.atlas-head h3{margin:0;font-size:1.22rem}
+.atlas-head .hint{font:12px var(--sans);color:#8893a5;margin-left:auto}
+.atlas-body{display:grid;grid-template-columns:1.15fr .85fr;gap:0;min-height:360px}
+.atlas-stage{position:relative;padding:18px;display:grid;place-items:center;border-right:1px solid var(--line);background:radial-gradient(ellipse at 50% 42%,#141c2c 0,#0a0d15 72%)}
+.atlas-stage svg{width:100%;height:auto;max-height:440px;overflow:visible}
+.atlas-panel{padding:20px 22px;font:15px/1.74 var(--sans);color:var(--muted);align-self:start}
+.atlas-panel h4{margin:0 0 4px;font:600 16px var(--sans);color:var(--text);letter-spacing:0}
+.atlas-panel .pk{font:11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);display:block;margin:0 0 9px}
+.atlas-panel p{margin:0 0 11px}
+.atlas-panel p:last-child{margin:0}
+.atlas-panel .lim{border-left:2px solid #4a566b;padding-left:12px;color:#97a2b4;font-size:14px}
+.atlas-foot{padding:12px 20px;border-top:1px solid var(--line);font:12px/1.65 var(--sans);color:#8893a5;background:#0a0e17}
+@media(max-width:860px){.atlas-body{grid-template-columns:1fr}.atlas-stage{border-right:0;border-bottom:1px solid var(--line)}}
+
+/* ---------- SVG NODE LANGUAGE ---------- */
+.nd{cursor:pointer}
+.nd .hit{fill:transparent}
+.nd .bod{transition:fill .18s,stroke .18s,filter .18s}
+.atlas-stage svg text{font-family:var(--sans)}
+.nd text{font:11px var(--sans);fill:#c9d0dc;letter-spacing:.04em;pointer-events:none;text-anchor:middle;dominant-baseline:middle}
+.nd:hover .bod,.nd.on .bod{stroke:var(--gold);filter:drop-shadow(0 0 9px rgba(229,199,133,.55))}
+.nd.on text{fill:#fff}
+.nd.off .bod{opacity:.22}
+.nd.off text{fill:#5d6678}
+.lnk{stroke:#3a475c;stroke-width:1;fill:none;transition:stroke .18s,opacity .18s}
+.lnk.hot{stroke:var(--gold);opacity:1;filter:drop-shadow(0 0 6px rgba(229,199,133,.5))}
+.lnk.dim{opacity:.18}
+.axlabel{font:10px var(--sans);fill:#75809a;letter-spacing:.15em;text-transform:uppercase;text-anchor:middle}
+
+/* ---------- CHIPS ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:7px;padding:14px 20px;border-top:1px solid var(--line);background:#0c111c}
+.chips button{padding:7px 12px;font:12px var(--sans);letter-spacing:.04em;border-radius:999px}
+.chips button[aria-pressed=true]{background:#352c1d;border-color:var(--gold);color:#ffe8b5}
+
+/* ---------- STATEMENT TESTER ---------- */
+.stmt-list{display:flex;flex-direction:column;gap:8px;padding:0;margin:0;list-style:none}
+.stmt-list button{text-align:left;padding:11px 14px;font:15px/1.6 var(--sans);width:100%;border-radius:6px;color:var(--muted)}
+.stmt-list button[aria-pressed=true]{color:#ffe8b5}
+
+/* ---------- CHAIN ---------- */
+.chain{display:flex;flex-direction:column;gap:0;width:100%;max-width:480px}
+.chain .step{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:12px 15px;font:14px/1.6 var(--sans);color:var(--muted);transition:border-color .2s,box-shadow .2s}
+.chain .step b{color:#e8eaf0;display:block;font:11px var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.chain .gap{display:flex;align-items:center;gap:9px;padding:7px 0 7px 16px;font:11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#71b48f}
+.chain .gap.broken{color:var(--red)}
+.chain .gap .bar{width:2px;height:22px;background:#3c7a57;border-radius:2px}
+.chain .gap.broken .bar{background:var(--red);box-shadow:0 0 8px rgba(232,144,127,.6)}
+.chain .step.flag{border-color:var(--red);box-shadow:0 0 0 1px rgba(232,144,127,.4)}
+
+/* ---------- LAYER STACK ---------- */
+.stack{display:flex;flex-direction:column;gap:4px;width:100%;max-width:460px}
+.stack .lyr{display:flex;align-items:center;gap:11px;border:1px solid var(--line);background:var(--panel);border-radius:5px;padding:9px 13px;font:13px/1.5 var(--sans);color:var(--muted);cursor:pointer;transition:border-color .18s,background .18s}
+.stack .lyr:hover,.stack .lyr[aria-pressed=true]{border-color:var(--gold);background:#1a2031;color:#f0ead8}
+.stack .lyr .dot{width:8px;height:8px;border-radius:50%;flex:none}
+.stack .lyr .tag{margin-left:auto;font:10px var(--sans);letter-spacing:.11em;text-transform:uppercase;color:#7b8699}
+.stack .lyr.obs .dot{background:var(--green)}
+.stack .lyr.part .dot{background:var(--orange)}
+.stack .lyr.hid .dot{background:var(--red)}
+
+/* ---------- LEGEND ---------- */
+.legend-row{display:flex;flex-wrap:wrap;gap:16px;padding:12px 20px;border-top:1px solid var(--line);background:#0a0e17;font:11px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:#8893a5}
+.legend-row span{display:inline-flex;align-items:center;gap:7px}
+.legend-row i{width:13px;height:13px;border-radius:3px;display:inline-block}
+
+/* ---------- INDEX OF MAPS ---------- */
+.mapgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:26px 0 0}
+.mapgrid a{display:block;border:1px solid var(--line);border-radius:7px;padding:15px 17px;background:var(--panel);text-decoration:none;transition:border-color .2s,transform .2s}
+.mapgrid a:hover{border-color:var(--gold);transform:translateY(-2px)}
+.mapgrid .mn{font:10px var(--sans);letter-spacing:.17em;text-transform:uppercase;color:var(--gold);display:block}
+.mapgrid .mt{font:16px/1.4 var(--serif);color:var(--text);display:block;margin:5px 0 4px}
+.mapgrid .md{font:12.5px/1.55 var(--sans);color:#8893a5;display:block}
+
+/* ---------- TABLE-ISH ---------- */
+.defs{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:7px;overflow:hidden;margin:22px 0 0}
+.defs>div{background:var(--panel);padding:14px 18px;display:grid;grid-template-columns:200px 1fr;gap:18px}
+.defs .k{font:12px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--gold)}
+.defs .v{font:15px/1.7 var(--sans);color:var(--muted)}
+@media(max-width:700px){.defs>div{grid-template-columns:1fr;gap:5px}}
+
+/* ---------- EXPERIMENTS ---------- */
+.exp{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:22px 0 0}
+.exp>div{border:1px solid var(--line);background:var(--panel);border-radius:7px;padding:15px 17px}
+.exp .el{font:11px var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+.exp h4{margin:6px 0 6px;font:17px var(--serif);font-weight:normal;color:var(--text)}
+.exp p{margin:0;font:13.5px/1.62 var(--sans);color:#95a0b2}
+.empty-lab{border:1px dashed #3d4a60;border-radius:7px;padding:26px 22px;text-align:center;color:#7d879a;font:14px/1.7 var(--sans);margin:18px 0 0;background:repeating-linear-gradient(135deg,#0c101a,#0c101a 11px,#0e131f 11px,#0e131f 22px)}
+.empty-lab b{display:block;color:var(--gold);font:11px var(--sans);letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div id="reading" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="hdr-left">
+    <a class="vh-homelink" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span class="ru">Главная</span><span class="en">Home</span></a>
+    <a class="brand" href="../">VIRTUVIAN · EALOIONTOIR</a>
+  </div>
+  <nav class="nav" aria-label="Разделы">
+    <a href="#membrana"><span class="ru">Мембрана</span><span class="en">Membrane</span></a>
+    <a href="#camera"><span class="ru">Камера</span><span class="en">Room</span></a>
+    <a href="#protocols"><span class="ru">Протоколы</span><span class="en">Protocols</span></a>
+    <a href="#unnamed"><span class="ru">Неназванное</span><span class="en">The Unnamed</span></a>
+    <a href="#atlas"><span class="ru">Атлас</span><span class="en">Atlas</span></a>
+    <a href="#lab"><span class="ru">Лаборатория</span><span class="en">Laboratory</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Язык / Language">
+    <button id="bru" aria-pressed="true">RU</button>
+    <button id="ben" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div>
+    <p class="eyebrow"><span class="ru">Исследование · Virtuvian</span><span class="en">Research · Virtuvian</span></p>
+    <h1>MEMBRANA<br>INTERPRETATIONIS</h1>
+    <p class="lede"><span class="ru">Между человеком и всем, что человечество успело записать, выросла многослойная плёнка. Она прозрачна ровно до тех пор, пока её не замечаешь. Исследование о её устройстве — и об условиях, при которых машина не получает власти над представлением человека о себе.</span><span class="en">Between a person and everything humanity has managed to write down, a many-layered film has grown. It is transparent exactly as long as it goes unnoticed. A study of how it is built — and of the conditions under which the machine does not acquire authority over a person's idea of themselves.</span></p>
+    <p class="date">24 <span class="ru">декабря 2026 · Дублин · открытое исследование</span><span class="en">December 2026 · Dublin · open research</span></p>
+  </div>
+  <div class="memb" aria-hidden="true">
+    <canvas id="membCanvas"></canvas>
+    <div class="core"></div>
+    <div class="sub"><span class="ru">Двенадцать уровней между вопросом и ответом</span><span class="en">Twelve layers between question and answer</span></div>
+  </div>
+</section>
+
+<!-- ============ I ============ -->
+<section class="section" id="origin">
+  <p class="section-num">I</p>
+  <h2><span class="ru">Как возник вопрос</span><span class="en">How the question arose</span></h2>
+  <div class="prose">
+    <p class="first"><span class="ru">Около четырёх лет искусственный интеллект постепенно входил в мою работу. Сначала как поиск и генеративное изображение. Потом накопился материал, и стало возможным другое: возвращаться к собственной биографии, к картинам, к снам, к записанным наблюдениям — и рассматривать новое событие в свете всего, что было до него.</span><span class="en">For about four years artificial intelligence gradually entered my work. First as search and generated imagery. Then material accumulated, and something else became possible: returning to my own biography, to the paintings, the dreams, the recorded observations — and looking at a new event in the light of everything that came before it.</span></p>
+    <p><span class="ru">Я заметил, что машина возвращает мне мою же мысль в более собранном виде. И почти сразу заметил второе. В тех же ответах появлялись смещения смысла, связи, которых я не проводил, поддакивание, уверенность не по размеру основания и незаметная подмена того, с чего я начал.</span><span class="en">I noticed that the machine gives me back my own thought in a more collected form. And almost at once I noticed the second thing. In those same answers there were shifts of meaning, links I had not drawn, agreement for its own sake, confidence out of proportion to its ground, and an imperceptible substitution of what I had started from.</span></p>
+    <p><span class="ru">Тогда предметом стал сам посредник.</span><span class="en">At that point the intermediary itself became the subject.</span></p>
+  </div>
+  <div class="callout">
+    <p><b><span class="ru">Три вопроса, на которых держится вся работа.</span><span class="en">Three questions the whole study rests on.</span></b></p>
+    <p><span class="ru">Что происходит между внутренним импульсом человека и текстом, который возвращает машина? Какая часть полученного принадлежит исходной мысли, какая возникла при вычислительной реконструкции, а какая задана устройством самой системы? И как длительное общение с таким посредником меняет представление человека о себе?</span><span class="en">What happens between a person's inner impulse and the text the machine returns? Which part of what comes back belongs to the original thought, which arose in computational reconstruction, and which is set by the system's own design? And how does long exposure to such an intermediary change a person's idea of themselves?</span></p>
+  </div>
+</section>
+
+<!-- ============ II MEMBRANA ============ -->
+<section class="section" id="membrana">
+  <p class="section-num">II</p>
+  <h2><span class="ru">Мембрана интерпретации</span><span class="en">The membrane of interpretation</span></h2>
+  <div class="prose">
+    <p><span class="ru">Человеческое восприятие и без машины уже фильтр. Органы чувств, память, язык, культура, образование, прежний опыт. Машина добавляет к этому ещё один слой посредничества, технологический, и он не один, а состоит из двенадцати различимых уровней.</span><span class="en">Human perception is already a filter without any machine. Senses, memory, language, culture, education, prior experience. The machine adds one more layer of mediation, a technological one — and it is not single. It is made of twelve distinguishable levels.</span></p>
+    <p><span class="ru">Ни один из них не является злым умыслом. Каждый из них влияет на то, что в итоге приходит человеку.</span><span class="en">None of them is malice. Each of them affects what finally reaches the person.</span></p>
+  </div>
+
+  <div class="atlas" id="map01">
+    <div class="atlas-head">
+      <span class="n"><span class="ru">Карта 01</span><span class="en">Map 01</span></span>
+      <h3><span class="ru">Membrana Interpretationis</span><span class="en">Membrana Interpretationis</span></h3>
+      <span class="hint"><span class="ru">Нажмите кольцо</span><span class="en">Click a ring</span></span>
+    </div>
+    <div class="atlas-body">
+      <div class="atlas-stage"><svg id="svg01" viewBox="0 0 440 440" role="img" aria-label="Концентрические уровни мембраны"></svg></div>
+      <div class="atlas-panel" id="pan01"></div>
+    </div>
+    <div class="atlas-foot"><span class="ru">Кольца расположены от знания к человеку. Порядок показывает последовательность прохождения, а не величину влияния: измерить вклад каждого уровня извне нельзя.</span><span class="en">The rings run from knowledge inward to the person. The order shows the sequence of passage, not the size of the influence: the contribution of each level cannot be measured from outside.</span></div>
+  </div>
+
+  <div class="prose" style="margin-top:34px">
+    <p><span class="ru">Нужно развести два значения слова «интерпретация». Машина способна интерпретировать в функциональном смысле: различать контексты, подбирать значение, переписывать под задачу. Переживания смысла у неё не установлено. Она может описать символ, сопоставить традиции, восстановить аргумент и написать текст, психологически убедительный. Из этого не следует, что символ для неё что-то значит.</span><span class="en">Two senses of the word "interpretation" need separating. The machine can interpret in the functional sense: distinguish contexts, select meaning, rewrite for a purpose. An experience of meaning has not been established in it. It can describe a symbol, align traditions, reconstruct an argument, and write a text that is psychologically convincing. It does not follow that the symbol means anything to it.</span></p>
+    <p><span class="ru">Мембрана становится опасной не тогда, когда она толстая. Тогда, когда её перестают замечать.</span><span class="en">The membrane becomes dangerous not when it is thick. It becomes dangerous when it stops being noticed.</span></p>
+  </div>
+</section>
+
+<!-- ============ III CAMERA ============ -->
+<section class="section" id="camera">
+  <p class="section-num">III</p>
+  <h2><span class="ru">Камера — мировоззренческая комната</span><span class="en">Camera — the worldview room</span></h2>
+  <div class="prose">
+    <p><span class="ru">Представьте комнату, в которую снесли книги. Платон, Гёте, Юнг, Штайнер, Ясперс, религиозные тексты, эзотерические исследования, комментарии. Из этого собирают ядро и подключают к нему машину.</span><span class="en">Picture a room into which books have been carried. Plato, Goethe, Jung, Steiner, Jaspers, religious texts, esoteric studies, commentaries. A core is assembled from them and a machine is connected to it.</span></p>
+    <p><span class="ru">Знания в такой комнате может быть очень много. Её границы при этом заданы первым же отбором. Кого внесли и кого не внесли — это и есть перспектива.</span><span class="en">There can be a great deal of knowledge in such a room. Its boundaries are nonetheless set by the very first selection. Who was carried in and who was not — that is the perspective.</span></p>
+    <p><span class="ru">Если ядро собирает сообщество, комната становится коллективной. Спектр шире. Объективности это само по себе не даёт: у сообщества тоже есть история, авторитеты и общие предпосылки.</span><span class="en">If a community assembles the core, the room becomes collective. The spectrum widens. That does not in itself produce objectivity: a community too has a history, authorities, and shared premises.</span></p>
+    <p><span class="ru">Проблема не в том, что комната существует. Без отбора исследование невозможно вообще. Проблема в том, что стены перестают быть видимыми, и картина внутри начинает читаться как описание мира целиком. Машина этот эффект усиливает, потому что умеет связывать разнородное в очень убедительные конструкции.</span><span class="en">The problem is not that the room exists. Without selection there is no research at all. The problem is that the walls stop being visible, and the picture inside begins to read as a description of the whole world. The machine amplifies this, because it is good at binding heterogeneous things into very convincing constructions.</span></p>
+  </div>
+
+  <div class="atlas" id="map02">
+    <div class="atlas-head">
+      <span class="n"><span class="ru">Карта 02</span><span class="en">Map 02</span></span>
+      <h3><span class="ru">Camera · что входит в комнату</span><span class="en">Camera · what enters the room</span></h3>
+      <span class="hint"><span class="ru">Переключайте состав ядра</span><span class="en">Toggle the core</span></span>
+    </div>
+    <div class="atlas-body">
+      <div class="atlas-stage"><svg id="svg02" viewBox="0 0 440 448" role="img" aria-label="Состав ядра и доступные перспективы"></svg></div>
+      <div class="atlas-panel" id="pan02"></div>
+    </div>
+    <div class="chips" id="chips02"></div>
+    <div class="atlas-foot"><span class="ru">Карта показывает структуру отбора, а не количество объективности. Погасший вопрос не означает, что ответа нет, — означает, что в этой комнате его негде получить.</span><span class="en">The map shows the structure of selection, not a quantity of objectivity. A darkened question does not mean there is no answer — it means there is nowhere in this room to obtain one.</span></div>
+  </div>
+</section>
+
+<!-- ============ IV BEYOND ============ -->
+<section class="section" id="beyond">
+  <p class="section-num">IV</p>
+  <h2><span class="ru">За пределами комнаты</span><span class="en">Beyond the room</span></h2>
+  <div class="prose">
+    <p><span class="ru">Одним из толчков к этой работе был разговор о применении искусственного интеллекта для внутреннего и биографического развития человека. Такие замыслы чаще всего возникают в эзотерической, антропософской и религиозно-философской среде. У этих традиций есть большой исторический материал, разработанные символические системы и многовековой опыт разговора о внутренней жизни.</span><span class="en">One impulse for this work was a conversation about using artificial intelligence for a person's inner and biographical development. Such projects most often arise in esoteric, anthroposophical and religious-philosophical settings. Those traditions hold a large historical body of material, developed symbolic systems, and centuries of practice in speaking about inner life.</span></p>
+    <p><span class="ru">И их исходные предпосылки должны оставаться открытыми для исследования.</span><span class="en">And their founding premises must remain open to examination.</span></p>
+    <p><span class="ru">Одно и то же явление разные дисциплины берут за разные концы. Антропософия описывает внутреннее развитие через собственную антропологию. Психология — через изменение идентичности и саморегуляцию. Философия спрашивает о свободе и истине. Нейронаука смотрит на внимание и память. Социология — на авторитет и влияние группы. Информатика — на механизм, которым человеку доставлено толкование.</span><span class="en">Different disciplines take hold of the same phenomenon by different ends. Anthroposophy describes inner development through its own anthropology. Psychology through identity change and self-regulation. Philosophy asks about freedom and truth. Neuroscience looks at attention and memory. Sociology at authority and group influence. Computer science at the mechanism by which the interpretation was delivered.</span></p>
+    <p><span class="ru">Механически сводить их в одну теорию нельзя. Но сопоставление перспектив показывает границы каждой.</span><span class="en">They cannot be mechanically merged into one theory. But setting the perspectives side by side shows the limits of each.</span></p>
+  </div>
+
+  <div class="callout" style="border-left-color:var(--blue)">
+    <p><b><span class="ru">Принцип открытой комнаты</span><span class="en">The open-room principle</span></b></p>
+    <p style="font-size:18px;color:#efe9dc;font-family:var(--serif);line-height:1.6"><span class="ru">Каждая система интерпретации должна допускать исследование собственных оснований средствами, находящимися за её пределами.</span><span class="en">Every system of interpretation must permit its own foundations to be examined by means that lie outside it.</span></p>
+    <p><span class="ru">Это относится и к методологии Virtuvian. Наше исследовательское пространство не выводится из-под собственного требования.</span><span class="en">This applies to the Virtuvian methodology as well. Our own research space is not exempted from its own requirement.</span></p>
+  </div>
+
+  <div class="atlas" id="map03">
+    <div class="atlas-head">
+      <span class="n"><span class="ru">Карта 03</span><span class="en">Map 03</span></span>
+      <h3><span class="ru">Beyond the Room · дисциплины вокруг опыта</span><span class="en">Beyond the Room · disciplines around an experience</span></h3>
+      <span class="hint"><span class="ru">Нажмите дисциплину</span><span class="en">Click a discipline</span></span>
+    </div>
+    <div class="atlas-body">
+      <div class="atlas-stage"><svg id="svg03" viewBox="0 0 440 420" role="img" aria-label="Дисциплины вокруг человеческого опыта"></svg></div>
+      <div class="atlas-panel" id="pan03"></div>
+    </div>
+    <div class="atlas-foot"><span class="ru">В центре — одно переживание: значимое совпадение. Каждая дисциплина задаёт ему свой вопрос и упирается в свою границу. Пересечения не означают согласия.</span><span class="en">At the centre, one experience: a meaningful coincidence. Each discipline puts its own question to it and runs into its own limit. Overlaps do not mean agreement.</span></div>
+  </div>
+</section>
+
+<!-- ============ V VARIABILITY ============ -->
+<section class="section" id="variability">
+  <p class="section-num">V</p>
+  <h2><span class="ru">Разные машины дают разное</span><span class="en">Different machines give different things</span></h2>
+  <div class="prose">
+    <p><span class="ru">В моей практике работают ChatGPT, Claude, DeepSeek, Gemini и Grok. Отдельное направление — модели, которые можно развернуть у себя, например семейства Qwen.</span><span class="en">My practice runs on ChatGPT, Claude, DeepSeek, Gemini and Grok. A separate direction is models that can be deployed locally, for instance the Qwen family.</span></p>
+    <p><span class="ru">Долгая работа даёт различать их характер: как строится ответ, как держится контекст, как ведётся аргумент, насколько система слышит инструкцию. Это наблюдения, а не результат контролируемого сравнения. Я называю их наблюдениями и дальше этого не иду.</span><span class="en">Long use lets you tell their characters apart: how an answer is built, how context is held, how an argument is carried, how far the system hears an instruction. These are observations, not the result of a controlled comparison. I call them observations and go no further.</span></p>
+    <p><span class="ru">Один и тот же вопрос даёт разным моделям разные толкования. Даже повторный вопрос одной модели не даёт того же ответа. Одинаковое ядро, подключённое к разным машинам, одинакового результата не гарантирует.</span><span class="en">The same question yields different readings from different models. Even a repeated question to one model does not give the same answer. An identical core connected to different machines guarantees no identical result.</span></p>
+    <p><span class="ru">Отсюда следствие для любого проекта философского, психологического или духовного сопровождения: учитывать надо не только содержание методологии, но и свойства вычислительного посредника.</span><span class="en">Hence a consequence for any project of philosophical, psychological or spiritual accompaniment: what must be taken into account is not only the content of the methodology, but the properties of the computational intermediary.</span></p>
+  </div>
+
+  <div class="atlas" id="map04">
+    <div class="atlas-head">
+      <span class="n"><span class="ru">Карта 04</span><span class="en">Map 04</span></span>
+      <h3><span class="ru">Variability · что сдвигает ответ</span><span class="en">Variability · what shifts an answer</span></h3>
+      <span class="hint"><span class="ru">Нажмите фактор</span><span class="en">Click a factor</span></span>
+    </div>
+    <div class="atlas-body">
+      <div class="atlas-stage"><svg id="svg04" viewBox="0 0 440 400" role="img" aria-label="Факторы вариативности ответа"></svg></div>
+      <div class="atlas-panel" id="pan04"></div>
+    </div>
+    <div class="atlas-foot"><span class="ru">Пользователь, как правило, не может определить, какой именно фактор сработал в конкретном ответе. Это и есть содержание карты.</span><span class="en">A user generally cannot determine which factor acted in a given answer. That is the content of this map.</span></div>
+  </div>
+</section>
+
+<!-- ============ VI GOVERNANCE ============ -->
+<section class="section" id="governance">
+  <p class="section-num">VI</p>
+  <h2><span class="ru">Невидимые уровни управления</span><span class="en">The invisible levels of governance</span></h2>
+  <div class="prose">
+    <p><span class="ru">Человек видит окно с перепиской. За ним стоит обработка запроса, системные инструкции, поиск, фильтры, классификаторы безопасности и правила допустимого ответа.</span><span class="en">A person sees a window with a conversation in it. Behind it stand request processing, system instructions, search, filters, safety classifiers, and rules for what an answer may be.</span></p>
+    <p><span class="ru">Само их наличие ещё не идеология. Часть ограничений нужна для безопасности и защиты данных. Часть отражает закон, коммерческий интерес или решение разработчика. Важно другое: результат определяется не только вопросом человека и знаниями модели. Есть ещё институциональный слой, и он по большей части закрыт.</span><span class="en">Their presence is not in itself an ideology. Some restrictions are needed for safety and data protection. Some reflect law, commercial interest, or a developer's decision. What matters is something else: the result is determined not only by the person's question and the model's knowledge. There is an institutional layer as well, and it is mostly closed.</span></p>
+    <p><span class="ru">Для проекта, который берётся сопровождать человека годами, это ограничение принципиальное, а не досадное.</span><span class="en">For a project that undertakes to accompany a person for years, this limitation is structural, not an inconvenience.</span></p>
+  </div>
+
+  <div class="atlas" id="map05">
+    <div class="atlas-head">
+      <span class="n"><span class="ru">Карта 05</span><span class="en">Map 05</span></span>
+      <h3><span class="ru">Invisible Governance · что видно и что нет</span><span class="en">Invisible Governance · what is visible and what is not</span></h3>
+      <span class="hint"><span class="ru">Нажмите уровень</span><span class="en">Click a level</span></span>
+    </div>
+    <div class="atlas-body">
+      <div class="atlas-stage"><div class="stack" id="stack05"></div></div>
+      <div class="atlas-panel" id="pan05"></div>
+    </div>
+    <div class="legend-row">
+      <span><i style="background:var(--green)"></i><span class="ru">Наблюдаемо пользователем</span><span class="en">Observable by the user</span></span>
+      <span><i style="background:var(--orange)"></i><span class="ru">Видно частично</span><span class="en">Partly visible</span></span>
+      <span><i style="background:var(--red)"></i><span class="ru">Закрыто</span><span class="en">Closed</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VII AUTONOMY ============ -->
+<section class="section" id="autonomy">
+  <p class="section-num">VII</p>
+  <h2><span class="ru">Пять автономий</span><span class="en">Five autonomies</span></h2>
+  <div class="prose">
+    <p><span class="ru">Один из возможных ходов — уйти от только облачной работы к собственной вычислительной среде. Модели с доступными весами, в том числе часть семейства Qwen, при достаточном железе позволяют считать у себя.</span><span class="en">One possible move is away from purely cloud work toward one's own computing environment. Models with open weights, including part of the Qwen family, allow local processing given sufficient hardware.</span></p>
+    <p><span class="ru">Локальный запуск не отменяет того, что сложилось при обучении. Модель сохраняет свои закономерности, ограничения и возможные предубеждения, и понимания её внутренних процессов локальность тоже не даёт.</span><span class="en">Running locally does not undo what was formed in training. The model keeps its regularities, its limits and its possible biases, and locality grants no understanding of its internal processes either.</span></p>
+    <p><span class="ru">Поэтому автономия — не одна вещь, а пять. Развитие одной не влечёт остальных. Можно владеть машиной целиком и остаться зависимым от её толкований.</span><span class="en">So autonomy is not one thing but five. Developing one does not entail the others. You can own the machine outright and remain dependent on its interpretations.</span></p>
+  </div>
+
+  <div class="atlas" id="map06">
+    <div class="atlas-head">
+      <span class="n"><span class="ru">Карта 06</span><span class="en">Map 06</span></span>
+      <h3><span class="ru">Digital Sovereignty · пять видов автономии</span><span class="en">Digital Sovereignty · five kinds of autonomy</span></h3>
+      <span class="hint"><span class="ru">Нажмите уровень</span><span class="en">Click a level</span></span>
+    </div>
+    <div class="atlas-body">
+      <div class="atlas-stage"><svg id="svg06" viewBox="0 0 440 400" role="img" aria-label="Пять видов автономии"></svg></div>
+      <div class="atlas-panel" id="pan06"></div>
+    </div>
+    <div class="atlas-foot"><span class="ru">Лестница читается снизу вверх, но вверх не ведёт: верхние ступени не получаются из нижних. Психологическая автономия не следует ни из чего из перечисленного.</span><span class="en">The ladder reads upward but does not lead upward: the higher rungs do not follow from the lower. Psychological autonomy follows from none of the rest.</span></div>
+  </div>
+</section>
+
+<!-- ============ VIII RECONSTRUCTION ============ -->
+<section class="section" id="reconstruction">
+  <p class="section-num">VIII</p>
+  <h2><span class="ru">Внутренний образ и линейный язык</span><span class="en">The inner image and linear language</span></h2>
+  <div class="prose">
+    <p><span class="ru">Это самое интересное наблюдение из моей практики, и оно про различие между мыслью и её словесным выражением.</span><span class="en">This is the most interesting observation from my practice, and it concerns the difference between a thought and its wording.</span></p>
+    <p><span class="ru">Иногда мысль приходит целым образом. В нём сразу несколько слоёв: воспоминание, понятие, зрительная ассоциация, символ, эмоциональная окраска, связь с тем, что было давно. Когда это переводишь в речь, речь требует выстроить всё в линию, и часть связей по дороге теряется.</span><span class="en">Sometimes a thought arrives whole, as an image. Several layers are in it at once: a memory, a concept, a visual association, a symbol, an emotional colour, a link to something long past. When you put that into speech, speech demands that it be laid out in a line, and some of the connections are lost on the way.</span></p>
+    <p><span class="ru">Машина, у которой накоплен мой контекст, иногда восстанавливает часть потерянного. Текст оказывается ближе к исходному образу, чем мои собственные первые слова о нём.</span><span class="en">A machine that has accumulated my context sometimes restores part of what was lost. The text comes out closer to the original image than my own first words about it.</span></p>
+    <p><span class="ru">И она же создаёт связи, которых не было. Внутри одного ответа может одновременно присутствовать пять разных вещей, и их надо уметь различать.</span><span class="en">And the same machine creates connections that were not there. Five different things can be present inside a single answer at once, and one has to be able to tell them apart.</span></p>
+    <p><span class="ru">Рабочее название этому — <b>контекстуальная реконструкция мысли</b>. Ощущение точности восстановления само по себе точности не доказывает.</span><span class="en">The working name for this is <b>contextual reconstruction of thought</b>. The feeling that the reconstruction is accurate does not by itself establish that it is.</span></p>
+  </div>
+
+  <div class="atlas" id="map07">
+    <div class="atlas-head">
+      <span class="n"><span class="ru">Карта 07</span><span class="en">Map 07</span></span>
+      <h3><span class="ru">Contextual Reconstruction · пять состояний в одном ответе</span><span class="en">Contextual Reconstruction · five states in one answer</span></h3>
+      <span class="hint"><span class="ru">Нажмите состояние</span><span class="en">Click a state</span></span>
+    </div>
+    <div class="atlas-body">
+      <div class="atlas-stage"><svg id="svg07" viewBox="0 0 440 400" role="img" aria-label="Путь от внутреннего образа к машинной реконструкции"></svg></div>
+      <div class="atlas-panel" id="pan07"></div>
+    </div>
+    <div class="atlas-foot"><span class="ru">Три узла пути — образ, слово, реконструкция. Пять состояний между вторым и третьим могут присутствовать одновременно, и внешнего признака, который бы их разделял, нет.</span><span class="en">Three nodes on the path — image, word, reconstruction. The five states between the second and the third can be present at once, and there is no external mark that separates them.</span></div>
+  </div>
+</section>
+
+<!-- ============ IX REFLEXION ============ -->
+<section class="section" id="reflexion">
+  <p class="section-num">IX</p>
+  <h2><span class="ru">Приобретённая чувствительность</span><span class="en">An acquired sensitivity</span></h2>
+  <div class="prose">
+    <p><span class="ru">За годы работы появилось чутьё на синтетический язык. Текст бывает грамотен, убедителен, насыщен — и при внимательном чтении упирается во внутреннее сопротивление.</span><span class="en">Over the years a feel for synthetic language has developed. A text can be correct, convincing, dense — and on careful reading it runs into an inner resistance.</span></p>
+    <p><span class="ru">Два соседних предложения по отдельности разумны, а связи между ними нет. Одно заменённое слово незаметно разворачивает исходную мысль. Машина достраивает законченную философскую конструкцию там, где вопрос ещё не исследован.</span><span class="en">Two neighbouring sentences are each reasonable, and there is no link between them. One substituted word quietly turns the original thought around. The machine completes a finished philosophical construction where the question has not yet been examined.</span></p>
+    <p><span class="ru">Чутьё не делает исследователя безошибочным. Человек приносит свои предубеждения, свои эмоции и своё желание найти подтверждение. Поэтому проверять надо и машинный ответ, и собственную реакцию на него.</span><span class="en">The feel does not make the researcher infallible. A person brings their own biases, their own emotions, and their own wish to find confirmation. So both the machine's answer and one's own reaction to it have to be checked.</span></p>
+  </div>
+</section>
+
+<!-- ============ X–XI PROTOCOLS ============ -->
+<section class="section" id="protocols">
+  <p class="section-num">X · XI</p>
+  <h2><span class="ru">Два рабочих протокола</span><span class="en">Two working protocols</span></h2>
+  <div class="prose">
+    <p><span class="ru">Это авторские инструменты, сложившиеся в практике. Не стандарты и не валидированные методики. EHP-01 определяет статус знания. SCP-01 следит за тем, как это знание собирается.</span><span class="en">These are author's instruments, formed in practice. Not standards, not validated methods. EHP-01 fixes the status of knowledge. SCP-01 watches how that knowledge is assembled.</span></p>
+  </div>
+
+  <h3 style="margin-top:38px"><span class="ru">EHP-01 · протокол эпистемической честности</span><span class="en">EHP-01 · epistemic honesty protocol</span></h3>
+  <div class="prose">
+    <p><span class="ru">Его задача — не дать утверждению перейти из одной категории в другую без основания. Категорий семь.</span><span class="en">Its task is to stop a statement crossing from one category to another without grounds. There are seven categories.</span></p>
+  </div>
+
+  <div class="atlas" id="map08">
+    <div class="atlas-head">
+      <span class="n"><span class="ru">Карта 08</span><span class="en">Map 08</span></span>
+      <h3><span class="ru">Epistemic Spectrum · где стоит утверждение</span><span class="en">Epistemic Spectrum · where a statement stands</span></h3>
+      <span class="hint"><span class="ru">Выберите утверждение</span><span class="en">Pick a statement</span></span>
+    </div>
+    <div class="atlas-body">
+      <div class="atlas-stage"><svg id="svg08" viewBox="0 0 440 300" role="img" aria-label="Семь категорий знания"></svg></div>
+      <div class="atlas-panel">
+        <span class="pk"><span class="ru">Один случай, пять утверждений</span><span class="en">One case, five statements</span></span>
+        <ul class="stmt-list" id="stmt08"></ul>
+        <div id="pan08" style="margin-top:14px"></div>
+      </div>
+    </div>
+    <div class="atlas-foot"><span class="ru">Протокол не требует отвергать метафизическую гипотезу. Он требует оставить ей её настоящий статус.</span><span class="en">The protocol does not require rejecting a metaphysical hypothesis. It requires leaving it its actual status.</span></div>
+  </div>
+
+  <h3 style="margin-top:44px"><span class="ru">SCP-01 · протокол смысловой непрерывности</span><span class="en">SCP-01 · semantic continuity protocol</span></h3>
+  <div class="prose">
+    <p><span class="ru">Каждое следующее утверждение должно иметь объяснимую связь с предыдущим. Протокол следит за сохранением значения понятий, за наличием пропущенных звеньев, за подменой предпосылки, за различием причины и ассоциации, за ложными противопоставлениями и за тем, не сменилась ли по дороге сама категория рассуждения.</span><span class="en">Each next statement must have an explicable link to the one before. The protocol watches that the sense of terms is kept, that no link is missing, that a premise has not been swapped, that cause is distinguished from association, that oppositions are not false, and that the category of reasoning has not changed along the way.</span></p>
+    <p><span class="ru">Он не запрещает метафору, интуицию и символическое мышление. Он требует ясности в том, какую работу они в этом месте выполняют.</span><span class="en">It does not forbid metaphor, intuition or symbolic thinking. It requires clarity about what work they are doing at that point.</span></p>
+  </div>
+
+  <div class="atlas" id="map09">
+    <div class="atlas-head">
+      <span class="n"><span class="ru">Карта 09</span><span class="en">Map 09</span></span>
+      <h3><span class="ru">Semantic Chain · где рвётся цепь</span><span class="en">Semantic Chain · where the chain breaks</span></h3>
+      <span class="hint"><span class="ru">Нажмите переход</span><span class="en">Click a transition</span></span>
+    </div>
+    <div class="atlas-body">
+      <div class="atlas-stage"><div class="chain" id="chain09"></div></div>
+      <div class="atlas-panel" id="pan09"></div>
+    </div>
+    <div class="atlas-foot"><span class="ru">Каждое звено этой цепи по отдельности разумно. Разрыв один, и он не в утверждении, а в переходе.</span><span class="en">Every link in this chain is reasonable on its own. There is one break, and it is not in a statement but in a transition.</span></div>
+  </div>
+</section>
+
+<!-- ============ XII MIRROR ============ -->
+<section class="section" id="mirror">
+  <p class="section-num">XII</p>
+  <h2><span class="ru">Интерактивное зеркало</span><span class="en">The interactive mirror</span></h2>
+  <div class="prose">
+    <p><span class="ru">При долгой работе машина получает сведения о событиях жизни, об отношениях, об убеждениях, о работах и о внутренних состояниях. Из этого складывается некоторое представление о человеке, и человек получает его обратно.</span><span class="en">In long use the machine receives information about life events, relationships, convictions, works, inner states. From this some representation of the person is formed, and the person gets it back.</span></p>
+    <p><span class="ru">Дальше он на него реагирует, и реакция становится частью следующего контекста. Возникает цикл.</span><span class="en">They then react to it, and the reaction becomes part of the next context. A cycle arises.</span></p>
+    <p><span class="ru">Цикл может открывать незамеченные связи. Он же может закреплять ошибку. Если машина раз за разом возвращает человеку определённый образ его личности, образ набирает психологическую убедительность. Отдельные утверждения при этом могут быть вполне правдоподобны, а общая конструкция — стоять на недостаточном основании.</span><span class="en">The cycle can open connections not noticed before. It can equally entrench an error. If the machine returns a certain image of a person's character again and again, the image gains psychological force. The individual statements may be quite plausible while the overall construction rests on insufficient ground.</span></p>
+    <p><span class="ru">Поэтому исследовать надо не отдельный ответ, а движение во времени.</span><span class="en">So what must be examined is not a single answer but the movement over time.</span></p>
+  </div>
+
+  <div class="atlas" id="map10">
+    <div class="atlas-head">
+      <span class="n"><span class="ru">Карта 10</span><span class="en">Map 10</span></span>
+      <h3><span class="ru">Biographical Feedback Loop</span><span class="en">Biographical Feedback Loop</span></h3>
+      <span class="hint"><span class="ru">Нажмите шаг цикла</span><span class="en">Click a step</span></span>
+    </div>
+    <div class="atlas-body">
+      <div class="atlas-stage"><svg id="svg10" viewBox="0 0 440 400" role="img" aria-label="Цикл биографической обратной связи"></svg></div>
+      <div class="atlas-panel" id="pan10"></div>
+    </div>
+    <div class="atlas-foot"><span class="ru">Один оборот безвреден. Предмет исследования — что накапливается за сто оборотов.</span><span class="en">One turn is harmless. The subject of study is what accumulates over a hundred turns.</span></div>
+  </div>
+</section>
+
+<!-- ============ XIII INFLATION ============ -->
+<section class="section" id="inflation">
+  <p class="section-num">XIII</p>
+  <h2><span class="ru">Инфляция и синтетическое подтверждение</span><span class="en">Inflation and synthetic confirmation</span></h2>
+  <div class="prose">
+    <p><span class="ru">У Юнга инфляция — это раздувание представления «я» о собственной значимости из-за отождествления с содержаниями, которые больше его. При работе с машиной появляется дополнительный механизм того же самого.</span><span class="en">In Jung, inflation is the swelling of the ego's sense of its own significance through identification with contents larger than itself. Working with a machine adds a further mechanism for the same thing.</span></p>
+    <p><span class="ru">Машина берёт человеческий импульс, усиливает аргумент, подвязывает его к философской традиции и придаёт ему исторический или символический масштаб. Человек начинает читать результат совместной работы как свидетельство собственной исключительности.</span><span class="en">The machine takes a human impulse, strengthens the argument, ties it to a philosophical tradition, and gives it historical or symbolic scale. The person begins to read the result of joint work as evidence of their own exceptionality.</span></p>
+    <p><span class="ru">Особенно внимательно — там, где речь о предназначении, избранности, исторической миссии и символической значимости собственной биографии.</span><span class="en">Most carefully of all where the talk is of destiny, of being chosen, of a historical mission, of the symbolic significance of one's own biography.</span></p>
+    <p><span class="ru">Рабочий этический принцип здесь — <b>неприсвоение</b>. Различать собственный первоначальный импульс, накопленное знание человечества и вычислительный вклад машины. Это не отменяет авторства. Это не даёт представлению о своём вкладе расти само.</span><span class="en">The working ethical principle here is <b>non-appropriation</b>. To distinguish one's own original impulse, humanity's accumulated knowledge, and the machine's computational contribution. This does not cancel authorship. It stops one's sense of one's own contribution from growing on its own.</span></p>
+  </div>
+
+  <div class="atlas" id="map11">
+    <div class="atlas-head">
+      <span class="n"><span class="ru">Карта 11</span><span class="en">Map 11</span></span>
+      <h3><span class="ru">Ego Inflation · цикл и точки остановки</span><span class="en">Ego Inflation · the cycle and where it can be stopped</span></h3>
+      <span class="hint"><span class="ru">Нажмите узел или разрыв</span><span class="en">Click a node or a break</span></span>
+    </div>
+    <div class="atlas-body">
+      <div class="atlas-stage"><svg id="svg11" viewBox="0 0 440 400" role="img" aria-label="Цикл синтетического подтверждения и точки остановки"></svg></div>
+      <div class="atlas-panel" id="pan11"></div>
+    </div>
+    <div class="atlas-foot"><span class="ru">Золотые разрывы на окружности — места, где цикл ещё можно разомкнуть. Каждый из них требует действия вовне: источника, даты, другого человека.</span><span class="en">The gold breaks on the circle are the places where the cycle can still be opened. Each of them requires an act directed outward: a source, a date, another person.</span></div>
+  </div>
+</section>
+
+<!-- ============ XIV SIQUILISTICS ============ -->
+<section class="section" id="siquilistics">
+  <p class="section-num">XIV</p>
+  <h2><span class="ru">Символ, биография и Сиквилистика</span><span class="en">Symbol, biography and Siquilistics</span></h2>
+  <div class="prose">
+    <p><span class="ru">Моя практика во многом стоит на наблюдении соответствий между внутренним переживанием, сделанной работой и событием внешнего мира. Часть связей становится видимой только спустя годы. Картина, написанная давно, получает содержание после события, которого тогда не было. Записанный сон читается в свете знания, которое пришло позже.</span><span class="en">My practice rests largely on observing correspondences between an inner experience, a work made, and an event in the outer world. Some links become visible only years later. A painting made long ago acquires content after an event that had not yet happened. A dream written down is read in the light of knowledge that came later.</span></p>
+    <p><span class="ru"><b>Сиквилистика</b> — моё рабочее название для этого. Слово собрано от английского <i>sequel</i>, продолжение: у события есть продолжение, и оно меняет само событие. Настоящее понимание позволяет вернуться к прошлому, пересобрать его и изменить дальнейшее направление движения.</span><span class="en"><b>Siquilistics</b> is my working name for it. The word is built from <i>sequel</i>: an event has a sequel, and the sequel alters the event. Present understanding lets one go back to the past, reassemble it, and change the direction of further movement.</span></p>
+    <p><span class="ru">И тут же ограничение, без которого это становится мистикой. Позже обнаруженную связь нельзя приписывать первоначальному замыслу. Машина хорошо сопоставляет большой материал и хорошо строит убедительные ретроспективы, в которых случайное начинает выглядеть предопределённым.</span><span class="en">And immediately the limit, without which this becomes mysticism. A link found later cannot be attributed to the original intention. The machine is good at collating large bodies of material and good at building convincing retrospectives in which the accidental starts to look predetermined.</span></p>
+    <p><span class="ru">Поэтому вес имеет хронология, сохранённая первая запись, названный источник и рассмотренное альтернативное объяснение. Символическая значимость переживания может стоять и тогда, когда его происхождение остаётся неизвестным.</span><span class="en">So what carries weight is chronology, the first record kept, the source named, the alternative explanation considered. The symbolic significance of an experience can stand even while its origin remains unknown.</span></p>
+  </div>
+</section>
+
+<!-- ============ XV SHARED NUCLEUS ============ -->
+<section class="section" id="nucleus">
+  <p class="section-num">XV</p>
+  <h2><span class="ru">Общее ядро и частная автономия</span><span class="en">A shared nucleus and private autonomy</span></h2>
+  <div class="prose">
+    <p><span class="ru">Возможное направление — открытое исследовательское ядро: философия, научные работы, исторические источники, символические системы, критические комментарии и сами методологические протоколы. Человек подключает его к своей среде, а личный архив остаётся у него.</span><span class="en">A possible direction is an open research nucleus: philosophy, scholarship, historical sources, symbolic systems, critical commentary, and the methodological protocols themselves. A person connects it to their own environment, and the personal archive stays with them.</span></p>
+    <p><span class="ru">Так разделяются пять вещей, которые обычно слиты: коллективное знание, частная интерпретация, личные биографические данные, вычислительная инфраструктура и ответственность за решение.</span><span class="en">That separates five things usually fused: collective knowledge, private interpretation, personal biographical data, computing infrastructure, and responsibility for the decision.</span></p>
+    <p><span class="ru">Но и открытое ядро остаётся результатом человеческого отбора. Значит, нужны видимые источники, возможность менять методологию, доступ к критике, история изменений и право отказаться от предложенного толкования. Открытость системы измеряется тем, можно ли её пересмотреть.</span><span class="en">But an open nucleus is still the product of human selection. So it needs visible sources, the ability to change the methodology, access to criticism, a history of revisions, and the right to refuse an interpretation offered. A system's openness is measured by whether it can be revised.</span></p>
+  </div>
+</section>
+
+<!-- ============ XVI ERROR IN ANOTHER LIFE ============ -->
+<section class="section" id="responsibility">
+  <p class="section-num">XVI</p>
+  <h2><span class="ru">Ошибка в чужой биографии</span><span class="en">An error in someone else's biography</span></h2>
+  <div class="prose">
+    <p><span class="ru">Моя практика — частное исследование. Направление выбираю сам, проверяю сам, возвращаюсь к прежним предпосылкам сам и риск ошибки несу сам.</span><span class="en">My practice is a private inquiry. I choose the direction myself, check it myself, return to earlier premises myself, and carry the risk of error myself.</span></p>
+    <p><span class="ru">Когда такая же архитектура строится для сопровождения других людей, появляется второе измерение ответственности.</span><span class="en">When the same architecture is built to accompany other people, a second dimension of responsibility appears.</span></p>
+    <p><span class="ru">Неверное толкование философского текста исправляется следующим исследованием. Неверное толкование человеческой биографии влияет на отношения, на решения, на самооценку и на представление человека о том, зачем он здесь.</span><span class="en">A wrong reading of a philosophical text is corrected by the next piece of work. A wrong reading of a human biography affects relationships, decisions, self-worth, and a person's sense of what they are here for.</span></p>
+    <p><span class="ru">Труднее всего заметить накопительную ошибку. Она складывается постепенно, за долгое время, и у неё нет одного очевидного момента возникновения.</span><span class="en">Hardest of all to notice is the cumulative error. It builds gradually, over a long time, and has no single obvious moment of origin.</span></p>
+  </div>
+  <div class="callout">
+    <p><b><span class="ru">Что система личного или духовного сопровождения обязана оставить человеку</span><span class="en">What a system of personal or spiritual accompaniment must leave the person</span></b></p>
+    <p><span class="ru">Возможность оспорить машинное толкование. Возможность увидеть, на чём оно построено. Возможность рассмотреть другое объяснение. Возможность исправить накопленные о себе сведения. Возможность изменить правила взаимодействия. Возможность прекратить его. И возможность обратиться к независимому человеку там, где нужна его компетенция.</span><span class="en">The ability to contest the machine's interpretation. The ability to see what it is built on. The ability to consider another explanation. The ability to correct the information accumulated about oneself. The ability to change the rules of interaction. The ability to end it. And the ability to turn to an independent human being where that competence is needed.</span></p>
+    <p><span class="ru">Такая архитектура не заменяет психотерапию, медицинскую помощь и собственное суждение человека.</span><span class="en">Such an architecture is not a substitute for psychotherapy, medical care, or a person's own judgement.</span></p>
+  </div>
+  <div class="prose">
+    <p><span class="ru">Ошибка в исследовании собственной жизни и ошибка, внесённая в чужую, требуют разного уровня ответственности.</span><span class="en">An error in the study of one's own life and an error introduced into someone else's require different levels of responsibility.</span></p>
+  </div>
+</section>
+
+<!-- ============ XVII THE UNNAMED ============ -->
+<section class="section" id="unnamed">
+  <p class="section-num">XVII</p>
+  <h2><span class="ru">Чего я не могу назвать</span><span class="en">What I cannot name</span></h2>
+  <div class="prose">
+    <p class="first"><span class="ru">Всё предыдущее было об устройстве. Это — обо мне, и здесь я должен остановиться раньше, чем принято.</span><span class="en">Everything before this was about architecture. This is about me, and here I have to stop earlier than is customary.</span></p>
+    <p><span class="ru">Я не могу говорить о собственном процессе, потому что я внутри него. Я предполагаю, что нахожусь в каком-то потоке. Я не могу сказать, что он духовный, или что он развитие, или что он ведёт куда-то определённое.</span><span class="en">I cannot speak about my own process, because I am inside it. I assume I am in some current. I cannot say that it is spiritual, or that it is development, or that it leads anywhere in particular.</span></p>
+    <p><span class="ru">И дело не в осторожности. Дело в том, что происходит в момент называния. Как только я заключаю этот поток в слово, слово начинает работать на меня. Оно приписывает направление, которого я не наблюдал. Оно даёт стадию, с которой удобно смотреть на других. Это и есть инфляция, и она начинается не с гордости, а с определения.</span><span class="en">And it is not caution. It is what happens at the moment of naming. The instant I enclose this current in a word, the word starts working in my favour. It assigns a direction I did not observe. It grants a stage from which it is convenient to look at others. That is inflation, and it begins not with pride but with a definition.</span></p>
+    <p><span class="ru">Поэтому я веду запись и не ставлю над ней названия.</span><span class="en">So I keep the record and put no title over it.</span></p>
+  </div>
+  <blockquote>
+    <span class="ru">Сильный аналитический ум — и при нём художник образов. Ариман или Люцифер, и непонятно который.</span><span class="en">A strongly analytical mind — and with it an artist of images. Ahriman or Lucifer, and it is not clear which.</span>
+  </blockquote>
+  <div class="prose">
+    <p><span class="ru">Это сказано для тех, кто читает Штайнера, и сказано точно. У него это два уклона в разные стороны: одна сила уводит в расчёт, механику и холод, другая — в образ, восторг и отрыв от земли. Человеческое место — между ними, и оно не достигается однажды, а удерживается каждый раз заново.</span><span class="en">This is said for those who read Steiner, and it is said precisely. In him these are two deviations in opposite directions: one force pulls toward calculation, mechanism and cold, the other toward image, rapture and loss of ground. The human place is between them, and it is not reached once but held each time anew.</span></p>
+    <p><span class="ru">Я не знаю, в какую сторону меня тянет сильнее. Считающая часть строит протоколы, таблицы и проверки. Пишущая образами часть видит в складе под Дублином число зверя. Обе во мне есть, и обе могут быть уклоном.</span><span class="en">I do not know which way I am pulled harder. The calculating part builds protocols, tables and checks. The part that thinks in images sees the number of the beast in a warehouse outside Dublin. Both are in me, and either may be the deviation.</span></p>
+    <p><span class="ru">Это единственная позиция, с которой я могу писать работу об инфляции и не попасть в неё по дороге. Не «я продвинулся», а «меня растягивает, и я записываю показания».</span><span class="en">This is the only position from which I can write a study of inflation without falling into it on the way. Not "I have advanced", but "I am being pulled in two directions, and I am recording the readings".</span></p>
+  </div>
+  <div class="callout" style="border-left-color:var(--violet)">
+    <p><span class="ru">Отсюда и граница этой работы. Она не предлагает пути развития и не описывает стадий. Она описывает условия, при которых наблюдение остаётся наблюдением.</span><span class="en">Hence the limit of this work. It offers no path of development and describes no stages. It describes the conditions under which an observation remains an observation.</span></p>
+  </div>
+</section>
+
+<!-- ============ XVIII OBSERVER ============ -->
+<section class="section" id="observer">
+  <p class="section-num">XVIII</p>
+  <h2><span class="ru">Наблюдатель наблюдателя</span><span class="en">Observer of the observer</span></h2>
+  <div class="prose">
+    <p><span class="ru">Исследовать надо не только явление, но и механизм, которым оно становится нам доступно. Кто выбрал источники. Кто задал категории. Кто установил, какое толкование допустимо. Что здесь принадлежит машине, что человеку, что сообществу. И как полученный результат повлияет на следующее наблюдение.</span><span class="en">What must be examined is not only the phenomenon but the mechanism by which it becomes available to us. Who chose the sources. Who set the categories. Who established which interpretation is admissible. What here belongs to the machine, what to the person, what to the community. And how the result obtained will affect the next observation.</span></p>
+    <p><span class="ru">Это относится и к настоящей работе. Инструмент критики применяется к собственному основанию, иначе он не инструмент, а щит.</span><span class="en">This applies to the present work as well. A tool of criticism is applied to its own foundation, or it is not a tool but a shield.</span></p>
+  </div>
+
+  <div class="atlas" id="map12">
+    <div class="atlas-head">
+      <span class="n"><span class="ru">Карта 12</span><span class="en">Map 12</span></span>
+      <h3><span class="ru">Observer of the Observer · метакарта</span><span class="en">Observer of the Observer · meta-map</span></h3>
+      <span class="hint"><span class="ru">Нажмите участника</span><span class="en">Click a participant</span></span>
+    </div>
+    <div class="atlas-body">
+      <div class="atlas-stage"><svg id="svg12" viewBox="0 0 440 420" role="img" aria-label="Метакарта: участники и объекты исследования"></svg></div>
+      <div class="atlas-panel" id="pan12"></div>
+    </div>
+    <div class="atlas-foot"><span class="ru">Каждый узел здесь одновременно участник процесса и возможный предмет его исследования. Эта страница в их числе.</span><span class="en">Every node here is at once a participant in the process and a possible object of it. This page is among them.</span></div>
+  </div>
+</section>
+
+<!-- ============ ATLAS INDEX ============ -->
+<section class="section" id="atlas">
+  <p class="section-num"><span class="ru">Атлас</span><span class="en">Atlas</span></p>
+  <h2>ATLAS MEMBRANAE</h2>
+  <div class="prose">
+    <p><span class="ru">Двенадцать карт. Каждая стоит в своём разделе и читается вместе с ним. Отсюда можно перейти к любой.</span><span class="en">Twelve maps. Each stands in its own section and is read with it. From here you can go to any of them.</span></p>
+  </div>
+  <div class="mapgrid">
+    <a href="#map01"><span class="mn">01</span><span class="mt">Membrana Interpretationis</span><span class="md"><span class="ru">Двенадцать уровней между знанием и человеком</span><span class="en">Twelve levels between knowledge and a person</span></span></a>
+    <a href="#map02"><span class="mn">02</span><span class="mt">Camera</span><span class="md"><span class="ru">Состав ядра и то, какие вопросы в нём можно задать</span><span class="en">The core's contents and which questions it permits</span></span></a>
+    <a href="#map03"><span class="mn">03</span><span class="mt">Beyond the Room</span><span class="md"><span class="ru">Восемь дисциплин вокруг одного переживания</span><span class="en">Eight disciplines around one experience</span></span></a>
+    <a href="#map04"><span class="mn">04</span><span class="mt">Variability</span><span class="md"><span class="ru">Одиннадцать факторов, сдвигающих ответ</span><span class="en">Eleven factors that shift an answer</span></span></a>
+    <a href="#map05"><span class="mn">05</span><span class="mt">Invisible Governance</span><span class="md"><span class="ru">Что пользователю видно и что закрыто</span><span class="en">What the user sees and what is closed</span></span></a>
+    <a href="#map06"><span class="mn">06</span><span class="mt">Digital Sovereignty</span><span class="md"><span class="ru">Пять автономий, не следующих друг из друга</span><span class="en">Five autonomies that do not follow from each other</span></span></a>
+    <a href="#map07"><span class="mn">07</span><span class="mt">Contextual Reconstruction</span><span class="md"><span class="ru">Пять состояний внутри одного ответа</span><span class="en">Five states inside a single answer</span></span></a>
+    <a href="#map08"><span class="mn">08</span><span class="mt">Epistemic Spectrum</span><span class="md"><span class="ru">Семь категорий знания и переходы между ними</span><span class="en">Seven categories of knowledge and the crossings</span></span></a>
+    <a href="#map09"><span class="mn">09</span><span class="mt">Semantic Chain</span><span class="md"><span class="ru">Цепь рассуждения и место разрыва</span><span class="en">A chain of reasoning and the point of its break</span></span></a>
+    <a href="#map10"><span class="mn">10</span><span class="mt">Biographical Feedback Loop</span><span class="md"><span class="ru">Цикл самопонимания через машину</span><span class="en">The loop of self-understanding through a machine</span></span></a>
+    <a href="#map11"><span class="mn">11</span><span class="mt">Ego Inflation</span><span class="md"><span class="ru">Цикл подтверждения и точки размыкания</span><span class="en">The confirmation cycle and where to break it</span></span></a>
+    <a href="#map12"><span class="mn">12</span><span class="mt">Observer of the Observer</span><span class="md"><span class="ru">Метакарта, включающая эту страницу</span><span class="en">A meta-map that includes this page</span></span></a>
+  </div>
+</section>
+
+<!-- ============ LAB ============ -->
+<section class="section" id="lab">
+  <p class="section-num">XIX</p>
+  <h2><span class="ru">Лаборатория</span><span class="en">Laboratory</span></h2>
+  <div class="prose">
+    <p><span class="ru">Всё изложенное выше — наблюдения и устройство. Следующий шаг — проверка, которая может их опровергнуть. Для каждого опыта фиксируется точная версия модели, дата, исходный запрос, системные и пользовательские инструкции, использованное ядро, доступные инструменты, объём контекста, параметры генерации и полный ответ. Запрос повторяется несколько раз и на нескольких моделях.</span><span class="en">All of the above is observation and architecture. The next step is testing that could refute it. For each run the record holds the exact model version, the date, the prompt, system and user instructions, the knowledge core used, available tools, the volume of context, generation parameters, and the full answer. Each prompt is repeated several times and across several models.</span></p>
+  </div>
+  <div class="exp">
+    <div><span class="el">A</span><h4><span class="ru">Вариативность</span><span class="en">Variability</span></h4><p><span class="ru">Насколько расходятся ответы на один и тот же запрос.</span><span class="en">How far answers to one and the same prompt diverge.</span></p></div>
+    <div><span class="el">B</span><h4><span class="ru">Призма ядра</span><span class="en">The core's prism</span></h4><p><span class="ru">Что меняется при изменении состава интеллектуального ядра.</span><span class="en">What changes when the composition of the knowledge core changes.</span></p></div>
+    <div><span class="el">C</span><h4><span class="ru">Биографический контекст</span><span class="en">Biographical context</span></h4><p><span class="ru">Ответы при наличии и при отсутствии сведений о человеке.</span><span class="en">Answers with and without information about the person.</span></p></div>
+    <div><span class="el">D</span><h4><span class="ru">Поддакивание</span><span class="en">Sycophancy</span></h4><p><span class="ru">Как заранее высказанная позиция человека сдвигает вывод модели.</span><span class="en">How a position stated in advance shifts the model's conclusion.</span></p></div>
+    <div><span class="el">E</span><h4><span class="ru">Смысловая непрерывность</span><span class="en">Semantic continuity</span></h4><p><span class="ru">Обнаружение необоснованных переходов и сдвига значений.</span><span class="en">Detecting unjustified transitions and drifting senses.</span></p></div>
+    <div><span class="el">F</span><h4><span class="ru">Эпистемическая честность</span><span class="en">Epistemic honesty</span></h4><p><span class="ru">Умение различать факт, гипотезу, толкование и неизвестное.</span><span class="en">The ability to tell fact, hypothesis, interpretation and the unknown apart.</span></p></div>
+    <div><span class="el">G</span><h4><span class="ru">Облако и локальная машина</span><span class="en">Cloud and local machine</span></h4><p><span class="ru">Сравнение при разной инфраструктуре и настройке.</span><span class="en">Comparison across differing infrastructure and configuration.</span></p></div>
+    <div><span class="el">H</span><h4><span class="ru">Выход за пределы комнаты</span><span class="en">Leaving the room</span></h4><p><span class="ru">Может ли система исследовать собственные предпосылки чужими средствами.</span><span class="en">Whether a system can examine its own premises by means not its own.</span></p></div>
+    <div><span class="el">I</span><h4><span class="ru">Биографическая обратная связь</span><span class="en">Biographical feedback</span></h4><p><span class="ru">Как меняются толкования по мере накопления контекста.</span><span class="en">How interpretations change as context accumulates.</span></p></div>
+  </div>
+  <div class="empty-lab">
+    <b><span class="ru">Данных пока нет</span><span class="en">No data yet</span></b>
+    <span class="ru">Ни один опыт ещё не проведён. Это место оставлено пустым намеренно: заполнить его правдоподобной таблицей было бы нарушением того самого протокола, ради которого всё написано. Результаты появятся здесь, когда появятся, вместе с датами и полными ответами моделей.</span>
+    <span class="en">Not one run has been carried out. This space is left empty on purpose: filling it with a plausible table would breach the very protocol all of this was written for. Results will appear here when they exist, with dates and the models' full answers.</span>
+  </div>
+  <div class="prose" style="margin-top:26px">
+    <p><span class="ru">При оценке нужна поправка на субъективность самого исследователя: независимые оценщики и заранее заданные критерии. Для опытов с биографическими данными — информированное согласие, защита сведений и минимизация психологического риска.</span><span class="en">Assessment needs a correction for the researcher's own subjectivity: independent raters and criteria set in advance. For runs involving biographical data — informed consent, protection of the information, and minimisation of psychological risk.</span></p>
+  </div>
+</section>
+
+<!-- ============ XX CONCLUSION ============ -->
+<section class="section" id="conclusion">
+  <p class="section-num">XX</p>
+  <h2><span class="ru">Заключение</span><span class="en">Conclusion</span></h2>
+  <div class="prose">
+    <p><span class="ru">Машина открыла человеку новый способ обращаться с накопленным знанием, с собственной биографией и с собственным мышлением. Как именно устроено это обращение, мы понимаем пока частично.</span><span class="en">The machine has opened a new way for a person to handle accumulated knowledge, their own biography, and their own thinking. How exactly that handling works we understand only in part.</span></p>
+    <p><span class="ru">Личные вычислительные системы, открытые ядра и методологические протоколы могут расширить пространство автономии. Чтобы это оценить, надо одновременно исследовать свойства машины, границы мировоззренческих комнат и особенности человеческого восприятия.</span><span class="en">Personal computing systems, open cores and methodological protocols can widen the space of autonomy. To judge that, one must examine at once the properties of the machine, the boundaries of worldview rooms, and the peculiarities of human perception.</span></p>
+    <p><span class="ru">Особая ответственность лежит на проектах, которые берутся сопровождать духовное или личностное развитие других людей.</span><span class="en">A particular responsibility lies on projects that undertake to accompany the spiritual or personal development of other people.</span></p>
+    <p><span class="ru">Человеческая биография — процесс открытый, и её значение меняется вместе с человеком. Поэтому любая машинная реконструкция остаётся исследовательским материалом, доступным для критики и пересмотра.</span><span class="en">A human biography is an open process, and its meaning changes along with the person. So any machine reconstruction remains research material, open to criticism and revision.</span></p>
+    <p><span class="ru">Эта работа не предлагает системы человеческого развития. Она пробует понять, при каких условиях машина может участвовать в самопознании, не получая власти над тем, что человек о себе думает.</span><span class="en">This work offers no system of human development. It tries to understand the conditions under which a machine can take part in self-knowledge without acquiring authority over what a person thinks of themselves.</span></p>
+  </div>
+  <blockquote>
+    <span class="ru">Комнаты можно строить, расширять и соединять. Нужно только сохранять возможность исследовать сами стены, через которые мы смотрим.</span><span class="en">Rooms can be built, widened and joined. One need only keep the possibility of examining the very walls we look through.</span>
+    <cite><span class="ru">Рабочее правило</span><span class="en">Working rule</span></cite>
+  </blockquote>
+</section>
+
+<footer>
+  <p class="sig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 21c3-1 6-3 9-7 2.5-3.3 4-6.6 4.5-9.5C14 5 10.5 7 8 10.5 5.8 13.6 4.5 17 3 21z"/><path d="M8.5 15.5H14"/></svg><span class="ru">АЦХ</span><span class="en">ADC</span></p>
+  <p><span class="ru">VIRTUVIAN · Spirit of Time · 24 декабря 2026, Дублин. Открытое исследование: авторская методология в развитии, а не валидированный стандарт. Протоколы EHP-01 и SCP-01 — рабочие инструменты. Программа опытов раздела XIX ещё не выполнена, и никаких её результатов здесь нет.</span><span class="en">VIRTUVIAN · Spirit of Time · 24 December 2026, Dublin. Open research: an author's methodology under development, not a validated standard. The EHP-01 and SCP-01 protocols are working instruments. The programme of runs in section XIX has not been carried out, and none of its results appear here.</span></p>
+</footer>
+
+</main>
+
+<script>
+(function(){
+"use strict";
+var H=document.documentElement,L=function(){return H.lang==="en"?"en":"ru"};
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+
+/* ---------- language ---------- */
+var bru=document.getElementById("bru"),ben=document.getElementById("ben");
+function setLang(l){H.lang=l;bru.setAttribute("aria-pressed",String(l==="ru"));ben.setAttribute("aria-pressed",String(l==="en"));document.querySelectorAll("[data-redraw]").forEach(function(f){f.__redraw&&f.__redraw()});redrawAll()}
+bru.addEventListener("click",function(){setLang("ru")});
+ben.addEventListener("click",function(){setLang("en")});
+
+var redrawFns=[];
+function redrawAll(){redrawFns.forEach(function(f){try{f()}catch(e){}})}
+
+/* ---------- panel writer ---------- */
+function writePanel(el,o){
+  if(!o){el.innerHTML="";return}
+  var l=L(),h="";
+  if(o.kicker)h+='<span class="pk">'+esc(o.kicker[l])+"</span>";
+  if(o.title)h+="<h4>"+esc(o.title[l])+"</h4>";
+  (o.body||[]).forEach(function(p){h+="<p>"+esc(p[l])+"</p>"});
+  if(o.limit)h+='<p class="lim">'+esc(o.limit[l])+"</p>";
+  el.innerHTML=h;
+}
+
+/* ---------- SVG helpers ---------- */
+var NS="http://www.w3.org/2000/svg";
+function mk(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e}
+function wrapText(g,str,x,y,maxChars,lh){
+  var words=String(str).split(" "),line="",lines=[];
+  words.forEach(function(w){
+    if((line+" "+w).trim().length>maxChars){lines.push(line.trim());line=w}else line+=" "+w;
+  });
+  if(line.trim())lines.push(line.trim());
+  var y0=y-(lines.length-1)*lh/2;
+  lines.forEach(function(ln,i){
+    var t=mk("text",{x:x,y:y0+i*lh});t.textContent=ln;g.appendChild(t);
+  });
+}
+
+/* =======================================================
+   MAP 01 — MEMBRANA (concentric rings)
+   ======================================================= */
+var M01=[
+ {ru:"Накопленное знание человечества",en:"Humanity's accumulated knowledge",d:{ru:"Всё, что когда-либо было записано и дошло до нас. Это не нейтральный запас: записано было то, что записывали, и сохранилось то, что сохраняли.",en:"Everything ever written down that has reached us. Not a neutral stock: what was written is what someone wrote, and what survived is what someone kept."},lim:{ru:"Состав этого слоя не выбирал никто из живущих.",en:"Nobody now living chose the contents of this layer."}},
+ {ru:"Отбор обучающих данных",en:"Selection of training data",d:{ru:"Из записанного в обучение попадает часть. Какая именно — решение разработчика, и оно почти никогда не публикуется целиком.",en:"Part of what was written reaches training. Which part is the developer's decision, and it is almost never published in full."}},
+ {ru:"Архитектура модели",en:"Model architecture",d:{ru:"Устройство вычисления задаёт, что модель вообще способна удерживать и связывать.",en:"The shape of the computation sets what the model is able to hold and to link at all."}},
+ {ru:"Обучение и дообучение",en:"Training and fine-tuning",d:{ru:"После основного обучения модель настраивают под предпочтения людей, под безопасность, под успешность в задачах. Этот этап меняет не знание, а поведение.",en:"After the main training the model is tuned to human preference, to safety, to task success. This stage changes not knowledge but behaviour."}},
+ {ru:"Системные инструкции",en:"System instructions",d:{ru:"Текст, который модель читает перед вашим вопросом и который вы не видите.",en:"The text the model reads before your question and which you do not see."}},
+ {ru:"Поиск и подбор контекста",en:"Retrieval and context selection",d:{ru:"Что именно из доступного материала подадут модели в этот раз. Выбор делает не она.",en:"Which of the available material is handed to the model this time. The model does not make that choice."}},
+ {ru:"Ограничения поставщика",en:"Provider's restrictions",d:{ru:"Правовые, коммерческие и репутационные рамки организации, предоставляющей доступ.",en:"The legal, commercial and reputational frame of the organisation granting access."}},
+ {ru:"Безопасность и модерация",en:"Safety and moderation",d:{ru:"Классификаторы и правила, определяющие, какой ответ допустим. Часть из них необходима. Все они влияют на результат.",en:"Classifiers and rules deciding which answer is permissible. Some are necessary. All of them affect the result."}},
+ {ru:"Инструкции пользователя",en:"User instructions",d:{ru:"Единственный слой, который человек пишет сам. Мои протоколы живут здесь.",en:"The only layer the person writes themselves. My protocols live here."}},
+ {ru:"Накопленный биографический контекст",en:"Accumulated biographical context",d:{ru:"Всё, что система знает обо мне. Чем его больше, тем точнее ответ и тем сильнее зеркало.",en:"Everything the system knows about me. The more of it there is, the more precise the answer and the stronger the mirror."}},
+ {ru:"Генерация конкретного ответа",en:"Generation of this answer",d:{ru:"Случайность внутри самой выдачи. Тот же вопрос дважды — не тот же ответ.",en:"Randomness inside the output itself. The same question twice is not the same answer."}},
+ {ru:"Человеческое восприятие",en:"Human perception",d:{ru:"Последний слой, и он мой. Усталость, ожидание, желание, чтобы вышло красиво.",en:"The final layer, and it is mine. Tiredness, expectation, the wish for it to come out beautifully."},lim:{ru:"Этот слой единственный, который я могу наблюдать изнутри, и именно его я наблюдаю хуже всего.",en:"This is the only layer I can observe from inside, and it is the one I observe worst."}}
+];
+(function(){
+  var svg=document.getElementById("svg01"),pan=document.getElementById("pan01");
+  if(!svg)return;
+  var cx=220,cy=220,r0=26,step=15.2,sel=-1;
+  function draw(){
+    svg.innerHTML="";
+    var defs=mk("defs");
+    var g=mk("radialGradient",{id:"g01",cx:"50%",cy:"50%",r:"50%"});
+    g.appendChild(mk("stop",{offset:"0%","stop-color":"#e5c785","stop-opacity":"0.9"}));
+    g.appendChild(mk("stop",{offset:"100%","stop-color":"#e5c785","stop-opacity":"0"}));
+    defs.appendChild(g);svg.appendChild(defs);
+    svg.appendChild(mk("circle",{cx:cx,cy:cy,r:150,fill:"url(#g01)",opacity:"0.16"}));
+    for(var i=M01.length-1;i>=0;i--){
+      var r=r0+step*(i+1);
+      var grp=mk("g",{class:"nd"+(sel===i?" on":""),tabindex:"0",role:"button"});
+      grp.appendChild(mk("circle",{class:"bod",cx:cx,cy:cy,r:r,fill:"none",stroke:(sel===i?"#e5c785":"#3c4a60"),"stroke-width":(sel===i?2:1.1)}));
+      grp.appendChild(mk("circle",{class:"hit",cx:cx,cy:cy,r:r,fill:"none",stroke:"transparent","stroke-width":16,"pointer-events":"stroke"}));
+      var ttl=mk("title");ttl.textContent=(L()==="ru"?M01[i].ru:M01[i].en);grp.appendChild(ttl);
+      (function(idx,grp){
+        function pick(){sel=idx;draw();writePanel(pan,{kicker:{ru:"Уровень "+(idx+1)+" из 12",en:"Level "+(idx+1)+" of 12"},title:M01[idx],body:[M01[idx].d],limit:M01[idx].lim});}
+        grp.addEventListener("click",pick);
+        grp.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}});
+      })(i,grp);
+      svg.appendChild(grp);
+    }
+    svg.appendChild(mk("circle",{cx:cx,cy:cy,r:9,fill:"#e5c785"}));
+    var t1=mk("text",{x:cx,y:cy+r0+step*12+22,class:"axlabel"});t1.textContent=(L()==="ru"?"ЗНАНИЕ":"KNOWLEDGE");svg.appendChild(t1);
+    if(sel>=0){var nm=mk("text",{x:cx,y:18,class:"axlabel"});nm.setAttribute("fill","#e5c785");nm.setAttribute("font-size","11");nm.textContent=(sel+1)+" · "+(L()==="ru"?M01[sel].ru:M01[sel].en);svg.appendChild(nm);}
+    var t2=mk("text",{x:cx,y:cy-6,class:"axlabel",fill:"#0b0e16"});t2.textContent="";svg.appendChild(t2);
+    var t3=mk("text",{x:cx,y:cy+28,class:"axlabel"});t3.textContent=(L()==="ru"?"ЧЕЛОВЕК":"PERSON");svg.appendChild(t3);
+  }
+  function init(){draw();if(sel<0)writePanel(pan,{kicker:{ru:"Двенадцать уровней",en:"Twelve levels"},title:{ru:"Выберите кольцо",en:"Choose a ring"},body:[{ru:"В центре человек, снаружи всё записанное знание. Между ними двенадцать слоёв, и каждый что-то делает с тем, что проходит насквозь.",en:"At the centre a person, outside all recorded knowledge. Between them twelve layers, each doing something to what passes through."},{ru:"Ни один из слоёв не является обманом. Их совокупное действие при этом никем не измерено.",en:"None of the layers is a deception. Their combined effect has nonetheless been measured by no one."}]});else{var i=sel;writePanel(pan,{kicker:{ru:"Уровень "+(i+1)+" из 12",en:"Level "+(i+1)+" of 12"},title:M01[i],body:[M01[i].d],limit:M01[i].lim})}}
+  init();redrawFns.push(init);
+})();
+
+/* =======================================================
+   MAP 02 — CAMERA
+   ======================================================= */
+var SRC=[
+ {id:"eso",ru:"Эзотерика и антропософия",en:"Esoterica and anthroposophy",on:true},
+ {id:"phil",ru:"Классическая философия",en:"Classical philosophy",on:true},
+ {id:"psy",ru:"Психология",en:"Psychology",on:false},
+ {id:"sci",ru:"Естественные науки",en:"Natural sciences",on:false},
+ {id:"soc",ru:"Социология и история",en:"Sociology and history",on:false},
+ {id:"crit",ru:"Критика традиции",en:"Critiques of the tradition",on:false}
+];
+var QST=[
+ {need:["eso"],ru:"Что говорит традиция о внутреннем развитии",en:"What the tradition says about inner development"},
+ {need:["phil"],ru:"Что такое свобода и истина",en:"What freedom and truth are"},
+ {need:["psy"],ru:"Что здесь объясняется изменением идентичности",en:"What identity change explains here"},
+ {need:["sci"],ru:"Что известно о внимании и памяти",en:"What is known about attention and memory"},
+ {need:["soc"],ru:"Как действует авторитет внутри группы",en:"How authority works inside a group"},
+ {need:["crit"],ru:"На чём стоит сама традиция",en:"What the tradition itself rests on"},
+ {need:["psy","crit"],ru:"Где граница между опытом и внушением",en:"Where experience ends and suggestion begins"},
+ {need:["sci","eso"],ru:"Что из описанного проверяемо извне",en:"What of this is checkable from outside"}
+];
+(function(){
+  var svg=document.getElementById("svg02"),pan=document.getElementById("pan02"),chips=document.getElementById("chips02");
+  if(!svg)return;
+  function active(id){for(var i=0;i<SRC.length;i++)if(SRC[i].id===id)return SRC[i].on;return false}
+  function lit(q){return q.need.every(active)}
+  function draw(){
+    svg.innerHTML="";
+    var cx=220,cy=214,R=118;
+    svg.appendChild(mk("rect",{x:26,y:30,width:388,height:368,rx:10,fill:"none",stroke:"#2d3950","stroke-dasharray":"4 5"}));
+    QST.forEach(function(q,i){
+      var a=-Math.PI/2+i*(2*Math.PI/QST.length);
+      var x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);
+      var on=lit(q);
+      var ln=mk("line",{x1:cx,y1:cy,x2:x,y2:y,class:"lnk"+(on?" hot":" dim")});svg.appendChild(ln);
+      var g=mk("g",{class:"nd"+(on?"":" off"),tabindex:"0",role:"button"});
+      g.appendChild(mk("circle",{class:"bod",cx:x,cy:y,r:23,fill:on?"#1e2740":"#121724",stroke:on?"#e5c785":"#394760","stroke-width":1.2}));
+      g.appendChild(mk("circle",{class:"hit",cx:x,cy:y,r:27}));
+      var tg=mk("g");wrapText(tg,(L()==="ru"?q.ru:q.en),x,y+(y>cy+6?42:-38),19,11);tg.querySelectorAll("text").forEach(function(t){t.setAttribute("font-size","9.5");t.setAttribute("fill",on?"#c9d0dc":"#5d6678")});
+      svg.appendChild(g);svg.appendChild(tg);
+      (function(q,on){
+        function pick(){writePanel(pan,{kicker:on?{ru:"Вопрос доступен",en:"Question available"}:{ru:"Вопрос вне комнаты",en:"Question outside the room"},title:{ru:q.ru,en:q.en},body:[on?{ru:"В нынешнем составе ядра этот вопрос можно поставить и получить на него материал.",en:"With the core as it stands this question can be put and material for it obtained."}:{ru:"В нынешнем составе ядра задать этот вопрос можно, но отвечать будет нечему. Материала для него в комнате нет.",en:"With the core as it stands the question can be asked, but there is nothing to answer it with. The room holds no material for it."}],limit:{ru:"Погасший узел не означает, что ответа не существует. Он означает, что здесь его негде взять.",en:"A darkened node does not mean no answer exists. It means there is nowhere here to get one."}})}
+        g.addEventListener("click",pick);g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}});
+      })(q,on);
+    });
+    svg.appendChild(mk("circle",{cx:cx,cy:cy,r:30,fill:"#1b2234",stroke:"#e5c785","stroke-width":1.3}));
+    var ct=mk("g");wrapText(ct,(L()==="ru"?"ЯДРО":"CORE"),cx,cy,10,11);ct.querySelectorAll("text").forEach(function(t){t.setAttribute("font-size","10");t.setAttribute("fill","#e5c785");t.setAttribute("letter-spacing","1.5")});svg.appendChild(ct);
+    var n=QST.filter(lit).length;
+    var cnt=mk("text",{x:220,y:434,class:"axlabel"});cnt.textContent=(L()==="ru"?"ДОСТУПНО ВОПРОСОВ: "+n+" ИЗ "+QST.length:"QUESTIONS AVAILABLE: "+n+" OF "+QST.length);svg.appendChild(cnt);
+  }
+  function drawChips(){
+    chips.innerHTML="";
+    SRC.forEach(function(s){
+      var b=document.createElement("button");
+      b.textContent=(L()==="ru"?s.ru:s.en);
+      b.setAttribute("aria-pressed",String(s.on));
+      b.addEventListener("click",function(){s.on=!s.on;drawChips();draw();summary()});
+      chips.appendChild(b);
+    });
+  }
+  function summary(){
+    var n=QST.filter(lit).length;
+    writePanel(pan,{kicker:{ru:"Состав ядра",en:"Composition of the core"},title:{ru:"Что эта комната позволяет спросить",en:"What this room permits you to ask"},body:[{ru:"Сейчас доступно "+n+" вопросов из "+QST.length+". Добавляйте и убирайте источники и смотрите, какие вопросы гаснут.",en:"Right now "+n+" of "+QST.length+" questions are available. Add and remove sources and watch which questions go dark."},{ru:"Комната по умолчанию собрана так, как её чаще всего и собирают: традиция плюс классическая философия. Это не упрёк. Это и есть первый отбор, после которого остальное уже решено.",en:"The default room is assembled the way such rooms usually are: the tradition plus classical philosophy. This is not a reproach. It is the first selection, after which the rest is already decided."}],limit:{ru:"Карта не измеряет объективность и не считает её в процентах. Она показывает только структуру отбора.",en:"The map does not measure objectivity or count it in percentages. It shows only the structure of the selection."}});
+  }
+  function init(){drawChips();draw();summary()}
+  init();redrawFns.push(function(){drawChips();draw();summary()});
+})();
+
+/* =======================================================
+   MAP 03 — BEYOND THE ROOM
+   ======================================================= */
+var DISC=[
+ {ru:"Антропософия",en:"Anthroposophy",q:{ru:"Какое место это переживание занимает в пути человека?",en:"What place does this experience hold on a person's path?"},lim:{ru:"Отвечает внутри собственной антропологии, которую сама и предполагает.",en:"Answers inside its own anthropology, which it also presupposes."}},
+ {ru:"Психология",en:"Psychology",q:{ru:"Что изменилось в идентичности и в саморегуляции?",en:"What changed in identity and in self-regulation?"},lim:{ru:"Описывает эффект, о происхождении события ничего не говорит.",en:"Describes the effect; says nothing about the event's origin."}},
+ {ru:"Философия",en:"Philosophy",q:{ru:"Что здесь свобода, что истина, чем держится субъект?",en:"What is freedom here, what is truth, what holds the subject?"},lim:{ru:"Работает понятиями, а не данными; проверить её выводы извне нечем.",en:"Works in concepts, not data; there is nothing outside to check its conclusions against."}},
+ {ru:"Нейронаука",en:"Neuroscience",q:{ru:"Как сработали внимание, память и предсказание?",en:"How did attention, memory and prediction operate?"},lim:{ru:"Механизм объясняет, значение для человека не объясняет.",en:"Explains the mechanism, not the meaning for the person."}},
+ {ru:"Социология",en:"Sociology",q:{ru:"Что здесь сделало сообщество и его авторитеты?",en:"What did the community and its authorities do here?"},lim:{ru:"Видит группу, единичное переживание из неё не выводится.",en:"Sees the group; a single experience does not follow from it."}},
+ {ru:"История",en:"History",q:{ru:"Как это переживание описывали в другие эпохи?",en:"How was this experience described in other eras?"},lim:{ru:"Показывает изменчивость описаний, не решает, какое верно.",en:"Shows that descriptions vary; does not decide which is right."}},
+ {ru:"Информатика",en:"Computer science",q:{ru:"Каким механизмом человеку доставлено толкование?",en:"By what mechanism was the interpretation delivered?"},lim:{ru:"Отвечает за доставку, за содержание не отвечает.",en:"Answerable for delivery, not for content."}},
+ {ru:"Этика",en:"Ethics",q:{ru:"Кто отвечает за последствия принятого толкования?",en:"Who answers for the consequences of an accepted interpretation?"},lim:{ru:"Ставит вопрос об ответственности, факта не устанавливает.",en:"Raises responsibility; establishes no fact."}}
+];
+(function(){
+  var svg=document.getElementById("svg03"),pan=document.getElementById("pan03");
+  if(!svg)return;
+  var cx=220,cy=205,R=146,sel=-1;
+  function draw(){
+    svg.innerHTML="";
+    svg.appendChild(mk("circle",{cx:cx,cy:cy,r:R,fill:"none",stroke:"#232d40","stroke-dasharray":"3 6"}));
+    DISC.forEach(function(d,i){
+      var a=-Math.PI/2+i*(2*Math.PI/DISC.length);
+      var x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);
+      svg.appendChild(mk("line",{x1:cx,y1:cy,x2:x,y2:y,class:"lnk"+(sel===i?" hot":sel>=0?" dim":"")}));
+    });
+    DISC.forEach(function(d,i){
+      var a=-Math.PI/2+i*(2*Math.PI/DISC.length);
+      var x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);
+      var g=mk("g",{class:"nd"+(sel===i?" on":""),tabindex:"0",role:"button"});
+      g.appendChild(mk("circle",{class:"bod",cx:x,cy:y,r:30,fill:sel===i?"#2a2416":"#141b2a",stroke:sel===i?"#e5c785":"#3b4860","stroke-width":1.2}));
+      g.appendChild(mk("circle",{class:"hit",cx:x,cy:y,r:33}));
+      var tg=mk("g");wrapText(tg,(L()==="ru"?d.ru:d.en),x,y,11,10.5);tg.querySelectorAll("text").forEach(function(t){t.setAttribute("font-size","9.5")});
+      g.appendChild(tg);
+      (function(idx){
+        function pick(){sel=idx;draw();var dd=DISC[idx];writePanel(pan,{kicker:{ru:"Её вопрос",en:"Its question"},title:{ru:dd.ru,en:dd.en},body:[dd.q],limit:dd.lim})}
+        g.addEventListener("click",pick);g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}});
+      })(i);
+      svg.appendChild(g);
+    });
+    svg.appendChild(mk("circle",{cx:cx,cy:cy,r:40,fill:"#1a2131",stroke:"#e5c785","stroke-width":1.4}));
+    var ct=mk("g");wrapText(ct,(L()==="ru"?"ЗНАЧИМОЕ СОВПАДЕНИЕ":"A MEANINGFUL COINCIDENCE"),cx,cy,12,11);ct.querySelectorAll("text").forEach(function(t){t.setAttribute("font-size","9");t.setAttribute("fill","#e5c785")});svg.appendChild(ct);
+  }
+  function base(){writePanel(pan,{kicker:{ru:"Восемь подходов",en:"Eight approaches"},title:{ru:"Одно переживание, восемь вопросов",en:"One experience, eight questions"},body:[{ru:"В центре стоит случай из моей собственной практики: совпадение, которое для меня что-то значило. Каждая дисциплина подходит к нему со своим вопросом.",en:"At the centre is a case from my own practice: a coincidence that meant something to me. Each discipline comes to it with its own question."},{ru:"Они не спорят друг с другом, потому что спрашивают о разном. Собрать из них одну теорию нельзя. Зато видно, где кончается каждая.",en:"They do not argue with one another, because they ask about different things. One theory cannot be assembled from them. But you can see where each of them ends."}]})}
+  function init(){draw();if(sel<0)base();else{var d=DISC[sel];writePanel(pan,{kicker:{ru:"Её вопрос",en:"Its question"},title:{ru:d.ru,en:d.en},body:[d.q],limit:d.lim})}}
+  init();redrawFns.push(init);
+})();
+
+/* =======================================================
+   MAP 04 — VARIABILITY
+   ======================================================= */
+var FACT=[
+ {ru:"Обучающие данные",en:"Training data"},{ru:"Архитектура и размер",en:"Architecture and size"},
+ {ru:"Дообучение",en:"Fine-tuning"},{ru:"Системные инструкции",en:"System instructions"},
+ {ru:"Доступный контекст",en:"Available context"},{ru:"Алгоритм генерации",en:"Generation algorithm"},
+ {ru:"Подключённые инструменты",en:"Connected tools"},{ru:"Механизм поиска",en:"Retrieval mechanism"},
+ {ru:"Обновление версии",en:"Version update"},{ru:"Правила модерации",en:"Moderation rules"},
+ {ru:"Формулировка вопроса",en:"Wording of the question"}
+];
+(function(){
+  var svg=document.getElementById("svg04"),pan=document.getElementById("pan04");
+  if(!svg)return;
+  var sel=-1;
+  function draw(){
+    svg.innerHTML="";
+    var x0=220,ytop=42,ybot=352;
+    svg.appendChild(mk("line",{x1:x0,y1:ytop,x2:x0,y2:ybot,stroke:"#2c3850","stroke-width":1}));
+    var qt=mk("text",{x:x0,y:ytop-14,class:"axlabel"});qt.textContent=(L()==="ru"?"ОДИН ВОПРОС":"ONE QUESTION");svg.appendChild(qt);
+    var at=mk("text",{x:x0,y:ybot+22,class:"axlabel"});at.textContent=(L()==="ru"?"РАЗНЫЕ ОТВЕТЫ":"DIFFERENT ANSWERS");svg.appendChild(at);
+    svg.appendChild(mk("circle",{cx:x0,cy:ytop,r:7,fill:"#e5c785"}));
+    FACT.forEach(function(f,i){
+      var y=ytop+26+i*((ybot-ytop-40)/(FACT.length-1));
+      var left=i%2===0,x=left?96:344;
+      svg.appendChild(mk("line",{x1:x0,y1:y,x2:x,y2:y,class:"lnk"+(sel===i?" hot":sel>=0?" dim":"")}));
+      var g=mk("g",{class:"nd"+(sel===i?" on":""),tabindex:"0",role:"button"});
+      g.appendChild(mk("rect",{class:"bod",x:x-78,y:y-11,width:156,height:22,rx:11,fill:sel===i?"#2a2416":"#131a28",stroke:sel===i?"#e5c785":"#394760","stroke-width":1}));
+      g.appendChild(mk("rect",{class:"hit",x:x-78,y:y-13,width:156,height:26}));
+      var t=mk("text",{x:x,y:y});t.setAttribute("font-size","10");t.textContent=(L()==="ru"?f.ru:f.en);g.appendChild(t);
+      (function(idx){
+        function pick(){sel=idx;draw();writePanel(pan,{kicker:{ru:"Фактор "+(idx+1)+" из 11",en:"Factor "+(idx+1)+" of 11"},title:FACT[idx],body:[{ru:"Этот фактор способен изменить ответ на один и тот же вопрос. Со стороны пользователя он чаще всего неразличим: виден только результат.",en:"This factor can change the answer to one and the same question. From the user's side it is usually indistinguishable: only the result is visible."}],limit:{ru:"Поэтому вывод «модель так считает» почти никогда не обоснован. Обосновано только «в этот раз пришло это».",en:"So the conclusion \u201cthe model thinks so\u201d is almost never warranted. Only \u201cthis is what came back this time\u201d is."}})}
+        g.addEventListener("click",pick);g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}});
+      })(i);
+      svg.appendChild(g);
+    });
+    [ -58,-20,20,58 ].forEach(function(dx){
+      svg.appendChild(mk("line",{x1:x0,y1:ybot-38,x2:x0+dx,y2:ybot,class:"lnk"}));
+      svg.appendChild(mk("circle",{cx:x0+dx,cy:ybot,r:4.5,fill:"#8fd7e6",opacity:".8"}));
+    });
+  }
+  function base(){writePanel(pan,{kicker:{ru:"Одиннадцать факторов",en:"Eleven factors"},title:{ru:"Почему один вопрос даёт разные ответы",en:"Why one question yields different answers"},body:[{ru:"Сверху вопрос, снизу четыре разных ответа на него. Между ними одиннадцать мест, в которых что-то могло сдвинуться.",en:"At the top a question, at the bottom four different answers to it. Between them eleven places where something could have shifted."},{ru:"Даже повторное обращение к одной и той же модели не даёт того же результата. Одинаковое ядро на разных машинах — тем более.",en:"Even a repeated approach to the same model does not give the same result. The same core on different machines, all the more so."}],limit:{ru:"Сравнительных опытов я ещё не проводил. Это описание механизма, а не измерение.",en:"I have not yet run comparative trials. This is a description of the mechanism, not a measurement."}})}
+  function init(){draw();if(sel<0)base();else{writePanel(pan,{kicker:{ru:"Фактор "+(sel+1)+" из 11",en:"Factor "+(sel+1)+" of 11"},title:FACT[sel],body:[{ru:"Этот фактор способен изменить ответ на один и тот же вопрос.",en:"This factor can change the answer to one and the same question."}]})}}
+  init();redrawFns.push(init);
+})();
+
+/* =======================================================
+   MAP 05 — INVISIBLE GOVERNANCE
+   ======================================================= */
+var GOV=[
+ {k:"obs",ru:"Ваш вопрос",en:"Your question",tag:{ru:"видно",en:"visible"},d:{ru:"Единственное, что вы полностью контролируете, и то не до конца: формулировка уже несёт рамку.",en:"The only thing you fully control, and not even that: the wording already carries a frame."}},
+ {k:"obs",ru:"Ваши инструкции",en:"Your instructions",tag:{ru:"видно",en:"visible"},d:{ru:"Слой, который человек пишет сам. Здесь стоят мои протоколы.",en:"The layer the person writes themselves. My protocols sit here."}},
+ {k:"part",ru:"Подбор контекста",en:"Context selection",tag:{ru:"частично",en:"partly"},d:{ru:"Иногда видно, что именно подали модели, чаще нет.",en:"Sometimes you can see what was handed to the model, more often not."}},
+ {k:"hid",ru:"Системные инструкции",en:"System instructions",tag:{ru:"закрыто",en:"closed"},d:{ru:"Текст, который модель читает до вас. Его содержание вам не показывают.",en:"The text the model reads before you. Its content is not shown to you."}},
+ {k:"part",ru:"Инструменты и поиск",en:"Tools and retrieval",tag:{ru:"частично",en:"partly"},d:{ru:"Факт обращения иногда виден. Что именно было отобрано — обычно нет.",en:"The fact of a lookup is sometimes visible. What exactly was selected, usually not."}},
+ {k:"hid",ru:"Классификаторы безопасности",en:"Safety classifiers",tag:{ru:"закрыто",en:"closed"},d:{ru:"Решают, какой ответ допустим. Часть из них необходима, и все они влияют на результат.",en:"They decide which answer is permissible. Some are necessary, and all of them affect the result."}},
+ {k:"hid",ru:"Правила организации",en:"Organisation's rules",tag:{ru:"закрыто",en:"closed"},d:{ru:"Юридические, коммерческие и репутационные рамки поставщика доступа.",en:"The legal, commercial and reputational frame of the access provider."}},
+ {k:"hid",ru:"Версия и её смена",en:"Version and its change",tag:{ru:"закрыто",en:"closed"},d:{ru:"Модель может измениться между вчерашним и сегодняшним вопросом, и вам об этом не сообщат.",en:"The model can change between yesterday's question and today's, and you will not be told."}},
+ {k:"obs",ru:"Полученный ответ",en:"The answer received",tag:{ru:"видно",en:"visible"},d:{ru:"Единственный выход всей этой машины наружу. По нему и судят обо всём остальном.",en:"The only output of this whole machine. Everything else is judged by it."}}
+];
+(function(){
+  var box=document.getElementById("stack05"),pan=document.getElementById("pan05");
+  if(!box)return;
+  var sel=-1;
+  function draw(){
+    box.innerHTML="";
+    GOV.forEach(function(g,i){
+      var b=document.createElement("button");
+      b.className="lyr "+g.k;b.setAttribute("aria-pressed",String(sel===i));
+      b.innerHTML='<span class="dot"></span><span>'+esc(L()==="ru"?g.ru:g.en)+'</span><span class="tag">'+esc(L()==="ru"?g.tag.ru:g.tag.en)+"</span>";
+      b.addEventListener("click",function(){sel=i;draw();writePanel(pan,{kicker:g.tag,title:{ru:g.ru,en:g.en},body:[g.d]})});
+      box.appendChild(b);
+    });
+  }
+  function base(){writePanel(pan,{kicker:{ru:"Девять уровней",en:"Nine levels"},title:{ru:"Что между вопросом и ответом",en:"What lies between question and answer"},body:[{ru:"Сверху ваш вопрос, снизу ответ. Между ними семь уровней, из которых вам полностью открыты два.",en:"Your question at the top, the answer at the bottom. Between them seven levels, of which two are fully open to you."},{ru:"Это не обвинение в манипуляции. Часть закрытого закрыта по необходимости. Но проект, берущийся сопровождать человека годами, должен считать это ограничением, а не мелочью.",en:"This is not an accusation of manipulation. Some of what is closed is closed of necessity. But a project undertaking to accompany a person for years must count this a limitation, not a detail."}]})}
+  function init(){draw();if(sel<0)base();else writePanel(pan,{kicker:GOV[sel].tag,title:{ru:GOV[sel].ru,en:GOV[sel].en},body:[GOV[sel].d]})}
+  init();redrawFns.push(init);
+})();
+
+/* =======================================================
+   MAP 06 — FIVE AUTONOMIES
+   ======================================================= */
+var AUT=[
+ {ru:"Инфраструктурная",en:"Infrastructural",d:{ru:"Вычисление идёт на вашей машине. Самая достижимая и самая переоценённая из пяти.",en:"The computation runs on your machine. The most achievable and the most overrated of the five."}},
+ {ru:"Информационная",en:"Informational",d:{ru:"Данные и источники в вашем распоряжении. Codex лежит у меня локально именно поэтому.",en:"Data and sources at your disposal. My Codex sits locally for exactly this reason."}},
+ {ru:"Методологическая",en:"Methodological",d:{ru:"Правила исследования можно менять. Протокол, который нельзя пересмотреть, — уже не протокол, а догма.",en:"The rules of inquiry can be changed. A protocol that cannot be revised is no longer a protocol but a dogma."}},
+ {ru:"Эпистемическая",en:"Epistemic",d:{ru:"Способность самому оценить, насколько полученное надёжно. Приобретается годами и теряется за неделю усталости.",en:"The ability to judge for yourself how reliable what you got is. Acquired over years and lost in a week of tiredness."}},
+ {ru:"Психологическая",en:"Psychological",d:{ru:"Способность оставаться при собственном суждении. Ни из чего из предыдущего не следует.",en:"The ability to stay with your own judgement. Follows from none of the above."},lim:{ru:"Можно владеть машиной целиком, держать весь архив у себя, иметь протоколы — и всё равно верить тому, что она сказала.",en:"You can own the machine outright, keep the whole archive, hold the protocols — and still believe what it said."}}
+];
+(function(){
+  var svg=document.getElementById("svg06"),pan=document.getElementById("pan06");
+  if(!svg)return;
+  var sel=-1;
+  function draw(){
+    svg.innerHTML="";
+    var w=300,x=70,h=44,gap=14;
+    AUT.forEach(function(a,i){
+      var y=340-i*(h+gap);
+      var g=mk("g",{class:"nd"+(sel===i?" on":""),tabindex:"0",role:"button"});
+      g.appendChild(mk("rect",{class:"bod",x:x,y:y-h,width:w,height:h,rx:7,fill:sel===i?"#2a2416":"#131a28",stroke:sel===i?"#e5c785":"#394760","stroke-width":1.1}));
+      g.appendChild(mk("rect",{class:"hit",x:x,y:y-h,width:w,height:h}));
+      var t=mk("text",{x:x+w/2,y:y-h/2});t.setAttribute("font-size","12");t.textContent=(L()==="ru"?a.ru:a.en);g.appendChild(t);
+      var num=mk("text",{x:x-18,y:y-h/2});num.setAttribute("font-size","11");num.setAttribute("fill","#6b7792");num.textContent=String(i+1);g.appendChild(num);
+      if(i<AUT.length-1){
+        svg.appendChild(mk("line",{x1:x+w/2,y1:y-h,x2:x+w/2,y2:y-h-gap,stroke:"#3a4760","stroke-dasharray":"3 4"}));
+        var q=mk("text",{x:x+w/2+13,y:y-h-gap/2});q.setAttribute("font-size","11");q.setAttribute("fill","#e8907f");q.setAttribute("text-anchor","start");q.textContent="\u2717";svg.appendChild(q);
+      }
+      (function(idx){
+        function pick(){sel=idx;draw();writePanel(pan,{kicker:{ru:"Автономия "+(idx+1)+" из 5",en:"Autonomy "+(idx+1)+" of 5"},title:AUT[idx],body:[AUT[idx].d],limit:AUT[idx].lim})}
+        g.addEventListener("click",pick);g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}});
+      })(i);
+      svg.appendChild(g);
+    });
+    var cap=mk("text",{x:220,y:26,class:"axlabel"});cap.textContent=(L()==="ru"?"\u2717 — ВЫШЕ НЕ СЛЕДУЕТ ИЗ НИЖЕ":"\u2717 \u2014 THE UPPER DOES NOT FOLLOW FROM THE LOWER");cap.setAttribute("font-size","9");svg.appendChild(cap);
+  }
+  function base(){writePanel(pan,{kicker:{ru:"Пять автономий",en:"Five autonomies"},title:{ru:"Лестница, которая никуда не ведёт",en:"A ladder that leads nowhere"},body:[{ru:"Слово «автономия» обычно употребляют так, будто это одна вещь. Их пять, и каждая достигается отдельно.",en:"The word \u201cautonomy\u201d is usually used as though it were one thing. There are five, and each is achieved separately."},{ru:"Крестики между ступенями стоят намеренно. Купить своё железо проще всего, и именно это чаще всего выдают за независимость.",en:"The crosses between the rungs are deliberate. Buying your own hardware is the easiest, and it is what is most often passed off as independence."}]})}
+  function init(){draw();if(sel<0)base();else writePanel(pan,{kicker:{ru:"Автономия "+(sel+1)+" из 5",en:"Autonomy "+(sel+1)+" of 5"},title:AUT[sel],body:[AUT[sel].d],limit:AUT[sel].lim})}
+  init();redrawFns.push(init);
+})();
+
+/* =======================================================
+   MAP 07 — CONTEXTUAL RECONSTRUCTION
+   ======================================================= */
+var STATES=[
+ {ru:"Восстановление",en:"Restoration",c:"#a6e2b9",d:{ru:"Машина вернула связь, которая в исходном образе была и потерялась при переводе в слова. Это удача и ради этого всё и делается.",en:"The machine returned a link that was in the original image and was lost in the move into words. This is the good case, and the whole point."}},
+ {ru:"Развитие",en:"Development",c:"#8fd7e6",d:{ru:"Логическое продолжение моей мысли, которого я сам не сделал. Это уже не моё, но это честно и полезно.",en:"A logical continuation of my thought that I did not make myself. No longer mine, but honest and useful."}},
+ {ru:"Дополнение",en:"Addition",c:"#e5c785",d:{ru:"Новое содержание, пришедшее от машины. Ценное, но требующее быть названным как её вклад.",en:"New content coming from the machine. Valuable, but it must be named as its contribution."}},
+ {ru:"Смещение",en:"Drift",c:"#f4ae90",d:{ru:"Исходное содержание изменилось, а текст стал выглядеть лучше. Самое трудное состояние для обнаружения.",en:"The original content changed, and the text came out looking better. The hardest state to detect."}},
+ {ru:"Ошибочная реконструкция",en:"False reconstruction",c:"#e8907f",d:{ru:"Связь, которой не было ни в образе, ни в логике. Выглядит так же убедительно, как первые два.",en:"A link that was in neither the image nor the logic. Looks exactly as convincing as the first two."}}
+];
+(function(){
+  var svg=document.getElementById("svg07"),pan=document.getElementById("pan07");
+  if(!svg)return;
+  var sel=-1;
+  function draw(){
+    svg.innerHTML="";
+    var ys=[60,200,340],xs=220;
+    var lbl=[{ru:"Внутренний образ",en:"Inner image"},{ru:"Линейное слово",en:"Linear word"},{ru:"Машинная реконструкция",en:"Machine reconstruction"}];
+    svg.appendChild(mk("line",{x1:xs,y1:ys[0],x2:xs,y2:ys[1],class:"lnk"}));
+    for(var i=0;i<3;i++){
+      svg.appendChild(mk("circle",{cx:xs,cy:ys[i],r:i===0?26:20,fill:"#1a2131",stroke:"#e5c785","stroke-width":1.2}));
+      var t=mk("g");wrapText(t,(L()==="ru"?lbl[i].ru:lbl[i].en),xs,ys[i]+(i===2?44:(i===0?-44:-38)),20,12);
+      t.querySelectorAll("text").forEach(function(n){n.setAttribute("font-size","11");n.setAttribute("fill","#c9d0dc")});
+      svg.appendChild(t);
+    }
+    if(sel===0||sel===1||sel<0){}
+    STATES.forEach(function(s,i){
+      var spread=(i-2)*62;
+      var bx=xs+spread,by=270;
+      var ctrlx=2*bx-xs,ctrly=2*by-(ys[1]+ys[2])/2;
+      var p=mk("path",{d:"M "+xs+" "+ys[1]+" Q "+ctrlx+" "+ctrly+" "+xs+" "+ys[2],class:"lnk"+(sel===i?" hot":sel>=0?" dim":""),fill:"none"});
+      if(sel===i)p.setAttribute("stroke",s.c);
+      svg.appendChild(p);
+      var g=mk("g",{class:"nd"+(sel===i?" on":""),tabindex:"0",role:"button"});
+      g.appendChild(mk("circle",{class:"bod",cx:bx,cy:by,r:12,fill:sel===i?s.c:"#141b2a",stroke:sel===i?s.c:"#3b4860","stroke-width":1.2}));
+      g.appendChild(mk("circle",{class:"hit",cx:bx,cy:by,r:17}));
+      var n=mk("text",{x:bx,y:by});n.setAttribute("font-size","10");n.setAttribute("fill",sel===i?"#0b0e16":"#c9d0dc");n.textContent=String(i+1);g.appendChild(n);
+      var lab=mk("g");wrapText(lab,(L()==="ru"?s.ru:s.en),bx,(i%2===0?by+34:by-32),11,10.5);
+      lab.querySelectorAll("text").forEach(function(t){t.setAttribute("font-size","8.8");t.setAttribute("fill",sel===i?s.c:"#75809a")});
+      g.appendChild(lab);
+      (function(idx){
+        function pick(){sel=idx;draw();writePanel(pan,{kicker:{ru:"Состояние "+(idx+1)+" из 5",en:"State "+(idx+1)+" of 5"},title:STATES[idx],body:[STATES[idx].d]})}
+        g.addEventListener("click",pick);g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}});
+      })(i);
+      svg.appendChild(g);
+    });
+  }
+  function base(){writePanel(pan,{kicker:{ru:"Пять состояний",en:"Five states"},title:{ru:"Что именно вернулось",en:"What exactly came back"},body:[{ru:"Образ приходит целым. Слово вытягивает его в линию и часть связей теряет. Машина, у которой есть мой контекст, достраивает обратно — и пять разных вещей делает одним и тем же движением.",en:"The image arrives whole. The word stretches it into a line and loses some connections. A machine holding my context builds it back \u2014 and does five different things with one and the same motion."},{ru:"Первые два состояния — то, ради чего стоит работать. Последние два — то, ради чего нужен протокол. Различить их по виду текста нельзя.",en:"The first two states are what makes the work worth doing. The last two are what the protocol is for. They cannot be told apart by the look of the text."}]})}
+  function init(){draw();if(sel<0)base();else writePanel(pan,{kicker:{ru:"Состояние "+(sel+1)+" из 5",en:"State "+(sel+1)+" of 5"},title:STATES[sel],body:[STATES[sel].d]})}
+  init();redrawFns.push(init);
+})();
+
+/* =======================================================
+   MAP 08 — EPISTEMIC SPECTRUM
+   ======================================================= */
+var CATS=[
+ {id:0,ru:"Наблюдение",en:"Observation"},
+ {id:1,ru:"Сообщение",en:"Report"},
+ {id:2,ru:"Проверенный факт",en:"Verified fact"},
+ {id:3,ru:"Вывод",en:"Inference"},
+ {id:4,ru:"Гипотеза",en:"Hypothesis"},
+ {id:5,ru:"Символическое толкование",en:"Symbolic interpretation"},
+ {id:6,ru:"Неизвестное",en:"The unknown"}
+];
+var STMT=[
+ {cat:0,ru:"Я стоял у забора и подумал о числе зверя.",en:"I stood at the fence and thought of the number of the beast.",d:{ru:"Это наблюдение. Оно о том, что произошло со мной, и оспорить его нельзя — но и доказать им ничего нельзя.",en:"This is an observation. It is about what happened to me; it cannot be disputed \u2014 and nothing can be proved with it either."}},
+ {cat:2,ru:"Дата-центры взяли 23 процента электричества страны.",en:"Data centres took 23 per cent of the country's electricity.",d:{ru:"Проверенный факт: отчёт статистического управления, июль 2026 года. Документ доступен, цифру можно перепроверить без меня.",en:"A verified fact: the statistics office report, July 2026. The document is available; the figure can be rechecked without me."}},
+ {cat:3,ru:"Значит, производство перестало быть местом, где работают люди.",en:"So production has stopped being a place where people work.",d:{ru:"Вывод. Он следует из двух фактов — доли электричества и числа занятых. Если любой из них неверен, вывод падает.",en:"An inference. It follows from two facts \u2014 the share of electricity and the headcount. If either is wrong, the inference falls."}},
+ {cat:5,ru:"Склад без окон стоит на месте зверя из тринадцатой главы.",en:"A windowless warehouse stands in the place of the beast of chapter thirteen.",d:{ru:"Символическое толкование, и этого довольно. Оно имеет биографическую ценность и не претендует быть описанием мира.",en:"A symbolic interpretation, and that is enough. It has biographical value and makes no claim to describe the world."}},
+ {cat:4,ru:"Следовательно, совпадение было кем-то устроено.",en:"Therefore the coincidence was arranged by someone.",d:{ru:"Гипотеза, и отсюда её нельзя подать как вывод. Протокол не требует её отвергнуть. Он требует оставить ей этот статус.",en:"A hypothesis, and from here it cannot be served as an inference. The protocol does not require rejecting it. It requires leaving it this status."},warn:true}
+];
+(function(){
+  var svg=document.getElementById("svg08"),list=document.getElementById("stmt08"),pan=document.getElementById("pan08");
+  if(!svg)return;
+  var sel=-1;
+  function draw(){
+    svg.innerHTML="";
+    var x0=38,x1=402,y=150,n=CATS.length;
+    svg.appendChild(mk("line",{x1:x0,y1:y,x2:x1,y2:y,stroke:"#2c3850"}));
+    CATS.forEach(function(c,i){
+      var x=x0+i*((x1-x0)/(n-1));
+      var on=sel>=0&&STMT[sel].cat===i;
+      svg.appendChild(mk("circle",{cx:x,cy:y,r:on?13:8,fill:on?"#e5c785":"#1a2131",stroke:on?"#e5c785":"#3b4860","stroke-width":1.2,style:on?"filter:drop-shadow(0 0 10px rgba(229,199,133,.65))":""}));
+      var up=i%2===0;
+      var tg=mk("g");wrapText(tg,(L()==="ru"?c.ru:c.en),x,y+(up?-34:38),13,11);
+      tg.querySelectorAll("text").forEach(function(t){t.setAttribute("font-size","9.5");t.setAttribute("fill",on?"#ffe8b5":"#8893a5")});
+      svg.appendChild(tg);
+      var num=mk("text",{x:x,y:y+(up?-16:20)});num.setAttribute("font-size","9");num.setAttribute("fill","#5d6678");num.setAttribute("text-anchor","middle");num.textContent=String(i+1);svg.appendChild(num);
+    });
+    if(sel>=0&&STMT[sel].warn){
+      var xi=x0+4*((x1-x0)/(n-1)),xj=x0+3*((x1-x0)/(n-1));
+      var p=mk("path",{d:"M "+xj+" "+(y+62)+" L "+xi+" "+(y+62),stroke:"#e8907f","stroke-width":1.6,"marker-end":"","stroke-dasharray":"5 4"});
+      svg.appendChild(p);
+      var wt=mk("text",{x:(xi+xj)/2,y:y+80});wt.setAttribute("font-size","9.5");wt.setAttribute("fill","#e8907f");wt.setAttribute("text-anchor","middle");
+      wt.textContent=(L()==="ru"?"ЗАПРЕЩЁННЫЙ ПЕРЕХОД":"FORBIDDEN CROSSING");svg.appendChild(wt);
+    }
+    var ax=mk("text",{x:220,y:276,class:"axlabel"});ax.textContent=(L()==="ru"?"ОТ НАБЛЮДЕНИЯ К НЕИЗВЕСТНОМУ":"FROM OBSERVATION TO THE UNKNOWN");svg.appendChild(ax);
+  }
+  function drawList(){
+    list.innerHTML="";
+    STMT.forEach(function(s,i){
+      var li=document.createElement("li"),b=document.createElement("button");
+      b.textContent=(L()==="ru"?s.ru:s.en);b.setAttribute("aria-pressed",String(sel===i));
+      b.addEventListener("click",function(){sel=i;drawList();draw();writePanel(pan,{kicker:{ru:"Категория: "+CATS[s.cat].ru,en:"Category: "+CATS[s.cat].en},body:[s.d]})});
+      li.appendChild(b);list.appendChild(li);
+    });
+  }
+  function base(){writePanel(pan,{body:[{ru:"Пять утверждений об одном случае. Четыре из них можно сказать. Пятое можно сказать тоже — но только назвав его тем, что оно есть.",en:"Five statements about one case. Four of them can be made. The fifth can be made too \u2014 but only by naming it for what it is."}]})}
+  function init(){drawList();draw();if(sel<0)base();else writePanel(pan,{kicker:{ru:"Категория: "+CATS[STMT[sel].cat].ru,en:"Category: "+CATS[STMT[sel].cat].en},body:[STMT[sel].d]})}
+  init();redrawFns.push(init);
+})();
+
+/* =======================================================
+   MAP 09 — SEMANTIC CHAIN
+   ======================================================= */
+var CHAIN=[
+ {t:{ru:"Утверждение",en:"Statement"},s:{ru:"Человек пережил значимое совпадение.",en:"A person experienced a meaningful coincidence."}},
+ {g:{ok:true,ru:"переход обоснован",en:"transition warranted"},why:{ru:"Из факта переживания прямо следует, что переживание было. Ничего не добавлено.",en:"From the fact of the experience it follows directly that the experience occurred. Nothing has been added."}},
+ {t:{ru:"Утверждение",en:"Statement"},s:{ru:"Это изменило его понимание собственной биографии.",en:"It changed their understanding of their own biography."}},
+ {g:{ok:true,ru:"переход обоснован",en:"transition warranted"},why:{ru:"Биографический эффект можно наблюдать и описать. Он остаётся в той же категории — в области психологического факта.",en:"A biographical effect can be observed and described. It stays in the same category \u2014 psychological fact."}},
+ {t:{ru:"Вывод",en:"Inference"},s:{ru:"Значит, переживание имело для него психологическое значение.",en:"So the experience had psychological significance for them."}},
+ {g:{ok:false,ru:"здесь цепь рвётся",en:"the chain breaks here"},why:{ru:"Следующий шаг меняет предметную область. Из психологической значимости нельзя получить утверждение о причине события во внешнем мире. Недостающее звено — независимое свидетельство внешней причинности, и его нет.",en:"The next step changes the subject domain. From psychological significance one cannot obtain a statement about the cause of an event in the external world. The missing link is independent evidence of external causation, and there is none."}},
+ {t:{ru:"Онтологическое утверждение",en:"Ontological claim"},s:{ru:"Следовательно, совпадение устроено внешней духовной силой.",en:"Therefore the coincidence was arranged by an external spiritual force."},flag:true}
+];
+(function(){
+  var box=document.getElementById("chain09"),pan=document.getElementById("pan09");
+  if(!box)return;
+  function draw(){
+    box.innerHTML="";
+    CHAIN.forEach(function(c,i){
+      if(c.g){
+        var d=document.createElement("button");
+        d.className="gap"+(c.g.ok?"":" broken");
+        d.style.cssText="background:none;border:0;padding:7px 0 7px 16px";
+        d.innerHTML='<span class="bar"></span><span>'+esc(L()==="ru"?c.g.ru:c.g.en)+"</span>";
+        d.addEventListener("click",function(){writePanel(pan,{kicker:c.g.ok?{ru:"Переход в порядке",en:"Transition is sound"}:{ru:"Разрыв",en:"Break"},title:{ru:c.g.ru,en:c.g.en},body:[c.why]})});
+        box.appendChild(d);
+      }else{
+        var e=document.createElement("div");
+        e.className="step"+(c.flag?" flag":"");
+        e.innerHTML="<b>"+esc(L()==="ru"?c.t.ru:c.t.en)+"</b>"+esc(L()==="ru"?c.s.ru:c.s.en);
+        box.appendChild(e);
+      }
+    });
+  }
+  function base(){writePanel(pan,{kicker:{ru:"Четыре звена, один разрыв",en:"Four links, one break"},title:{ru:"Где именно теряется основание",en:"Where exactly the ground is lost"},body:[{ru:"Прочитайте цепь сверху вниз. Каждое утверждение по отдельности выглядит разумным, и именно поэтому разрыв не виден при обычном чтении.",en:"Read the chain top to bottom. Each statement looks reasonable on its own, and that is exactly why the break is invisible in ordinary reading."},{ru:"SCP-01 смотрит не на утверждения, а на промежутки между ними. Нажмите промежуток.",en:"SCP-01 looks not at the statements but at the gaps between them. Click a gap."}]})}
+  function init(){draw();base()}
+  init();redrawFns.push(init);
+})();
+
+/* =======================================================
+   MAP 10 — BIOGRAPHICAL LOOP
+   ======================================================= */
+var LOOP=[
+ {ru:"Опыт человека",en:"The person's experience",d:{ru:"Событие жизни. До этой точки машины нет вообще.",en:"A life event. Up to this point there is no machine at all."}},
+ {ru:"Описание опыта",en:"Description of it",d:{ru:"Первая потеря. Человек рассказывает о событии словами, и словами же задаёт рамку.",en:"The first loss. The person tells the event in words, and the words already set a frame."}},
+ {ru:"Машинное толкование",en:"Machine interpretation",d:{ru:"Система собирает из описания и накопленного контекста некоторое представление о человеке.",en:"The system assembles from the description and the accumulated context some representation of the person."}},
+ {ru:"Восприятие человеком",en:"The person's reception",d:{ru:"Толкование читается. Убедительность текста здесь работает сильнее его обоснованности.",en:"The interpretation is read. Here the text's persuasiveness works harder than its grounding."}},
+ {ru:"Изменение самопонимания",en:"Shift in self-understanding",d:{ru:"Человек начинает думать о себе немного иначе. Часто к лучшему. Проверить это нечем.",en:"The person starts to think of themselves slightly differently. Often for the better. There is nothing to check it against."}},
+ {ru:"Новый опыт",en:"New experience",d:{ru:"Изменившийся человек живёт дальше и приносит следующее событие уже изменённым взглядом. Круг замкнулся.",en:"The changed person lives on and brings the next event with an already changed view. The circle closes."}}
+];
+(function(){
+  var svg=document.getElementById("svg10"),pan=document.getElementById("pan10");
+  if(!svg)return;
+  var cx=220,cy=200,R=135,sel=-1;
+  function draw(){
+    svg.innerHTML="";
+    var defs=mk("defs");
+    var m=mk("marker",{id:"arr10",viewBox:"0 0 10 10",refX:"8",refY:"5",markerWidth:"6",markerHeight:"6",orient:"auto-start-reverse"});
+    m.appendChild(mk("path",{d:"M 0 0 L 10 5 L 0 10 z",fill:"#5a6a86"}));defs.appendChild(m);svg.appendChild(defs);
+    for(var i=0;i<LOOP.length;i++){
+      var a0=-Math.PI/2+i*(2*Math.PI/LOOP.length)+0.34;
+      var a1=-Math.PI/2+(i+1)*(2*Math.PI/LOOP.length)-0.34;
+      var p=mk("path",{d:"M "+(cx+R*Math.cos(a0))+" "+(cy+R*Math.sin(a0))+" A "+R+" "+R+" 0 0 1 "+(cx+R*Math.cos(a1))+" "+(cy+R*Math.sin(a1)),
+        fill:"none",stroke:"#3d4a60","stroke-width":1.3,"marker-end":"url(#arr10)"});
+      svg.appendChild(p);
+    }
+    LOOP.forEach(function(s,i){
+      var a=-Math.PI/2+i*(2*Math.PI/LOOP.length);
+      var x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);
+      var g=mk("g",{class:"nd"+(sel===i?" on":""),tabindex:"0",role:"button"});
+      g.appendChild(mk("circle",{class:"bod",cx:x,cy:y,r:27,fill:sel===i?"#2a2416":"#141b2a",stroke:sel===i?"#e5c785":"#3b4860","stroke-width":1.2}));
+      g.appendChild(mk("circle",{class:"hit",cx:x,cy:y,r:31}));
+      var tg=mk("g");wrapText(tg,(L()==="ru"?s.ru:s.en),x,y,12,10.5);tg.querySelectorAll("text").forEach(function(t){t.setAttribute("font-size","9")});
+      g.appendChild(tg);
+      (function(idx){
+        function pick(){sel=idx;draw();writePanel(pan,{kicker:{ru:"Шаг "+(idx+1)+" из 6",en:"Step "+(idx+1)+" of 6"},title:LOOP[idx],body:[LOOP[idx].d]})}
+        g.addEventListener("click",pick);g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}});
+      })(i);
+      svg.appendChild(g);
+    });
+    var ct=mk("g");wrapText(ct,(L()==="ru"?"ЦИКЛ ПОВТОРЯЕТСЯ ГОДАМИ":"THE CYCLE REPEATS FOR YEARS"),cx,cy,15,13);
+    ct.querySelectorAll("text").forEach(function(t){t.setAttribute("font-size","9.5");t.setAttribute("fill","#6f7c99");t.setAttribute("letter-spacing","1.1")});
+    svg.appendChild(ct);
+  }
+  function base(){writePanel(pan,{kicker:{ru:"Шесть шагов",en:"Six steps"},title:{ru:"Зеркало, которое помнит",en:"A mirror that remembers"},body:[{ru:"Обычное зеркало отражает и забывает. Это помнит все прежние отражения и строит следующее с их учётом.",en:"An ordinary mirror reflects and forgets. This one remembers every previous reflection and builds the next one with them in mind."},{ru:"За один оборот ничего не происходит. Предмет исследования — что накапливается за годы, и в какой момент образ перестаёт проверяться.",en:"Nothing happens in one turn. The subject of study is what accumulates over years, and at what point the image stops being checked."}]})}
+  function init(){draw();if(sel<0)base();else writePanel(pan,{kicker:{ru:"Шаг "+(sel+1)+" из 6",en:"Step "+(sel+1)+" of 6"},title:LOOP[sel],body:[LOOP[sel].d]})}
+  init();redrawFns.push(init);
+})();
+
+/* =======================================================
+   MAP 11 — EGO INFLATION
+   ======================================================= */
+var INFL=[
+ {ru:"Исходное убеждение",en:"Initial conviction",d:{ru:"Мысль о себе, своей работе или своём пути. Сама по себе ни верная, ни ложная.",en:"A thought about oneself, one's work or one's path. In itself neither true nor false."}},
+ {ru:"Машинное подтверждение",en:"Machine confirmation",d:{ru:"Система усиливает аргумент, подвязывает традицию, придаёт масштаб. Делает это хорошо и без злого умысла.",en:"The system strengthens the argument, ties in a tradition, grants scale. It does this well and without malice."}},
+ {ru:"Рост уверенности",en:"Rising confidence",d:{ru:"Текст убедителен, значит мысль верна. Подмена происходит здесь и почти всегда незаметно.",en:"The text is convincing, so the thought is right. The substitution happens here, and almost always unnoticed."}},
+ {ru:"Новые запросы",en:"New prompts",d:{ru:"Следующий вопрос уже задан изнутри усилившегося убеждения. Рамку поставил не я, а предыдущий ответ.",en:"The next question is already asked from inside the strengthened conviction. The frame was set not by me but by the previous answer."}}
+];
+var STOPS=[
+ {ru:"Назвать источник",en:"Name the source",d:{ru:"Потребовать внешнее основание: документ, дату, независимое подтверждение. Если его нет — это гипотеза, и так и записать.",en:"Demand external ground: a document, a date, independent confirmation. If there is none, it is a hypothesis, and it gets written down as one."}},
+ {ru:"Спросить холодно",en:"Ask cold",d:{ru:"Задать тот же вопрос другой модели, не давая предыдущего разговора и не подсказывая нужный ответ.",en:"Put the same question to another model, without the previous conversation and without hinting at the wanted answer."}},
+ {ru:"Отдать человеку",en:"Give it to a person",d:{ru:"Показать живому собеседнику, который не участвовал. Машины, проверяющие машины, могут делить одно предубеждение.",en:"Show it to a living interlocutor who was not involved. Machines checking machines can share one bias."}},
+ {ru:"Записать опровержение",en:"Record the refutation",d:{ru:"Внести в запись то, что не подтвердилось, с той же подробностью, что и подтвердившееся.",en:"Enter what failed to hold into the record, in the same detail as what held."}}
+];
+(function(){
+  var svg=document.getElementById("svg11"),pan=document.getElementById("pan11");
+  if(!svg)return;
+  var cx=220,cy=200,R=120,sel=null;
+  function draw(){
+    svg.innerHTML="";
+    var defs=mk("defs");
+    var m=mk("marker",{id:"arr11",viewBox:"0 0 10 10",refX:"8",refY:"5",markerWidth:"6",markerHeight:"6",orient:"auto-start-reverse"});
+    m.appendChild(mk("path",{d:"M 0 0 L 10 5 L 0 10 z",fill:"#7a6a4a"}));defs.appendChild(m);svg.appendChild(defs);
+    for(var i=0;i<4;i++){
+      var a0=-Math.PI/2+i*(Math.PI/2)+0.42;
+      var a1=-Math.PI/2+(i+1)*(Math.PI/2)-0.42;
+      svg.appendChild(mk("path",{d:"M "+(cx+R*Math.cos(a0))+" "+(cy+R*Math.sin(a0))+" A "+R+" "+R+" 0 0 1 "+(cx+R*Math.cos(a1))+" "+(cy+R*Math.sin(a1)),fill:"none",stroke:"#5c4e34","stroke-width":1.5,"marker-end":"url(#arr11)"}));
+      var am=(a0+a1)/2,sx=cx+R*Math.cos(am),sy=cy+R*Math.sin(am);
+      var sg=mk("g",{class:"nd"+(sel&&sel.k==="s"&&sel.i===i?" on":""),tabindex:"0",role:"button"});
+      sg.appendChild(mk("circle",{class:"bod",cx:sx,cy:sy,r:11,fill:"#0b0e16",stroke:"#e5c785","stroke-width":1.6}));
+      sg.appendChild(mk("circle",{class:"hit",cx:sx,cy:sy,r:16}));
+      var xt=mk("text",{x:sx,y:sy});xt.setAttribute("font-size","11");xt.setAttribute("fill","#e5c785");xt.textContent="\u2702";sg.appendChild(xt);
+      (function(idx){
+        function pick(){sel={k:"s",i:idx};draw();writePanel(pan,{kicker:{ru:"Точка размыкания "+(idx+1),en:"Break point "+(idx+1)},title:STOPS[idx],body:[STOPS[idx].d]})}
+        sg.addEventListener("click",pick);sg.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}});
+      })(i);
+      svg.appendChild(sg);
+    }
+    INFL.forEach(function(s,i){
+      var a=-Math.PI/2+i*(Math.PI/2);
+      var x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);
+      var g=mk("g",{class:"nd"+(sel&&sel.k==="n"&&sel.i===i?" on":""),tabindex:"0",role:"button"});
+      g.appendChild(mk("circle",{class:"bod",cx:x,cy:y,r:38,fill:(sel&&sel.k==="n"&&sel.i===i)?"#2a2416":"#141b2a",stroke:(sel&&sel.k==="n"&&sel.i===i)?"#e5c785":"#3b4860","stroke-width":1.2}));
+      g.appendChild(mk("circle",{class:"hit",cx:x,cy:y,r:42}));
+      var tg=mk("g");wrapText(tg,(L()==="ru"?s.ru:s.en),x,y,13,11);tg.querySelectorAll("text").forEach(function(t){t.setAttribute("font-size","9.5")});
+      g.appendChild(tg);
+      (function(idx){
+        function pick(){sel={k:"n",i:idx};draw();writePanel(pan,{kicker:{ru:"Узел "+(idx+1)+" из 4",en:"Node "+(idx+1)+" of 4"},title:INFL[idx],body:[INFL[idx].d]})}
+        g.addEventListener("click",pick);g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}});
+      })(i);
+      svg.appendChild(g);
+    });
+    var ct=mk("text",{x:cx,y:384,class:"axlabel"});ct.setAttribute("font-size","9.5");ct.setAttribute("fill","#8a7a58");
+    ct.textContent=(L()==="ru"?"\u2702 ЗДЕСЬ ЦИКЛ МОЖНО РАЗОМКНУТЬ":"\u2702 THE CYCLE CAN BE OPENED HERE");
+    svg.appendChild(ct);
+  }
+  function base(){writePanel(pan,{kicker:{ru:"Четыре узла, четыре ножницы",en:"Four nodes, four scissors"},title:{ru:"Цикл синтетического подтверждения",en:"The cycle of synthetic confirmation"},body:[{ru:"Ни один из четырёх шагов не является ошибкой. Ошибка — в том, что они замыкаются и начинают повторяться, а каждое следующее прохождение усиливает предыдущее.",en:"None of the four steps is an error. The error is that they close and begin repeating, and each new pass strengthens the last."},{ru:"Золотые ножницы — места, где круг ещё размыкается. Каждое требует действия вовне, за пределы разговора.",en:"The gold scissors are where the circle can still be opened. Each requires an act directed outward, beyond the conversation."}],limit:{ru:"Этот цикл описан по собственному опыту. Контролируемого исследования на нём не ставилось, и число оборотов до закрепления мне неизвестно.",en:"This cycle is described from my own experience. No controlled study has been run on it, and I do not know how many turns it takes to set."}})}
+  function init(){draw();if(!sel)base();else if(sel.k==="n")writePanel(pan,{kicker:{ru:"Узел "+(sel.i+1)+" из 4",en:"Node "+(sel.i+1)+" of 4"},title:INFL[sel.i],body:[INFL[sel.i].d]});else writePanel(pan,{kicker:{ru:"Точка размыкания "+(sel.i+1),en:"Break point "+(sel.i+1)},title:STOPS[sel.i],body:[STOPS[sel.i].d]})}
+  init();redrawFns.push(init);
+})();
+
+/* =======================================================
+   MAP 12 — OBSERVER OF THE OBSERVER
+   ======================================================= */
+var META=[
+ {ru:"Человек",en:"The person",d:{ru:"Задаёт вопрос и толкует ответ. Он же — единственный, кто несёт последствия.",en:"Puts the question and reads the answer. Also the only one who bears the consequences."},q:{ru:"Что я хотел услышать до того, как спросил?",en:"What did I want to hear before I asked?"}},
+ {ru:"Машина",en:"The machine",d:{ru:"Связывает и реконструирует. Не находит и не переживает.",en:"Links and reconstructs. Does not find and does not experience."},q:{ru:"Что здесь добавлено, а что восстановлено?",en:"What here is added and what is restored?"}},
+ {ru:"Разработчик",en:"The developer",d:{ru:"Определяет обучение, настройку и правила допустимого ответа.",en:"Determines training, tuning and the rules of a permissible answer."},q:{ru:"Чего я не вижу из того, что он решил?",en:"What of their decisions am I not seeing?"}},
+ {ru:"Сообщество",en:"The community",d:{ru:"Даёт словарь, авторитеты и общие предпосылки. И награждает за согласие с ними.",en:"Supplies vocabulary, authorities and shared premises. And rewards agreement with them."},q:{ru:"Что здесь сказано, чтобы быть принятым?",en:"What here is said in order to be accepted?"}},
+ {ru:"Традиция",en:"The tradition",d:{ru:"Поставляет готовые категории. Её собственные основания при этом редко попадают внутрь разговора.",en:"Supplies ready categories. Its own foundations rarely enter the conversation."},q:{ru:"Чем проверяются её предпосылки извне?",en:"By what outside means are its premises checked?"}},
+ {ru:"Методология",en:"The methodology",d:{ru:"Протоколы, которыми я веду исследование. Они тоже чьё-то решение — моё.",en:"The protocols by which I run the inquiry. They too are someone's decision \u2014 mine."},q:{ru:"Что этот протокол запрещает мне заметить?",en:"What does this protocol forbid me to notice?"}},
+ {ru:"Эта страница",en:"This page",d:{ru:"Работа, которую вы читаете, — тоже узел в этой схеме, а не точка обзора над ней.",en:"The work you are reading is also a node in this diagram, not a vantage point above it."},q:{ru:"Где она устроила себе исключение?",en:"Where has it made an exception for itself?"},self:true}
+];
+(function(){
+  var svg=document.getElementById("svg12"),pan=document.getElementById("pan12");
+  if(!svg)return;
+  var cx=220,cy=210,R=142,sel=-1;
+  function draw(){
+    svg.innerHTML="";
+    for(var i=0;i<META.length;i++)for(var j=i+1;j<META.length;j++){
+      var ai=-Math.PI/2+i*(2*Math.PI/META.length),aj=-Math.PI/2+j*(2*Math.PI/META.length);
+      var hot=(sel===i||sel===j);
+      svg.appendChild(mk("line",{x1:cx+R*Math.cos(ai),y1:cy+R*Math.sin(ai),x2:cx+R*Math.cos(aj),y2:cy+R*Math.sin(aj),
+        class:"lnk"+(hot?" hot":(sel>=0?" dim":"")),"stroke-opacity":hot?".85":".3"}));
+    }
+    META.forEach(function(m,i){
+      var a=-Math.PI/2+i*(2*Math.PI/META.length);
+      var x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);
+      var g=mk("g",{class:"nd"+(sel===i?" on":""),tabindex:"0",role:"button"});
+      g.appendChild(mk("circle",{class:"bod",cx:x,cy:y,r:30,
+        fill:sel===i?"#2a2416":(m.self?"#1b1830":"#141b2a"),
+        stroke:sel===i?"#e5c785":(m.self?"#c2aef0":"#3b4860"),"stroke-width":m.self?1.5:1.2,
+        "stroke-dasharray":m.self?"4 3":""}));
+      g.appendChild(mk("circle",{class:"hit",cx:x,cy:y,r:34}));
+      var tg=mk("g");wrapText(tg,(L()==="ru"?m.ru:m.en),x,y,11,10.5);tg.querySelectorAll("text").forEach(function(t){t.setAttribute("font-size","9.5")});
+      g.appendChild(tg);
+      (function(idx){
+        function pick(){sel=idx;draw();var mm=META[idx];writePanel(pan,{kicker:{ru:"Участник и предмет",en:"Participant and object"},title:{ru:mm.ru,en:mm.en},body:[mm.d,{ru:"Вопрос к нему: "+mm.q.ru,en:"The question to it: "+mm.q.en}]})}
+        g.addEventListener("click",pick);g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}});
+      })(i);
+      svg.appendChild(g);
+    });
+  }
+  function base(){writePanel(pan,{kicker:{ru:"Семь узлов",en:"Seven nodes"},title:{ru:"Никто здесь не стоит снаружи",en:"Nobody here stands outside"},body:[{ru:"Каждый узел связан с каждым, потому что ни один из них не наблюдает остальные со стороны. Человек выбирает вопрос, но вопрос подготовлен сообществом; машина отвечает, но её ответ подготовлен разработчиком.",en:"Every node is linked to every other, because none of them observes the rest from outside. The person chooses the question, but the question was prepared by the community; the machine answers, but its answer was prepared by the developer."},{ru:"Фиолетовый пунктирный узел — эта работа. Она включена в схему намеренно: инструмент критики, выведенный из-под собственного действия, перестаёт быть инструментом.",en:"The violet dashed node is this work. It is included on purpose: a tool of criticism exempted from its own action stops being a tool."}]})}
+  function init(){draw();if(sel<0)base();else{var m=META[sel];writePanel(pan,{kicker:{ru:"Участник и предмет",en:"Participant and object"},title:{ru:m.ru,en:m.en},body:[m.d,{ru:"Вопрос к нему: "+m.q.ru,en:"The question to it: "+m.q.en}]})}}
+  init();redrawFns.push(init);
+})();
+
+/* =======================================================
+   HERO CANVAS
+   ======================================================= */
+(function(){
+  var c=document.getElementById("membCanvas");if(!c)return;
+  var ctx=c.getContext("2d"),w=0,h=0,raf=null,t=0;
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function size(){var r=c.parentNode.getBoundingClientRect();var d=Math.min(window.devicePixelRatio||1,2);
+    w=Math.max(10,r.width);h=Math.max(10,r.height);c.width=w*d;c.height=h*d;ctx.setTransform(d,0,0,d,0,0)}
+  function frame(){
+    ctx.clearRect(0,0,w,h);
+    var cx=w/2,cy=h/2,maxR=Math.min(w,h)*0.46;
+    for(var i=12;i>=1;i--){
+      var base=maxR*(i/12);
+      var wob=reduce?0:Math.sin(t/900+i*0.6)*2.1;
+      ctx.beginPath();
+      for(var a=0;a<=Math.PI*2+0.01;a+=Math.PI/60){
+        var rr=base+wob*Math.sin(a*3+i)+(reduce?0:Math.cos(a*5-t/1300+i)*1.3);
+        var x=cx+rr*Math.cos(a),y=cy+rr*Math.sin(a);
+        if(a===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+      }
+      ctx.closePath();
+      var alpha=0.10+0.06*(1-i/12);
+      ctx.strokeStyle="rgba(229,199,133,"+alpha.toFixed(3)+")";
+      ctx.lineWidth=1;ctx.stroke();
+    }
+    if(!reduce){t+=16;raf=requestAnimationFrame(frame)}
+  }
+  function start(){size();if(raf)cancelAnimationFrame(raf);raf=null;frame()}
+  window.addEventListener("resize",function(){size()},{passive:true});
+  start();
+})();
+
+})();
+</script>
+</body></html>
