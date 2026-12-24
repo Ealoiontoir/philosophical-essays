@@ -187,7 +187,19 @@ footer{padding:38px 0;font:13px/1.7 var(--sans);color:var(--muted)}
 .tcm-item .lk b{color:var(--blue);font-weight:600}
 .tcm-item .none{font:13px/1.6 var(--sans);color:#8d97a8;font-style:italic;margin:11px 0 0;padding:11px 0 0;border-top:1px solid var(--line)}
 .film-slot{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#07090f;margin:22px 0 0}
-.film-slot video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.film-top{margin:0;padding:48px 0 56px;border-bottom:1px solid var(--line)}
+.film-pre{max-width:68ch;margin:0 0 26px}
+.film-pre p{font-size:19px;line-height:1.72;margin:0 0 1.05em;color:#e5e5e5}
+.film-pre p:last-child{margin:0}
+.film-pre .watch{color:var(--gold)}
+.film-stage{position:relative;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#000;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.film-stage video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.film-meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin:13px 2px 0;font:12px var(--sans);letter-spacing:.06em;color:var(--muted)}
+.film-meta b{color:var(--gold);font-weight:600;letter-spacing:.09em;text-transform:uppercase}
+.film-meta a{color:var(--muted);text-decoration-color:var(--line)}
+.film-meta a:hover{color:var(--gold)}
+@media(max-width:560px){.film-top{padding:30px 0 36px}.film-pre p{font-size:17.5px}}
+.film-slot video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:11px;margin:20px 0 0}
 .shot{margin:0;position:relative}
 .shot a{display:block;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#0d1016}
@@ -258,6 +270,24 @@ footer{padding:38px 0;font:13px/1.7 var(--sans);color:var(--muted)}
 <div class="n666">666</div>
 <div class="sub"><span class="ru">Откровение 13:18</span><span class="en">Revelation 13:18</span></div>
 </div>
+</section>
+
+
+<section class="film-top" id="watch">
+<p class="eyebrow" style="margin:0 0 14px"><span class="ru">Фильм · 30 секунд · без музыки</span><span class="en">Film · 30 seconds · no music</span></p>
+<div class="film-pre">
+<p><span class="ru">Прежде чем читать, посмотрите. Тридцать секунд. Фильм начинается на холсте, написанном в феврале 2022 года, уходит внутрь того, что стоит за забором дата-центра под Дублином, и возвращается на холст.</span><span class="en">Before reading, watch. Thirty seconds. The film begins on a canvas painted in February 2022, goes inside what stands behind the fence of a data centre near Dublin, and returns to the canvas.</span></p>
+<p><span class="ru">Смотреть стоит на одну вещь. <span class="watch">Вокруг головы центральной фигуры на картине идёт белый контур.</span> На девятнадцатой секунде такой же овал света опускается в тёмном зале над одиноким человеком. В раскадровке этого не было. Там стояло только то, что свет индикаторов уходит в темноту. Овал появился при генерации, из кадра, который я машине дал.</span><span class="en">Watch for one thing. <span class="watch">A white outline runs around the head of the central figure in the painting.</span> At the nineteenth second the same oval of light descends in the dark hall above a solitary man. The storyboard did not call for it. It said only that the light of the indicators goes into the dark. The oval appeared in the generation, out of a frame I had given the machine.</span></p>
+<p><span class="ru">Это и есть предмет всей работы ниже. Что заметил человек и что связала машина.</span><span class="en">That is the subject of the whole work below. What the human noticed and what the machine connected.</span></p>
+<p><span class="ru">Музыки нет и не будет. Только гул помещения, который нарастает и уходит в ноль. Музыка кладётся сверху отдельно.</span><span class="en">There is no music and there will not be. Only the hum of the room, rising and going to zero. Music is laid over separately.</span></p>
+</div>
+<div class="film-stage">
+<video controls preload="none" playsinline poster="/media/numerus/film/poster.jpg" width="1280" height="720">
+<source src="/media/numerus/film/numerus-30s.mp4" type="video/mp4">
+<span class="ru">Ваш браузер не умеет показывать это видео.</span><span class="en">Your browser cannot play this video.</span>
+</video>
+</div>
+<p class="film-meta"><span><b><span class="ru">Планы</span><span class="en">Shots</span></b> <span class="ru">пять по шесть секунд</span><span class="en">five of six seconds</span></span><span><b><span class="ru">Звук</span><span class="en">Sound</span></b> <span class="ru">гул помещения, без музыки</span><span class="en">room hum, no music</span></span><span><b><span class="ru">Источник</span><span class="en">Source</span></b> <span class="ru">кадры холста и сгенерированные планы</span><span class="en">canvas frames and generated shots</span></span><span><a href="#film"><span class="ru">Разбор по планам ниже</span><span class="en">Shot by shot, below</span></a></span></p>
 </section>
 
 <section class="section" id="warehouse">
@@ -477,10 +507,10 @@ footer{padding:38px 0;font:13px/1.7 var(--sans);color:var(--muted)}
 
 <section class="section" id="film">
 <p class="section-num">VIII</p>
-<h2><span class="ru">Фильм</span><span class="en">The film</span></h2>
+<h2><span class="ru">Фильм по планам</span><span class="en">The film, shot by shot</span></h2>
 <div class="prose">
-<p><span class="ru">Тридцать секунд, пять планов по шесть. Он начинается на холсте и возвращается на холст. Между началом и концом открывается то, что за забором, и это единственное место, где работа позволяет себе образ вместо проверки.</span><span class="en">Thirty seconds, five shots of six. It begins on the canvas and returns to the canvas. Between the start and the end what lies behind the fence opens up, and that is the only place where this work allows itself an image instead of a check.</span></p>
-<p><span class="ru">Музыки здесь нет и не будет. Она кладётся сверху отдельно.</span><span class="en">There is no music here and there will not be. It is laid over separately.</span></p>
+<p><span class="ru">Сам ролик стоит в начале страницы. Здесь он разобран по планам, с таймингом и звуковой партитурой. Это единственное место во всей работе, где я позволяю себе образ вместо проверки, и поэтому разбор стоит отдельно от фильма.</span><span class="en">The film itself stands at the top of the page. Here it is broken down shot by shot, with timing and the sound score. This is the only place in the whole work where I allow myself an image instead of a check, and that is why the breakdown stands apart from the film.</span></p>
+
 </div>
 
 <div class="shots">
@@ -520,9 +550,13 @@ footer{padding:38px 0;font:13px/1.7 var(--sans);color:var(--muted)}
 <section class="section" id="context" style="border-bottom:0">
 <p class="section-num"><span class="ru">Контекст</span><span class="en">Context</span></p>
 <h2><span class="ru">Откуда эта работа выросла</span><span class="en">Where this work grew from</span></h2>
-<p class="caption" style="max-width:68ch;margin:14px 0 0"><span class="ru">Это шестая часть одной линии. Каждая предыдущая работа оставила в этой либо факт, либо опровержение.</span><span class="en">This is the sixth part of one line. Each earlier work left either a fact or a refutation in this one.</span></p>
+<p class="caption" style="max-width:68ch;margin:14px 0 0"><span class="ru">Эта работа не стоит отдельно. Она продолжает две линии сразу. Линию числа, которая началась в Level 42, и линию холста, которая началась в Transformation / Threat. Каждая предыдущая работа оставила в этой либо факт, либо опровержение.</span><span class="en">This work does not stand on its own. It continues two lines at once. The line of the number, which began in Level 42, and the line of the canvas, which began in Transformation / Threat. Each earlier work left either a fact or a refutation in this one.</span></p>
 <div class="ctx">
-<a class="key" href="/level-42/"><span class="t">Level 42</span><span class="d"><span class="ru">Исходная история: число, услышанное случайно, и круговая карта всего цикла. Прямой предшественник этой работы.</span><span class="en">The original story: a number heard by chance, and the circular map of the whole cycle. The direct predecessor of this work.</span></span></a>
+<a class="key" href="/level-42/"><span class="t">Level 42</span><span class="d"><span class="ru">Исходная история. Число, услышанное случайно, и круговая карта всего цикла. Прямой предшественник этой работы.</span><span class="en">The original story. A number heard by chance, and the circular map of the whole cycle. The direct predecessor of this work.</span></span></a>
+<a class="key" href="/the-answer-is-the-universe/"><span class="t">The Answer Is the Universe</span><span class="d"><span class="ru">Вторая работа про 42, написанная через семь дней после песни, которую я не просил. Там число ещё только появилось.</span><span class="en">The second work about 42, written seven days after a song I never asked for. There the number had only just appeared.</span></span></a>
+<a href="/transformation--threat.html"><span class="t">Transformation / Threat</span><span class="d"><span class="ru">Основная работа о холсте 2022 года. Причины, хроника недель письма, стены, карта и инверсия. Здесь описано само становление картины.</span><span class="en">The main work on the 2022 canvas. Its causes, the chronicle of the weeks of painting, the walls, the map and the inversion. The becoming of the painting is set out there.</span></span></a>
+<a href="/the-reverse-side-of-time/"><span class="t"><span class="ru">Обратная сторона времени</span><span class="en">The Reverse Side of Time</span></span><span class="d"><span class="ru">Продолжение той же темы. Картина, которая продолжилась за пределами холста, 2022 по 2026 год.</span><span class="en">The continuation of the same theme. A painting that went on beyond the canvas, 2022 to 2026.</span></span></a>
+<a href="/beacons-of-thought"><span class="t">Beacons of Thought</span><span class="d"><span class="ru">Те, кто пришёл позже и стал опорой. Вся констелляция по комнатам, и там же становление самого способа смотреть.</span><span class="en">The minds that arrived later and became the footing. The whole constellation room by room, and the becoming of the way of looking itself.</span></span></a>
 <a href="/metamorphosis-capitalis/"><span class="t">Metamorphosis Capitalis</span><span class="d"><span class="ru">Аудит склада: гектары, мегаватты, занятость. Отсюда взяты цифры — и отсюда же нерешённое расхождение по площади.</span><span class="en">The audit of the warehouse: hectares, megawatts, employment. The figures come from here — and so does the unresolved discrepancy over area.</span></span></a>
 <a href="/god-coded/"><span class="t">GOD CODED</span><span class="d"><span class="ru">О масштабе и о том, кто получает право определять условия общего будущего.</span><span class="en">On scale, and on who gets the right to set the terms of a shared future.</span></span></a>
 <a href="/axis-veritatis/"><span class="t">AXIS VERITATIS</span><span class="d"><span class="ru">Над картой мира: об общей реальности и о том, что с ней делает машина.</span><span class="en">Over the map of the world: on shared reality and what the machine does to it.</span></span></a>
