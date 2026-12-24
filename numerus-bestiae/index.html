@@ -1,0 +1,842 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>NUMERUS BESTIAE — число зверя, склад и вопрос, который надо уметь задать</title>
+<meta name="description" content="Эссе о числе 666, о дата-центре под Дублином, о картине, написанной до появления генераторов изображений, и о различии между тем, что заметил человек, и тем, что связала машина.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Virtuvian">
+<meta property="og:url" content="https://virtuvian.eu/numerus-bestiae/">
+<meta property="og:title" content="NUMERUS BESTIAE · Число зверя">
+<meta property="og:description" content="Снаружи это просто коробки. Эссе о невидимом производстве, о числах Откровения и о том, что чудо начинается с умения задать вопрос.">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_GB">
+<link rel="canonical" href="https://virtuvian.eu/numerus-bestiae/">
+<style>
+:root{--bg:#090b12;--panel:#131823;--panel2:#1a2030;--line:#364151;--gold:#e5c785;--text:#f2eee6;--muted:#c0c6d1;--blue:#8fd7e6;--green:#a6e2b9;--orange:#f4ae90;--red:#e8907f;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(ellipse at 72% -4%,#1d2435 0,transparent 36rem),var(--bg);color:var(--text);font:18px/1.76 var(--serif);overflow-x:hidden}
+a{color:var(--gold);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:#fff}
+button,input,select{font:inherit}
+button{cursor:pointer;color:var(--text);border:1px solid var(--line);background:#161d2a;border-radius:4px}
+button:hover{border-color:var(--gold)}
+button[aria-pressed=true]{background:#352c1d;border-color:var(--gold);color:#ffe8b5}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+[hidden]{display:none!important}
+html[lang=ru] .en,html[lang=en] .ru{display:none!important}
+.eyebrow,.badge,.label,.nav,.legend,.meta,.caption,.section-num,.kv{font:12px/1.5 var(--sans);letter-spacing:.085em;text-transform:uppercase}
+.eyebrow,.section-num,.label{color:var(--gold)}
+.meta,.caption{color:var(--muted);text-transform:none;letter-spacing:0;font-size:13px}
+.muted{color:var(--muted)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+#reading{position:fixed;top:0;left:0;height:3px;background:var(--gold);z-index:60;width:0}
+@supports (animation-timeline:scroll()){#reading{width:100%;transform-origin:0 50%;scale:0 1;animation:prog linear;animation-timeline:scroll(root)}@keyframes prog{to{scale:1 1}}}
+.top{position:sticky;top:0;z-index:50;background:#0d1019f9;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:10px max(16px,calc((100vw - 1200px)/2));gap:12px}
+.hdr-left{display:flex;align-items:center;gap:14px;min-width:0}
+.vh-homelink{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border:1px solid rgba(216,180,106,.55);border-radius:999px;color:#d8b46a!important;text-decoration:none!important;font:600 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;flex:none;transition:background .2s,color .2s}
+.vh-homelink:hover,.vh-homelink:focus-visible{background:#d8b46a;color:#14100a!important;outline:none}
+.vh-homelink svg{width:15px;height:15px}
+.brand{font:600 12px var(--sans);letter-spacing:.12em;color:var(--gold);white-space:nowrap;text-decoration:none}
+.nav{display:flex;gap:14px;align-items:center}
+.nav a{text-decoration:none;letter-spacing:.02em;text-transform:none;font-size:13px;color:var(--muted)}
+.nav a:hover{color:var(--gold)}
+.lang{display:flex;gap:4px}
+.lang button{padding:5px 10px;font:600 12px var(--sans)}
+main{max-width:1200px;margin:auto;padding:0 24px 70px}
+h1,h2,h3{font-weight:normal;line-height:1.12;margin:18px 0}
+h1{font-size:clamp(44px,7.4vw,104px);letter-spacing:-.05em}
+h2{font-size:clamp(30px,4.6vw,54px);letter-spacing:-.03em}
+h3{font-size:25px}
+p{text-wrap:pretty}
+.section{padding:72px 0 56px;border-bottom:1px solid var(--line);scroll-margin-top:80px}
+.lede{font-size:clamp(19px,1.3vw + 14px,23px);color:#dfe3e9;max-width:40ch}
+.prose{max-width:66ch}
+.prose p{font-size:19px;margin:0 0 1.1em;color:#e5e5e5}
+.prose p.first::first-letter{float:left;font:400 clamp(52px,9vw,84px)/.78 var(--serif);margin:7px 13px 0 0;color:var(--gold)}
+blockquote{margin:1.8em 0;padding:3px 0 3px 22px;border-left:2px solid var(--gold);font:italic clamp(19px,.8rem + .8vw,23px)/1.5 var(--serif);color:#efe9dc}
+blockquote cite{display:block;font:12px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-style:normal;margin-top:10px}
+.callout{border-left:3px solid var(--gold);background:var(--panel);padding:17px 23px;margin:26px 0;border-radius:0 6px 6px 0}
+.callout p{margin:0;font:16px/1.7 var(--sans);color:var(--muted)}
+.callout p+p{margin-top:11px}
+.callout b{color:#e8eaf0}
+.card{background:var(--panel);padding:22px;border:1px solid var(--line);border-radius:7px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.fig{margin:0}
+.fig img{border:1px solid var(--line);border-radius:6px;width:100%}
+.fig figcaption{font:12px/1.6 var(--sans);color:var(--muted);padding:8px 2px 0}
+.fig figcaption b{color:var(--gold);display:block;letter-spacing:.07em;text-transform:uppercase;font-size:11px;margin-bottom:2px}
+footer{padding:38px 0;font:13px/1.7 var(--sans);color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media(max-width:860px){.nav{display:none}.grid2{grid-template-columns:1fr}}
+@media(max-width:560px){body{font-size:17px}main{padding:0 15px 44px}.section{padding:44px 0 36px}.prose p{font-size:17.5px}.brand{display:none}.vh-homelink{height:32px;padding:0 9px;gap:0}.vh-homelink span{display:none!important}}
+</style>
+<style>
+/* ---------- HERO ---------- */
+.hero{min-height:min(680px,80vh);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;padding:68px 0 54px;border-bottom:1px solid var(--line)}
+.hero .date{font:13px var(--sans);color:var(--muted);letter-spacing:.06em}
+.beast{position:relative;min-height:420px;display:grid;place-items:center;isolation:isolate;overflow:hidden}
+#beastCanvas{width:100%;height:100%;position:absolute;inset:0;z-index:-1;opacity:.85}
+.beast .n666{font:clamp(96px,19vw,215px)/.8 var(--serif);letter-spacing:-.07em;color:var(--gold);text-shadow:0 0 90px #f4c78340;position:relative}
+.beast .sub{position:absolute;bottom:14%;font:12px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+/* ---------- QUICK FACTS ---------- */
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:30px 0 0}
+.quick>div{background:var(--panel);padding:15px 20px}
+.quick strong{font:31px var(--serif);color:var(--gold);display:block;line-height:1.1}
+.quick p{font:13px/1.5 var(--sans);margin:5px 0 0;color:var(--muted)}
+/* ---------- AERIAL ---------- */
+.aerial-wrap{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#0a1410;margin:24px 0 0}
+#siteCanvas{display:block;width:100%;height:auto;cursor:crosshair;touch-action:pan-y}
+.aerial-hud{position:absolute;left:13px;top:13px;font:11px/1.6 var(--sans);letter-spacing:.07em;color:#9fb5a8;background:rgba(6,14,11,.74);border:1px solid #28402f;padding:7px 11px;border-radius:5px;pointer-events:none;max-width:52%}
+.aerial-hud b{color:var(--gold);display:block;letter-spacing:.11em;text-transform:uppercase;margin-bottom:3px}
+.aerial-ctl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.aerial-ctl button{padding:9px 14px;font:12px var(--sans);letter-spacing:.07em}
+.aerial-ctl button.active{background:var(--panel2);color:var(--gold);border-color:var(--gold)}
+.aerial-read{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0 0}
+.aerial-read .card p{font:15px/1.7 var(--sans);color:var(--muted);margin:0 0 10px}
+.aerial-read .card p:last-child{margin:0}
+.aerial-read .card h3{margin:0 0 11px;font-size:1.14rem;color:var(--text)}
+/* ---------- SEEN / UNSEEN ---------- */
+.seen{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:26px 0 0}
+.seen>div{padding:26px 26px 30px}
+.seen>div:first-child{background:#10161f;border-right:1px solid var(--line)}
+.seen>div:last-child{background:#0d1118}
+.seen h3{margin:0 0 4px;font-size:1.3rem}
+.seen .kv{color:var(--gold);margin:0 0 15px;display:block}
+.seen ul{margin:0;padding-left:19px;font:15px/1.8 var(--sans);color:var(--muted)}
+.seen li{margin:0 0 7px}
+.seen li b{color:#e8eaf0;font-weight:600}
+/* ---------- NUMBERS ---------- */
+.numlab{border:1px solid var(--line);border-radius:8px;background:#0b0e16;padding:22px 24px;margin:24px 0 0}
+.numchain{display:flex;flex-wrap:wrap;align-items:center;gap:10px 6px;margin:0 0 18px}
+.numchain .u{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:11px 15px;text-align:center;min-width:112px}
+.numchain .u .v{font:28px/1 var(--serif);color:var(--gold);display:block}
+.numchain .u .t{font:11px/1.5 var(--sans);letter-spacing:.07em;color:var(--muted);text-transform:uppercase;margin-top:4px;display:block}
+.numchain .op{font:15px var(--mono);color:#6f7c99;padding:0 3px}
+.numchain .u.hot{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.numnote{font:15px/1.72 var(--sans);color:var(--muted);margin:0 0 12px;max-width:72ch}
+.numnote b{color:#e8eaf0}
+.gem{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:7px;margin:14px 0 4px}
+.gem div{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:9px 6px;text-align:center;font:12px var(--sans);color:var(--muted)}
+.gem div b{display:block;font:19px var(--serif);color:var(--gold);margin-bottom:2px}
+.verdict{margin:20px 0 0;padding:16px 20px;border:1px solid var(--line);border-left:3px solid var(--green);border-radius:0 6px 6px 0;background:#101a15}
+.verdict p{margin:0;font:15.5px/1.72 var(--sans);color:#d3ded6}
+.verdict p+p{margin-top:10px}
+.verdict b{color:var(--green)}
+/* ---------- PAINTING ---------- */
+.paint3{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:15px;margin:24px 0 0;align-items:start}
+.paint3 a{display:block;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#0d1016}
+.paint3 a:hover{border-color:var(--gold)}
+.dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px;margin:22px 0 0}
+.dates div{background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--line);border-radius:0 0 6px 6px;padding:14px 16px}
+.dates div.before{border-top-color:var(--gold)}
+.dates div.after{border-top-color:var(--blue)}
+.dates .d{font:11px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--gold)}
+.dates div.after .d{color:var(--blue)}
+.dates .w{font:15px/1.5 var(--sans);color:#e8eaf0;margin-top:5px}
+.dates .n{font:12.5px/1.55 var(--sans);color:var(--muted);margin-top:5px}
+/* ---------- FAUST ---------- */
+.pact{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:24px 0 0}
+.pact>div{padding:24px 26px}
+.pact>div:first-child{background:#141019;border-right:1px solid var(--line)}
+.pact>div:last-child{background:#0d1118}
+.pact .kv{color:var(--gold);margin:0 0 12px;display:block}
+.pact p{font:15.5px/1.74 var(--sans);color:var(--muted);margin:0 0 11px}
+.pact p:last-child{margin:0}
+.pact b{color:#e8eaf0}
+/* ---------- TWO-COLOUR MAP ---------- */
+.tcm{margin:24px 0 0}
+.tcm-stage{border:1px solid var(--line);border-radius:8px;background:#0a0d15;overflow:hidden}
+#tcmSvg{display:block;width:100%;height:auto}
+#tcmSvg text{font-family:var(--sans)}
+#tcmSvg .nd{cursor:pointer}
+#tcmSvg .nd circle{transition:r .2s ease,opacity .2s ease}
+#tcmSvg .nd:hover circle,#tcmSvg .nd.sel circle{r:14}
+#tcmSvg .nlab{font-size:15px;fill:#cfd5e0}
+#tcmSvg .nd.sel .nlab{fill:var(--gold)}
+#tcmSvg .ndate{font-size:12px;fill:#7b879c;letter-spacing:.05em}
+#tcmSvg .edge{fill:none;stroke-linecap:round}
+#tcmSvg .e-human{stroke:#e5c785}
+#tcmSvg .e-machine{stroke:#8fd7e6;stroke-dasharray:5 6}
+#tcmSvg .flow{animation:tflow 2.4s linear infinite}
+@keyframes tflow{to{stroke-dashoffset:-22}}
+.tcm-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:14px 0 0}
+.tcm-ctl button{padding:8px 14px;font:12px var(--sans);letter-spacing:.07em}
+.tcm-key{display:flex;flex-wrap:wrap;gap:8px 18px;font:12px var(--sans);color:var(--muted);margin-left:6px}
+.tcm-key i{display:inline-block;width:24px;border-top:2px solid;vertical-align:middle;margin-right:6px}
+.tcm-key .h{color:var(--gold)}
+.tcm-key .m{color:var(--blue);border-top-style:dashed}
+.tcm-panel{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:19px 21px;margin:16px 0 0;min-height:132px}
+.tcm-panel .pk{font:11px var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.tcm-panel h3{margin:7px 0 9px;font-size:1.2rem}
+.tcm-panel p{margin:0;font:15px/1.72 var(--sans);color:var(--muted)}
+.tcm-panel .src{display:inline-block;margin-top:11px;font:11px var(--sans);letter-spacing:.08em;text-transform:uppercase;border:1px solid currentColor;border-radius:3px;padding:3px 7px}
+.tcm-panel .src.human{color:var(--gold)}
+.tcm-panel .src.machine{color:var(--blue)}
+.tcm-list{display:none;margin:16px 0 0}
+.tcm-item{border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:0 6px 6px 0;background:var(--panel);padding:14px 16px;margin:0 0 11px}
+.tcm-item .hd{font:11px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--gold)}
+.tcm-item .ttl{font:16px/1.4 var(--sans);color:#e8eaf0;margin:5px 0 0}
+.tcm-item .bd{font:14px/1.68 var(--sans);color:var(--muted);margin:8px 0 0}
+.tcm-item .links{margin:11px 0 0;padding:11px 0 0;border-top:1px solid var(--line)}
+.tcm-item .lk{display:block;font:13.5px/1.6 var(--sans);color:#bcd9e2;padding:0 0 0 17px;position:relative;margin:0 0 7px}
+.tcm-item .lk:last-child{margin:0}
+.tcm-item .lk::before{content:'';position:absolute;left:0;top:9px;width:10px;border-top:1px dashed var(--blue)}
+.tcm-item .lk b{color:var(--blue);font-weight:600}
+.tcm-item .none{font:13px/1.6 var(--sans);color:#8d97a8;font-style:italic;margin:11px 0 0;padding:11px 0 0;border-top:1px solid var(--line)}
+@media(max-width:820px){.tcm-stage,.tcm-ctl{display:none}.tcm-list{display:block}}
+/* ---------- CONTEXT LINKS ---------- */
+.ctx{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:13px;margin:24px 0 0}
+.ctx a{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:0 6px 6px 0;padding:16px 18px;transition:border-color .2s,transform .2s}
+.ctx a:hover{border-color:var(--gold);transform:translateY(-2px)}
+.ctx .t{font:17px/1.35 var(--serif);color:var(--gold);display:block}
+.ctx .d{font:12.5px/1.6 var(--sans);color:var(--muted);margin-top:6px;display:block}
+.ctx a.key{border-left-color:var(--blue)}
+.ctx a.key .t{color:var(--blue)}
+/* ---------- SCROLL REVEAL ---------- */
+@supports (animation-timeline:view()){
+  @media(prefers-reduced-motion:no-preference){
+    .rv,.card,.seen,.pact,.numlab,.dates div,.ctx a,.paint3 figure,.callout,.verdict{animation:rv both linear;animation-timeline:view();animation-range:entry 0% entry 100%}
+    @keyframes rv{from{transform:translateY(18px)}to{transform:none}}
+  }
+}
+@media(max-width:860px){.hero{grid-template-columns:1fr;min-height:auto;gap:4px;padding:38px 0 22px}.beast{min-height:300px}.quick{grid-template-columns:1fr 1fr}.seen,.pact,.aerial-read{grid-template-columns:1fr}.seen>div:first-child,.pact>div:first-child{border-right:0;border-bottom:1px solid var(--line)}.paint3{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.quick{grid-template-columns:1fr}.quick>div{display:flex;align-items:baseline;gap:14px}.quick strong{min-width:96px;font-size:26px}.paint3{grid-template-columns:1fr}.numlab,.seen>div,.pact>div{padding:17px 16px}.numchain .u{min-width:92px;padding:9px 11px}}
+</style>
+</head>
+<body>
+<div id="reading"></div>
+<header class="top">
+<div class="hdr-left">
+<a class="vh-homelink" href="/" aria-label="Virtuvian — главная">
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>
+<span class="ru">Главная</span><span class="en">Home</span></a>
+<a class="brand" href="/">VIRTUVIAN · EALOIONTOIR</a>
+</div>
+<nav class="nav">
+<a href="#warehouse"><span class="ru">Склад</span><span class="en">Warehouse</span></a>
+<a href="#numbers"><span class="ru">Числа</span><span class="en">Numbers</span></a>
+<a href="#painting"><span class="ru">Картина</span><span class="en">Painting</span></a>
+<a href="#pact"><span class="ru">Договор</span><span class="en">Pact</span></a>
+<a href="#map"><span class="ru">Карта</span><span class="en">Map</span></a>
+<a href="#question"><span class="ru">Вопрос</span><span class="en">Question</span></a>
+</nav>
+<div class="lang" aria-label="Language"><button id="bru" aria-pressed="true">RU</button><button id="ben" aria-pressed="false">EN</button></div>
+</header>
+
+<main>
+
+<section class="hero">
+<div>
+<p class="eyebrow"><span class="ru">Эссе · Virtuvian</span><span class="en">Essay · Virtuvian</span></p>
+<h1>NUMERUS<br>BESTIAE</h1>
+<p class="lede"><span class="ru">Снаружи это просто коробки. Все такие коробки вместе берут двадцать три процента электричества страны. Эссе о невидимом производстве, о двух числах из одной главы и о том, что чудо начинается с умения задать вопрос.</span><span class="en">From outside they are just boxes. All such boxes together take twenty-three per cent of the country's electricity. An essay on invisible production, on two numbers from one chapter, and on wonder that begins with knowing how to ask.</span></p>
+<p class="date"><span class="ru">24 декабря 2026 · Дублин</span><span class="en">24 December 2026 · Dublin</span></p>
+</div>
+<div class="beast">
+<canvas id="beastCanvas" width="760" height="620" aria-hidden="true"></canvas>
+<div class="n666">666</div>
+<div class="sub"><span class="ru">Откровение 13:18</span><span class="en">Revelation 13:18</span></div>
+</div>
+</section>
+
+<section class="section" id="warehouse">
+<p class="section-num">I</p>
+<h2><span class="ru">Склад</span><span class="en">The warehouse</span></h2>
+<div class="prose">
+<p class="first"><span class="ru">К северу от Дублина, между аэропортом и морем, стоит огороженный участок. С Oscar Traynor Road его почти не видно: серые корпуса без окон, парковка, трансформаторная подстанция, забор. За ним — жилые дома. На юг — спортивные поля и парк. На запад — автострада M1. Мимо этого места каждый день проезжают тысячи человек, и ни один из них не может сказать, что там происходит.</span><span class="en">North of Dublin, between the airport and the sea, stands a fenced site. From Oscar Traynor Road you barely see it: grey windowless halls, a car park, a substation, a fence. Housing behind it. Playing fields and a park to the south. The M1 motorway to the west. Thousands drive past every day, and not one of them could say what happens inside.</span></p>
+<p><span class="ru">Снаружи это выглядит как склад. Ничего не привозят, ничего не вывозят, у ворот не стоит очередь грузовиков. Коробки стоят и гудят.</span><span class="en">From outside it looks like a warehouse. Nothing arrives, nothing leaves, no queue of lorries at the gate. The boxes stand and hum.</span></p>
+</div>
+
+<div class="aerial-wrap">
+<canvas id="siteCanvas" width="1180" height="620" role="img" aria-label="Схематический вид сверху на участок дата-центра: корпуса, подстанция, парковка, шоссе, жильё"></canvas>
+<div class="aerial-hud" id="siteHud"><b><span class="ru">Вид сверху</span><span class="en">From above</span></b><span class="ru">Наведите на объект</span><span class="en">Hover an object</span></div>
+</div>
+<div class="aerial-ctl">
+<button type="button" id="layVisible" class="active"><span class="ru">Что видно</span><span class="en">What is visible</span></button>
+<button type="button" id="layReal"><span class="ru">Что там есть</span><span class="en">What is there</span></button>
+<button type="button" id="layFlow"><span class="ru">Потоки</span><span class="en">Flows</span></button>
+</div>
+<p class="caption" style="margin-top:9px"><span class="ru">Схема, а не карта: пропорции и расположение взяты с общедоступного спутникового снимка Clonshaugh Business Park (53.401 с.ш., 6.219 з.д.), но это рисунок, а не геодезия.</span><span class="en">A schematic, not a map: proportions and arrangement taken from the public satellite view of Clonshaugh Business Park (53.401N, 6.219W), but this is a drawing, not a survey.</span></p>
+
+<div class="aerial-read">
+<div class="card">
+<h3><span class="ru">Что сообщают источники</span><span class="en">What the sources state</span></h3>
+<p><span class="ru">Кампус в Clonshaugh по отраслевым данным включает пять дата-центров; первый построен в 2011 году, последние достроены к 2024-му. Граница лицензии Агентства по охране среды охватывает около 9,96 гектара на двух участках по сторонам внутренней дороги.</span><span class="en">By industry data the Clonshaugh campus holds five data centres; the first built in 2011, the latest completed by 2024. The Environmental Protection Agency licence boundary covers about 9.96 hectares across two parcels either side of an internal road.</span></p>
+<p><span class="ru">В эссе Metamorphosis Capitalis я приводил другие цифры по проектной документации — 24,2 гектара и шесть зданий. Это расхождение я не закрываю: возможно, речь о разных участках или разных лицензиях. Пока оно не разрешено, обе цифры стоят как заявленные, а не как установленные.</span><span class="en">In Metamorphosis Capitalis I cited different figures from planning documents — 24.2 hectares and six buildings. I am not closing that gap: these may be different parcels or different licences. Until it is resolved, both figures stand as reported, not as established.</span></p>
+</div>
+<div class="card">
+<h3><span class="ru">Что это значит на масштабе страны</span><span class="en">What it means at national scale</span></h3>
+<p><span class="ru">По отчёту Центрального статистического управления Ирландии, опубликованному 7 июля 2026 года, дата-центры в 2025-м израсходовали 7 663 гигаватт-часа — 23 процента всего учтённого электричества страны. В 2015-м было 5 процентов. Все жилые дома страны вместе, городские и сельские, в том же году взяли 28 процентов. То есть серверы подошли вплотную к жилью.</span><span class="en">By the Irish Central Statistics Office report published on 7 July 2026, data centres consumed 7,663 gigawatt-hours in 2025 — 23 per cent of all metered electricity in the country. In 2015 the figure was 5 per cent. All the country's dwellings together, urban and rural, took 28 per cent that year. The servers have drawn level with the housing.</span></p>
+<p><span class="ru">Занятость при этом измеряется сотнями. Производство перестало быть местом, где работают люди, и стало местом, где стоит оборудование. Регулятор прогнозирует, что к 2034 году доля дойдёт до 31 процента.</span><span class="en">Employment, meanwhile, runs to hundreds. Production has stopped being a place where people work and become a place where equipment stands. The regulator forecasts the share reaching 31 per cent by 2034.</span></p>
+</div>
+</div>
+</section>
+
+<section class="section" id="invisible">
+<p class="section-num">II</p>
+<h2><span class="ru">Невидимое производство</span><span class="en">Invisible production</span></h2>
+<div class="prose">
+<p><span class="ru">Прежде производство было зрелищем. Завод стоял, дымил, гудел; в шесть утра к нему шла толпа, в шесть вечера шла обратно. Ребёнок, живший рядом, знал, что делают за этой стеной, потому что это выносили за ворота: автомобиль, рулон ткани, станок. Между трудом и предметом была видимая дорога, и по ней можно было пройти глазами от начала до конца.</span><span class="en">Production used to be a spectacle. The factory stood, smoked, roared; at six in the morning a crowd walked towards it, at six in the evening back. A child living nearby knew what was made behind that wall, because it came out through the gates: a car, a bolt of cloth, a machine tool. Between labour and object ran a visible road, and the eye could walk it from end to end.</span></p>
+<p><span class="ru">Здесь дороги нет. Ты видишь машины. Просто машины, стойки, процессоры. И ты не понимаешь, что за этим, потому что самого процесса не видно: он не имеет ни объёма, ни запаха, ни звука, кроме ровного гула охлаждения. Из ворот не выходит ничего. И при этом именно отсюда приходит то, что меняет работу, речь, память, способ принимать решения.</span><span class="en">Here there is no road. You see machines. Just machines, racks, processors. And you cannot tell what lies behind them, because the process itself is invisible: it has no volume, no smell, no sound but the even hum of cooling. Nothing leaves the gates. And yet it is from here that what changes work, speech, memory and the way decisions are made arrives.</span></p>
+</div>
+
+<div class="seen">
+<div>
+<h3><span class="ru">Завод</span><span class="en">The factory</span></h3>
+<span class="kv"><span class="ru">до 1990-х</span><span class="en">until the 1990s</span></span>
+<ul>
+<li><span class="ru"><b>Виден труд.</b> Люди идут на смену, их число — мера предприятия.</span><span class="en"><b>Labour is visible.</b> People arrive for a shift; their number measures the plant.</span></li>
+<li><span class="ru"><b>Виден продукт.</b> Он выезжает за ворота и его можно потрогать.</span><span class="en"><b>The product is visible.</b> It rolls out of the gate and can be touched.</span></li>
+<li><span class="ru"><b>Видна цена.</b> Дым, шум, отвал — вред заметен тем же глазом.</span><span class="en"><b>The cost is visible.</b> Smoke, noise, spoil heap — the harm is seen by the same eye.</span></li>
+<li><span class="ru"><b>Понятна власть.</b> Владелец живёт в том же городе и ходит по той же улице.</span><span class="en"><b>Power is legible.</b> The owner lives in the same town and walks the same street.</span></li>
+</ul>
+</div>
+<div>
+<h3><span class="ru">Дата-центр</span><span class="en">The data centre</span></h3>
+<span class="kv"><span class="ru">сегодня</span><span class="en">today</span></span>
+<ul>
+<li><span class="ru"><b>Труда не видно.</b> Несколько машин на парковке; смена — это обход.</span><span class="en"><b>Labour is invisible.</b> A few cars in the car park; a shift is a walk-round.</span></li>
+<li><span class="ru"><b>Продукта не видно.</b> Он уходит по кабелю и появляется у тебя в телефоне.</span><span class="en"><b>The product is invisible.</b> It leaves by cable and appears in your phone.</span></li>
+<li><span class="ru"><b>Цена вынесена.</b> Она в счёте за электричество по всей стране, а не у забора.</span><span class="en"><b>The cost is displaced.</b> It sits in a national electricity bill, not by the fence.</span></li>
+<li><span class="ru"><b>Власть вынесена.</b> Решение принимается в другой юрисдикции, на другом континенте.</span><span class="en"><b>Power is displaced.</b> The decision is taken in another jurisdiction, on another continent.</span></li>
+</ul>
+</div>
+</div>
+
+<div class="callout">
+<p><span class="ru"><b>Вот откуда берётся ощущение, что за коробками что-то спрятано.</b> Оно не ошибка восприятия. Разрыв между тем, как мало видно снаружи, и тем, как велики последствия, — настоящий и измеримый. Ошибкой был бы следующий шаг: заполнить этот разрыв замыслом и назвать его заговором.</span><span class="en"><b>This is where the feeling comes from that something is hidden behind the boxes.</b> It is not a trick of perception. The gap between how little is visible outside and how large the consequences are is real and measurable. The error would be the next step: filling that gap with intent and calling it a conspiracy.</span></p>
+<p><span class="ru">Заговор тут не нужен. Достаточно аудита — он сильнее, потому что его можно проверить.</span><span class="en">No conspiracy is needed here. An audit suffices — and it is stronger, because it can be checked.</span></p>
+</div>
+</section>
+
+<section class="section" id="numbers">
+<p class="section-num">III</p>
+<h2><span class="ru">Два числа из одной главы</span><span class="en">Two numbers from one chapter</span></h2>
+<div class="prose">
+<p><span class="ru">В тринадцатой главе Откровения Иоанна стоят два числа. В пятом стихе зверю дана власть на сорок два месяца. В восемнадцатом стоит число его имени — шестьсот шестьдесят шесть. Они в одном тексте, на расстоянии тринадцати стихов, и это соседство само по себе кажется связью.</span><span class="en">In the thirteenth chapter of the Revelation of John stand two numbers. In verse five the beast is given authority for forty-two months. In verse eighteen stands the number of its name — six hundred and sixty-six. They are in one text, thirteen verses apart, and that nearness looks like a link.</span></p>
+<p><span class="ru">Я проверил и это, и связь с сорока двумя Дугласа Адамса. Результат ниже, и он не тот, который мне был удобен.</span><span class="en">I checked both this and the link with Douglas Adams's forty-two. The result is below, and it is not the one that suited me.</span></p>
+</div>
+
+<div class="numlab">
+<p class="label" style="margin:0 0 13px"><span class="ru">Откуда берётся 42</span><span class="en">Where 42 comes from</span></p>
+<div class="numchain" id="chain">
+<div class="u" data-step="0"><span class="v">3½</span><span class="t"><span class="ru">времени</span><span class="en">times</span></span></div>
+<span class="op">×12 =</span>
+<div class="u" data-step="1"><span class="v">42</span><span class="t"><span class="ru">месяца</span><span class="en">months</span></span></div>
+<span class="op">×30 =</span>
+<div class="u" data-step="2"><span class="v">1260</span><span class="t"><span class="ru">дней</span><span class="en">days</span></span></div>
+<span class="op">=</span>
+<div class="u" data-step="3"><span class="v">3½</span><span class="t"><span class="ru">года</span><span class="en">years</span></span></div>
+</div>
+<p class="numnote"><span class="ru">Источник счёта — не Откровение, а Книга Даниила: «время, времена и полувремя» (Дан. 7:25 и 12:7). Это половина семи — срок ограниченной власти зла. Откровение записывает один и тот же отрезок тремя способами: сорок два месяца (11:2 и 13:5), тысяча двести шестьдесят дней (11:3 и 12:6) и «время, времена и полвремени» (12:14). Расчёт идёт по условному месяцу в тридцать дней.</span><span class="en">The source of the count is not Revelation but the Book of Daniel: "a time, times and half a time" (Dan. 7:25 and 12:7). It is half of seven — the term of evil's limited power. Revelation records one and the same span in three ways: forty-two months (11:2 and 13:5), one thousand two hundred and sixty days (11:3 and 12:6) and "a time, times and half a time" (12:14). The arithmetic runs on a notional thirty-day month.</span></p>
+<p class="numnote"><span class="ru"><b>Следствие:</b> 42 в этом тексте не самостоятельное число. Это единица измерения, в которую переведён срок из Даниила. Оно не выбрано, а вычислено.</span><span class="en"><b>Consequence:</b> 42 in this text is not a number in its own right. It is a unit of measure into which Daniel's span has been converted. It was not chosen; it was calculated.</span></p>
+
+<p class="label" style="margin:26px 0 11px"><span class="ru">Откуда берётся 666</span><span class="en">Where 666 comes from</span></p>
+<div class="gem">
+<div><b>נ</b>50</div><div><b>ר</b>200</div><div><b>ו</b>6</div><div><b>ן</b>50</div><div><b>ק</b>100</div><div><b>ס</b>60</div><div><b>ר</b>200</div><div style="border-color:var(--gold)"><b style="color:#fff">666</b><span class="ru">сумма</span><span class="en">sum</span></div>
+</div>
+<p class="numnote"><span class="ru">Наиболее распространённое историческое чтение: число получено гематрией — суммой числовых значений букв имени «Нерон Кесарь», записанного еврейскими буквами. Это объясняет и разночтение в части рукописей, где стоит 616: оно возникает при записи имени без конечной «н», как в латинской форме.</span><span class="en">The most widely held historical reading: the number comes from gematria — the sum of the numerical values of the letters of "Neron Caesar" written in Hebrew. This also explains the variant 616 in part of the manuscript tradition: it arises when the name is written without the final nun, as in the Latin form.</span></p>
+
+<div class="verdict">
+<p><span class="ru"><b>Что из этого следует для моей истории.</b> Между 42 и 666 есть сюжетная связь: оба числа принадлежат одному зверю в одной главе. Числовой зависимости между ними нет — 666 не выражает тот же срок в других единицах. А связи между числом 42 Откровения и числом 42 Адамса нет никакой: ни исторической, ни текстовой, ни смысловой. Сам Адамс объяснял свой выбор как произвольную шутку и отвергал мистические толкования.</span><span class="en"><b>What follows for my story.</b> Between 42 and 666 there is a narrative link: both numbers belong to the same beast in the same chapter. There is no numerical dependency — 666 does not express the same span in other units. And between Revelation's 42 and Adams's 42 there is no link at all: not historical, not textual, not semantic. Adams himself called his choice an arbitrary joke and rejected mystical readings.</span></p>
+<p><span class="ru">Я проверил этот вывод отдельно, у другой модели, задав вопрос нейтрально, без подсказки ответа, и получил то же самое. Совпадение, на которое я обратил внимание, остаётся совпадением. Это не делает его менее интересным для меня — но делает его моим переживанием, а не свойством мира.</span><span class="en">I checked this conclusion separately, against another model, asking neutrally without signalling the answer, and received the same. The coincidence I noticed remains a coincidence. That does not make it less interesting to me — but it makes it my experience, not a property of the world.</span></p>
+</div>
+</div>
+</section>
+
+<section class="section" id="painting">
+<p class="section-num">IV</p>
+<h2><span class="ru">Картина, которая была раньше</span><span class="en">The painting that came before</span></h2>
+<div class="prose">
+<p class="first"><span class="ru">На холсте «Трансформация 2» пять лиц. Четыре по углам — по моему прочтению, Маск, Джек Ма, Безос и Гейтс. В центре — бородатая фигура с белым контуром вокруг головы, похожим на нимб. Поверх всего поля, через трафарет, набиты названия: <b>nvidia</b>, <b>amazon</b>, <b>Microsoft</b> с её четырёхцветным знаком, <b>Google</b>. Между ними разбросаны числа. Над головой правой фигуры стоит слово amazon.</span><span class="en">On the canvas "Transformation 2" there are five faces. Four at the corners — by my reading, Musk, Jack Ma, Bezos and Gates. At the centre, a bearded figure with a white outline round the head, like a halo. Across the whole field, stencilled, run the names: <b>nvidia</b>, <b>amazon</b>, <b>Microsoft</b> with its four-colour mark, <b>Google</b>. Numbers are scattered between them. Above the head of the right-hand figure stands the word amazon.</span></p>
+<p><span class="ru">Снимок холста назван по дате: 20 февраля 2022 года, 19:42:46. Метаданных в файле не осталось, так что дата держится на имени файла, и я не выдаю её за большее.</span><span class="en">The photograph of the canvas is named by date: 20 February 2022, 19:42:46. No metadata survives in the file, so the date rests on the filename, and I do not claim more for it.</span></p>
+</div>
+
+<div class="paint3">
+<figure class="fig"><a href="/media/tt/t2c.jpg"><img src="/media/tt/t2c.jpg" width="1536" height="1348" alt="Холст «Трансформация 2» на мольберте: пять лиц поверх трафаретных названий компаний и чисел" loading="lazy"></a><figcaption><b><span class="ru">Холст целиком</span><span class="en">The whole canvas</span></b><span class="ru">«Трансформация 2», масло. Четыре фигуры по краям, центральная с контуром вокруг головы.</span><span class="en">"Transformation 2", oil. Four figures at the edges, a central one outlined round the head.</span></figcaption></figure>
+<figure class="fig"><a href="/media/numerus/t2-bezos.jpg"><img src="/media/numerus/t2-bezos.jpg" width="563" height="1000" alt="Фрагмент: правая фигура и слово amazon, набитое над её головой" loading="lazy"></a><figcaption><b><span class="ru">amazon над головой</span><span class="en">amazon above the head</span></b><span class="ru">Правая фигура крупно. Слово набито трафаретом прямо над ней; справа читаются числа.</span><span class="en">The right-hand figure in close-up. The word is stencilled directly above it; numbers read along the right.</span></figcaption></figure>
+<figure class="fig"><a href="/media/numerus/t2-studio.jpg"><img src="/media/numerus/t2-studio.jpg" width="1000" height="563" alt="Та же работа в мастерской, декабрь 2026" loading="lazy"></a><figcaption><b><span class="ru">Мастерская, декабрь 2026</span><span class="en">Studio, December 2026</span></b><span class="ru">Холст сегодня, в том же доме, где был написан.</span><span class="en">The canvas today, in the same house where it was painted.</span></figcaption></figure>
+</div>
+
+<p class="label" style="margin:30px 0 0"><span class="ru">Что было возможно в феврале 2022-го</span><span class="en">What was possible in February 2022</span></p>
+<div class="dates">
+<div class="before"><span class="d"><span class="ru">20 февраля 2022</span><span class="en">20 February 2022</span></span><div class="w"><span class="ru">Снимок холста</span><span class="en">Photograph of the canvas</span></div><div class="n"><span class="ru">По имени файла. Работа уже существует.</span><span class="en">By the filename. The work already exists.</span></div></div>
+<div class="after"><span class="d"><span class="ru">12 июля 2022</span><span class="en">12 July 2022</span></span><div class="w">Midjourney</div><div class="n"><span class="ru">Открытая бета. Пять месяцев спустя.</span><span class="en">Open beta. Five months later.</span></div></div>
+<div class="after"><span class="d"><span class="ru">22 августа 2022</span><span class="en">22 August 2022</span></span><div class="w">Stable Diffusion</div><div class="n"><span class="ru">Публичный выпуск. Шесть месяцев спустя.</span><span class="en">Public release. Six months later.</span></div></div>
+<div class="after"><span class="d"><span class="ru">30 ноября 2022</span><span class="en">30 November 2022</span></span><div class="w">ChatGPT</div><div class="n"><span class="ru">Запуск. Девять месяцев спустя.</span><span class="en">Launch. Nine months later.</span></div></div>
+</div>
+<p class="caption" style="margin-top:12px"><span class="ru">Проверено по датам выпусков. Вывод отсюда ровно один и он скромный: холст не мог быть сделан машиной и не мог быть ею подсказан. Рука была раньше. Больше ничего из этого ряда не следует — ни предвидения, ни знака.</span><span class="en">Checked against release dates. Exactly one conclusion follows, and it is modest: the canvas could not have been made by a machine, nor prompted by one. The hand came first. Nothing else follows from this row — no foresight, no sign.</span></p>
+
+<div class="callout" style="margin-top:26px">
+<p><span class="ru"><b>Что здесь действительно интересно и что нет.</b> Интересно, что имена этих компаний стояли на холсте до того, как стали именами одной эпохи: в феврале 2022-го nvidia была известна как производитель видеокарт, а не как центр всего, чем стала после 2023 года. Это проверяемо и это остаётся.</span><span class="en"><b>What is genuinely interesting here, and what is not.</b> It is interesting that these companies' names stood on the canvas before they became the names of one era: in February 2022 nvidia was known as a maker of graphics cards, not as the centre of everything it became after 2023. That is checkable and it stands.</span></p>
+<p><span class="ru">Не интересно время на снимке — 19:42. Минута, оканчивающаяся на 42, выпадает в одном случае из шестидесяти; в любом архиве фотографий таких снимков будет каждый шестидесятый. Я замечаю это и сразу ставлю на место: это не находка, это арифметика. Одно я оставляю, другое снимаю, и именно поэтому первому можно верить.</span><span class="en">What is not interesting is the time in the filename — 19:42. A minute ending in 42 comes up once in sixty; in any photo archive every sixtieth frame will do it. I notice it and put it straight back: that is not a finding, it is arithmetic. I keep the one and drop the other, and that is exactly why the first can be trusted.</span></p>
+</div>
+
+<div class="prose" style="margin-top:26px">
+<p><span class="ru">И ещё одно, что нужно сказать прямо. Фигуры я называю по именам, потому что так их читаю сегодня. Это чтение, а не содержание работы. Когда я писал холст, я не составлял список лиц новой эпохи — я набивал трафареты и писал головы. Ассоциации пришли потом, когда пришли сами события.</span><span class="en">And one more thing to say plainly. I name the figures because that is how I read them today. It is a reading, not the content of the work. When I painted the canvas I was not drawing up a list of the faces of a new era — I was stencilling and painting heads. The associations came afterwards, when the events themselves came.</span></p>
+</div>
+</section>
+
+<section class="section" id="pact">
+<p class="section-num">V</p>
+<h2><span class="ru">Pactum Digitale</span><span class="en">Pactum Digitale</span></h2>
+<div class="prose">
+<p><span class="ru">У Гёте договор заключается не на душу в обмен на золото. Мефистофель предлагает другое: он берётся служить, пока Фауст не скажет мгновению «остановись, ты прекрасно». Цена — не предмет, а согласие перестать хотеть дальше. Фауст подписывает, потому что уверен, что такого мгновения не будет.</span><span class="en">In Goethe the pact is not a soul traded for gold. Mephistopheles offers something else: he will serve until Faust says to the moment, "stay, you are so fair." The price is not an object but the consent to stop wanting further. Faust signs because he is certain no such moment will come.</span></p>
+<p><span class="ru">Современная версия обходится без подписи и без сцены. Никто ничего не предлагает вслух. Условие принимается по частям, каждый раз на один шаг, и каждый шаг по отдельности разумен.</span><span class="en">The modern version does without a signature and without a scene. No one offers anything aloud. The condition is accepted in instalments, one step at a time, and each step on its own is reasonable.</span></p>
+</div>
+<div class="pact">
+<div>
+<span class="kv"><span class="ru">Договор у Гёте</span><span class="en">The pact in Goethe</span></span>
+<p><span class="ru"><b>Есть вторая сторона.</b> У неё имя, лицо и собственный интерес, который она не скрывает.</span><span class="en"><b>There is a second party.</b> It has a name, a face and an interest of its own, which it does not hide.</span></p>
+<p><span class="ru"><b>Есть момент подписи.</b> Условие произнесено целиком, и его слышно.</span><span class="en"><b>There is a moment of signing.</b> The condition is spoken in full, and it is heard.</span></p>
+<p><span class="ru"><b>Есть цена.</b> Она названа заранее и известна обоим.</span><span class="en"><b>There is a price.</b> It is named in advance and known to both.</span></p>
+</div>
+<div>
+<span class="kv"><span class="ru">Договор сегодня</span><span class="en">The pact today</span></span>
+<p><span class="ru"><b>Второй стороны не видно.</b> Есть сервис, интерфейс и условия, которых никто не читает.</span><span class="en"><b>No second party is visible.</b> There is a service, an interface and terms nobody reads.</span></p>
+<p><span class="ru"><b>Момента подписи нет.</b> Есть тысяча мелких согласий, ни одно из которых не выглядит решением.</span><span class="en"><b>There is no moment of signing.</b> There are a thousand small consents, none of which looks like a decision.</span></p>
+<p><span class="ru"><b>Цена выясняется потом.</b> И выставляется не тому, кто соглашался, а всем сразу — в счёте за электричество, в стоимости жилья, в том, чего больше нельзя сделать без посредника.</span><span class="en"><b>The price emerges later.</b> And it is billed not to the one who consented but to everyone at once — in the electricity bill, in the cost of housing, in what can no longer be done without an intermediary.</span></p>
+</div>
+</div>
+<div class="prose" style="margin-top:26px">
+<p><span class="ru">Разница не в том, что сегодня хуже. Разница в том, что у Фауста был собеседник, с которым можно было спорить, а здесь спорить не с кем: условие не высказано, оно встроено. Мефистофель по крайней мере представлялся.</span><span class="en">The difference is not that today is worse. The difference is that Faust had an interlocutor to argue with, and here there is no one: the condition is not stated, it is built in. Mephistopheles at least introduced himself.</span></p>
+</div>
+</section>
+
+<section class="section" id="map">
+<p class="section-num">VI</p>
+<h2><span class="ru">Что заметил я, что связала машина</span><span class="en">What I noticed, what the machine connected</span></h2>
+<div class="prose">
+<p><span class="ru">Это главный инструмент всей работы, и он же её единственная защита от самообмана. Машина умеет искать и связывать — это её задача, и она делает её лучше меня. Но находит вещи не она. Я нахожу их снаружи: в машине по дороге, на улице, в мастерской, за забором склада. А потом спрашиваю, и мне возвращают связь, которую я бы сам не достал.</span><span class="en">This is the main instrument of the whole work, and also its only defence against self-deception. A machine can search and connect — that is its job, and it does it better than I do. But it is not the machine that finds things. I find them outside: in the car on the road, on the street, in the studio, beyond the warehouse fence. Then I ask, and I am handed back a link I could not have reached myself.</span></p>
+<p><span class="ru">Если не разделять эти два источника, получается зеркало, которое подтверждает всё, что в него скажут. Поэтому карта раскрашена в два цвета.</span><span class="en">If the two sources are not kept apart, you get a mirror that confirms whatever is said into it. Hence the map is in two colours.</span></p>
+</div>
+<div class="tcm">
+<div class="tcm-stage"><svg id="tcmSvg" viewBox="0 0 1160 640" role="img" aria-label="Карта связей: слева — замеченное в мире, справа — найденное машиной"></svg></div>
+<div class="tcm-list" id="tcmList"></div>
+<div class="tcm-ctl">
+<button type="button" id="tcmAll" aria-pressed="true"><span class="ru">Всё</span><span class="en">All</span></button>
+<button type="button" id="tcmH" aria-pressed="false"><span class="ru">Только замеченное</span><span class="en">Noticed only</span></button>
+<button type="button" id="tcmM" aria-pressed="false"><span class="ru">Только найденное машиной</span><span class="en">Machine-found only</span></button>
+<span class="tcm-key"><span class="h"><i></i><span class="ru">замечено мной в мире</span><span class="en">noticed by me in the world</span></span><span class="m"><i></i><span class="ru">связано машиной по запросу</span><span class="en">connected by machine on request</span></span></span>
+</div>
+<div class="tcm-panel" id="tcmPanel">
+<span class="pk"><span class="ru">Выберите узел</span><span class="en">Select a node</span></span>
+<h3><span class="ru">Два источника, не один</span><span class="en">Two sources, not one</span></h3>
+<p><span class="ru">Слева — то, на что я наткнулся сам, без запроса. Справа — то, что я получил, задав вопрос. Линия между ними есть только там, где связь действительно была проверена.</span><span class="en">On the left, what I came across myself, unasked. On the right, what I received by asking a question. A line runs between them only where the link was actually checked.</span></p>
+</div>
+<div class="callout" style="margin-top:20px">
+<p><span class="ru"><b>У одного узла слева нет линии вправо.</b> Случай со слоном на Dorset Street я нашёл целиком в мире, и машина к нему ничего не добавила. Он остался без подтверждения — и остаётся. Это не недостаток карты, а единственная причина ей доверять: если бы связалось всё, карта была бы зеркалом.</span><span class="en"><b>One node on the left has no line to the right.</b> The elephant case on Dorset Street I found entirely in the world, and the machine added nothing to it. It stayed unconfirmed — and stays so. That is not a flaw in the map but the only reason to trust it: if everything connected, the map would be a mirror.</span></p>
+</div>
+</div>
+</section>
+
+<section class="section" id="question">
+<p class="section-num">VII</p>
+<h2><span class="ru">Вопрос, который надо уметь задать</span><span class="en">The question one must know how to ask</span></h2>
+<div class="prose">
+<p class="first"><span class="ru">Вся эта история держится на одной технической подробности из книги Адамса, о которой обычно забывают. Машина выдала ответ — сорок два — и ответ оказался бесполезен, потому что никто не знал вопроса. Шутка не в числе. Шутка в том, что ответ без вопроса ничего не стоит.</span><span class="en">This whole story rests on one technical detail in Adams's book that is usually forgotten. The machine gave an answer — forty-two — and the answer turned out useless, because no one knew the question. The joke is not in the number. The joke is that an answer without a question is worth nothing.</span></p>
+<p><span class="ru">Так же устроены и эти склады. Внутри стоит нечто, что может ответить почти на всё, и ты стоишь перед ним, не понимая внутреннего механизма. Это похоже на магию — синтетическую магию: результат есть, причина скрыта. Но разница с магией ровно одна: здесь всё зависит от того, что ты спросишь. Вопрос — единственная часть, которую машина за тебя не сделает.</span><span class="en">These warehouses are built the same way. Inside stands something that can answer almost anything, and you stand before it without understanding the mechanism. It resembles magic — a synthetic magic: the result is there, the cause is hidden. But there is exactly one difference from magic: here everything depends on what you ask. The question is the one part the machine will not do for you.</span></p>
+<p><span class="ru">Я не называю это знамениями. Это маяки: маяк отмечает место, но ничего не объясняет. Их замечаешь и складываешь, как пазл, у которого нет готовой картинки на коробке. Ответа я не знаю. Опять сорок два.</span><span class="en">I do not call these signs. They are beacons: a beacon marks a place but explains nothing. You notice them and fit them together like a puzzle with no picture on the box. I do not know the answer. Forty-two again.</span></p>
+<p><span class="ru">И последнее, что следует сказать честно. Весь мир верит в то, чего никто не видел и не слышал, и это не считается слабостью ума. Но вера держится открыто как вера и ничего себе не доказывает. Я занят другим: веду запись, которую можно проверить. Это не выше и не ниже — это другой инструмент. Удивление от этого никуда не девается: переживание остаётся полным описанием переживания. Оно просто не становится доказательством устройства мира.</span><span class="en">And one last thing to say honestly. The whole world believes in what no one has seen or heard, and this does not count as weakness of mind. But faith is held openly as faith and proves nothing to itself. I am doing something else: keeping a record that can be checked. Not higher, not lower — a different instrument. The wonder does not go anywhere because of it: an experience remains a full description of an experience. It simply does not become proof of how the world is made.</span></p>
+</div>
+<blockquote><span class="ru">Если бы совпало всё, это была бы не находка, а зеркало.</span><span class="en">If everything had matched, it would not be a finding but a mirror.</span><cite><span class="ru">рабочее правило этой серии</span><span class="en">the working rule of this series</span></cite></blockquote>
+</section>
+
+<section class="section" id="context" style="border-bottom:0">
+<p class="section-num"><span class="ru">Контекст</span><span class="en">Context</span></p>
+<h2><span class="ru">Откуда эта работа выросла</span><span class="en">Where this work grew from</span></h2>
+<p class="caption" style="max-width:68ch;margin:14px 0 0"><span class="ru">Это шестая часть одной линии. Каждая предыдущая работа оставила в этой либо факт, либо опровержение.</span><span class="en">This is the sixth part of one line. Each earlier work left either a fact or a refutation in this one.</span></p>
+<div class="ctx">
+<a class="key" href="/level-42/"><span class="t">Level 42</span><span class="d"><span class="ru">Исходная история: число, услышанное случайно, и круговая карта всего цикла. Прямой предшественник этой работы.</span><span class="en">The original story: a number heard by chance, and the circular map of the whole cycle. The direct predecessor of this work.</span></span></a>
+<a href="/metamorphosis-capitalis/"><span class="t">Metamorphosis Capitalis</span><span class="d"><span class="ru">Аудит склада: гектары, мегаватты, занятость. Отсюда взяты цифры — и отсюда же нерешённое расхождение по площади.</span><span class="en">The audit of the warehouse: hectares, megawatts, employment. The figures come from here — and so does the unresolved discrepancy over area.</span></span></a>
+<a href="/god-coded/"><span class="t">GOD CODED</span><span class="d"><span class="ru">О масштабе и о том, кто получает право определять условия общего будущего.</span><span class="en">On scale, and on who gets the right to set the terms of a shared future.</span></span></a>
+<a href="/axis-veritatis/"><span class="t">AXIS VERITATIS</span><span class="d"><span class="ru">Над картой мира: об общей реальности и о том, что с ней делает машина.</span><span class="en">Over the map of the world: on shared reality and what the machine does to it.</span></span></a>
+<a href="/noosphaera-bifurcata/"><span class="t">NOOSPHAERA BIFURCATA</span><span class="d"><span class="ru">Чьё будущее: лица новой цивилизации и развилка, на которой они стоят.</span><span class="en">Whose future: the faces of the new civilisation and the fork they stand at.</span></span></a>
+<a href="/noosphere/"><span class="t"><span class="ru">Ноосфера</span><span class="en">Noosphere</span></span><span class="d"><span class="ru">Зеркало, которое научилось возражать. Визуальное эссе и живая сцена.</span><span class="en">The mirror that learned to object. A visual essay and a live scene.</span></span></a>
+</div>
+</section>
+
+<footer>
+<p><span class="ru">Айвар Друкальский · Virtuvian · 24 декабря 2026, Дублин</span><span class="en">Aivar Drukalski · Virtuvian · 24 December 2026, Dublin</span></p>
+<p class="muted"><span class="ru">Числовые данные по электропотреблению — Центральное статистическое управление Ирландии, отчёт от 7 июля 2026 года. Текстология Откровения проверена независимо и подтверждена. Расхождение по площади участка оставлено открытым и помечено как таковое. Ассоциации, связанные с картиной, названы ассоциациями.</span><span class="en">Electricity figures from the Irish Central Statistics Office report of 7 July 2026. The textual reading of Revelation was checked independently and confirmed. The discrepancy over the site's area is left open and marked as such. Associations connected with the painting are named as associations.</span></p>
+</footer>
+</main>
+<script>
+(function(){
+'use strict';
+var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- LANGUAGE ---------- */
+var bru=document.getElementById('bru'), ben=document.getElementById('ben');
+var ready=false;
+function setLang(l,push){
+  document.documentElement.lang=l;
+  bru.setAttribute('aria-pressed', l==='ru');
+  ben.setAttribute('aria-pressed', l==='en');
+  if(push){var u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u);}
+  if(ready){ drawSite(); buildMap(); buildList(); }
+}
+bru.onclick=function(){setLang('ru',1)};
+ben.onclick=function(){setLang('en',1)};
+var q=new URLSearchParams(location.search).get('lang');
+if(q==='en') setLang('en',0);
+function L(ru,en){return document.documentElement.lang==='en'?en:ru;}
+
+/* ---------- READING PROGRESS (fallback) ---------- */
+if(!CSS.supports('animation-timeline','scroll()')){
+  var bar=document.getElementById('reading');
+  addEventListener('scroll',function(){
+    var h=document.documentElement.scrollHeight-innerHeight;
+    bar.style.width=(h>0?(scrollY/h*100):0)+'%';
+  },{passive:true});
+}
+
+/* ---------- HERO FIELD ---------- */
+(function(){
+  var c=document.getElementById('beastCanvas'); if(!c)return;
+  var x=c.getContext('2d'), W=c.width, H=c.height, run=false, t=0;
+  var seed=4242; function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}
+  var pts=[]; for(var i=0;i<130;i++)pts.push({x:rnd()*W,y:rnd()*H,r:rnd()*1.5+.3,p:rnd()*6.28,s:rnd()*.4+.1});
+  function frame(){
+    if(!run)return;
+    t+=0.01; x.clearRect(0,0,W,H);
+    for(var i=0;i<pts.length;i++){
+      var p=pts[i], a=.10+.26*Math.sin(t*p.s*4+p.p);
+      x.beginPath(); x.arc(p.x,p.y,p.r,0,6.2832);
+      x.fillStyle='rgba(229,199,133,'+a.toFixed(3)+')'; x.fill();
+    }
+    /* three slow rings = three sixes */
+    for(var k=0;k<3;k++){
+      var rr=130+k*74+Math.sin(t*.6+k)*9;
+      x.beginPath(); x.ellipse(W/2,H/2,rr,rr*.56,(-0.4+k*0.5)+t*0.05,0,6.2832);
+      x.strokeStyle='rgba(143,215,230,'+(0.09-k*0.018).toFixed(3)+')'; x.lineWidth=1; x.stroke();
+    }
+    requestAnimationFrame(frame);
+  }
+  function still(){ run=false; x.clearRect(0,0,W,H);
+    for(var i=0;i<pts.length;i++){var p=pts[i];x.beginPath();x.arc(p.x,p.y,p.r,0,6.2832);x.fillStyle='rgba(229,199,133,.2)';x.fill();}
+  }
+  if(RM){still();return;}
+  new IntersectionObserver(function(e){
+    if(e[0].isIntersecting){ if(!run){run=true;frame();} } else run=false;
+  },{threshold:.02}).observe(c);
+})();
+
+/* ---------- AERIAL SITE ---------- */
+var siteLayer='visible', siteHot=null;
+var SC=document.getElementById('siteCanvas'), SX=SC.getContext('2d');
+var SW=SC.width, SH=SC.height;
+
+/* halls: x,y,w,h  — two parcels split by an internal road */
+var HALLS=[
+  {x:210,y:150,w:168,h:116,n:1},{x:210,y:286,w:168,h:116,n:2},{x:210,y:422,w:168,h:92,n:3},
+  {x:470,y:150,w:196,h:150,n:4},{x:470,y:320,w:196,h:150,n:5}
+];
+var ZONES=[
+  {k:'halls',x:200,y:140,w:480,h:386,
+   ru:['Корпуса','Пять залов без окон. Внутри — стойки. Снаружи видно только крыши и блоки охлаждения.'],
+   en:['The halls','Five windowless halls. Inside, racks. From outside, only roofs and cooling units are visible.']},
+  {k:'sub',x:700,y:150,w:120,h:112,
+   ru:['Подстанция','Точка подключения к сети. Это единственное место, где масштаб участка становится виден снаружи.'],
+   en:['Substation','The grid connection. The one place where the scale of the site becomes visible from outside.']},
+  {k:'park',x:700,y:300,w:120,h:150,
+   ru:['Парковка','Несколько десятков мест. Столько людей обслуживает всё это.'],
+   en:['Car park','A few dozen spaces. That is how many people run all of it.']},
+  {k:'house',x:880,y:120,w:250,h:330,
+   ru:['Жильё','Жилые кварталы начинаются сразу за восточной границей участка.'],
+   en:['Housing','Residential streets begin immediately beyond the eastern boundary.']},
+  {k:'m1',x:30,y:60,w:70,h:520,
+   ru:['M1','Автострада вдоль западной стороны. Отсюда участок — просто серые крыши.'],
+   en:['M1','The motorway along the western side. From here the site is just grey roofs.']},
+  {k:'field',x:170,y:548,w:560,h:66,
+   ru:['Поля и парк','С юга — спортивные поля и Coolock Lane Park. Граница между двумя видами земли.'],
+   en:['Fields and park','To the south, playing fields and Coolock Lane Park. The boundary between two kinds of land.']}
+];
+
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+
+function drawSite(){
+  var x=SX;
+  x.clearRect(0,0,SW,SH);
+  /* ground */
+  var g=x.createLinearGradient(0,0,0,SH); g.addColorStop(0,'#16251c'); g.addColorStop(1,'#101c16');
+  x.fillStyle=g; x.fillRect(0,0,SW,SH);
+  /* south green */
+  x.fillStyle='#1d3324'; x.fillRect(150,536,600,84);
+  /* M1 */
+  x.fillStyle='#2b3038'; x.fillRect(40,0,62,SH);
+  x.strokeStyle='#4a525e'; x.lineWidth=1; x.setLineDash([16,13]);
+  x.beginPath(); x.moveTo(71,0); x.lineTo(71,SH); x.stroke(); x.setLineDash([]);
+  /* R104 bottom */
+  x.fillStyle='#2b3038'; x.fillRect(0,590,SW,30);
+  /* housing */
+  x.fillStyle='#232a33';
+  for(var r=0;r<5;r++)for(var c2=0;c2<4;c2++){ rr(x,890+c2*58,130+r*64,44,44,3); x.fill(); }
+  /* site fence */
+  x.strokeStyle='#52627a'; x.lineWidth=1.5; x.setLineDash([7,5]);
+  x.strokeRect(186,126,650,414); x.setLineDash([]);
+  /* internal road */
+  x.fillStyle='#343b45'; x.fillRect(398,126,62,414);
+  /* access road to R104 */
+  x.fillStyle='#343b45'; x.fillRect(398,540,62,52);
+  /* halls */
+  for(var i=0;i<HALLS.length;i++){
+    var h=HALLS[i];
+    x.fillStyle='#464e58'; rr(x,h.x,h.y,h.w,h.h,3); x.fill();
+    x.strokeStyle='#5d6672'; x.lineWidth=1; x.stroke();
+    /* rooftop cooling arrays — the one visible signature */
+    x.fillStyle='#6f7884';
+    for(var a=0;a<Math.floor((h.w-18)/17);a++)
+      for(var b=0;b<Math.floor((h.h-18)/17);b++)
+        x.fillRect(h.x+10+a*17,h.y+10+b*17,11,11);
+  }
+  /* substation */
+  x.fillStyle='#3b4049'; rr(x,706,154,104,100,3); x.fill();
+  x.strokeStyle='#6a737f'; x.stroke();
+  x.fillStyle='#8a929c';
+  for(var s=0;s<3;s++){ x.fillRect(718+s*30,170,20,34); }
+  x.strokeStyle='#596270';
+  for(var s2=0;s2<4;s2++){ x.beginPath(); x.moveTo(714,216+s2*9); x.lineTo(802,216+s2*9); x.stroke(); }
+  /* car park */
+  x.fillStyle='#343b45'; rr(x,706,306,104,138,3); x.fill();
+  x.strokeStyle='#4c5663'; x.lineWidth=.8;
+  for(var p=0;p<7;p++){ x.beginPath(); x.moveTo(710,316+p*18); x.lineTo(806,316+p*18); x.stroke(); }
+  x.fillStyle='#7d8795';
+  var cars=[0,1,3,4,6];
+  for(var cc=0;cc<cars.length;cc++) x.fillRect(716+(cc%2)*46,319+cars[cc]*18,34,12);
+
+  /* ---- layer: REAL ---- */
+  if(siteLayer==='real'){
+    x.fillStyle='rgba(8,14,11,.60)'; x.fillRect(0,0,SW,SH);
+    for(var i2=0;i2<HALLS.length;i2++){
+      var hh=HALLS[i2];
+      x.strokeStyle='#e5c785'; x.lineWidth=1.4; x.strokeRect(hh.x,hh.y,hh.w,hh.h);
+      x.fillStyle='rgba(229,199,133,.10)'; x.fillRect(hh.x,hh.y,hh.w,hh.h);
+      x.fillStyle='#e5c785'; x.font='600 13px system-ui,sans-serif'; x.textAlign='center';
+      x.fillText(L('зал ','hall ')+hh.n, hh.x+hh.w/2, hh.y+hh.h/2-4);
+      x.fillStyle='#c0c6d1'; x.font='11px system-ui,sans-serif';
+      x.fillText(L('стойки · охлаждение','racks · cooling'), hh.x+hh.w/2, hh.y+hh.h/2+13);
+    }
+    x.textAlign='left'; x.fillStyle='#8fd7e6'; x.font='600 13px system-ui,sans-serif';
+    x.fillText(L('23 % электричества страны','23% of national electricity'),210,96);
+    x.fillStyle='#c0c6d1'; x.font='11.5px system-ui,sans-serif';
+    x.fillText(L('доля всех дата-центров Ирландии, 2025 · CSO','all Irish data centres, 2025 · CSO'),210,114);
+    x.fillStyle='#f4ae90'; x.font='600 13px system-ui,sans-serif';
+    x.fillText(L('людей на смене: десятки','people on shift: dozens'),706,470);
+  }
+
+  /* ---- layer: FLOW ---- */
+  if(siteLayer==='flow'){
+    x.fillStyle='rgba(8,14,11,.52)'; x.fillRect(0,0,SW,SH);
+    var ph=RM?0:(Date.now()/44)%26;
+    x.lineWidth=2; x.setLineDash([9,17]); x.lineDashOffset=-ph;
+    x.strokeStyle='#f4ae90';
+    for(var i3=0;i3<HALLS.length;i3++){
+      var h3=HALLS[i3];
+      x.beginPath(); x.moveTo(706,204); x.lineTo(h3.x+h3.w+8,h3.y+h3.h/2); x.stroke();
+    }
+    x.strokeStyle='#8fd7e6'; x.lineDashOffset=ph;
+    x.beginPath(); x.moveTo(300,126); x.bezierCurveTo(320,50,560,40,1130,40); x.stroke();
+    x.setLineDash([]);
+    x.fillStyle='#f4ae90'; x.font='600 12px system-ui,sans-serif';
+    x.fillText(L('электричество внутрь','electricity in'),712,138);
+    x.fillStyle='#8fd7e6';
+    x.fillText(L('и наружу — ничего, что видно','and out — nothing you can see'),620,30);
+  }
+
+  /* ---- hover highlight ---- */
+  if(siteHot){
+    x.strokeStyle='#e5c785'; x.lineWidth=1.6; x.setLineDash([4,4]);
+    x.strokeRect(siteHot.x,siteHot.y,siteHot.w,siteHot.h); x.setLineDash([]);
+  }
+
+  /* ---- static labels ---- */
+  x.fillStyle='#7f8b99'; x.font='11px system-ui,sans-serif'; x.textAlign='left';
+  x.save(); x.translate(60,300); x.rotate(-Math.PI/2); x.textAlign='center'; x.fillText('M1',0,4); x.restore();
+  x.fillText('R104 · Oscar Traynor Road',14,584);
+  x.textAlign='right'; x.fillText(L('жильё','housing'),1130,118); x.textAlign='left';
+  x.fillText(L('поля и парк','fields and park'),166,578);
+}
+
+var siteHud=document.getElementById('siteHud');
+function hudSet(z){
+  if(!z){ siteHud.innerHTML='<b>'+L('Вид сверху','From above')+'</b>'+L('Наведите на объект','Hover an object'); return; }
+  var t=document.documentElement.lang==='en'?z.en:z.ru;
+  siteHud.innerHTML='<b>'+t[0]+'</b>'+t[1];
+}
+SC.addEventListener('pointermove',function(e){
+  var r=SC.getBoundingClientRect(), sx=(e.clientX-r.left)*SW/r.width, sy=(e.clientY-r.top)*SH/r.height, f=null;
+  for(var i=0;i<ZONES.length;i++){var z=ZONES[i];
+    if(sx>=z.x&&sx<=z.x+z.w&&sy>=z.y&&sy<=z.y+z.h){f=z;break;}}
+  if(f!==siteHot){siteHot=f;hudSet(f);drawSite();}
+});
+SC.addEventListener('pointerleave',function(){siteHot=null;hudSet(null);drawSite();});
+
+var lv=document.getElementById('layVisible'), lr=document.getElementById('layReal'), lf=document.getElementById('layFlow');
+function setLayer(n,btn){
+  siteLayer=n;
+  [lv,lr,lf].forEach(function(b){b.classList.toggle('active',b===btn);});
+  drawSite();
+}
+lv.onclick=function(){setLayer('visible',lv)};
+lr.onclick=function(){setLayer('real',lr)};
+lf.onclick=function(){setLayer('flow',lf)};
+
+/* animate only the flow layer, only while visible */
+var flowOn=false;
+new IntersectionObserver(function(e){ flowOn=e[0].isIntersecting; if(flowOn)tick(); },{threshold:.03}).observe(SC);
+function tick(){ if(!flowOn)return; if(siteLayer==='flow'&&!RM)drawSite(); requestAnimationFrame(tick); }
+drawSite();
+
+/* ---------- TWO-COLOUR MAP ---------- */
+var HN=[
+ {id:'h1',d:'XI.2026',ru:'Услышал «42» в интервью',en:'Heard "42" in an interview',
+  tru:'Я слушал интервью Маска не ради числа. Оно прозвучало вскользь, и интервью было не про него. Я просто услышал.',
+  ten:'I was not listening to the Musk interview for a number. It came up in passing, and the interview was not about it. I simply heard it.'},
+ {id:'h2',d:'XI.2026',ru:'Песня на 42-й минуте',en:'A song at the 42nd minute',
+  tru:'В машине, минутой позже. Я зафиксировал время и не стал достраивать из этого вывод.',
+  ten:'In the car, a minute later. I noted the time and did not build a conclusion on it.'},
+ {id:'h3',d:'—',ru:'Слон на Dorset Street',en:'The elephant on Dorset Street',
+  tru:'Случай, найденный целиком в городе. Машина к нему ничего не добавила, и он остался без подтверждения. Единственный узел без линии вправо.',
+  ten:'A case found entirely in the city. The machine added nothing to it, and it stayed unconfirmed. The only node with no line to the right.'},
+ {id:'h4',d:'II.2022',ru:'Картина «Трансформация 2»',en:'The painting "Transformation 2"',
+  tru:'Холст с трафаретными nvidia, amazon, Microsoft и Google и пятью лицами. Имена стояли на нём до того, как стали именами эпохи. Ассоциации с конкретными людьми пришли через четыре года.',
+  ten:'A canvas with stencilled nvidia, amazon, Microsoft and Google and five faces. The names stood on it before they became the names of an era. The associations with particular people came four years later.'},
+ {id:'h5',d:'XII.2026',ru:'Поездка к складу',en:'The drive to the warehouse',
+  tru:'Я стоял перед забором и не мог сказать, что за ним. С этого началась вся работа.',
+  ten:'I stood at the fence and could not say what was behind it. The whole work began there.'},
+ {id:'h6',d:'XII.2026',ru:'Заметил три шестёрки',en:'Noticed the three sixes',
+  tru:'Ассоциация, возникшая на месте. Я записал её как ассоциацию и пошёл проверять.',
+  ten:'An association that arose on the spot. I recorded it as an association and went to check.'}
+];
+var MN=[
+ {id:'m1',d:'1980',ru:'Level 42 — название группы',en:'Level 42 — a band name',
+  tru:'Что это группа, названная по шутке Адамса, я узнал в самом конце, уже задав вопрос. Сам я этого не знал.',
+  ten:'That it is a band named after Adams\u2019s joke I learned at the very end, having asked. I did not know it myself.'},
+ {id:'m2',d:'12.07.2023',ru:'xAI: 7+12+23 = 42',en:'xAI: 7+12+23 = 42',
+  tru:'Компания зарегистрирована 9 марта, а объявлена 12 июля 2023 года; арифметику даты Маск опубликовал сам. Проверяемый факт, который я получил по запросу.',
+  ten:'The company was registered on 9 March and announced on 12 July 2023; Musk published the arithmetic of the date himself. A checkable fact I received by asking.'},
+ {id:'m3',d:'I в.',ru:'Откровение 13:5 — 42 месяца',en:'Revelation 13:5 — 42 months',
+  tru:'Срок взят из Даниила: три с половиной времени, переведённые в месяцы. Число вычислено, а не выбрано — и связи с числом Адамса не имеет.',
+  ten:'The span comes from Daniel: three and a half times converted into months. The number is calculated, not chosen — and has no link to Adams\u2019s number.'},
+ {id:'m4',d:'I в.',ru:'666 — гематрия имени',en:'666 — gematria of a name',
+  tru:'Наиболее распространённое историческое чтение: сумма букв имени «Нерон Кесарь». Это же объясняет вариант 616 в части рукописей.',
+  ten:'The most widely held historical reading: the sum of the letters of "Neron Caesar". The same explains the variant 616 in part of the manuscripts.'},
+ {id:'m5',d:'2022',ru:'Даты генераторов изображений',en:'Dates of the image generators',
+  tru:'Midjourney 12 июля, Stable Diffusion 22 августа, ChatGPT 30 ноября 2022 года. Все позже февраля. Отсюда следует только одно: холст написан рукой.',
+  ten:'Midjourney 12 July, Stable Diffusion 22 August, ChatGPT 30 November 2022. All after February. Exactly one thing follows: the canvas was made by hand.'},
+ {id:'m6',d:'07.07.2026',ru:'CSO: 23 % электричества',en:'CSO: 23% of electricity',
+  tru:'7 663 ГВт·ч за 2025 год против 5 % в 2015-м. Все жилые дома вместе — 28 %. Цифра, которой я бы сам не нашёл.',
+  ten:'7,663 GWh in 2025 against 5% in 2015. All dwellings together, 28%. A figure I would not have found myself.'}
+];
+var EDGES=[['h1','m1'],['h1','m2'],['h2','m1'],['h4','m5'],['h5','m6'],['h6','m3'],['h6','m4']];
+var tcmMode='all', tcmSel=null;
+var SVGNS='http://www.w3.org/2000/svg';
+function el(n,a){var e=document.createElementNS(SVGNS,n);for(var k in a)e.setAttribute(k,a[k]);return e;}
+function buildMap(){
+  var s=document.getElementById('tcmSvg'); if(!s)return;
+  while(s.firstChild)s.removeChild(s.firstChild);
+  var LX=300, RX=860, top=96, gap=92, en=document.documentElement.lang==='en';
+  var pos={};
+  HN.forEach(function(n,i){pos[n.id]={x:LX,y:top+i*gap};});
+  MN.forEach(function(n,i){pos[n.id]={x:RX,y:top+i*gap};});
+  /* column headers */
+  var hA=el('text',{x:LX,y:46,'text-anchor':'middle',fill:'#e5c785','font-size':'15','font-weight':'600','letter-spacing':'.09em'});
+  hA.textContent=en?'NOTICED IN THE WORLD':'ЗАМЕЧЕНО В МИРЕ'; s.appendChild(hA);
+  var hB=el('text',{x:RX,y:46,'text-anchor':'middle',fill:'#8fd7e6','font-size':'15','font-weight':'600','letter-spacing':'.09em'});
+  hB.textContent=en?'CONNECTED BY MACHINE':'СВЯЗАНО МАШИНОЙ'; s.appendChild(hB);
+  var hA2=el('text',{x:LX,y:68,'text-anchor':'middle',fill:'#7b879c','font-size':'12'});
+  hA2.textContent=en?'without asking':'без запроса'; s.appendChild(hA2);
+  var hB2=el('text',{x:RX,y:68,'text-anchor':'middle',fill:'#7b879c','font-size':'12'});
+  hB2.textContent=en?'on request':'по запросу'; s.appendChild(hB2);
+  /* edges */
+  if(tcmMode==='all'){
+    EDGES.forEach(function(e){
+      var a=pos[e[0]], b=pos[e[1]], mx=(a.x+b.x)/2;
+      var lit = tcmSel && (tcmSel===e[0]||tcmSel===e[1]);
+      var p=el('path',{d:'M'+(a.x+14)+' '+a.y+'C'+mx+' '+a.y+','+mx+' '+b.y+','+(b.x-14)+' '+b.y,
+        class:'edge e-machine'+((!RM&&lit)?' flow':''),
+        'stroke-width':lit?2.2:1.2,'opacity':tcmSel?(lit?1:.16):.5});
+      s.appendChild(p);
+    });
+  }
+  function node(n,side){
+    var p=pos[n.id], gold=side==='h';
+    var dim = (tcmMode==='h'&&!gold)||(tcmMode==='m'&&gold);
+    var g=el('g',{class:'nd'+(tcmSel===n.id?' sel':''),tabindex:'0',role:'button',opacity:dim?.22:1});
+    g.appendChild(el('circle',{cx:p.x,cy:p.y,r:tcmSel===n.id?14:10,
+      fill:gold?'#e5c785':'#8fd7e6',opacity:tcmSel&&tcmSel!==n.id?.42:.95}));
+    if(!RM) g.appendChild(el('circle',{cx:p.x,cy:p.y,r:20,fill:'none',
+      stroke:gold?'#e5c785':'#8fd7e6','stroke-width':'1',opacity:tcmSel===n.id?.4:.12}));
+    var tx=el('text',{x:gold?p.x-26:p.x+26,y:p.y+1,'text-anchor':gold?'end':'start',class:'nlab'});
+    tx.textContent=en?n.en:n.ru; g.appendChild(tx);
+    var dt=el('text',{x:gold?p.x-26:p.x+26,y:p.y+19,'text-anchor':gold?'end':'start',class:'ndate'});
+    dt.textContent=n.d; g.appendChild(dt);
+    function pick(){ tcmSel=(tcmSel===n.id?null:n.id); showPanel(n,side); buildMap(); }
+    g.addEventListener('click',pick);
+    g.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick();}});
+    s.appendChild(g);
+  }
+  HN.forEach(function(n){node(n,'h')});
+  MN.forEach(function(n){node(n,'m')});
+}
+function showPanel(n,side){
+  var p=document.getElementById('tcmPanel'), en=document.documentElement.lang==='en';
+  if(!tcmSel){
+    p.innerHTML='<span class="pk">'+(en?'Select a node':'Выберите узел')+'</span><h3>'+
+      (en?'Two sources, not one':'Два источника, не один')+'</h3><p>'+
+      (en?'On the left, what I came across myself, unasked. On the right, what I received by asking a question. A line runs between them only where the link was actually checked.'
+         :'Слева — то, на что я наткнулся сам, без запроса. Справа — то, что я получил, задав вопрос. Линия между ними есть только там, где связь действительно была проверена.')+'</p>';
+    return;
+  }
+  p.innerHTML='<span class="pk">'+n.d+'</span><h3>'+(en?n.en:n.ru)+'</h3><p>'+(en?n.ten:n.tru)+
+    '</p><span class="src '+(side==='h'?'human':'machine')+'">'+
+    (side==='h'?(en?'noticed in the world':'замечено в мире'):(en?'connected by machine':'связано машиной'))+'</span>';
+}
+function buildList(){
+  var w=document.getElementById('tcmList'); if(!w)return;
+  var en=document.documentElement.lang==='en', out='';
+  HN.forEach(function(n){
+    var links=EDGES.filter(function(e){return e[0]===n.id}).map(function(e){
+      return MN.filter(function(m){return m.id===e[1]})[0];});
+    out+='<div class="tcm-item"><span class="hd">'+(en?'noticed · ':'замечено · ')+n.d+'</span>'+
+         '<div class="ttl">'+(en?n.en:n.ru)+'</div>'+
+         '<p class="bd">'+(en?n.ten:n.tru)+'</p>';
+    if(links.length){
+      out+='<div class="links">';
+      links.forEach(function(m){ out+='<span class="lk"><b>'+(en?'machine: ':'машина: ')+'</b>'+(en?m.en:m.ru)+' · '+m.d+'</span>'; });
+      out+='</div>';
+    } else {
+      out+='<p class="none">'+(en?'No machine link. Found in the world, unconfirmed — and it stays that way.'
+                                :'Связи от машины нет. Найдено в мире, не подтверждено — и так и остаётся.')+'</p>';
+    }
+    out+='</div>';
+  });
+  w.innerHTML=out;
+}
+buildList();
+var ta=document.getElementById('tcmAll'), th=document.getElementById('tcmH'), tm=document.getElementById('tcmM');
+function setMode(m,b){ tcmMode=m; [ta,th,tm].forEach(function(x){x.setAttribute('aria-pressed',x===b)}); buildMap(); }
+ta.onclick=function(){setMode('all',ta)};
+th.onclick=function(){setMode('h',th)};
+tm.onclick=function(){setMode('m',tm)};
+buildMap();
+
+/* everything defined: enable redraws and paint once in the active language */
+ready=true; drawSite(); buildMap(); buildList();
+
+/* ---------- scroll reveal fallback ---------- */
+if(!CSS.supports('animation-timeline','view()') && !RM){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.style.transform='none'; io.unobserve(e.target); } });
+  },{threshold:.06});
+  document.querySelectorAll('.rv').forEach(function(n){
+    n.style.cssText+='transform:translateY(18px);transition:transform .7s ease'; io.observe(n);
+  });
+}
+})();
+</script>
+</body></html>
