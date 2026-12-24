@@ -94,6 +94,23 @@ p{margin:0 0 1.05em}
 .sitemenu a{font-family:var(--display);font-size:30px;text-decoration:none;line-height:1.15}
 .sitemenu a:hover{color:var(--gold)}
 .sitemenu li span{display:block;font-size:14px;font-style:italic;color:var(--dim)}
+.sitemenu .sm-in{max-width:1280px;margin:0 auto}
+.sm-lede{max-width:62ch;margin:10px 0 0;font-size:15px;line-height:1.7;color:var(--dim)}
+.sm-start{margin:26px 0 0;padding:18px 0 22px;border-top:1px solid rgba(241,231,210,.16);border-bottom:1px solid rgba(241,231,210,.16)}
+.sm-start-k{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+.sitemenu .sm-start ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px}
+.sitemenu .sm-start li{border-bottom:0;padding:0}
+.sitemenu .sm-start a{font-size:27px}
+.sm-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 46px;margin:34px 0 0;align-items:start}
+.sm-g{min-width:0}
+.sm-gk{font-family:var(--display);font-size:21px;font-weight:400;margin:0;color:var(--gold);letter-spacing:.01em}
+.sm-gs{margin:3px 0 12px;font-size:12.5px;font-style:italic;color:var(--dim);line-height:1.5}
+.sitemenu .sm-g ul{display:block;grid-template-columns:none;gap:0;border-top:1px solid rgba(241,231,210,.14)}
+.sitemenu .sm-g li{border-bottom:1px solid rgba(241,231,210,.09);padding:9px 0}
+.sitemenu .sm-g a{font-size:18px;line-height:1.3;display:block}
+.sitemenu .sm-g li span{font-size:12.5px;font-style:normal;line-height:1.5;margin-top:2px;opacity:.82}
+@media(max-width:1080px){.sm-groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 36px}}
+@media(max-width:720px){.sm-groups{grid-template-columns:minmax(0,1fr);gap:28px}.sitemenu .sm-start ul{grid-template-columns:minmax(0,1fr);gap:0}.sitemenu .sm-start li{padding:7px 0}.sitemenu .sm-start a{font-size:23px}.sitemenu .sm-g a{font-size:17px}}
 body.menu-open .nav{color:var(--cream);background:transparent!important;box-shadow:none!important}
 body.menu-open{overflow:hidden}
 
@@ -309,32 +326,109 @@ html.gsap .omega-svg .o{transition:none}
 <div class="sitemenu" id="sitemenu" hidden>
   <div class="sm-in">
     <div class="cap sm-k">The rooms of virtuvian.eu</div>
-    <ul>
-      <li><a href="/beacons-of-thought">Beacons of Thought</a><span>the minds that arrived later</span></li>
-      <li><a href="/synchronicity.html">Synchronicity</a><span>the field of coincidences</span></li>
-      <li><a href="/journey/">Journey</a><span>the generator of chance encounters</span></li>
-      <li><a href="/discoveries/">Discoveries</a><span>formulas, hypotheses and new results, visualised</span></li>
-      <li><a href="/architecture-of-power/">Architecture of Power</a><span>capital, artificial intelligence and human cognition</span></li>
-      <li><a href="/axis-veritatis/">Axis Veritatis</a><span>the ontology of a shared reality</span></li>
-      <li><a href="/noosphaera-bifurcata/?lang=en">Noosphaera Bifurcata</a><span>whose future? intelligence, power and human dignity · EN / RU</span></li>
-      <li><a href="/god-coded/">God Coded</a><span>who sets the terms of a shared future</span></li>
-      <li><a href="/metamorphosis-capitalis/">Metamorphosis Capitalis</a><span>capital, ownership and power in the age of AI · RU / EN</span></li>
-      <li><a href="/schola/?lang=en">Schola Virtuviana</a><span>Liber I · Meta Conceptum · personal philosophical notes</span></li>
-      <li><a href="/epistemic-maturity/?lang=en">An Island on Two Charts</a><span>Остров на двух картах · EN / RU</span></li>
-      <li><a href="/from-infocracy-to-cognition/">From Infocracy to Cognition</a><span>Byung-Chul Han · a philosophical and interactive atlas</span></li>
-      <li><a href="/dialogues/">Conversations</a><span>with heroes · an unfinished dialogue</span></li>
-      <li><a href="/spirit-of-time.html">Spirit of Time</a><span>the inner life of creation</span></li>
-      <li><a href="/gallery.html">Gallery</a><span>the paintings</span></li>
-      <li><a href="/aii.html">AI &amp; I</a><span>the conversation with machines</span></li>
-      <li><a href="/furniture.html">The Work of Things</a><span>objects and their right to continue</span></li>
-      <li><a href="/the-room.html">The Room</a><span>history, power, witness</span></li>
-      <li><a href="/two-letters-virtuvian/">Two Letters</a><span>how the name came</span></li>
-      <li><a href="/open-omega/">Open Omega</a><span>today's essay</span></li>
-      <li><a href="/sleep-will-come/">Sleep Will Come</a><span>quiet letters from the past</span></li>
-      <li><a href="/ealoiontoir-home.html">Ealoiontoir</a><span>the previous home page</span></li>
-      <li><a href="/contact.html">Contact</a><span>write to me</span></li>
-    </ul>
+    <p class="sm-lede">Six territories. One line of work runs through all of them, so a page may belong to more than one and is listed where it leads.</p>
+    <div class="sm-start"><div class="sm-start-k">Start here</div><ul>
+      <li><a href="/level-42/">Level 42</a><span>if you are new, the story begins here</span></li>
+      <li><a href="/noosphere/">Ноосфера</a><span>the current spine of the work</span></li>
+      <li><a href="/gallery.html">Gallery</a><span>or simply look at the paintings</span></li>
+    </ul></div>
+    <div class="sm-groups">
+      <section class="sm-g">
+        <h2 class="sm-gk">Noosphere</h2><p class="sm-gs">the machine, power and a shared reality</p>
+        <ul>
+          <li><a href="/noosphere/">Ноосфера</a><span>the mirror that learned to object · RU</span></li>
+          <li><a href="/numerus-bestiae/">Numerus Bestiae</a><span>the warehouse, the number and the question · RU / EN</span></li>
+          <li><a href="/noosphaera-bifurcata/?lang=en">Noosphaera Bifurcata</a><span>whose future? intelligence, power and dignity · EN / RU</span></li>
+          <li><a href="/axis-veritatis/">Axis Veritatis</a><span>the ontology of a shared reality</span></li>
+          <li><a href="/god-coded/">God Coded</a><span>who sets the terms of a shared future</span></li>
+          <li><a href="/metamorphosis-capitalis/">Metamorphosis Capitalis</a><span>capital, ownership and power in the age of AI · RU / EN</span></li>
+          <li><a href="/architecture-of-power/">Architecture of Power</a><span>capital, artificial intelligence and human cognition</span></li>
+          <li><a href="/three-megaturings-of-freedom/">Three Megaturings of Freedom</a><span>the privatisation of a collective mind · RU</span></li>
+          <li><a href="/from-infocracy-to-cognition/">From Infocracy to Cognition</a><span>Byung-Chul Han · a philosophical and interactive atlas</span></li>
+          <li><a href="/library-of-babel-2046/">The Library of Babel, 2046</a><span>abundance and finitude · RU</span></li>
+          <li><a href="/the-syntax-of-living-meaning-membrane-intelligence-and-the-map-of-synthetic-emergence.html">Map of Synthetic Emergence</a><span>membrane intelligence · EN / RU</span></li>
+          <li><a href="/from-anthropocene-to-noocene.html">From Anthropocene to Noocene</a><span>the change of era, named</span></li>
+          <li><a href="/the-noocene-virtue-the-diamond-rule-of-conscience.html">The Diamond Rule</a><span>virtue and conscience in the Noocene</span></li>
+          <li><a href="/aii.html">AI &amp; I</a><span>quiet manifesto · the conversation with machines</span></li>
+          <li><a href="/question-not-asked/">The Question I Never Asked</a><span>the limits of language · RU / EN</span></li>
+        </ul>
+      </section>
+      <section class="sm-g">
+        <h2 class="sm-gk">Coincidence</h2><p class="sm-gs">a documented field, not a belief</p>
+        <ul>
+          <li><a href="/level-42/">Level 42</a><span>the answer, the noosphere and the search · RU / EN</span></li>
+          <li><a href="/synchronicity-serendipity/">Synchronicity &amp; Serendipity</a><span>the moving field, 2019 to 2026</span></li>
+          <li><a href="/synchronicity.html">Synchronicity</a><span>39 chains and 105 single coincidences</span></li>
+          <li><a href="/serendipity-within-serendipity/">Serendipity within Serendipity</a><span>when an idea becomes an instrument of perception</span></li>
+          <li><a href="/the-answer-is-the-universe/">The Answer Is the Universe</a><span>seven days after a song I never asked for</span></li>
+          <li><a href="/trembling-on-dorset-street">Trembling on Dorset Street</a><span>the film · twenty-one years, two cities, one stranger</span></li>
+          <li><a href="/crossing/">The Crossing</a><span>a flight over one corner of Dublin</span></li>
+          <li><a href="/three-works-about-coicidence.html">Three Works About Coincidence</a><span>the gallery of the Dorset Street case</span></li>
+          <li><a href="/journey/">Journey</a><span>the generator of chance encounters</span></li>
+          <li><a href="/discoveries/">Discoveries</a><span>formulas, hypotheses and new results, visualised</span></li>
+          <li><a href="/the-reverse-side-of-time/">The Reverse Side of Time</a><span>a painting that continued beyond the canvas · RU / EN</span></li>
+          <li><a href="/semantic-map-of-meaning.html">Semantic Map of Meaning</a><span>the whole field as one navigable map</span></li>
+        </ul>
+      </section>
+      <section class="sm-g">
+        <h2 class="sm-gk">Painting</h2><p class="sm-gs">the canvases and the studio</p>
+        <ul>
+          <li><a href="/gallery.html">Gallery</a><span>the star atlas · the paintings, one by one</span></li>
+          <li><a href="/transformation--threat.html">Transformation / Threat</a><span>the 2022 canvas, its causes and its chronicle</span></li>
+          <li><a href="/spirit-of-time.html">Spirit of Time</a><span>the inner life of creation</span></li>
+          <li><a href="/god-in-the-paint.html">God in the Paint</a><span>craftsmen, painters and the layer between</span></li>
+          <li><a href="/the-threshold.html">The Threshold</a><span>a dream of two elders and the raised left hand</span></li>
+          <li><a href="/the-hidden-door.html">The Hidden Door</a><span>Threshold series · oil on canvas, 2022–2023</span></li>
+          <li><a href="/the-hidden-archetype.html">The Hidden Archetype</a><span>Yeats and Markievicz · Irish archetypes</span></li>
+          <li><a href="/jungian-space.html">Jungian Space</a><span>koi, azure water and the unconscious</span></li>
+          <li><a href="/underwater-paradox.html">Underwater Paradox</a><span>numinous series · oil on canvas</span></li>
+          <li><a href="/house-for-sale.html">House for Sale</a><span>a meditation on waiting · oil on linen</span></li>
+          <li><a href="/the-alchemy-of-chanc.html">The Alchemy of Chance</a><span>artist statement · a dialogue with the unconscious</span></li>
+          <li><a href="/furniture.html">The Work of Things</a><span>objects and their right to continue</span></li>
+          <li><a href="/right-of-a-thing-to-continue.html">The Right of a Thing to Continue</a><span>one wingback chair, followed all the way</span></li>
+        </ul>
+      </section>
+      <section class="sm-g">
+        <h2 class="sm-gk">Figures</h2><p class="sm-gs">the minds that arrived later</p>
+        <ul>
+          <li><a href="/beacons-of-thought">Beacons of Thought</a><span>the whole constellation, room by room</span></li>
+          <li><a href="/the-constellation.html">The Constellation</a><span>four lines seen from above</span></li>
+          <li><a href="/figures-of-time.html">Figures of Time</a><span>artists and thinkers · creative resonance</span></li>
+          <li><a href="/dialogues/">Conversations</a><span>with heroes · an unfinished dialogue</span></li>
+          <li><a href="/rudolf-steiner--joseph-beuys.html">Steiner &amp; Beuys</a><span>lineage, shadow and my own position</span></li>
+          <li><a href="/hilma-dream-goetheanum.html">Hilma af Klint, a Dream and the Goetheanum</a><span>from a dream to anthroposophy</span></li>
+          <li><a href="/jaspers-arendt-rothko-and-the-boundary-after-which-one-cannot-return.html">The Room Without Image</a><span>Jaspers, Arendt, Rothko and the boundary</span></li>
+          <li><a href="/schola/?lang=en">Schola Virtuviana</a><span>Liber I · Meta Conceptum · the anatomy of understanding</span></li>
+        </ul>
+      </section>
+      <section class="sm-g">
+        <h2 class="sm-gk">History and evil</h2><p class="sm-gs">how a principle mutates into a form</p>
+        <ul>
+          <li><a href="/the-structure-of-evil-as-system.html">How Nazism Is Born</a><span>reading Arendt · why the beast did not die</span></li>
+          <li><a href="/the-human-material-of-evil.html">Guilt, Responsibility, the Bourgeois</a><span>Arendt on the human material of evil</span></li>
+          <li><a href="/victory-as-aliby.html">When Evil Becomes Form</a><span>totalitarianism and the mutations of a principle</span></li>
+          <li><a href="/8-may-noise-factory.html">8 May. Noise Factory</a><span>how the memory of war was turned into a mechanism</span></li>
+          <li><a href="/heir-by-direct-line.html">Heir by Direct Line</a><span>the anatomy of structural repetition</span></li>
+          <li><a href="/the-accumulated-debt-of-geography.html">The Accumulated Debt of Geography</a><span>Stargate UAE and the limits of techno-power</span></li>
+          <li><a href="/the-room.html">The Room</a><span>history, power, witness</span></li>
+        </ul>
+      </section>
+      <section class="sm-g">
+        <h2 class="sm-gk">The path</h2><p class="sm-gs">how the name and the work came</p>
+        <ul>
+          <li><a href="/two-letters-virtuvian/">Two Letters</a><span>how the name Virtuvian came</span></li>
+          <li><a href="/the-core.html">The Core</a><span>two spirals, a bridge, ten boundaries</span></li>
+          <li><a href="/open-omega/">Open Omega</a><span>Ω · Spirit of Time</span></li>
+          <li><a href="/epistemic-maturity/?lang=en">An Island on Two Charts</a><span>Остров на двух картах · EN / RU</span></li>
+          <li><a href="/gerard-the-returned-morning.html">Gerard, the Returned Morning</a><span>twenty-eight seconds and the long way of an image</span></li>
+          <li><a href="/sleep-will-come/">Sleep Will Come</a><span>a day in which the book entered its own story</span></li>
+          <li><a href="/ealoiontoir-home.html">Ealoiontoir</a><span>the earlier house</span></li>
+          <li><a href="/contact.html">Contact</a><span>write to me</span></li>
+        </ul>
+      </section>
+    </div>
   </div>
+</div>
 </div>
 
 <!-- ════════ 0 · TWO LETTERS ════════ -->
