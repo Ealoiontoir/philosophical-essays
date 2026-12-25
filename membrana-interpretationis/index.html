@@ -1461,4 +1461,62 @@ var META=[
  });
 })();
 </script>
-</body></html>
+<style id="spatial-v2">
+.atlas-stage.spatial-ready{display:block;padding:12px;min-width:0}.spatial-ready>svg,.spatial-ready>.stack,.spatial-ready>.chain{display:none}.spatial-ready.flat>svg,.spatial-ready.flat>.stack,.spatial-ready.flat>.chain{display:block;margin:auto}.spatial-ready.flat>.spatial-canvas{display:none}.spatial-canvas{display:block;width:100%;height:390px;touch-action:pan-y;border-radius:12px;background:#070d19}.spatial-controls{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}.spatial-controls button{font:12px system-ui;padding:8px 10px}.spatial-caption{font:11px system-ui;color:#b6c8dc;text-align:center;letter-spacing:.08em}.spatial-ready>svg,.spatial-ready>.stack,.spatial-ready>.chain{transform:none!important}
+</style>
+<script id="spatial-v2-engine">
+(function(){
+const names=['Concentric shells','Chamber','Constellation','Prismatic field','Layered architecture','Independent terraces','Refraction','Spectrum','Semantic bridge','Feedback torus','Interrupted orbit','Observer network'];
+const rus=['Концентрические оболочки','Камера','Созвездие','Призматическое поле','Слои управления','Независимые террасы','Преломление','Спектр','Смысловой мост','Тор обратной связи','Разомкнутая орбита','Сеть наблюдателей'];
+const palette=['#e5c785','#82d7ef','#b4a1ef','#efaa8a','#a6e2b9','#d5dbe8'];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.atlas').forEach((atlas,k)=>{
+ const stage=atlas.querySelector('.atlas-stage'),source=stage&&stage.querySelector('svg,.stack,.chain');if(!source)return;
+ const get=()=>Array.from(source.querySelectorAll('g[role="button"],button,[role="button"]:not(g)')).filter((e,i,a)=>!a.some(p=>p!==e&&p.contains(e)));
+ if(!get().length)return;
+ const c=document.createElement('canvas');c.className='spatial-canvas';const g=c.getContext('2d');if(!g)return;
+ const controls=document.createElement('div');controls.className='spatial-controls';const cap=document.createElement('div');cap.className='spatial-caption';
+ stage.prepend(c);stage.append(controls,cap);stage.classList.add('spatial-ready');
+ let yaw=.35,pitch=.28,zoom=1,spin=false,selected=-1,drag=null,hit=[],visible=false,raf=0;
+ const buttons=[];function button(en,ru,fn){const b=document.createElement('button');b.type='button';b.onclick=fn;controls.append(b);buttons.push([b,en,ru]);return b}
+ button('−','−',()=>{zoom=Math.max(.65,zoom/1.15);draw()});button('+','+',()=>{zoom=Math.min(2,zoom*1.15);draw()});
+ button('Rotate','Вращение',()=>{spin=!spin;draw()});button('Reset','Сброс',()=>{yaw=.35;pitch=.28;zoom=1;spin=false;draw()});
+ button('2D / 3D','2D / 3D',()=>{stage.classList.toggle('flat');draw()});
+ function lang(){return document.documentElement.lang==='ru'}
+ function label(e,i){return (e.querySelector('title')?.textContent||Array.from(e.querySelectorAll('text')).map(t=>t.textContent).join(' ')||e.innerText||e.getAttribute('aria-label')||String(i+1)).trim()}
+ function point(i,n){let t=i*2*Math.PI/n;
+ switch(k){case 0:return [0,0,0];case 1:return [Math.cos(t)*105,Math.sin(t)*100,Math.sin(t*2)*55];case 2:return [Math.cos(t)*125,Math.sin(t)*125,Math.sin(t*2)*70];case 3:return [(i%2?1:-1)*95,(i-(n-1)/2)*23,Math.cos(t)*65];case 4:return [0,(i-(n-1)/2)*38,0];case 5:return [(i-(n-1)/2)*32,(i-(n-1)/2)*-38,0];case 6:return [(i-(n-1)/2)*45,Math.sin(t)*65,Math.cos(t)*45];case 7:return [(i-(n-1)/2)*39,0,Math.sin(t)*35];case 8:return [(i%2?12:-12),(i-(n-1)/2)*30,Math.sin(t)*40];case 9:return [Math.cos(t)*120,Math.sin(t)*85,Math.sin(t)*65];case 10:return [Math.cos(t)*120,Math.sin(t)*105,Math.cos(t*2)*35];default:return [Math.cos(t)*120,Math.sin(t)*105,Math.sin(t*2)*90]}}
+ function draw(){cancelAnimationFrame(raf);buttons.forEach(([b,en,ru])=>b.textContent=lang()?ru:en);cap.textContent=(lang()?rus[k]:names[k])+' · '+(lang()?'Перетаскивайте · выбирайте узлы':'Drag · select nodes');if(stage.classList.contains('flat'))return;
+ const w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;const d=Math.min(devicePixelRatio||1,2);if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}g.setTransform(d,0,0,d,0,0);
+ const bg=g.createRadialGradient(w/2,h/2,0,w/2,h/2,w*.7);bg.addColorStop(0,'#20354b');bg.addColorStop(1,'#060a13');g.fillStyle=bg;g.fillRect(0,0,w,h);
+ for(let i=0;i<100;i++){g.fillStyle='#9bbbd433';g.fillRect((Math.sin(i*123.7)*.5+.5)*w,(Math.cos(i*71.3)*.5+.5)*h,1,1)}
+ const scale=Math.min(w/340,h/340)*zoom;
+ function p(v){let [x,y,z]=v;let X=x*Math.cos(yaw)-z*Math.sin(yaw),Z=x*Math.sin(yaw)+z*Math.cos(yaw),Y=y*Math.cos(pitch)-Z*Math.sin(pitch);Z=y*Math.sin(pitch)+Z*Math.cos(pitch);let q=500/(500+Z)*scale;return {x:w/2+X*q,y:h/2+Y*q,z,q}}
+ function line(a,b,col){g.strokeStyle=col;g.lineWidth=1;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}
+ function orbit(r,axis,col,offset=0){let prev;for(let j=0;j<=96;j++){let t=j/96*Math.PI*2;let v=axis===0?[r*Math.cos(t),offset,r*Math.sin(t)]:axis===1?[r*Math.cos(t),r*Math.sin(t),offset]:[offset,r*Math.cos(t),r*Math.sin(t)];let a=p(v);if(prev)line(prev,a,col);prev=a}}
+ const els=get(),n=els.length;hit=[];
+ if(k===0){for(let i=0;i<n;i++){let r=20+(n-i)*10;for(let a=0;a<3;a++)orbit(r,a,i===selected?'#ffe2a0':palette[i%6]+'55');let q=p([r,0,0]);hit.push({...q,i,r:9});g.fillStyle=palette[i%6];g.beginPath();g.arc(q.x,q.y,4,0,7);g.fill();g.font='10px system-ui';g.fillText(String(i+1),q.x+5,q.y-4)}}
+ else{
+ const pts=els.map((e,i)=>({...p(point(i,n)),i}));
+ if([2,9,10,11].includes(k)){orbit(125,0,'#82d7ef33');orbit(125,1,'#e5c78533')}
+ if(k===2||k===1)pts.forEach(q=>line(p([0,0,0]),q,'#82d7ef66'));
+ if(k===11)pts.forEach((q,i)=>pts.slice(i+1).forEach(b=>line(q,b,'#82d7ef44')));
+ if(k===9||k===10)pts.forEach((q,i)=>{if(k!==10||i!==n-1)line(q,pts[(i+1)%n],'#e5c78599')});
+ if([3,6,8].includes(k))pts.forEach((q,i)=>{if(i)line(pts[i-1],q,'#82d7ef66')});
+ if(k===4||k===5)pts.forEach((q,i)=>{let v=point(i,n),corners=[[-90,0,-45],[90,0,-45],[90,0,45],[-90,0,45]].map(a=>p(a.map((x,j)=>x+v[j])));g.beginPath();corners.forEach((a,j)=>j?g.lineTo(a.x,a.y):g.moveTo(a.x,a.y));g.closePath();g.fillStyle=palette[i%6]+'22';g.fill();g.strokeStyle=palette[i%6]+'99';g.stroke()});
+ pts.sort((a,b)=>b.z-a.z).forEach(q=>{let i=q.i,r=Math.max(9,17*q.q),col=palette[i%6];let grad=g.createRadialGradient(q.x-r*.35,q.y-r*.4,1,q.x,q.y,r);grad.addColorStop(0,'#fff');grad.addColorStop(.28,col);grad.addColorStop(1,'#101827');g.fillStyle=grad;g.shadowColor=col;g.shadowBlur=i===selected?20:8;g.beginPath();g.arc(q.x,q.y,r,0,7);g.fill();g.shadowBlur=0;g.strokeStyle=i===selected?'#fff':col;g.stroke();g.font='bold 11px system-ui';g.textAlign='center';g.fillStyle='#07101a';g.fillText(String(i+1),q.x,q.y+4);hit.push({...q,r:r+8});});
+ }
+ g.textAlign='left';if(selected>=0&&els[selected]){g.fillStyle='#f4dfb5';g.font='12px system-ui';g.fillText(label(els[selected],selected).slice(0,60),12,20,w-24)}
+ if(spin&&visible&&!reduced){yaw+=.008;raf=requestAnimationFrame(draw)}
+ }
+ const chooser=document.createElement('select');chooser.style.cssText='max-width:100%;width:100%;margin-top:8px;background:#101b2b;color:#e5eaf2;padding:9px;border:1px solid #536076;border-radius:6px';controls.after(chooser);
+ function sync(){let els=get();chooser.replaceChildren();let first=new Option(lang()?'Выберите элемент':'Select an element','-1');chooser.add(first);els.forEach((e,i)=>chooser.add(new Option((i+1)+' · '+label(e,i),i)));chooser.value=String(selected);draw()}
+ function pick(i){let e=get()[i];if(!e)return;selected=i;e.dispatchEvent(new MouseEvent('click',{bubbles:true}));sync()}
+ chooser.onchange=()=>{if(+chooser.value>=0)pick(+chooser.value)};
+ c.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,m:0};c.setPointerCapture(e.pointerId)});
+ c.addEventListener('pointermove',e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m+=Math.abs(dx)+Math.abs(dy);yaw+=dx*.012;pitch+=dy*.012;drag.x=e.clientX;drag.y=e.clientY;draw()});
+ c.addEventListener('pointerup',e=>{if(drag&&drag.m<9){let r=c.getBoundingClientRect();let q=hit.slice().reverse().find(a=>Math.hypot(a.x-e.clientX+r.left,a.y-e.clientY+r.top)<a.r);if(q)pick(q.i)}drag=null});c.addEventListener('pointercancel',()=>drag=null);
+ new ResizeObserver(draw).observe(c);new MutationObserver(sync).observe(source,{childList:true,subtree:true});new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});new IntersectionObserver(es=>{visible=es[0].isIntersecting;draw()}).observe(c);sync();
+});
+})();
+</script></body></html>
