@@ -310,10 +310,11 @@ html.gsap .omega-svg .o{transition:none}
   .cue i,.spinebk.wet{animation:none}
 }
 /* Two Hands · the interval between the axes and the path */
-#two-hands{margin:clamp(36px,6vw,84px) auto 0;scroll-margin-top:78px}
-#two-hands iframe{display:block;width:100%;aspect-ratio:2/1;min-height:230px;border:0;background:#08090c}
-#two-hands figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;color:var(--dim);font:italic 20px/1.4 var(--display)}
-@media(max-width:620px){#two-hands iframe{aspect-ratio:1.55/1}}
+#two-hands,#point-of-contact{margin:clamp(36px,6vw,84px) auto 0;scroll-margin-top:78px}
+#two-hands iframe,#point-of-contact iframe{display:block;width:100%;aspect-ratio:2/1;min-height:230px;border:0;background:#08090c}
+#two-hands figcaption,#point-of-contact figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;color:var(--dim);font:italic 20px/1.4 var(--display)}
+@media(max-width:620px){#two-hands iframe{aspect-ratio:1.55/1}
+  #point-of-contact iframe{min-height:0}}
 </style>
 <link rel="stylesheet" href="/listen.css?v=2">
 <script defer src="/listen.js?v=2"></script>
@@ -775,7 +776,11 @@ html.gsap .omega-svg .o{transition:none}
       <a href="https://www.instagram.com/ealoiontoir" target="_blank" rel="noopener"><b>Instagram</b><span>The work, week by week</span></a>
     </div>
   </div>
-  <footer>
+  <figure id="point-of-contact" class="wrap">
+    <iframe title="The point of contact · Two hands in letters, the light gathered where they meet" loading="lazy" src="/point-of-contact/"></iframe>
+    <figcaption>The point of contact</figcaption>
+  </figure>
+  <footer style="margin-top:clamp(28px,5vw,60px)">
     <span class="mirror">the measure is kept by the one who walks</span>
     <div class="sig">Aivar Drukalski · Ealoiontoir · Archi · ADC</div>
     <div class="cap" style="margin-top:10px">virtuvian.eu · Dublin · 2026</div>
