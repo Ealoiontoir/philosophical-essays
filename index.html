@@ -550,20 +550,9 @@ html.gsap .omega-svg .o{transition:none}
     </div>
   </div>
   <figure id="two-hands" class="wrap">
-    <iframe title="Two Hands · A human hand and a mechanical hand in letters" data-src="/two-hands/?lang=en&amp;v=2"></iframe>
+    <iframe title="Two Hands · A human hand and a mechanical hand in letters" loading="lazy" src="/two-hands/?lang=en&amp;v=2"></iframe>
     <figcaption>Two Hands</figcaption>
   </figure>
-  <script>
-    (function(){
-      const frame = document.querySelector('#two-hands iframe');
-      function load(){ frame.src = frame.dataset.src; }
-      if (!('IntersectionObserver' in window)) { load(); return; }
-      const observer = new IntersectionObserver(function(entries){
-        if (entries[0].isIntersecting) { observer.disconnect(); load(); }
-      });
-      observer.observe(frame);
-    })();
-  </script>
 </section>
 
 <!-- ════════ 3 · THE PATH ════════ -->
